@@ -35,6 +35,17 @@ See the [automation guide](scripts/README.md) for task selection, tool dependenc
 
 The [2026-10-05 completeness and optimization review](specifications/ATL105/reports/FRAMEWORK-COMPLETENESS-AND-OPTIMIZATION-REVIEW-2026-10-05.md) records the merged DL1-DL8 baseline, four full-suite failures, indexing and validation-control gaps, and prioritized improvements with acceptance criteria. It is a review snapshot, not approval or certification.
 
+## ATL105 v2026-5 knowledge base and Copilot run validation
+
+[knowledge_base/](knowledge_base/README.md) holds the BUYPASS ATL105 v2026-5 Reference Compendium (294 pages, 847 rules) in a
+verified SQLite knowledge base. It validates new AI-team runs with the run validator of this module and writes defect sheets
+in the layout of the 20-11 demo sheet. It also records every run, finding, review and decision as memory and training data.
+To validate a run from Copilot Chat:
+
+```text
+Follow #file:core-auth-ai-validation-framework/regression-artifact-validator/knowledge_base/prompts/ATL105_VALIDATION_PROMPT.md exactly. RUN_FOLDER=<run folder>
+```
+
 ## Current validation state
 
 The [segment training report](specifications/ATL105/docs/specs/kb/SEGMENT-TRAINING-EXECUTION-REPORT.md) reconciles rule catalogs with [training gate decisions](specifications/ATL105/training-status.json). At the current snapshot, 49 segments are in progress with 601 catalogued rules; none is certified for independent AI-artifact intake. The first business transaction context, Mastercard Credit Purchase, is `IN_PROGRESS` with 168 of 189 in-scope BRs trained through canonical BR -> TS -> TC -> TD chains; see its [BR coverage report](specifications/ATL105/test-output/test-solution-independent-review/mc-credit-purchase-br-coverage.md) and regenerate it with `python scripts/train-mastercard-credit-purchase.py`. Its source FR-matrix workbook is validated line by line by `python scripts/validate-mastercard-fr-matrix.py` (current verdict `REJECTED_NOT_INTAKE_READY`; see the [workbook validation](specifications/ATL105/test-output/test-solution-independent-review/mc-fr-matrix-validation-v1/README.md)). The Dev Team BR delivery for BUYPASS ATL105 MasterCard (repository root `BUSINESS_REQUIREMENTS.md` / `business_scenarios.csv`) is validated by `python scripts/validate-dev-br-mastercard-coverage.py` (current verdict `REJECTED_NOT_INTAKE_READY`; see its [coverage review](specifications/ATL105/test-output/ai-solution-independent-review/dev-br-mc-coverage-v1/README.md)). The [element chain report](specifications/ATL105/test-output/test-solution-independent-review/atl105-element-chain-coverage.md) counts 539 placeholder-generated structural links and 0 executable links; structural completion is not SME approval or executable BR-to-test-data coverage. See the [remaining limitations](specifications/ATL105/test-output/test-solution-independent-review/atl105-remaining-limitations-status.md) for the separate approval and execution measures.
