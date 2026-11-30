@@ -56,8 +56,9 @@ PROMPT_TXN_BY_ROLE = {
 }
 TOP_PROMPT_TXN = {"PURCHASE": {"0", "4"}, "AUTH_ONLY": {"3", "5"}, "RETURN": {"7"}, "MOTO_PURCHASE": {"6"},
                   "MOTO_AUTH_ONLY": {"B"}, "BALANCE_INQUIRY": {"E"}}
-# Element 86 p.~410: reversal/TOR/completion/cancel carry the original Sequence Number
-SAME_SEQ_ROLES = {"reversal", "timeout_reversal", "tor_retry", "completion", "completion_resubmitted",
+# Element 86 p.~410: reversal/void/TOR/completion/cancel carry the original Sequence Number. Appendix G code 8 is
+# "Purchase reversal/void"; generators name that leg 'reversal' or 'void'.
+SAME_SEQ_ROLES = {"reversal", "void", "timeout_reversal", "tor_retry", "completion", "completion_resubmitted",
                   "cancellation", "moto_reversal", "void_return"}
 NEW_SEQ_ROLES = {"split_tender", "next_transaction", "subsequent"}
 CHECK_SEGMENTS = {"110", "113"}  # Check / ECA-TeleCheck: card type 041/045/046 only

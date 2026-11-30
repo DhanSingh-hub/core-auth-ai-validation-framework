@@ -35,6 +35,17 @@ See the [automation guide](scripts/README.md) for task selection, tool dependenc
 
 The [2026-10-05 completeness and optimization review](specifications/ATL105/reports/FRAMEWORK-COMPLETENESS-AND-OPTIMIZATION-REVIEW-2026-10-05.md) records the merged DL1-DL8 baseline, four full-suite failures, indexing and validation-control gaps, and prioritized improvements with acceptance criteria. It is a review snapshot, not approval or certification.
 
+## ATL105 v2026-5 knowledge base and Copilot run validation
+
+[knowledge_base/](knowledge_base/README.md) holds the BUYPASS ATL105 v2026-5 Reference Compendium (294 pages, 847 rules) in a
+verified SQLite knowledge base. It validates new AI-team runs with the run validator of this module and writes defect sheets
+in the layout of the 20-11 demo sheet. It also records every run, finding, review and decision as memory and training data.
+To validate a run from Copilot Chat:
+
+```text
+Follow #file:core-auth-ai-validation-framework/regression-artifact-validator/knowledge_base/prompts/ATL105_VALIDATION_PROMPT.md exactly. RUN_FOLDER=<run folder>
+```
+
 ## Current validation state
 
 The additional [Petroleum Industry Processing specification, 2025-1](specifications/ATL105/docs/specs/BUYPASS_Platform_Petroleum_Industry_Processing_Specifications__2025-1.pdf)

@@ -436,8 +436,9 @@ RUNTIME_REFS = {("split_tender", "Nonfuel Amount"): ["S10.1.2.1-REMAIN", "EL6"],
                 ("completion", "Nonfuel Amount"): ["S10.1.2.1-REMAIN", "EL6"],
                 ("cancellation", "Approval Number"): ["S10.1.2.2", "EL5-FMT"],
                 ("cancellation", "Nonfuel Amount"): ["S10.1.2.1-REV", "EL6"]}
-# follow-on steps that must carry the original's Approval Number; a TOR follows a transaction that never got a response
-APPROVAL_ROLES = {"reversal", "moto_reversal", "void_return", "cancellation", "completion", "completion_resubmitted"}
+# follow-on steps that must carry the original's Approval Number; a TOR follows a transaction that never got a response.
+# 'void' is the purchase reversal/void of Appendix G code 8 (Element 5: required on reversals).
+APPROVAL_ROLES = {"reversal", "void", "moto_reversal", "void_return", "cancellation", "completion", "completion_resubmitted"}
 TOR_ROLES = {"timeout_reversal", "tor_retry"}
 FOLLOW_ON_KIND = {"completion": "completion", "completion_resubmitted": "completion", "cancellation": "cancellation"}
 PROMPT_TXN_BY_ROLE = {**tcv.PROMPT_TXN_BY_ROLE, "balance_inquiry": {"E"}, "resubmitted": {"0", "4"}}
