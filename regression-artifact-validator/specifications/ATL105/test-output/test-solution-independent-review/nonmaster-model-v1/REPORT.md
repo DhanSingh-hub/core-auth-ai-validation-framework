@@ -1,4 +1,4 @@
-# Non-Mastercard 2026-4 independent draft model
+# Non-Mastercard 2026-5 independent draft model
 
 - 30 source-pinned BRs; 66 TS; 132 TC / 132 logical TD.
 - 1343 legacy BRs release-compared; no automatic applicability or overlap approval.

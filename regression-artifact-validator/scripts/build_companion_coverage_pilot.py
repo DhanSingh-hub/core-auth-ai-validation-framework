@@ -9,7 +9,7 @@ import business_coverage as coverage
 import delivery_gates as gates
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_ID = "ATL105-2026-4"
+SOURCE_ID = "ATL105-2026-5"
 
 
 def write(root, relative, document):
@@ -45,8 +45,8 @@ def build(output):
     coverage.require(not output.exists(), "Refusing to overwrite an existing pilot")
     gates.trusted_source()
     scope = {
-        "id": "SEG100-COMPANION-BOUNDED-PILOT-2026-4",
-        "specification": "ATL105", "version": "2026-4", "kind": "BOUNDED_PILOT",
+        "id": "SEG100-COMPANION-BOUNDED-PILOT-2026-5",
+        "specification": "ATL105", "version": "2026-5", "kind": "BOUNDED_PILOT",
         "description": "Draft financial core presence, EMV companion presence and logical count checks.",
         "outOfScope": [
             "Whole-specification requirement completeness and business approval.",
@@ -62,7 +62,7 @@ def build(output):
          395, "Identifies the number of BUYPASS-defined data segments included in the Financial Transaction Request")]
     document = {
         "schemaVersion": 1, "scope": scope,
-        "sources": [{"id": SOURCE_ID, "specification": "ATL105", "version": "2026-4",
+        "sources": [{"id": SOURCE_ID, "specification": "ATL105", "version": "2026-5",
                      "path": gates.SOURCE.relative_to(ROOT).as_posix(),
                      "sha256": gates.SOURCE_SHA256,
                      "anchors": [{"id": identity, "page": page, "excerpt": excerpt}

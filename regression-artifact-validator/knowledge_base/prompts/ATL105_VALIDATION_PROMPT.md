@@ -53,7 +53,7 @@ root. Run every command from `regression-artifact-validator`
 - **G-06** Placeholders, run-time values and declared stand-ins are not test data defects: `<AWAITING:...>`, `<... from step N response>` (for example the Approval Number of the step 1 response), the generated Terminal Identifier and its State Code, device versions, generated EMV cryptogram data and synthesized token / loyalty content. They are I-xx "awaiting input" items. A value listed in the file's sidecar `test_data_meta/<file>.meta.json` `valueSubstitutions` (`runtime_link` or `awaiting_client_value`) is a declared stand-in. Only checks that compare it with the test case's placeholder or with the original step are awaiting items (I-11 / I-12). A concrete value that breaks a format, presence or content rule stays a defect - even in a follow-on step and even when it is a declared stand-in, which the delivery contract requires to be format-valid.
 - **G-07** Spec ambiguity flags (`[extraction unclear]`, `[extraction note]`, `[SPEC NOTE]`, `[sic]`, `[spec inconsistency]`, `(derived)`; see `atl105_kb.py flags`) are never the only basis of a defect - record `NEEDS_SME`.
 - **G-08** A negative test is correct when it breaks exactly the one rule it targets (N-01 "Intended violation"); never report that deliberate value as a defect.
-- **G-09** Some defects rest on chapters the compendium does not cover (for example D-16 on Chapter 10, C-06 on Chapter 2 - see `atl105_kb.py defects`). Keep the validator's word-for-word 2026-4 quote as their basis; do not attach an unrelated compendium rule to them.
+- **G-09** Some defects rest on chapters the compendium does not cover (for example D-16 on Chapter 10, C-06 on Chapter 2 - see `atl105_kb.py defects`). Keep the validator's word-for-word 2026-5 quote as their basis; do not attach an unrelated compendium rule to them.
 - **G-10** Confidence: `high` = the rule text decides the point directly and the value was read from the file; `medium` = the rule applies but the context needs interpretation; when you are not sure, record `NEEDS_SME` instead of `CONFIRMED` or `NEW_DEFECT`.
 - **G-11** Never fabricate results. If a command fails, stop, show the error output and say what is needed; do not write numbers or findings that the tools did not produce, and report numbers exactly as printed.
 - **G-12** The run folder is read-only: never change the AI team's test cases, test data, scenarios or BRs.
@@ -71,7 +71,7 @@ root. Run every command from `regression-artifact-validator`
 python knowledge_base/atl105_kb.py verify
 ```
 
-It must end with `verification: PASSED` (294 pages, 847 rules, and the ATL105 2026-3 and 2026-4 PDFs: 722 and 730 pages).
+It must end with `verification: PASSED` (294 pages, 847 rules, and the ATL105 2026-3 and 2026-5 PDFs: 722 and 730 pages).
 If the knowledge base is missing, or a warning or error says the compendium or an ATL105 PDF changed, run
 `python knowledge_base/atl105_kb.py build` first, then `verify` again. Stop if it still fails.
 

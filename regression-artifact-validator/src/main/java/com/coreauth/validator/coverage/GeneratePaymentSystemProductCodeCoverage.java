@@ -23,15 +23,15 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Ingests the Conexxus Payment System Product Codes (PSPC) reference that ATL105 2026-4 Appendix K-27
+ * Ingests the Conexxus Payment System Product Codes (PSPC) reference that ATL105 2026-5 Appendix K-27
  * (Table ID 034) points to, and cross-references it with ATL105 Appendix F (Element 77). ATL105 does not
  * name a PSPC version, so every supplied version is ingested and compared.
  */
 public final class GeneratePaymentSystemProductCodeCoverage {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private static final JsonNodeFactory NODES = JsonNodeFactory.instance;
-    public static final String ATL105_VERSION = "2026-4";
-    public static final Path ATL105_2026_4 = Path.of("specifications/ATL105/docs/specs/extracted_text_new.txt");
+    public static final String ATL105_VERSION = "2026-5";
+    public static final Path ATL105_2026_5 = Path.of("specifications/ATL105/docs/specs/extracted_text_new.txt");
     public static final Path ATL105_2026_3 = Path.of("specifications/ATL105/docs/specs/extracted_text.txt");
     public static final Path APPENDIX_F_ORACLE = Path.of("src/main/resources/atl105/appendix-f-product-code-oracle.json");
 
@@ -120,7 +120,7 @@ public final class GeneratePaymentSystemProductCodeCoverage {
         oracle.put("scope", "SOURCE_CLASSIFICATION_ONLY_NOT_TRANSACTION_ACCEPTANCE");
         oracle.put("source", path(source.text()));
         oracle.put("sourcePdf", path(source.pdf()));
-        oracle.put("versionBinding", "ATL105 2026-4 Appendix K-27 names the Conexxus PSPC document without a version. Versions 3.7 and 4.1 were supplied to the Test Team; "
+        oracle.put("versionBinding", "ATL105 2026-5 Appendix K-27 names the Conexxus PSPC document without a version. Versions 3.7 and 4.1 were supplied to the Test Team; "
                 + "codes whose meaning differs between them stay REVIEW_REQUIRED unless a version is bound (register item SEG111-SME-012).");
         ArrayNode suppliedVersions = oracle.putArray("suppliedVersions");
         SOURCES.forEach(item -> suppliedVersions.add(item.version()));
@@ -277,7 +277,7 @@ public final class GeneratePaymentSystemProductCodeCoverage {
     }
 
     private static ArrayNode atl105References() throws Exception {
-        List<String> lines = Files.readAllLines(ATL105_2026_4, StandardCharsets.UTF_8).stream().map(String::strip).toList();
+        List<String> lines = Files.readAllLines(ATL105_2026_5, StandardCharsets.UTF_8).stream().map(String::strip).toList();
         ArrayNode refs = MAPPER.createArrayNode();
         int pspc = unique(lines, "Conexxus PSPC reference document.");
         if (!lines.get(pspc - 2).contains("please refer to the")) throw new IllegalStateException("PSPC pointer text moved");
@@ -297,14 +297,14 @@ public final class GeneratePaymentSystemProductCodeCoverage {
                 "Table 049 Sub Table ID 18 an1: 0 Neither Chip nor Host Based; 1 Chip-Based Only; 2 Host-Based Only; 3 Both Chip and Host Based."));
         int notice = -1;
         for (int index = methodEnd; index < Math.min(lines.size(), methodEnd + 30); index++) {
-            if (lines.get(index).contains("no earlier than June 2026")) {
+            if (lines.get(index).contains("no earlier than March 2027")) {
                 notice = index + 1;
                 break;
             }
         }
         if (notice < 0) throw new IllegalStateException("Sub-table 18 availability notice moved");
         refs.add(atl105Anchor("APPX-I-049-18-MC-AVAILABILITY", "Appendix I-47", "111", "111", notice - 1, notice + 2,
-                "MasterCard Enhanced functionality expected in First Data production no earlier than June 2026; development and certification preparation only until then."));
+                "MasterCard Enhanced functionality expected in First Data production no earlier than March 2027; development and certification preparation only until then."));
         int indicator = unique(lines, "value of 034, the Host-based Purchase Restriction is included");
         refs.add(atl105Anchor("ELEMENT-116-VALUE-034", "13.2 Element 118", "112", "116,118", indicator - 1, indicator + 1,
                 "When Element 116 has value 034, the Host-based Purchase Restriction is included."));
@@ -317,12 +317,12 @@ public final class GeneratePaymentSystemProductCodeCoverage {
 
     private static ObjectNode appendixFVersionCheck() throws Exception {
         List<String> previous = appendixFBody(ATL105_2026_3);
-        List<String> current = appendixFBody(ATL105_2026_4);
+        List<String> current = appendixFBody(ATL105_2026_5);
         ObjectNode check = MAPPER.createObjectNode();
-        check.put("comparedVersions", "2026-3 vs 2026-4");
+        check.put("comparedVersions", "2026-3 vs 2026-5");
         check.put("normalizedBodyLines", current.size());
         check.put("identicalBody", previous.equals(current));
-        check.put("consequence", "The 2026-3 Appendix F source oracle remains valid for ATL105 2026-4 Element 77 classification.");
+        check.put("consequence", "The 2026-3 Appendix F source oracle remains valid for ATL105 2026-5 Element 77 classification.");
         return check;
     }
 

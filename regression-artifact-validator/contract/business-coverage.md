@@ -48,7 +48,7 @@ Do not copy restricted full source documents into an evidence bundle.
 {
   "id": "EMV-130",
   "statement": "An EMV financial request includes Segment 130.",
-  "sourceRefs": [{"sourceId": "ATL105-2026-4", "anchorId": "EMV-130"}],
+  "sourceRefs": [{"sourceId": "ATL105-2026-5", "anchorId": "EMV-130"}],
   "applicability": "APPLICABLE",
   "review": null,
   "criteria": [

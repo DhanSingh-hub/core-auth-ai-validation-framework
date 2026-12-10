@@ -43,7 +43,7 @@ def fixture(root: Path) -> None:
         "EMV Request Data Segment": emv,
     }})
     repair.write_json(root / "requirements_scenarios" / "business_requirements.json", {
-        "meta": {"build_id": "build-1", "spec_version": "2026-4"},
+        "meta": {"build_id": "build-1", "spec_version": "2026-5"},
         "business_requirements": [{"id": "BR-1", "name": "Scope"}],
     })
     repair.write_json(root / "requirements_scenarios" / "business_scenarios.json", {

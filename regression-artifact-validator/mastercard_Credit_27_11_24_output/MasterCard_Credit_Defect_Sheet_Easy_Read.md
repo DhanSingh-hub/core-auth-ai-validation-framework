@@ -11,7 +11,7 @@ Run `mastercard_Credit_27_11_24`, main part, 839 test cases · run key `masterca
 3. Open the [compendium](../ATL105_Reference_Compendium.pdf) at the page given and read the rule.
 4. If the example is right, the other test cases listed under it have the same defect.
 
-Page numbers: the **Check it by hand** lines give pages of the 2026-3 PDF. The validator reads the 2026-4 release, so page numbers inside its own texts (Actual, Expected, What is the issue) are pages of the 2026-4 PDF and are marked '2026-4 PDF p.N'; the printed page in the footer is usually the same in both.
+Page numbers: the **Check it by hand** lines give pages of the 2026-3 PDF. The validator reads the 2026-5 release, so page numbers inside its own texts (Actual, Expected, What is the issue) are pages of the 2026-5 PDF and are marked '2026-5 PDF p.N'; the printed page in the footer is usually the same in both.
 
 <details><summary>Words used in this sheet (click to open)</summary>
 
@@ -395,8 +395,8 @@ TC-008875 (BR1_TS1_TC26), TC-008876 (BR1_TS1_TC27), TC-008878 (BR1_TS1_TC29), TC
 | **Test data** | step 1: [TD-TC-008876.step1.purchase.json](../mastercard_Credit_27_11_24/test_data/TD-TC-008876.step1.purchase.json) · step 2: [TD-TC-008876.step2.void.json](../mastercard_Credit_27_11_24/test_data/TD-TC-008876.step2.void.json) |
 | **Where is the issue** | the test case record ([test_cases.jsonl line 24](../mastercard_Credit_27_11_24/test_cases/test_cases.jsonl#L24)) → `spec_basis[1]` |
 | **Actual** | `spec_basis[1]` = p.87: "A Split Tender transaction results when a Partial Approval is returned to the POS in the transaction response." |
-| **Expected** | Cite Section 10.1.2.1 Partial Approval Transaction, 2026-4 PDF p.84 (printed 10-5) as the main basis for a normal MasterCard credit card. |
-| **What is the issue** | The quote is word-for-word, but it comes from Section 10.1.6.1.3 Split Tender Processing (part of 10.1.6 Healthcare Auto-Substantiation Service), 2026-4 PDF p.87 (printed 10-8); that section is about FSA/HRA healthcare benefit cards. |
+| **Expected** | Cite Section 10.1.2.1 Partial Approval Transaction, 2026-5 PDF p.84 (printed 10-5) as the main basis for a normal MasterCard credit card. |
+| **What is the issue** | The quote is word-for-word, but it comes from Section 10.1.6.1.3 Split Tender Processing (part of 10.1.6 Healthcare Auto-Substantiation Service), 2026-5 PDF p.87 (printed 10-8); that section is about FSA/HRA healthcare benefit cards. |
 
 **Check it by hand:**
 
@@ -545,7 +545,7 @@ TC-008875 (BR1_TS1_TC26), TC-008876 (BR1_TS1_TC27), TC-008878 (BR1_TS1_TC29), TC
 | **Where is the issue** | the test case record ([test_cases.jsonl line 834](../mastercard_Credit_27_11_24/test_cases/test_cases.jsonl#L834)) → `test_objective` |
 | **Actual** | `test_objective` = `EMV Request Data Segment (segment 130) omitted where p.77 requires it` |
 | **Expected** | Cite Section 11.8 (Segment 130 required for all EMV financial transactions) as the basis. |
-| **What is the issue** | Segment 130 is required for all EMV financial transactions and step 1 is a chip read (Table 005 entry mode 05), so the negative test is valid - but 2026-4 PDF p.77 (printed 9-13) does not say so. |
+| **What is the issue** | Segment 130 is required for all EMV financial transactions and step 1 is a chip read (Table 005 entry mode 05), so the negative test is valid - but 2026-5 PDF p.77 (printed 9-13) does not say so. |
 
 **Check it by hand:**
 
@@ -568,7 +568,7 @@ Only this test case has this defect.
 | **Where is the issue** | the test case record ([test_cases.jsonl line 836](../mastercard_Credit_27_11_24/test_cases/test_cases.jsonl#L836)) → `request -> Variable Information Data Segment -> Variable Information (source_page), every step` |
 | **Actual** | `request -> Variable Information Data Segment -> Variable Information (source_page), every step` = `null` |
 | **Expected** | Change the cited page from 246 to 555. The data values are not affected. |
-| **What is the issue** | The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-4, 2026-4 PDF p.246 (printed 12-29) does not contain it; it is on 2026-4 PDF p.555 (printed Appendix I-6). |
+| **What is the issue** | The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-5, 2026-5 PDF p.246 (printed 12-29) does not contain it; it is on 2026-5 PDF p.555 (printed Appendix I-6). |
 
 **Check it by hand:**
 

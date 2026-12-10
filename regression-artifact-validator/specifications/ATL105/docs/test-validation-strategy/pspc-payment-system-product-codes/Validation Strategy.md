@@ -1,4 +1,4 @@
-# PSPC Validation Strategy — ATL105 2026-4 Conexxus Payment System Product Codes
+# PSPC Validation Strategy — ATL105 2026-5 Conexxus Payment System Product Codes
 
 > How the Test Solution validates anything that depends on the Conexxus PSPC reference, including AI Solution artifacts.
 > Memory: [README](README.md). Coverage: [BR Coverage](BR%20Coverage.md), [Test Coverage](Test%20Coverage.md).
@@ -8,7 +8,7 @@
 
 | Field / context | Primary authority | PSPC role |
 |---|---|---|
-| Element 77 Product Code (Segment 102 / 157) | ATL105 Appendix F (2026-3 = 2026-4, verified identical) | Informative only. Divergence is flagged, never substituted. |
+| Element 77 Product Code (Segment 102 / 157) | ATL105 Appendix F (2026-3 = 2026-5, verified identical) | Informative only. Divergence is flagged, never substituted. |
 | Appendix K Table ID 034 Host-based Purchase Restriction values | Conexxus PSPC (v3.7 and v4.1 supplied; version not bound by ATL105) | **Normative**: ATL105 Appendix K-27 delegates the value list to it |
 | Table 034 structure, opt-in and program scope | ATL105 Appendix K-26 and Appendix I-46/47 | None |
 | Segment 102 composition (fuel order, ten products, amount reconciliation) | ATL105 Section 12.3 | None |
@@ -33,7 +33,7 @@ When sources disagree, keep both claims and return `REVIEW_REQUIRED`. Never pick
 | VR-PSPC-11 | Table 034 packing | Parse only an explicit code list from a network contract or test fixture; never infer grouping from digits | REVIEW_REQUIRED | K-26 (silent) |
 | VR-PSPC-12 | Version binding | Every PSPC-based verdict states the version used: `3.7`, `4.1`, or `UNBOUND`. Unbound Table 034 codes are judged against both supplied versions. | REVIEW_REQUIRED if an artifact cites an unsupplied PSPC version, or uses one version's meaning for a version-sensitive code without stating the version | SEG111-SME-012 |
 | VR-PSPC-15 | Version-sensitive codes | The 62 codes whose state or meaning changed between v3.7 and v4.1 (see the [version diff](../../../test-output/test-json/pspc-version-diff-v3.7-v4.1.csv)) stay REVIEW_REQUIRED unless the version is bound | REVIEW_REQUIRED | PSPC v3.7 vs v4.1 |
-| VR-PSPC-13 | MC availability | MasterCard Enhanced Fleet Table 034 evidence before June 2026 is certification-only | Note in report | I-47 |
+| VR-PSPC-13 | MC availability | MasterCard Enhanced Fleet Table 034 evidence before March 2027 is certification-only | Note in report | I-47 |
 | VR-PSPC-14 | Eligibility | Classification never implies transaction eligibility (`transactionEligibility: NOT_EVALUATED`) | FAIL if an artifact claims acceptance from classification alone | Appendix F-1, Section 13.2 Element 77 |
 
 ## 3. Validating AI Solution artifacts
@@ -41,7 +41,7 @@ When sources disagree, keep both claims and return `REVIEW_REQUIRED`. Never pick
 Apply this order to every AI BR/TS/TC/TD that mentions product codes, PSPC, Element 77, Element 116 value `034`, Table 049 Sub Table 18, or Host-based Purchase Restriction:
 
 1. **Route by field** using the authority hierarchy above. An AI artifact that validates Element 77 against PSPC is a defect (`AIF` feedback). The exception is when it explicitly says it is comparing against PSPC.
-2. **Check the citation.** Expect ATL105 2026-4 Appendix K-26/K-27 (Table 034), Appendix I-46 (Sub Table 18), Appendix F-1 (Element 77), and the PSPC version plus page/row (v3.7 or v4.1). A claim without a source anchor is `REVIEW_REQUIRED`.
+2. **Check the citation.** Expect ATL105 2026-5 Appendix K-26/K-27 (Table 034), Appendix I-46 (Sub Table 18), Appendix F-1 (Element 77), and the PSPC version plus page/row (v3.7 or v4.1). A claim without a source anchor is `REVIEW_REQUIRED`.
 3. **Compare the labels** with the Test Solution oracle. Evaluate the AI's TD payload with `PaymentSystemProductCodeOracle` and compare outcomes and descriptions. Score these independently:
    - code classification
    - context gating (opt-in, program)
@@ -66,7 +66,7 @@ Apply this order to every AI BR/TS/TC/TD that mentions product codes, PSPC, Elem
 ## 4. Independence and evidence rules
 
 - **Separate implementations:** expected labels come from `GeneratePaymentSystemProductCodeCoverage`, which parses the source transcription. Verdicts come from `PaymentSystemProductCodeOracle`. The test fails if they disagree.
-- **Line-anchored source:** every PSPC row carries its PDF page and its line in [extracted_text_pspc_v4.1.txt](../../specs/extracted_text_pspc_v4.1.txt) or [extracted_text_pspc_v3.7.txt](../../specs/extracted_text_pspc_v3.7.txt). Every ATL105 rule cites 2026-4 line numbers that the test re-reads.
+- **Line-anchored source:** every PSPC row carries its PDF page and its line in [extracted_text_pspc_v4.1.txt](../../specs/extracted_text_pspc_v4.1.txt) or [extracted_text_pspc_v3.7.txt](../../specs/extracted_text_pspc_v3.7.txt). Every ATL105 rule cites 2026-5 line numbers that the test re-reads.
 - **Synthetic data only:** no PAN, track or real merchant data appears in fixtures.
 - **Producer labels never count:** AI producer labels (OK/APPROVED/COMPLETE) never enter Test Solution approval or execution counts.
 
@@ -93,7 +93,7 @@ Apply this order to every AI BR/TS/TC/TD that mentions product codes, PSPC, Elem
 |---|---|
 | Missing reference ingested, line-anchored and tested | Met (v3.7 and v4.1) |
 | Every PSPC code `000`-`999` classified once per version with a TD | Met |
-| Every ATL105 2026-4 PSPC dependency anchored and re-verified | Met |
+| Every ATL105 2026-5 PSPC dependency anchored and re-verified | Met |
 | Table 034 structure, opt-in, program, values, packing and version BRs have TDs | Met |
 | Element 77 crosswalk for all codes and both versions | Met |
 | Version diff for all codes | Met |

@@ -189,7 +189,7 @@ def report(summary):
         f"- {counts['namedCounterpartRelations']} named current/legacy counterpart relationships; none automatically merged.",
         f"- {counts['unresolvedSourceComparisons']} source comparison decisions remain open.",
         f"- {counts['rulesWithOpenSourceDecisions']} BRs depend on those open decisions.",
-        "- Petroleum remains **2025-1**; ATL105 2026-3 and 2026-4 comparisons keep their own hashes.",
+        "- Petroleum remains **2025-1**; ATL105 2026-3 and 2026-5 comparisons keep their own hashes.",
         "- No logical control/mutant PASS proves every clause in a compound BR.", "",
         "## Important retained boundaries", "",
         "- Visa chapter 8 is not Visa Fleet 2.0 EMV or generic Visa credit.",

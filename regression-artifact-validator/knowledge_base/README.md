@@ -52,7 +52,7 @@ stores them, matched by finding id.
 | Part | Content | Source / rebuild |
 |---|---|---|
 | Specification | All 294 compendium pages word for word with full-text search. Also 438 sections (42 segments with 295 parsed fields, 232 elements, 123 Appendix I/K tables, code appendices, change notes) and the 847 rules with their spec pages and v2026-5 status (96 new, 14 updated, 2 retired). Plus 560 code values and 65 ambiguity flags. | `ATL105_Reference_Compendium.pdf` → `build` |
-| ATL105 PDFs | Every page of the ATL105 Message Format Specifications 2026-3 (722 pages) and 2026-4 (730 pages) with its printed page, and the page that defines each element, segment and Appendix I table - for the page numbers of the easy-read sheet and `spec-find` | `specifications/ATL105/docs/specs/*.pdf` → `build` |
+| ATL105 PDFs | Every page of the ATL105 Message Format Specifications 2026-3 (722 pages) and 2026-5 (730 pages) with its printed page, and the page that defines each element, segment and Appendix I table - for the page numbers of the easy-read sheet and `spec-find` | `specifications/ATL105/docs/specs/*.pdf` → `build` |
 | Validation knowledge | The 47 defect kinds of the validator plus I-11 / I-12 (declared stand-ins), each linked to the compendium rules that ground it ([defect_rule_map.json](defect_rule_map.json)), and the 17 guardrails of the prompt | built with the specification |
 | History (the memory) | Every validated run, test case and finding (with where / actual / expected / test data lines); every AI / SME review result; every BA / SME decision | the tracked ledger in [history/](history/) |
 | Text exports | [source/ATL105_Reference_Compendium_v2026-5.txt](source/ATL105_Reference_Compendium_v2026-5.txt) (`--- PAGE N ---` markers) and [source/atl105_rules_v2026-5.jsonl](source/atl105_rules_v2026-5.jsonl) | written by `build` |
@@ -92,7 +92,7 @@ Run from `regression-artifact-validator`:
 | `... add-finding ...` / `add-decision ...` | record AI / SME review results and decisions (citations enforced; `--quote-page N` for compendium section text, `--spec-page N` for a sentence of the ATL105 2026-3 PDF the compendium does not cover, `--supersedes <id>` to correct a result, `--rule <validator rule>` to label one finding when a test case has several of the same defect id, `--also-tcs <ids>` to record the same checked result for more test cases) |
 | `... finalize --run-key <key>` | put the review into the sheet(s) and the easy-read sheet(s), check citations, export training data |
 | `... easy-sheet --run-key <key>` | (re)write the easy-read sheet(s) of a run set |
-| `... spec-find "<text>"`, `spec-find --element 12 --segment 100 --table 005 [--release 2026-4]` | the ATL105 2026-3 (or 2026-4) PDF page of a sentence, element, segment or table |
+| `... spec-find "<text>"`, `spec-find --element 12 --segment 100 --table 005 [--release 2026-5]` | the ATL105 2026-3 (or 2026-5) PDF page of a sentence, element, segment or table |
 | `... check-citations <file.md>` | fail on invented / retired rule ids, wrong compendium pages, quotes not in the rule, ATL105 PDF pages that do not exist or quotes not on them |
 | `... history [--run-key latest] [--defect D-16]` | recorded runs and defect trends |
 | `... export-training` / `rebuild-history` | training JSONL in `training/`; reload the ledger into the database |

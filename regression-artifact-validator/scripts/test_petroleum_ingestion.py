@@ -58,7 +58,7 @@ class PetroleumIngestionTest(unittest.TestCase):
     def test_document_versions_and_appendices_remain_separate(self):
         compatibility = self.training["atl105Compatibility"]
         self.assertEqual(compatibility["trainedBaseline"], "2026-3")
-        self.assertEqual(compatibility["availableRelease"], "2026-4")
+        self.assertEqual(compatibility["availableRelease"], "2026-5")
         self.assertEqual(compatibility["crossVersionReconciliation"], "REVIEW_REQUIRED")
         self.assertIn("NEVER_ALIAS", compatibility["appendixIdentity"])
         self.assertEqual(self.training["source"]["version"], "2025-1")
@@ -78,7 +78,7 @@ class PetroleumIngestionTest(unittest.TestCase):
     def test_empty_duplicate_and_promoted_lessons_fail(self):
         for mutate in (
             lambda c: c.update(status="APPROVED"),
-            lambda c: c.update(version="2026-4"),
+            lambda c: c.update(version="2026-5"),
             lambda c: c.update(schemaVersion=2),
             lambda c: c.update(lessons=[]),
             lambda c: c["lessons"].append(c["lessons"][0]),

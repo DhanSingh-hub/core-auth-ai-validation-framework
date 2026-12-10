@@ -1,6 +1,6 @@
 # Secure Transport (Datawire) Transport-Layer Reference
 
-> ATL105 2026-4 Section 3.3 Telecommunications Requirements (PDF p.49, printed p.3-2; the same text is in 2026-3)
+> ATL105 2026-5 Section 3.3 Telecommunications Requirements (PDF p.49, printed p.3-2; the same text is in 2026-3)
 > says: "For additional Internet support information, please refer to the Secure Transport section on the First
 > Data® Web site (https://www.firstdata.com/en_us/customer-center/merchants/support/secure-transport-api)".
 > ATL105 names no document, version or section beyond that.

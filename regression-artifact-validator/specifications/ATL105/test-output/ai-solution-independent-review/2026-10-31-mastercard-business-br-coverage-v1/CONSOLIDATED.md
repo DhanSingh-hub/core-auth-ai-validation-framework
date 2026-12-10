@@ -2,7 +2,7 @@
 
 **Assessment date:** 3 November 2026  
 **AI delivery:** `31-10-out`, builds dated 31 October 2026  
-**Declared specification:** ATL105 2026-4  
+**Declared specification:** ATL105 2026-5  
 **Disposition:** Structural inventory assessed; independent semantic BR coverage NOT CALCULABLE; execution BLOCKED.
 
 ## 1. Executive conclusion
@@ -43,13 +43,13 @@ their distinct network/program labels, builds and package-qualified identities.
 
 ### Source distinctions
 
-The independently pinned ATL105 2026-4 text has SHA-256:
+The independently pinned ATL105 2026-5 text has SHA-256:
 
 ```text
-93f11336ae817266df786c8a83541f96ae680ea08629117a775d362c8b45a497
+f18efc7f91971f5519905298be714684e1a8f7bc9ec6cf632604b8453350c2bf
 ```
 
-Source: [ATL105 2026-4 extracted text](../../../docs/specs/extracted_text_new.txt).
+Source: [ATL105 2026-5 extracted text](../../../docs/specs/extracted_text_new.txt).
 
 - Appendix C, PDF pages 511-512: authorizer `03` identifies Mastercard Credit;
   authorizer `40` identifies Maestro Direct Debit. These are **authorizer codes**,
@@ -224,7 +224,7 @@ is learning material, not a business approval record.
 
 ## 9. Required next actions
 
-1. Establish an independent, source-pinned 2026-4 rule denominator for Credit,
+1. Establish an independent, source-pinned 2026-5 rule denominator for Credit,
    Fleet and Maestro, with explicit card-type and transaction applicability.
 2. Resolve whether Maestro `012` and `013` alternatives are actually applicable.
    If required, add distinct source-backed scenarios, TCs and physical TD; do not
@@ -239,7 +239,7 @@ is learning material, not a business approval record.
    evidence-qualified confirmed matches may enter semantic coverage.
 
 The historical 2026-3 Mastercard Purchase **168/189** training result is not the
-denominator or numerator for this 2026-4 delivery. Confirmed independent BR
+denominator or numerator for this 2026-5 delivery. Confirmed independent BR
 coverage remains **null / NOT ASSESSED**, not zero coverage and not 97.80%.
 
 ## 10. Evidence and verification

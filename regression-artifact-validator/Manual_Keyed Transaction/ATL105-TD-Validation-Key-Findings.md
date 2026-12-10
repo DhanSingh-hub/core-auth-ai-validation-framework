@@ -1,6 +1,6 @@
 # ATL105 Test Data Review - Key Findings (TC-001867 to TC-001871)
 
-All page references are to the BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026). "PDF p." is the page number in the PDF viewer; "printed" is the page number in the document footer.
+All page references are to the BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026). "PDF p." is the page number in the PDF viewer; "printed" is the page number in the document footer.
 
 "Test data is wrong" means a value in the request message (the JSON test data file) breaks a rule written in ATL105, so BUYPASS may reject the message or the test would not prove what it claims.
 
@@ -24,7 +24,7 @@ All page references are to the BUYPASS Platform ATL105 Message Format Specificat
 
 ## Things to confirm (the data values are acceptable)
 
-- **Outdated page cited for the POS Entry Mode table (Table 005)** (TC-001867, TC-001868, TC-001869, TC-001870, TC-001871): The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. ATL105: Appendix I, PDF p.555 (printed I-6). Action: Change the cited page from 548 to 555. The data values are not affected.
+- **Outdated page cited for the POS Entry Mode table (Table 005)** (TC-001867, TC-001868, TC-001869, TC-001870, TC-001871): The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. ATL105: Appendix I, PDF p.555 (printed I-6). Action: Change the cited page from 548 to 555. The data values are not affected.
 - **The quote cited for p.511 is not word-for-word in ATL105** (TC-001867, TC-001868, TC-001869, TC-001870, TC-001871): The test case quotes "03 MasterCard - Authorizer Type: Credit" for p.511. Not word-for-word: all its words are on the cited page, but not in this form. ATL105: Appendix C, PDF p.511 (printed C-1). Action: Quote the text exactly as it appears: "03 MasterCard® Credit".
 - **The Terminal Identifier is a placeholder** (TC-001867, TC-001868, TC-001869, TC-001870, TC-001871): The test case flags the merchant as a placeholder (MERCHANT_PLACEHOLDER), so 'JX72948216050257001' was generated, not assigned by BUYPASS. Its State Code (positions 3-4) '72' = Yukon (YT), Canada. ATL105: Element 102, PDF p.417 (printed 13-77); Appendix D, PDF p.517 (printed D-4). Action: Client/BUYPASS to supply the real Terminal Identifier for this merchant and confirm its location.
 - **Marked 'ready' although the terminal is a placeholder** (TC-001867, TC-001868, TC-001869): The test case status is 'ready', but its Terminal Identifier is still a placeholder. ATL105: Element 102, PDF p.417 (printed 13-77). Action: Keep the test case out of 'ready' until the real Terminal Identifier is supplied.

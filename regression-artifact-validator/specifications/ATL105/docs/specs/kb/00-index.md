@@ -12,7 +12,7 @@ extracted to `docs/specs/extracted_text.txt` (36,873 lines; each PDF page is mar
 ## Supplemental Petroleum source (2025-1)
 
 The [Petroleum Industry Processing specification](../BUYPASS_Platform_Petroleum_Industry_Processing_Specifications__2025-1.pdf)
-is stored beside the ATL105 2026-3 and 2026-4 PDFs, not substituted for either version.
+is stored beside the ATL105 2026-3 and 2026-5 PDFs, not substituted for either version.
 The complete 226-page document is available as [page-level retrieval evidence](petroleum-2025-1/pages.json),
 with a [bookmark index](petroleum-2025-1/source-index.json) covering 17 chapters and 13 appendices.
 Use [13 curated draft lessons](petroleum-2025-1/training-lessons.json) for source-grounded
@@ -33,7 +33,7 @@ Rebuild/check/test through `petroleum-ingest-build`, `petroleum-ingest-check` an
 `python scripts/ingest-petroleum-spec.py --query "MasterCard expiration"` from the module root.
 Results are source candidates with physical PDF pages and printed page labels, not approved rules.
 
-ATL105 2026-3 and 2026-4 explicitly refer fleet processing to Petroleum in section 10.6
+ATL105 2026-3 and 2026-5 explicitly refer fleet processing to Petroleum in section 10.6
 (printed page 10-44), the fleet-card branch of Element 2, and issuer-rule notes for Elements 31,
 40, 47, 64, 108 and 158-163. The [cross-reference map](petroleum-2025-1/atl105-petroleum-cross-references.md)
 records all 13 occurrences per release with physical/printed pages, source quotes and fingerprints.
@@ -50,7 +50,7 @@ card or flow contexts covering chapters 2 to 17 and appendices A to M. The pilot
 drafted and phase 8 partial. Phases 0 to 3 come from its [curated input](petroleum-2025-1/mastercard-fleet/context-input.json)
 in the [training package](petroleum-2025-1/mastercard-fleet/training-package.json): scope, a 36-item
 inventory covering all 17 chapter bookmarks plus the MasterCard Fleet row of Petroleum Appendix A and
-Petroleum Appendix B, 22 reconciliations against ATL105 2026-3 and 2026-4, source-verified Track 1/Track 2
+Petroleum Appendix B, 22 reconciliations against ATL105 2026-3 and 2026-5, source-verified Track 1/Track 2
 layouts, BIN ranges and example checks, and 377 Appendix B product-code rows compared row by row with
 ATL105 Appendix F (identical codes except ATL105-only 541-549). Two source conflicts are recorded: the
 odometer maximum (7 digits in Appendix A, 8 in chapter 7 and ATL105) and Product Restriction Codes other
@@ -152,13 +152,13 @@ current implementation status of Chapters 1-14 and the planned execution order.
 | AC | [Valid Country Codes training](appendix-ac/README.md) | All four pages: 254 source rows, 248 unique numeric codes; 840 ambiguity and Table 059 acquirer/merchant role conflict remain reviewed | 36609-36810 |
 | AD | [Real Time Account Updater training](appendix-ad/README.md) | Participation, Table 060 Y/I/O, Segment 155 response gates and all VAU results, original/updated credential pairing and unchanged retries | 36805-36830 |
 | AE | [Visa Estimated and Incremental Authorization training](appendix-ae/README.md) | Special MCC restrictions, initial/incremental indicators, series continuity, Table 063, completion, 7/14-day windows and complete-then-restart | 36839-36877 |
-| AF | [Estimated and Incremental Authorization training](appendix-af-estimated-incremental-training.md) | 2026-4 release overlay: four IA roles, Discover Table 82 mandate, Appendix I fixed Table 82 layout, Terminal Transaction Number series rules; field-name mapping and execution remain review-gated | PDF 636-637, 730 |
+| AF | [Estimated and Incremental Authorization training](appendix-af-estimated-incremental-training.md) | 2026-5 release overlay: four IA roles, Discover Table 82 mandate, Appendix I fixed Table 82 layout, Terminal Transaction Number series rules; field-name mapping and execution remain review-gated | PDF 636-637, 730 |
 
 ## External reference documents
 
 | Reference | Referenced by | Training | Source |
 |-----------|---------------|----------|--------|
-| Conexxus Payment System Product Codes (PSPC) v4.1 (2022-05-12) and v3.7 (2015-09-04); ATL105 names no version | Appendix K-27 Table ID 034 (Host-based Purchase Restriction) "refer to the Conexxus PSPC reference document"; informative crosswalk for Appendix F / Element 77 | [PSPC training](../../test-validation-strategy/pspc-payment-system-product-codes/README.md), [BR Coverage](../../test-validation-strategy/pspc-payment-system-product-codes/BR%20Coverage.md), [Test Coverage](../../test-validation-strategy/pspc-payment-system-product-codes/Test%20Coverage.md), [Validation Strategy](../../test-validation-strategy/pspc-payment-system-product-codes/Validation%20Strategy.md) | `docs/specs/extracted_text_pspc_v4.1.txt`, `docs/specs/extracted_text_pspc_v3.7.txt`; [training record](../../test-validation-strategy/Conexxus-PSPC-Training-Record.md) (ATL105 2026-4 anchors in `docs/specs/extracted_text_new.txt`) |
+| Conexxus Payment System Product Codes (PSPC) v4.1 (2022-05-12) and v3.7 (2015-09-04); ATL105 names no version | Appendix K-27 Table ID 034 (Host-based Purchase Restriction) "refer to the Conexxus PSPC reference document"; informative crosswalk for Appendix F / Element 77 | [PSPC training](../../test-validation-strategy/pspc-payment-system-product-codes/README.md), [BR Coverage](../../test-validation-strategy/pspc-payment-system-product-codes/BR%20Coverage.md), [Test Coverage](../../test-validation-strategy/pspc-payment-system-product-codes/Test%20Coverage.md), [Validation Strategy](../../test-validation-strategy/pspc-payment-system-product-codes/Validation%20Strategy.md) | `docs/specs/extracted_text_pspc_v4.1.txt`, `docs/specs/extracted_text_pspc_v3.7.txt`; [training record](../../test-validation-strategy/Conexxus-PSPC-Training-Record.md) (ATL105 2026-5 anchors in `docs/specs/extracted_text_new.txt`) |
 | Fiserv EMV and Chip Implementation Guide v2025.RG20 (2025-08-12), formerly the "First Data EMV Implementation Guide" | §10.14 EMV Processing Requirements: "Refer to First Data EMV Implementation Guide ... must be used in conjunction with the ATL105 Message Format Specifications". Also the Appendix R full tag list. | [EMV training memory](../../test-validation-strategy/ATL105-EMV-Implementation-Guide-Training-Knowledge.md), documentation level. Oracle, chain package and per-reference coverage documents are pending. | Local PDF, SHA-256 `A79B133C…89EF4`. Not committed because the repository is public. ATL105 anchors are in `docs/specs/extracted_text_new.txt`. |
 | Secure Transport (Datawire): the generic Unix Source Code API Guide 4.6.3 (2015) and XML Interface Reference Guide 3.3 (2022), plus the Datawire Secure Transport package for Rapid Connect (2021-2022, 11 files) | §3.3 Telecommunications Requirements: "For additional Internet support information, please refer to the Secure Transport section on the First Data® Web site". The printed URL is stale. | [Secure Transport training memory](../../test-validation-strategy/SecureTransport-Training-Knowledge.md), documentation level, with the [rule catalog](secure-transport/secure-transport-rule-catalog.md) and the [KB note](secure-transport/README.md). Rapid Connect values never apply to BUYPASS without SME confirmation. | Local only, because the sources are confidential and the repository is public. `docs/specs/secure-transport/` holds the 13 hash-pinned files, page-marked text and 107 chapter/phase files. The [manifest](secure-transport/secure-transport-source-manifest.json) is tracked. |
 

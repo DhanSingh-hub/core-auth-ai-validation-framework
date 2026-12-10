@@ -26,7 +26,7 @@ PAGES = KB / "pages.json"
 INDEX = KB / "source-index.json"
 MANIFEST = KB / "ingestion-manifest.json"
 STATUS_FILE = PACK / "training-status.json"
-ATL105_TEXT = {"2026-3": SPECS / "extracted_text.txt", "2026-4": SPECS / "extracted_text_new.txt"}
+ATL105_TEXT = {"2026-3": SPECS / "extracted_text.txt", "2026-5": SPECS / "extracted_text_new.txt"}
 OUTPUT_NAMES = ("training-package.json", "training-report.md")
 DRAFT = "DRAFT_REVIEW_REQUIRED"
 CLASSIFICATIONS = {"OVERVIEW", "RULE", "TABLE", "CARD_LAYOUT", "EXAMPLE", "CROSS_REFERENCE", "NOTE"}
@@ -579,12 +579,12 @@ def render_report(package: dict, plan: dict, chain: dict | None = None, plugin=N
         actions = "<br>".join(f"{s['id']} {s['action']}" for s in steps[p["phase"]])
         lines.append(f"| {p['phase']} | {cell(p['name'])} | {p['frameworkGate'] or '-'} | {cell(actions)} | "
                      f"`{p['status']}` | {cell(p['evidence'] or '-')} |")
-    lines += ["", "## Reconciliation with ATL105 2026-3 and 2026-4", "",
-              "| ID | Topic | Disposition | Petroleum pages | ATL105 pages (2026-3 / 2026-4) | Review |",
+    lines += ["", "## Reconciliation with ATL105 2026-3 and 2026-5", "",
+              "| ID | Topic | Disposition | Petroleum pages | ATL105 pages (2026-3 / 2026-5) | Review |",
               "|---|---|---|---|---|---|"]
     for r in package["reconciliation"]:
         pet = ", ".join(sorted({str(e["pdfPage"]) for e in r["petroleum"]}, key=int))
-        pages = {v: sorted({e["extractedPage"] for e in r["atl105"] if e["version"] == v}) for v in ("2026-3", "2026-4")}
+        pages = {v: sorted({e["extractedPage"] for e in r["atl105"] if e["version"] == v}) for v in ("2026-3", "2026-5")}
         atl = " / ".join(",".join(map(str, pages[v])) or "-" for v in pages)
         if r["atl105Absent"]:
             atl = "absent: " + ", ".join(a["term"] for a in r["atl105Absent"])

@@ -54,7 +54,7 @@ class PetroleumChainTest(unittest.TestCase):
         statuses = [c["status"] for c in matrix["cells"]]
         self.assertEqual((statuses.count("SUPPORTED"), statuses.count("REVIEW_REQUIRED")), (13, 4))
         for t in matrix["transactions"]:
-            self.assertEqual({e["version"] for e in t["atl105"]}, {"2026-3", "2026-4"})
+            self.assertEqual({e["version"] for e in t["atl105"]}, {"2026-3", "2026-5"})
             self.assertEqual(t["reviewRequired"], t["basis"] != "EXACT_NAME" or t["role"] == "REVIEW")
         self.assertRejected(lambda c: c["contextMatrix"]["transactions"][0].update(petroleum="Invented"), "supported transactions")
         self.assertRejected(lambda c: c["contextMatrix"]["transactions"][1]["atl105"][0].update(extractedPage=200), "Quote not found")

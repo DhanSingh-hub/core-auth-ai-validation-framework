@@ -175,7 +175,7 @@ class SemanticReviewTest(unittest.TestCase):
             elif action == "title":
                 catalogs[0][1]["rules"][0]["title"] = "An unreviewed replacement statement"
             else:
-                catalogs[0][1]["specificationVersion"] = "2026-4"
+                catalogs[0][1]["specificationVersion"] = "2026-5"
             with self.subTest(action=action), self.assertRaises(ValueError):
                 model.recover_legacy_statements(self.legacy, self.original, catalogs)
 
@@ -185,7 +185,7 @@ class SemanticReviewTest(unittest.TestCase):
         self.assertEqual(sum(row["statementDisposition"] == "RECOVERED_EXACT_CATALOG_RULE"
                              for row in ledger), 42)
         self.assertTrue(all(row["title"] for row in ledger))
-        self.assertTrue(all(row["applicability"] == "NOT_APPROVED_FOR_2026_4_NONMASTER_CONTEXTS"
+        self.assertTrue(all(row["applicability"] == "NOT_APPROVED_FOR_2026_5_NONMASTER_CONTEXTS"
                             for row in ledger))
 
     def test_exact_output_check_rejects_changes_and_extra_files(self):
@@ -202,7 +202,7 @@ class SemanticReviewTest(unittest.TestCase):
     def test_published_governance_and_task_paths(self):
         module = Path(__file__).resolve().parent.parent
         training = model.base.gates.load(module / "specifications" / "ATL105" / "training-status.json")
-        entry = training["transactionContextTraining"]["NONMASTER_PROGRAMS_2026_4"]
+        entry = training["transactionContextTraining"]["NONMASTER_PROGRAMS_2026_5"]
         for key in ("semanticReviewReport", "semanticReviewGenerator", "semanticReviewRegressionTest"):
             self.assertTrue((module / entry[key]).is_file())
         self.assertEqual(entry["semanticReviewStatus"], "INCOMPLETE_REPOSITORY_SEMANTIC_WORK_REMAINS")

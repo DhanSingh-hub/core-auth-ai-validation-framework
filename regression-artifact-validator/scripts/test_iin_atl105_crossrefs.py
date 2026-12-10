@@ -33,8 +33,8 @@ class IinAtl105CrossReferencesTest(unittest.TestCase):
             self.assertEqual(evidence["pageTextSha256"], crossrefs.sha256(page_text.encode("utf-8")))
             self.assertIn(crossrefs.normalized(evidence["sourceQuote"]), crossrefs.normalized(page_text))
         self.assertEqual(refs[0]["atl105Evidence"]["2026-3"]["physicalPdfPage"], 358)
-        self.assertEqual(refs[0]["atl105Evidence"]["2026-4"]["physicalPdfPage"], 365)
-        self.assertEqual(refs[0]["atl105Evidence"]["2026-4"]["printedPage"], "13-25")
+        self.assertEqual(refs[0]["atl105Evidence"]["2026-5"]["physicalPdfPage"], 365)
+        self.assertEqual(refs[0]["atl105Evidence"]["2026-5"]["printedPage"], "13-25")
 
     def test_cross_reference_training_preserves_scope_and_review_gates(self):
         self.assertEqual(self.training["status"], "DRAFT_REVIEW_REQUIRED")
@@ -60,7 +60,7 @@ class IinAtl105CrossReferencesTest(unittest.TestCase):
 
     def test_wrong_page_or_quote_fails_to_resolve(self):
         broken = dict(crossrefs.definitions()[0])
-        broken["expectedPdfPages"] = {"2026-3": 1, "2026-4": 1}
+        broken["expectedPdfPages"] = {"2026-3": 1, "2026-5": 1}
         source_pages = crossrefs.pages(crossrefs.SOURCES["2026-3"]["text"].read_text(encoding="utf-8"))
         with self.assertRaises(ValueError):
             crossrefs.find_reference_page(source_pages, broken, "2026-3")

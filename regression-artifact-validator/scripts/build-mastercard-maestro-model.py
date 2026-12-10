@@ -1,4 +1,4 @@
-"""Build a review-only 2026-4 independent overlay and delivery-bound candidate crosswalk."""
+"""Build a review-only 2026-5 independent overlay and delivery-bound candidate crosswalk."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import delivery_gates as gates
 ROOT = Path(__file__).resolve().parents[1]
 ATL = ROOT / "specifications" / "ATL105"
 REVIEW = ATL / "test-output" / "test-solution-independent-review"
-MODEL = ATL / "docs" / "specs" / "kb" / "segment-100" / "mastercard-maestro-2026-4-model" / "rules.json"
+MODEL = ATL / "docs" / "specs" / "kb" / "segment-100" / "mastercard-maestro-2026-5-model" / "rules.json"
 LEGACY = REVIEW / "complete-all-test-solution-br-ts-tc-td-package.json"
 OLD_SOURCE = ATL / "docs" / "specs" / "extracted_text.txt"
 OLD_HASH = "6d03bf09f25b9126975b584aef83c21d1b7b081cabccfb9af3b89d46a26d06aa"
@@ -107,7 +107,7 @@ def source_pages(text):
 
 
 def build_overlay(document, source, old_source):
-    if (document["schemaVersion"] != 1 or document["specificationVersion"] != "2026-4"
+    if (document["schemaVersion"] != 1 or document["specificationVersion"] != "2026-5"
             or document["status"] != "DRAFT_REVIEW_REQUIRED" or document["baselineChanged"] is not False):
         raise ValueError("Overlay cannot change or approve the baseline")
     if set(document["contexts"]) != set(CONTEXT_PACKAGE):
@@ -128,7 +128,7 @@ def build_overlay(document, source, old_source):
         if not evaluate(rule["predicate"], rule["valid"]) or evaluate(rule["predicate"], rule["invalid"]):
             raise ValueError(f"Control/mutant mismatch: {rule['id']}")
         br_id = "BR-" + rule["id"]
-        anchor = {"specification": "ATL105", "version": "2026-4", "section": rule["section"],
+        anchor = {"specification": "ATL105", "version": "2026-5", "section": rule["section"],
                   "page": rule["page"], "rule": rule["id"]}
         evidence = {"sourcePath": str(gates.SOURCE.relative_to(ROOT)),
                     "sha256": gates.SOURCE_SHA256, "page": rule["page"], "quote": rule["quote"]}
@@ -171,7 +171,7 @@ def build_overlay(document, source, old_source):
                     "id": td_id, "testCaseIds": [tc_id], "readiness": "REVIEW_REQUIRED",
                     "fixtureKind": "LOGICAL_PREDICATE_VECTOR", "payload": facts,
                     "expectedValidation": expected, "sourceAnchors": [anchor]})
-    package["manifest"] = {"specificationVersion": "2026-4", "status": "DRAFT_REVIEW_REQUIRED",
+    package["manifest"] = {"specificationVersion": "2026-5", "status": "DRAFT_REVIEW_REQUIRED",
                            "baselineChanged": False, "sourceSha256": gates.SOURCE_SHA256,
                            "authority": "SOURCE_DERIVED_DRAFT_NOT_CERTIFIED_TEST_SOLUTION_TRUTH",
                            "scope": "BOUNDED_OVERLAY_NOT_COMPLETE_NETWORK_DENOMINATOR"}
@@ -208,7 +208,7 @@ def legacy_register(model):
                      "releaseEquivalence": "NOT_REQUALIFIED",
                      "contextDecisions": {context: "REVIEW_REQUIRED" for context in CONTEXT_PACKAGE},
                      "denominatorEligibility": "BLOCKED",
-                     "reason": "Requires 2026-4 clause equivalence, applicability, atomicity and overlay-overlap review"})
+                     "reason": "Requires 2026-5 clause equivalence, applicability, atomicity and overlay-overlap review"})
     return rows
 
 
@@ -235,7 +235,7 @@ def build_crosswalk(document, delivery, ledger):
     for context, package in CONTEXT_PACKAGE.items():
         path = delivery / package / "requirements_scenarios" / "scenario_supporting_rules.json"
         doc = gates.load(path)
-        if doc["meta"]["spec_version"] != "2026-4":
+        if doc["meta"]["spec_version"] != "2026-5":
             raise ValueError(f"Unexpected AI source release: {package}")
         for identity, rule in doc["rules"].items():
             if identity != rule["rule_id"]:
@@ -315,7 +315,7 @@ def write_csv(path, rows):
 
 def report(summary):
     return "\n".join([
-        "# Mastercard / Maestro 2026-4 Test Model Improvement", "",
+        "# Mastercard / Maestro 2026-5 Test Model Improvement", "",
         "## Outcome",
         f"- Independent, source-pinned atomic draft rules: **{summary['overlayRules']}**.",
         f"- Rule/context applicability rows: **{summary['contextRows']}**.",
@@ -326,13 +326,13 @@ def report(summary):
         "- Approved denominator: **not established**; the bounded draft overlay is not a complete denominator.",
         "- Execution readiness: **BLOCKED**. No legacy package or AI delivery was modified.", "",
         "## What improved",
-        "1. A distinct 2026-4 overlay pins every literal quote to its PDF page and text SHA-256.",
+        "1. A distinct 2026-5 overlay pins every literal quote to its PDF page and text SHA-256.",
         "2. Each rule has explicit network/program context and transaction preconditions; generic credit",
         "   rules are not silently inherited by Fleet, and debit rules exclude Signature Debit as Credit.",
         "3. Every context gets source-linked positive/control and single-predicate negative/mutant vectors.",
         "   Logical observations are synthetic, not wire messages, device measurements or issuer outcomes.",
         "4. Every legacy BR is retained with existing structural chain counts, source anchors and three",
-        "   unresolved context decisions. No heuristic exclusion or 2026-4 relabelling occurs.",
+        "   unresolved context decisions. No heuristic exclusion or 2026-5 relabelling occurs.",
         "5. A delivery-hash-bound crosswalk records same-page lexical candidates and physical-chain",
         "   evidence separately. Missing candidates mean NOT_ASSESSED, never AI_ONLY or proven absence.",
         "6. Eight persisted BA/SME decision groups cover completeness/overlap, Fleet inheritance,",
@@ -396,7 +396,7 @@ def run(delivery, evidence, output, check=False):
     crosswalk, ai_register, _ = build_crosswalk(
         document, delivery, read_csv(evidence / "supporting-rule-ledger.csv"))
     companion = companion_inventory()
-    summary = {"artifact": "MASTERCARD_MAESTRO_2026_4_DRAFT_MODEL",
+    summary = {"artifact": "MASTERCARD_MAESTRO_2026_5_DRAFT_MODEL",
                "overlayRules": len(package["businessRequirements"]), "contextRows": len(register),
                "scenarios": len(package["testScenarios"]), "cases": len(package["testCases"]),
                "data": len(package["testData"]), "legacyRules": len(legacy),

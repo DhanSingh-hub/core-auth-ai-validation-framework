@@ -1077,7 +1077,7 @@ def validate_flows_structure(flows_config: dict, known_transactions: set[str] | 
     # tags (config/test_axes.json), read once: a flow whose origin leg renders an
     # EMV template (name contains "EMV" — the same fact test_origin_step_renders_
     # the_emv_template already pins) must only ever combine chip_read/chip_fallback
-    # entry modes (Segment 130, p.203/2026-3 p.206/2026-4, is required for all EMV
+    # entry modes (Segment 130, p.203/2026-3 p.206/2026-5, is required for all EMV
     # card transactions); every other flow must never combine one.
     entry_mode_classes = {v["value"]: v.get("class")
                           for a in (load_test_axes().get("axes") or []) if a.get("name") == "entry_mode"
@@ -1785,7 +1785,7 @@ def build_verification_matrix_scenarios(axes_config: dict, transaction: str, all
     `emv` (Step 7, 2026-10 multi-leg axis coverage plan, P5) — whether `transaction`'s
     own assembled template carries Segment 130 (EMV Request Data Segment, "required
     for all EMV card transactions" and "the only segment required for all EMV
-    financial transactions", p.203/2026-3, p.206/2026-4). Gates `entry_mode`'s own
+    financial transactions", p.203/2026-3, p.206/2026-5). Gates `entry_mode`'s own
     per-value `class` (chip_read/chip_fallback/non_chip, config/test_axes.json):
     an EMV transaction only combines chip_read+chip_fallback codes; a non-EMV one
     only non_chip codes. A code with no class (today: '04' — the spec table merges

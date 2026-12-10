@@ -211,7 +211,7 @@ class ProgramTest(unittest.TestCase):
         package, _ = model.build_program_chains(self.doc, self.sources)
         for rule in package["businessRequirements"]:
             source = rule["sourceEvidence"]
-            self.assertEqual(source["version"], "2025-1" if source["source"] == "PETROLEUM" else "2026-4")
+            self.assertEqual(source["version"], "2025-1" if source["source"] == "PETROLEUM" else "2026-5")
             self.assertEqual(source["sha256"], self.sources[source["source"]]["sha256"])
 
     def test_program_policies_do_not_leak_between_siblings(self):
@@ -292,7 +292,7 @@ class ProgramTest(unittest.TestCase):
 
     def test_v2_governance_and_framework_tasks_are_consistent(self):
         entry = model.base.gates.load(model.base.ATL / "training-status.json")[
-            "transactionContextTraining"]["NONMASTER_PROGRAMS_2026_4"]
+            "transactionContextTraining"]["NONMASTER_PROGRAMS_2026_5"]
         self.assertEqual(entry["status"], "IN_PROGRESS")
         self.assertEqual(entry["counts"]["additionalProgramRules"], len(self.doc["rules"]))
         self.assertEqual(entry["counts"]["applicationFixtures"], len(app.fixture_suite()))

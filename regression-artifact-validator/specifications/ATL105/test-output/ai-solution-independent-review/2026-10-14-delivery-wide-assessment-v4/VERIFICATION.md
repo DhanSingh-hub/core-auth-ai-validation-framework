@@ -25,7 +25,7 @@ payload semantics, processor execution, or SME approval.
 The producer matrix, archives and other auxiliary formats are inventoried and
 hashed only; they still require their applicable format and semantic validators.
 The 601-rule denominator is the selected, hash-pinned 2026-3 inventory, not a
-claim of full 2026-4 support or approved completeness of the Test BR baseline.
+claim of full 2026-5 support or approved completeness of the Test BR baseline.
 
 Next work: reconcile conflicting TC revisions, repair/disposition missing
 declarations, establish source-backed anchor interpretations, and obtain

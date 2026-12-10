@@ -1807,8 +1807,8 @@ def write_summary(out, env, lk, guides, file_name=SUMMARY, docs=None, guide_dir=
              f"**Run:** {lk.file('', env.run.name)} ({esc(env.label)}), build "
              f"`{tcs[0].rec.get('build_id')}`  ",
              f"**Specification:** {tdv.SPEC_TITLE}, release {env.spec.version} ({env.spec.date}). The attached PDF "
-             f"(`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf`) is byte-identical (SHA-256) to the "
-             "2026-4 PDF whose text the validator reads, so every page number below can be opened in that PDF.  ",
+             f"(`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf`) is byte-identical (SHA-256) to the "
+             "2026-5 PDF whose text the validator reads, so every page number below can be opened in that PDF.  ",
              "**PDF p.** = page number in the PDF viewer; **printed** = page number in the ATL105 page footer.", "",
              docs_line + f"Detailed step-by-step guides for {len(guides)} test cases: "
              + ", ".join(f"[{g}]({guide_dir}{g}-Manual-Validation.md)" for g in guides) + "."
@@ -2227,7 +2227,7 @@ class Guide:
                      "reject what the AI validation reported. The ATL105 text needed for every check is copied into "
                      "[section 11](#s11) (each line was found on the stated page), so the specification does not have to be "
                      "opened. The same release is the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_"
-                     "2026-4 (1).pdf` (byte-identical to the validator's copy).", "",
+                     "2026-5 (1).pdf` (byte-identical to the validator's copy).", "",
                      "| Item | Value |", "|---|---|",
                      f"| AI validation result | **{t.verdict}** - can it run as-is? {can_run(t)} |",
                      f"| Findings | " + (", ".join(f"{v} {k}" for k, v in kinds.items()) or "none") + " (section 9) |",
@@ -3012,7 +3012,7 @@ class TCDoc:
         if self.guide_rel:
             self.out.append(f"| Detailed step-by-step guide | [{t.id}-Manual-Validation.md]({self.guide_rel}) |")
         self.out += ["", f"ATL105 = {tdv.SPEC_TITLE}, release {self.env.spec.version} ({self.env.spec.date}), the attached "
-                     "`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf`. Every ATL105 text used below is "
+                     "`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf`. Every ATL105 text used below is "
                      "copied into [section 8](#s8) with its PDF page and printed page.", ""]
         for part in (self.howto, self.what, self.fields, self.links, self.findings, self.generation, self.quotes,
                      self.atl105, self.signoff):
@@ -3274,7 +3274,7 @@ class TCDoc:
     def atl105(self):
         O = self.out
         O += ['<a id="s8"></a>', "## 8. ATL105 text used in this document", "",
-              "Copied from the ATL105 text (release 2026-4); each line was searched on the stated page when this document was "
+              "Copied from the ATL105 text (release 2026-5); each line was searched on the stated page when this document was "
               "written.", ""]
         if not self.used:
             O += ["None.", ""]
@@ -3342,7 +3342,7 @@ def write_readme(out, env, lk, guides):
     lines = [f"# Manual Validation - {env.label}", "",
              f"Validation of all {len(tcs):,} test cases and {sum(len(t.files) for t in tcs):,} test data files of the run "
              f"{lk.file('', env.run.name)} against {tdv.SPEC_TITLE}, release {env.spec.version} ({env.spec.date}) - the "
-             "attached PDF (`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf`, byte-identical to the "
+             "attached PDF (`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf`, byte-identical to the "
              f"validator's copy) - with a manual validation document for every test case and detailed step-by-step guides "
              f"for {len(guides)} test cases.", "",
              f"**Overall:** FAIL {v['FAIL']:,} · BLOCKED {v['BLOCKED']:,} · REVIEW {v['REVIEW']:,} · PASS {v['PASS']:,} · "
@@ -3376,7 +3376,7 @@ def write_readme(out, env, lk, guides):
               "- `scripts/validate-run-and-build-manual-validation.py` runs the trained ATL105 validator "
               "(`scripts/validate-td-against-atl105-spec.py`) on every test case, adds the checks this run needs beyond the "
               "trained rules, classifies every finding and writes this folder. Re-run it after the test cases or test data change.",
-              "- ATL105 text: `specifications/ATL105/docs/specs/extracted_text_new.txt` (release 2026-4). Every quoted text is "
+              "- ATL105 text: `specifications/ATL105/docs/specs/extracted_text_new.txt` (release 2026-5). Every quoted text is "
               "checked against its PDF page on every run; the script stops if one is not found.", ""]
     (out / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -3418,7 +3418,7 @@ def write_package_readme(man, env, lk, guides):
     lines = [f"# Manual Validation - {len(guides)} test cases of the {env.label}", "",
              f"Step-by-step guides to check by hand each test case and its test data in the run {lk.file('', env.run.name)} "
              f"against {tdv.SPEC_TITLE}, release {env.spec.version} ({env.spec.date}) - the attached "
-             "`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf` - and to confirm or reject what the AI "
+             "`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf` - and to confirm or reject what the AI "
              "validation reported. The ATL105 text needed for every check is copied into section 11 of each guide with its "
              "PDF page and printed page, so the specification does not have to be opened.", "",
              "**Result:** " + " · ".join(f"{k} {v[k]}" for k in ("FAIL", "BLOCKED", "REVIEW", "PASS", "DEVICE") if v[k]) + ".", "",
@@ -3448,7 +3448,7 @@ def write_package_readme(man, env, lk, guides):
               f"{env.total:,} test cases of the run, so the checks across test cases see every test case; the documents are "
               "written for the test cases above.",
               "- Every ATL105 text in the guides was found on its PDF page in `specifications/ATL105/docs/specs/"
-              "extracted_text_new.txt` (release 2026-4) when the guides were written.", ""]
+              "extracted_text_new.txt` (release 2026-5) when the guides were written.", ""]
     (man / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -3473,7 +3473,7 @@ def write_overview(path, env, lk, guides, title=None, scope=None, intro=None, ou
          f"| Run | {lk.file('', env.run.name)} - {esc(env.label)}, build `{tcs[0].rec.get('build_id')}` (only this run was "
          "used; its files were checked against the run's own MANIFEST.json - see the appendix) |",
          f"| Specification | {tdv.SPEC_TITLE}, release {env.spec.version} ({env.spec.date}) - the attached "
-         "`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf` |",
+         "`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf` |",
          "| Test cases | " + ", ".join(f"[{t.id}](#{t.id.lower()})" for t in tcs) + " |",
          "| AI result | " + " · ".join(f"{k} {v[k]}" for k in ("FAIL", "BLOCKED", "REVIEW", "PASS", "DEVICE", "NOT CHECKED")
                                         if v[k]) + " |",

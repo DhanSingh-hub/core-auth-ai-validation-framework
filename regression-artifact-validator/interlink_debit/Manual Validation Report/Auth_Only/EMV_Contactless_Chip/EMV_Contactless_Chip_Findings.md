@@ -5,7 +5,7 @@
 | Product / program | BUYPASS ATL105 – Interlink Debit – Authorization Only |
 | Scenario | BR1_TS9 Authorization Only – EMV Contactless Chip (scenario status: valid) |
 | Entry mode | EMV Contactless Chip (Table 005 PAN entry mode `07` = contactless chip read, `86` = contactless chip to contact chip) |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-4** (October 09, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf` |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-5** (November 06, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf` |
 | Test data under review | `interlink_debit/test_data` |
 | Test case catalog | `interlink_debit/test_cases/test_cases.jsonl` (lines 214, 215, 216, 217, 218, 219, 220, 221) |
 | Validator | `scripts/validate-td-against-atl105-spec.py` (field-by-field ATL105 rules; every quoted spec text re-verified on its page), run by `scripts/build-entry-mode-validation-report.py` |
@@ -15,7 +15,7 @@
 
 Per-test-case evidence: the `TC-xxxxxx_ATL105_Field_Validation.md` reports in this folder (index in §8). All scenarios: [../../README.md](../../README.md).
 
-Page numbers are PDF pages of the 2026-4 edition (printed page in brackets where given). The model report used the older 2026-3 edition, so its page numbers differ (see the README).
+Page numbers are PDF pages of the 2026-5 edition (printed page in brackets where given). The model report used the older 2026-3 edition, so its page numbers differ (see the README).
 
 ---
 
@@ -38,7 +38,7 @@ Every field of every test data file was checked against the ATL105 layouts and e
 | Expected response codes | Expected Response Code of each step fits the step; open ('?') codes are listed | Element 83 p.404 |
 | TC-declared checks | Every `rule_checks` and `link_defs` entry of the test case executed against the test data | TC catalog |
 | Generation fidelity | Every test data value compared with the test case request value | TC catalog |
-| Spec citations | Every `spec_basis` quote and cited page of the test case checked against the 2026-4 text | TC catalog |
+| Spec citations | Every `spec_basis` quote and cited page of the test case checked against the 2026-5 text | TC catalog |
 | Device-only test cases | TC-003105: no host message, so no test data; the ATL105 text each quotes is checked on its page and its device procedure is listed in its report | TC catalog |
 
 Verdicts: **PASS** conforms to ATL105 · **FAIL** violates ATL105 or the test case's own objective · **BLOCKED** holds instruction text that must be replaced by a run-time value before sending · **REVIEW** not decidable from the spec or the test data alone (placeholder, BUYPASS-assigned or run-time value, spec gap, citation) · **INFO** note for the message builder.
@@ -365,7 +365,7 @@ Aggregated over all 14 test data files of this scenario.
 | Q-03 | The CA Public Key File Checksum is a sample value | The format is right (25 digits), but the value must be the checksum received in the device's last CA Public Key File Load; the test case marks it as a configured test-data value. | TC-003100, TC-003101, TC-003102, TC-003103, TC-003104, TC-003106, TC-003107 | Element 187, PDF p.477 (printed 13-137) | Host CA Public Key file |
 | Q-04 | Cryptogram, ATC, unpredictable number, TVR and IAD are generated placeholders | ATL105 requires the exact values from the card-to-terminal interface; generated values cannot be authenticated by the issuer. | TC-003100, TC-003101, TC-003102, TC-003103, TC-003104, TC-003106, TC-003107 | Element 190, PDF p.478 (printed 13-138) | Card simulator / HSM |
 | Q-05 | Contactless chip data reuses the contact tag set | The contactless request carries the same tags as the contact requests and no contactless-specific tag (9F6E, 9F6D, 9F7C, 9F66). ATL105 Appendix R lists an example only, so this cannot be decided from the spec. | TC-003100, TC-003102, TC-003103, TC-003104, TC-003106, TC-003107 | Appendix R, PDF p.697 (printed R-1) | Interlink contactless kernel trace |
-| Q-06 | Outdated page cited for the POS Entry Mode table (Table 005) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. | TC-003100, TC-003101, TC-003102, TC-003103, TC-003104, TC-003106, TC-003107 | Appendix I, PDF p.555 (printed I-6) | Test case generator (citation) |
+| Q-06 | Outdated page cited for the POS Entry Mode table (Table 005) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. | TC-003100, TC-003101, TC-003102, TC-003103, TC-003104, TC-003106, TC-003107 | Appendix I, PDF p.555 (printed I-6) | Test case generator (citation) |
 | Q-07 | The quote cited for p.512 is not word-for-word in ATL105 | The test case quotes "48 Interlink - Authorizer Type: Debit" for p.512. Not word-for-word: all its words are on the cited page, but not in this form. | TC-003100, TC-003101, TC-003102, TC-003103, TC-003104, TC-003105, TC-003106, TC-003107 | – | Test case generator (citation) |
 | Q-08 | The Terminal Identifier is a placeholder | The test case flags the merchant as a placeholder (MERCHANT_PLACEHOLDER), so 'JX72948216050257001' was generated, not assigned by BUYPASS. Its State Code (positions 3-4) '72' = Yukon (YT), Canada. | TC-003100, TC-003101, TC-003102, TC-003103, TC-003104, TC-003106, TC-003107 | Element 102, PDF p.417 (printed 13-77); Appendix D, PDF p.517 (printed D-4) | Client merchant list / BUYPASS |
 | Q-09 | The completion of an EMV authorization carries no chip data | ATL105 says EMV data is not required on reversal transactions, but it says nothing about completions. The completion is a preauthorized Purchase/Capture (it carries the authorization's Approval Number). | TC-003102, TC-003103, TC-003107 | Section 10.14.2.4, PDF p.161 (printed 10-82); Element 5, PDF p.368 (printed 13-28) | BUYPASS / SME |
@@ -393,7 +393,7 @@ Aggregated over all 14 test data files of this scenario.
 10. **Expected responses:** replace the open `?` Response Codes with the code each step must return (Q-13).
 11. **Contactless:** generate contactless-specific chip data rather than reusing the contact template (Q-05).
 12. **Avoid reusing identical generated values** across different test cases (D-02).
-13. **Citations:** cite the 2026-4 pages and the section that matches the transaction (Q-06, Q-07, Q-10). The data values are not affected.
+13. **Citations:** cite the 2026-5 pages and the section that matches the transaction (Q-06, Q-07, Q-10). The data values are not affected.
 14. **Terminal:** replace the placeholder Terminal Identifier with the BUYPASS-assigned one before execution (Q-08).
 
 ---

@@ -5,7 +5,7 @@ import hashlib
 import re
 from collections import defaultdict
 
-HEADER = re.compile(r"^(BUYPASS|Software Version:|Specification Release Version:|October 09, 2026|August 07, 2026)")
+HEADER = re.compile(r"^(BUYPASS|Software Version:|Specification Release Version:|November 06, 2026|August 07, 2026)")
 SECTION = re.compile(r"^(\d{1,2}(?:\.\d+)+)\s+([A-Z].*)$")
 CHAPTER = re.compile(r"^(\d{1,2})\.\s+([A-Z].*)$")
 APPENDIX = re.compile(r"^Appendix ([A-Z]+)\.\s+(.+)$")
@@ -70,7 +70,7 @@ def source_index(text):
         for line in lines[start - 1:end]:
             value = line.strip()
             if (not value or HEADER.match(value) or re.fullmatch(r"--- PAGE \d+ ---", value)
-                    or value in {"ATL105", "2026-3", "2026-4"}
+                    or value in {"ATL105", "2026-3", "2026-5"}
                     or re.fullmatch(r"(?:\d+-\d+|Appendix [A-Z]+-\d+)", value)):
                 continue
             cleaned.append(value)

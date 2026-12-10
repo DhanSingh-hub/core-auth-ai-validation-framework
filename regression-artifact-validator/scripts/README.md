@@ -33,12 +33,12 @@ From the module root:
 .\framework.ps1 -Task business-coverage-test
 ```
 
-All output directories must be new. The source-pinned ATL105 2026-4 pilot
+All output directories must be new. The source-pinned ATL105 2026-5 pilot
 generates three draft requirements, three scenarios and twelve synthetic
 positive/negative/boundary/conditional TC/TD pairs. It tests logical Segment 100
 cardinality, conditional Segment 130 presence and Element 63 count observations.
 It is **not** a complete companion compatibility inventory or wire serializer.
-Existing 2026-3 catalogs are not silently promoted to the 2026-4 baseline.
+Existing 2026-3 catalogs are not silently promoted to the 2026-5 baseline.
 
 The pilot intentionally has no business approvals or host runs. Official
 percentages stay null, partial semantic checks remain partial and its candidate
@@ -50,7 +50,7 @@ delivery/Java semantic validators remain authoritative for their bounded checks;
 normalize their real outputs into this contract without expanding their claims.
 Exit zero means a report was produced, not that the delivery is certified.
 
-### Non-Mastercard 2026-4 independent draft model
+### Non-Mastercard 2026-5 independent draft model
 
 `build-nonmaster-model.py --delivery 'C:\delivery\31-10-out'` creates
 [non-Mastercard evidence](../specifications/ATL105/test-output/test-solution-independent-review/nonmaster-model-v1/REPORT.md)
@@ -188,7 +188,7 @@ are rechecked before publication. Regression: `test_nonmaster_product_semantics.
 publishes a separate
 [bounded Petroleum-to-legacy product review](../specifications/ATL105/test-output/test-solution-independent-review/nonmaster-petroleum-legacy-review-v1/REPORT.md).
 It checks eight named legacy product-code rules against their exact clauses in
-ATL105 2026-3 and 2026-4 and compares them with the relevant retained Visa/Voyager
+ATL105 2026-3 and 2026-5 and compares them with the relevant retained Visa/Voyager
 fleet BRs. Ordering, uniqueness, catalog authority, discount allocation, Host
 Discount codes and Segment 157 limits remain separate where their predicates or
 authority differ. The EV no-counterpart conclusion is limited to the retained
@@ -206,8 +206,8 @@ delivery. Regression: `test_nonmaster_petroleum_legacy.py`.
 publishes a separate
 [Appendix G source derivation](../specifications/ATL105/test-output/test-solution-independent-review/nonmaster-appendix-g-semantic-review-v1/REPORT.md).
 It verifies every valid one-character transaction-type row against the existing
-canonical catalog in ATL105 2026-3 and 2026-4, accounts for all retained lines
-in both 2026-4 Appendix G units, and records the seven authored prose spans and
+canonical catalog in ATL105 2026-3 and 2026-5, accounts for all retained lines
+in both 2026-5 Appendix G units, and records the seven authored prose spans and
 24 existing source-classification/negative-boundary assertions. MasterCard
 hold/mapping text, the code-9 Card Type restriction, specialized labels, and
 the code-0/code-V notes remain source-scoped. The result does not certify full
@@ -222,7 +222,7 @@ Use `nonmaster-appendix-g-build`, `nonmaster-appendix-g-check` and
 rederives exact bytes read-only. Regression:
 `test_nonmaster_appendix_g.py`.
 
-### Mastercard / Maestro 2026-4 independent draft model
+### Mastercard / Maestro 2026-5 independent draft model
 
 `build-mastercard-maestro-model.py --delivery 'C:\delivery\31-10-out'` creates
 the source-pinned bounded overlay, 1,343-BR legacy carry-forward review register,
@@ -271,7 +271,7 @@ python -m unittest discover -s .\scripts -p test_mastercard_business_delivery_re
 Outputs include a Markdown report, JSON summary/native-gate findings and CSV
 input, supporting-rule, scenario, case and physical-TD ledgers. Scenario-wide
 rule lineage, explicit `kb_rule_ids` predicate lineage and response declarations
-are distinct. None certifies semantic BR coverage or host execution. A 2026-4
+are distinct. None certifies semantic BR coverage or host execution. A 2026-5
 delivery cannot reuse the 2026-3 Mastercard Purchase training denominator.
 
 ### Native business-model delivery gates and safe export repair
@@ -298,7 +298,7 @@ The framework launcher surfaces the nonzero exit.
 Independent gates check final TD references, nested/flat trace links, run-set/CSV
 identity/status, primary/all-leg file mapping, packaging/build identity,
 Element 188's three-byte representation and tag 5F34 relation, EMV lengths,
-split-tender bindings and unresolved runtime/readiness evidence. ATL105 2026-4
+split-tender bindings and unresolved runtime/readiness evidence. ATL105 2026-5
 evidence is pinned by SHA-256. `--previous <single-package-directory>` on
 `delivery_gates.py` additionally detects reassigned unqualified historical IDs.
 
@@ -326,7 +326,7 @@ before handoff; producer-side generator integration still requires its source.
 Run `.\framework.ps1 -Task new-format-readiness-build`,
 `new-format-readiness-check` and `new-format-readiness-test` from the module root.
 The [V2 contract and readiness guide](../specifications/ATL105/docs/new-format-release-validation.md)
-defines multi-chain input, independent 2026-3/2026-4 profiles, separate structured
+defines multi-chain input, independent 2026-3/2026-5 profiles, separate structured
 semantic/predicate/wire/lifecycle results, synthetic chains, release crosswalks,
 draft lessons and explicit complete-validation blockers.
 
@@ -370,7 +370,7 @@ generator, page-text and output SHA-256 hashes expose changed or stale evidence.
 Regenerate after an intentional extractor change and review the new bytes.
 
 The original [Petroleum PDF](../specifications/ATL105/docs/specs/BUYPASS_Platform_Petroleum_Industry_Processing_Specifications__2025-1.pdf)
-remains beside ATL105 2026-3 and 2026-4. The
+remains beside ATL105 2026-3 and 2026-5. The
 [knowledge index](../specifications/ATL105/docs/specs/kb/00-index.md#supplemental-petroleum-source-2025-1)
 links the complete page corpus, bookmarks and 13 explicitly curated draft lessons.
 Only these quoted, scoped lessons enter the draft teaching pack; raw pages are
@@ -415,7 +415,7 @@ Each build checks the
 (phases 0 to 10, steps, gate mapping and chapter-aligned rollout) and a context's
 curated input. Every Petroleum quote must resolve on its stated page inside the
 scope, every scoped bookmark and rule item must be covered, ATL105 evidence must
-resolve on the stated page of both 2026-3 and 2026-4, and `PETROLEUM_ONLY` claims
+resolve on the stated page of both 2026-3 and 2026-5, and `PETROLEUM_ONLY` claims
 must be absent from both ATL105 texts. Track layout rows, BIN ranges repeated across
 pages, enumerations and printed examples (BIN, Mod 10, field lengths) are checked
 against the source. Example anomalies stay `REVIEW_REQUIRED`. Phase status only
@@ -446,7 +446,7 @@ to import the
 (all 10 pages and its 3 outline bookmarks) as retrieval evidence and 8 curated draft
 lessons. `iin-atl105-crossref-build`, `-check` and `-test` locate the single ATL105
 referral (Element 2, Account Number, credit/debit/EBT cards only) in both 2026-3 and
-2026-4; fleet cards are referred to the Petroleum specification by the same element
+2026-5; fleet cards are referred to the Petroleum specification by the same element
 instead, so the two referrals never overlap in card-type scope.
 
 `iin-train-build`, `-train-check` and `-train-test` run the pilot and only context,
@@ -479,7 +479,7 @@ chapter by chapter. All 16 pages and the 14 nested bookmarks are ingested; each 
 the bookmarks and its heading is verified on its start page. 35 page-quoted lessons, the
 DV/PI/PU/OF/OC field rows (each with a source-quoted description) and the four usage matrices are re-matched against page text, and
 the three ATL105 references (Segment 151, Segment 152 and Table 049 Sub-Table 09) are located
-in both 2026-3 and 2026-4. The generated
+in both 2026-3 and 2026-5. The generated
 [training report](../specifications/ATL105/docs/specs/kb/incomm-market-basket-2023-1/training-report.md)
 lists every chapter with its lessons, tables and open questions.
 
@@ -525,7 +525,7 @@ The generator reuses the Mastercard source-resolution, hashing and CSV-safety he
 both generator and helper hashes are recorded.
 
 Only curated classifications and conditional source rules enter the draft lessons.
-The unapproved contextual bindings, unanswered questions, external contracts and 2026-4
+The unapproved contextual bindings, unanswered questions, external contracts and 2026-5
 Appendix AF release overlay do not become executable policy or 2026-3 teaching truth.
 The selected flow contexts inventory questions, not supported combinations. It never silently
 infers identity from a receipt label or card code. Source locations/hashes do not
@@ -662,12 +662,12 @@ From the module root, run `.\framework.ps1 -Task dev-br-mc-coverage-build`,
 `validate-dev-br-mastercard-coverage.py` validates the Dev Team BR delivery at the
 repository root (`BUSINESS_REQUIREMENTS.md`, `business_scenarios.csv`: BR1 BUYPASS
 ATL105 MasterCard, 108 scenarios, 212 exclusions) for structural completeness, then
-measures its coverage of a 78-item source-verified ATL105 2026-4 Mastercard inventory
+measures its coverage of a 78-item source-verified ATL105 2026-5 Mastercard inventory
 and of the trained Mastercard Credit Purchase solution (8 FRs, 134 business scenarios,
 189 BRs, 17 all-network contextual BRs). Dispositions come from the curated
 [review input](../specifications/ATL105/docs/specs/kb/segment-100/dev-br-mastercard-coverage-review.json):
 COVERED/PARTIAL need Dev evidence the script finds, absence claims must survive a search,
-and every ATL105 quote must resolve on its cited 2026-4 page. The script refuses to run
+and every ATL105 quote must resolve on its cited 2026-5 page. The script refuses to run
 when the Dev delivery bytes differ from the reviewed SHA-256 values. Outputs (README,
 CSVs, JSON, workbook) are under
 [dev-br-mc-coverage-v1](../specifications/ATL105/test-output/ai-solution-independent-review/dev-br-mc-coverage-v1).

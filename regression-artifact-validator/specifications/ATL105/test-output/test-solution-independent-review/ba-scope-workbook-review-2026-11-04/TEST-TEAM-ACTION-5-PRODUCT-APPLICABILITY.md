@@ -121,8 +121,8 @@ Existing source training includes examples where a rule is context-specific:
   balance-receipt** context in the source-backed Segment 100 model. The workbook
   row says American Express Credit generally and does not separately identify
   prepaid; do not claim this context is included or excluded by that row.
-- [Mastercard/Maestro 2026-4 modeling](../../../docs/specs/kb/segment-100/mastercard-maestro-2026-4-model/README.md)
-  treats its 2026-4 overlay and Mastercard/Maestro distinctions as explicit,
+- [Mastercard/Maestro 2026-5 modeling](../../../docs/specs/kb/segment-100/mastercard-maestro-2026-5-model/README.md)
+  treats its 2026-5 overlay and Mastercard/Maestro distinctions as explicit,
   draft, and release-gated. “Mastercard Credit” or “Mastercard Debit” in the
   workbook should not be assumed to include Maestro or all Mastercard
   subprograms.

@@ -1,7 +1,7 @@
 # ATL105 validation of 11 test cases of the run and their 19 test data files
 
 **Run:** [mastercard_Credit_27_11_24](../../mastercard_Credit_27_11_24/) (MasterCard Credit run), build `mastercard-credit-generated-942cca839b`  
-**Specification:** BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026). The attached PDF (`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf`) is byte-identical (SHA-256) to the 2026-4 PDF whose text the validator reads, so every page number below can be opened in that PDF.  
+**Specification:** BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026). The attached PDF (`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf`) is byte-identical (SHA-256) to the 2026-5 PDF whose text the validator reads, so every page number below can be opened in that PDF.  
 **PDF p.** = page number in the PDF viewer; **printed** = page number in the ATL105 page footer.
 
 ATL105 result of each test case, every segment and field: [TC-009723](TC-009723.md), [TC-009729](TC-009729.md), [TC-009730](TC-009730.md), [TC-009226](TC-009226.md), [TC-009250](TC-009250.md), [TC-009135](TC-009135.md), [TC-009227](TC-009227.md), [TC-009719](TC-009719.md), [TC-009388](TC-009388.md), [TC-008874](TC-008874.md), [TC-009434](TC-009434.md). Detailed step-by-step guides for 5 test cases: [TC-009723](../Manual%20Validation/TC-009723-Manual-Validation.md), [TC-009729](../Manual%20Validation/TC-009729-Manual-Validation.md), [TC-009730](../Manual%20Validation/TC-009730-Manual-Validation.md), [TC-009135](../Manual%20Validation/TC-009135-Manual-Validation.md), [TC-009388](../Manual%20Validation/TC-009388-Manual-Validation.md).
@@ -210,7 +210,7 @@ ATL105:
 
 What is wrong (one example per kind of problem):
 
-- `CITATION_OUTDATED_PAGE` (TC-009729) - The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.246 (printed 12-29) does not contain it; it is on PDF p.555 (printed Appendix I-6).
+- `CITATION_OUTDATED_PAGE` (TC-009729) - The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.246 (printed 12-29) does not contain it; it is on PDF p.555 (printed Appendix I-6).
 
 | Test case | Step | Rule | Where (test data file / field) | Value | Expected / fix |
 |---|---|---|---|---|---|

@@ -3,7 +3,7 @@
 Inputs (read-only):
   * Dev delivery at the repository root: BUSINESS_REQUIREMENTS.md and business_scenarios.csv (BR1 "BUYPASS ATL105
     MasterCard"); both are hash-pinned by the curated review, so a changed delivery must be re-reviewed.
-  * ATL105 2026-4 extracted text (primary oracle, the version the Dev BR claims) and 2026-3 extracted text (the
+  * ATL105 2026-5 extracted text (primary oracle, the version the Dev BR claims) and 2026-3 extracted text (the
     trained-baseline version).
   * Trained Test Solution: mc-credit-purchase-training-package.json (8 FRs, 134 business scenarios, 189 BRs) and the
     MASTERCARD group of all-network-requirements-review-v1 (17 contextual BRs).
@@ -11,7 +11,7 @@ Inputs (read-only):
 
 Checks:
   1. Structural completeness of the Dev delivery (counts, 320-combination universe, IDs, codes, flows, gaps, SME).
-  2. Dev source citations and BR-<page>-<n> rule references against ATL105 2026-4 and 2026-3 pages.
+  2. Dev source citations and BR-<page>-<n> rule references against ATL105 2026-5 and 2026-3 pages.
   3. An independent ATL105 support verdict for each Dev scenario and the basis of every exclusion.
   4. Coverage of a source-verified ATL105 Mastercard inventory (every quote must resolve on its cited page).
   5. Coverage of the trained Mastercard solution at FR, business-scenario, BR and contextual-BR level.
@@ -99,7 +99,7 @@ CARD_NOT_PRESENT_ENTRY = {"01", "10"}
 APPENDIX_J_CODES = ["01", "02", "04", "05", "07", "10", "79", "80", "82", "86", "90", "91", "95"]
 CARD_TYPES = {"Credit": "020", "Fleet": "080"}
 
-# Version equivalence: section start/end headings compared between ATL105 2026-3 and 2026-4.
+# Version equivalence: section start/end headings compared between ATL105 2026-3 and 2026-5.
 VERSION_SECTIONS = [
     ("2.3 Unsuccessful Financial Transactions", r"^2\.3 Unsuccessful Financial Transactions", r"^2\.3\.1 "),
     ("2.3.1 Time-out by customer system", r"^2\.3\.1 Time-out by Customer", r"^2\.3\.2 "),
@@ -434,16 +434,16 @@ def citation_checks(md, v4, v3):
         v4_pages = sorted(set.intersection(*[set(find_pages(v4, f)) for f in fragments])) if fragments else []
         v3_pages = sorted(set.intersection(*[set(find_pages(v3, f)) for f in fragments])) if fragments else []
         if cite["page"] in v4_pages:
-            status, note = "VERIFIED_2026_4", ""
+            status, note = "VERIFIED_2026_5", ""
         elif fragments and all({cite["page"] - 1, cite["page"]} & set(find_pages(v4, f)) for f in fragments) \
                 and cite["page"] in set(find_pages(v4, fragments[-1])):
-            status, note = "VERIFIED_2026_4_SPANS_PAGE_BREAK", "Quoted list starts on the previous page."
+            status, note = "VERIFIED_2026_5_SPANS_PAGE_BREAK", "Quoted list starts on the previous page."
         elif (" - " in cite["quote"] and ":" in cite["quote"]
               and tokens_on_page(cite["quote"].split(" - ")[0] + " " + cite["quote"].split(":")[-1],
                                  v4.get(cite["page"], ""))):
-            status, note = "VERIFIED_PARAPHRASE_2026_4", "Table row paraphrased; all key tokens are on the cited page."
+            status, note = "VERIFIED_PARAPHRASE_2026_5", "Table row paraphrased; all key tokens are on the cited page."
         elif v4_pages:
-            status, note = "PAGE_MISMATCH", f"Quote is on 2026-4 page(s) {v4_pages}."
+            status, note = "PAGE_MISMATCH", f"Quote is on 2026-5 page(s) {v4_pages}."
         elif v3_pages:
             status, note = "FOUND_ONLY_IN_2026_3", ""
         else:
@@ -476,7 +476,7 @@ def rule_reference_checks(md, v4, v3):
         on_v4 = {page: any(w in v4.get(page, "") for w in words) for page in pages}
         on_v3 = {page: any(w in v3.get(page, "") for w in words) for page in pages}
         if all(on_v4.values()):
-            verdict = "2026-4 PAGINATION"
+            verdict = "2026-5 PAGINATION"
         elif all(on_v3.values()):
             verdict = "2026-3 PAGINATION (spec version mismatch)"
         else:
@@ -484,7 +484,7 @@ def rule_reference_checks(md, v4, v3):
         rows.append(OrderedDict(field=entry["field"], rule=entry["rule"], rulePage=entry["rulePage"],
                                 citedPage=entry["citedPage"] or "", uses=entry["uses"],
                                 scenarios=len(entry["scenarios"]),
-                                fieldOnPage2026_4=", ".join(f"p.{p}={'yes' if v else 'no'}" for p, v in on_v4.items()),
+                                fieldOnPage2026_5=", ".join(f"p.{p}={'yes' if v else 'no'}" for p, v in on_v4.items()),
                                 fieldOnPage2026_3=", ".join(f"p.{p}={'yes' if v else 'no'}" for p, v in on_v3.items()),
                                 verdict=verdict))
     return rows
@@ -495,7 +495,7 @@ def version_checks(lines_v3, lines_v4):
     for name, start, end in VERSION_SECTIONS:
         page3, body3 = section_body(lines_v3, start, end)
         page4, body4 = section_body(lines_v4, start, end)
-        rows.append(OrderedDict(section=name, page2026_3=page3, page2026_4=page4, lines=len(body4),
+        rows.append(OrderedDict(section=name, page2026_3=page3, page2026_5=page4, lines=len(body4),
                                 identical=bool(body3) and body3 == body4))
     return rows
 
@@ -737,7 +737,7 @@ def verify_sources(item, v4, v3):
     for source in item["sources"]:
         for quote in source["quotes"]:
             if source["page"] not in find_pages(v4, quote):
-                raise ValueError(f"{item['id']}: quote not on ATL105 2026-4 p.{source['page']}: {quote!r}")
+                raise ValueError(f"{item['id']}: quote not on ATL105 2026-5 p.{source['page']}: {quote!r}")
             pages3.update(find_pages(v3, quote))
         refs.append(f"{source['section']} p.{source['page']}")
     return "; ".join(refs), ", ".join(map(str, sorted(pages3)))
@@ -943,14 +943,14 @@ def build_findings(report):
     old = [row for row in report["ruleReferences"] if row["verdict"].startswith("2026-3")]
     identical = sum(1 for row in report["versionChecks"] if row["identical"])
     old_scenarios = sorted({s for r in old for s in r["scenarioIds"]}, key=lambda s: int(s.split("TS")[1]))
-    finding(rows, "HIGH", "PROVENANCE_OR_VERSION_GAP", "BR claims ATL105 2026-4 but its carried-field rule IDs use 2026-3 pages",
+    finding(rows, "HIGH", "PROVENANCE_OR_VERSION_GAP", "BR claims ATL105 2026-5 but its carried-field rule IDs use 2026-3 pages",
             f"{len(old)} rule IDs ({', '.join(r['rule'] for r in old)}; {sum(r['uses'] for r in old)} uses) resolve only "
-            f"on 2026-3 pages (e.g. BR-402-* = 2026-3 p.402 Element 86; 2026-4 p.402 is Element 80). BR-97-7 is taken "
+            f"on 2026-3 pages (e.g. BR-402-* = 2026-3 p.402 Element 86; 2026-5 p.402 is Element 80). BR-97-7 is taken "
             f"from the debit section (2026-3 p.97). The {identical}/{len(report['versionChecks'])} business sections "
             f"compared are textually identical in both versions, so content is unaffected, but the storage policy "
             f"blocks CONFIRMED coverage until citations are corrected.",
             "ARTIFACT-STORAGE-POLICY.md (AI run intake rule 6); version check table", compact(old_scenarios),
-            "Rebuild the Dev knowledge base on 2026-4 or cite the 2026-3 pages explicitly; re-issue rule IDs.", "Dev Team")
+            "Rebuild the Dev knowledge base on 2026-5 or cite the 2026-3 pages explicitly; re-issue rule IDs.", "Dev Team")
     context_only = report["trainedSummary"]["businessScenarios"]["CONTEXT_ONLY"]
     finding(rows, "HIGH", "TRACEABILITY_GAP", "The 785 supporting rules are delivered as counts only",
             f"Each scenario lists a rule count (141-460) but no rule IDs, anchors or text. {context_only} trained business "
@@ -1041,7 +1041,7 @@ def build_findings(report):
             "Label the category 'Authorization Only Reversal (Cancellation, S)'.", "Dev Team")
     bad_cites = [c for c in report["citations"] if c["status"] in ("PAGE_MISMATCH", "NOT_FOUND", "FOUND_ONLY_IN_2026_3")]
     if bad_cites:
-        finding(rows, "LOW", "PROVENANCE_OR_VERSION_GAP", "Some Dev citations do not resolve on the cited 2026-4 page",
+        finding(rows, "LOW", "PROVENANCE_OR_VERSION_GAP", "Some Dev citations do not resolve on the cited 2026-5 page",
                 "; ".join(f"p.{c['page']} {c['anchor']}: {c['status']} {c['note']}" for c in bad_cites),
                 "citation-verification.csv", "-", "Correct the cited pages.", "Dev Team")
     na_scenarios = ids(trained, lambda r: r["devDisposition"] == "NOT_APPLICABLE")
@@ -1112,7 +1112,7 @@ def build_report():
         generator="scripts/validate-dev-br-mastercard-coverage.py",
         inputs=[OrderedDict(role=role, path=rel(path), sha256=sha256(read_bytes(path))) for role, path in (
             ("Dev BR document", DEV_MD), ("Dev business scenarios", DEV_CSV), ("Curated review", CURATED),
-            ("ATL105 2026-4 text", SPEC_V4), ("ATL105 2026-3 text", SPEC_V3),
+            ("ATL105 2026-5 text", SPEC_V4), ("ATL105 2026-3 text", SPEC_V3),
             ("Trained MC Credit Purchase package", TRAINING), ("Trained all-network review", ALL_NETWORK))],
         devDelivery=OrderedDict(header=md["header"], summary=summary,
                                 programs=dict(Counter(r["card_program"] for r in dev_rows)),
@@ -1206,12 +1206,12 @@ def readme(report):
         f"entry-mode matrix ({checks['PASS']} structural checks pass, {checks['WARN']} warnings), and every ATL105 "
         f"credit transaction type except Partial Approval is present. It is not intake-ready: Partial Approval and most "
         f"Mastercard-specific requirements are missing, the Authorization Only Reversal omits the Approval Number, rule "
-        f"references use 2026-3 pages while the BR claims 2026-4, and the 785 supporting rules are counts only.\n",
+        f"references use 2026-3 pages while the BR claims 2026-5, and the 785 supporting rules are counts only.\n",
         "## Headline coverage\n",
         md_table(["Measure", "Applicable", "Covered", "Covered + partial", "Context reach"], [
-            ["ATL105 2026-4 Mastercard inventory - Credit (items)"] + cover_cells(spec["CREDIT"]["overall"]),
-            ["ATL105 2026-4 Mastercard inventory - Fleet (items)"] + cover_cells(spec["FLEET"]["overall"]),
-            ["ATL105 2026-4 Mastercard inventory - combined (item x program)"] + cover_cells(spec["COMBINED"]["overall"]),
+            ["ATL105 2026-5 Mastercard inventory - Credit (items)"] + cover_cells(spec["CREDIT"]["overall"]),
+            ["ATL105 2026-5 Mastercard inventory - Fleet (items)"] + cover_cells(spec["FLEET"]["overall"]),
+            ["ATL105 2026-5 Mastercard inventory - combined (item x program)"] + cover_cells(spec["COMBINED"]["overall"]),
             ["Trained solution - business scenarios (37 FR-matrix + 97 Test Solution)"] + cover_cells(trained["businessScenarios"]),
             ["Trained solution - business requirements (168 trained + 21 review queue)"] + cover_cells(trained["businessRequirements"]),
             ["Trained solution - Mastercard contextual BRs (all-network review)"] + cover_cells(trained["contextualBusinessRequirements"]),
@@ -1242,9 +1242,9 @@ def readme(report):
         "\nBusiness requirements that should exist but were not created (see findings):\n",
         "".join(f"- **{f['title']}** ({f['severity']}): {f['recommendation']}\n" for f in report["findings"]
                 if f["findingClass"] == "MISSING_REQUIREMENT"),
-        "\n## 2. Coverage against ATL105 2026-4 (Mastercard)\n",
+        "\n## 2. Coverage against ATL105 2026-5 (Mastercard)\n",
         f"A source-verified inventory of {len({r['id'] for r in report['specCoverage']})} Mastercard requirements; "
-        "every quote resolves on its cited 2026-4 page (`spec-coverage.csv`).\n",
+        "every quote resolves on its cited 2026-5 page (`spec-coverage.csv`).\n",
         md_table(["Group", "Credit covered", "Credit covered + partial", "Fleet covered", "Fleet covered + partial"],
                  [[g] + sum(([ratio(spec[p]["groups"][g]), f"{spec[p]['groups'][g]['coveredOrPartialPct']}%"]
                              if g in spec[p]["groups"] else ["-", "-"] for p in ("CREDIT", "FLEET")), [])
@@ -1287,13 +1287,13 @@ def readme(report):
                   for f in report["findings"]]),
         "\nFull detail and source references are in `findings.csv`.\n",
         "## 5. Version and citation checks\n",
-        md_table(["Section", "2026-3 page", "2026-4 page", "Identical text"],
-                 [[r["section"], r["page2026_3"], r["page2026_4"], "yes" if r["identical"] else "NO"]
+        md_table(["Section", "2026-3 page", "2026-5 page", "Identical text"],
+                 [[r["section"], r["page2026_3"], r["page2026_5"], "yes" if r["identical"] else "NO"]
                   for r in report["versionChecks"]]),
         "\nDev citations (`citation-verification.csv`): "
         + ", ".join(f"{s} {n}" for s, n in sorted(Counter(c["status"] for c in report["citations"]).items())) + ".\n\n",
-        md_table(["Carried field", "Rule", "Rule page", "Cited page", "Uses", "On 2026-4 page", "On 2026-3 page", "Verdict"],
-                 [[r["field"], r["rule"], r["rulePage"], r["citedPage"], r["uses"], r["fieldOnPage2026_4"],
+        md_table(["Carried field", "Rule", "Rule page", "Cited page", "Uses", "On 2026-5 page", "On 2026-3 page", "Verdict"],
+                 [[r["field"], r["rule"], r["rulePage"], r["citedPage"], r["uses"], r["fieldOnPage2026_5"],
                    r["fieldOnPage2026_3"], r["verdict"]] for r in report["ruleReferences"]]),
         "\n## 6. Coverage definitions\n",
         "".join(f"- **{name}**: {text}\n" for name, text in report["dispositions"].items()),
@@ -1321,7 +1321,7 @@ def readme(report):
         "that gap rather than assuming coverage.\n"
         "- MasterCard Fleet scope depends on the Petroleum Industry Processing Specifications, which are not in the "
         "repository, and the trained solution has no Fleet context.\n"
-        "- The trained baseline is ATL105 2026-3; the compared sections are identical in 2026-4, but page numbers differ.\n"
+        "- The trained baseline is ATL105 2026-3; the compared sections are identical in 2026-5, but page numbers differ.\n"
         "- Nothing was executed; no host, issuer or device outcome is confirmed.\n",
         "\n## Inputs\n",
         md_table(["Role", "Path", "SHA-256"], [[i["role"], i["path"], i["sha256"]] for i in report["inputs"]]),

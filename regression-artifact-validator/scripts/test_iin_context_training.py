@@ -83,7 +83,7 @@ class IinContextTrainingTest(unittest.TestCase):
     def test_reconciliation_includes_atl105_element2_and_internal_consistency_findings(self):
         by_id = {r["id"]: r for r in self.package["reconciliation"]}
         self.assertEqual(by_id["IIN-RECON-01"]["disposition"], "ALIGNED")
-        self.assertEqual({e["version"] for e in by_id["IIN-RECON-01"]["atl105"]}, {"2026-3", "2026-4"})
+        self.assertEqual({e["version"] for e in by_id["IIN-RECON-01"]["atl105"]}, {"2026-3", "2026-5"})
         self.assertEqual(by_id["IIN-RECON-02"]["disposition"], "ALIGNED_WITH_EXCEPTIONS")
         self.assertIn("STAR", by_id["IIN-RECON-02"]["note"])
         for internal_id in ("IIN-IC-01", "IIN-IC-02", "IIN-IC-03", "IIN-IC-04", "IIN-IC-05"):
@@ -114,9 +114,9 @@ class IinContextTrainingTest(unittest.TestCase):
 
     def test_atl105_evidence_rejects_wrong_quote_page_or_printed_label(self):
         with self.assertRaises(ValueError):
-            train.atl105_evidence(self.sources, "2026-4", 365, "INVENTED QUOTE NOT IN ATL105")
+            train.atl105_evidence(self.sources, "2026-5", 365, "INVENTED QUOTE NOT IN ATL105")
         with self.assertRaises(ValueError):
-            train.atl105_evidence(self.sources, "2026-4", 365,
+            train.atl105_evidence(self.sources, "2026-5", 365,
                                    "Credit, debit, and EBT cards: Please refer to the most recent version of BUYPASS",
                                    "99-99")
 

@@ -9,7 +9,7 @@ Selection: **platform=BUYPASS, spec=ATL105, network=MASTERCARD, program=CREDIT**
 
 | BR | Name | Spec | Scenarios | valid | valid (conditional) | requires SME | multi-leg | with gaps | excluded | supporting rules |
 |---|---|---|---|---|---|---|---|---|---|---|
-| BROP | BUYPASS ATL105 Terminal & Host Operations | ATL105 2026-4 | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
+| BROP | BUYPASS ATL105 Terminal & Host Operations | ATL105 2026-5 | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## BROP. BUYPASS ATL105 Terminal & Host Operations
 

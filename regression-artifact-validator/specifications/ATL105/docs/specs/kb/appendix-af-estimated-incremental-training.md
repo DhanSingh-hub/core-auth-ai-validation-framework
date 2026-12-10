@@ -1,6 +1,6 @@
 # Appendix AF: Estimated and Incremental Authorization
 
-**Source:** ATL105 2026-4, Appendix AF-1, PDF page 730. Source PDF SHA-256 is recorded in `appendix-af-rule-catalog.json`. **Status:** `IN_PROGRESS` / `REVIEW_REQUIRED`. This release overlay does not replace the 2026-3 Appendix AE Visa model.
+**Source:** ATL105 2026-5, Appendix AF-1, PDF page 730. Source PDF SHA-256 is recorded in `appendix-af-rule-catalog.json`. **Status:** `IN_PROGRESS` / `REVIEW_REQUIRED`. This release overlay does not replace the 2026-3 Appendix AE Visa model.
 
 ## Modeled Requirements
 
@@ -18,7 +18,7 @@ Incremental Auth, IA Reversal, and completion are subsequent transactions and re
 
 `appendix-af-segment-100-coverage.json` contains draft BR/TS/TC/TD links and 21 logical test-data records. `appendix-af-logical-flows.json` provides replayable observations for Discover presence, non-Discover recommendation handling, fixed Table 82 layout, AF Transaction ID collisions over a complete synthetic open-state list, continuity review for incremental/reversal/completion roles, predecessor order, approval-code carry-forward, IA Reversal naming, and completion closure.
 
-The validator checks only logical observations. A separate [physical payload candidate](../../../test-output/test-solution-independent-review/appendix-af-physical-wire-candidate-v1.json) serializes a synthetic 2026-3 Financial Transaction Request application payload (110 bytes; Segment 100/111 lengths 081/019) and a synthetic 2026-4 Financial Transaction Response layout (101 bytes, positional, no field separators). The request indicator `082` is source-confirmed: 2026-4 Chapter 13.2 Element 113 explicitly assigns value 082 to Incremental Auth Data, while Appendix I specifies Table ID N2 fixed 82, length N3 fixed 004, and N4 Terminal Transaction Number. The AF Transaction ID is not mapped into that N4 field. The response is a shape fixture only, not a captured host response or expected-outcome oracle. TCP/IP/TPDU framing is excluded. The pair remains review-only, not an approved AF wire profile. Any hard failure or clean local check remains review-required; no SME approval, execution readiness, host outcome, or full wire certification is granted.
+The validator checks only logical observations. A separate [physical payload candidate](../../../test-output/test-solution-independent-review/appendix-af-physical-wire-candidate-v1.json) serializes a synthetic 2026-3 Financial Transaction Request application payload (110 bytes; Segment 100/111 lengths 081/019) and a synthetic 2026-5 Financial Transaction Response layout (101 bytes, positional, no field separators). The request indicator `082` is source-confirmed: 2026-5 Chapter 13.2 Element 113 explicitly assigns value 082 to Incremental Auth Data, while Appendix I specifies Table ID N2 fixed 82, length N3 fixed 004, and N4 Terminal Transaction Number. The AF Transaction ID is not mapped into that N4 field. The response is a shape fixture only, not a captured host response or expected-outcome oracle. TCP/IP/TPDU framing is excluded. The pair remains review-only, not an approved AF wire profile. Any hard failure or clean local check remains review-required; no SME approval, execution readiness, host outcome, or full wire certification is granted.
 
 ## Promotion Gates
 

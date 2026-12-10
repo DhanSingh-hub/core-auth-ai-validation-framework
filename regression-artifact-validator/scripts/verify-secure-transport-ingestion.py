@@ -1,6 +1,6 @@
 """Verify that the Secure Transport documents were ingested, split and trained faithfully.
 
-ATL105 2026-4 Section 3.3 (Telecommunications Requirements, PDF p.49, printed p.3-2; identical in 2026-3) refers to
+ATL105 2026-5 Section 3.3 (Telecommunications Requirements, PDF p.49, printed p.3-2; identical in 2026-3) refers to
 "the Secure Transport section on the First Data Web site" for Internet support information. The 13 Secure Transport
 files supplied on 2026-10-28 are split chapter/phase-wise by scripts/build-secure-transport-ingestion.py. Their
 training record ("memory") is
@@ -58,7 +58,7 @@ KB_NOTE = KB / "secure-transport" / "README.md"
 CATALOG = KB / "secure-transport" / "secure-transport-rule-catalog.md"
 GITIGNORE = FRAMEWORK / ".gitignore"
 TRAINING_STATUS = PACK / "training-status.json"
-ATL105_TEXTS = {"2026-4": SPECS / "extracted_text_new.txt", "2026-3": SPECS / "extracted_text.txt"}
+ATL105_TEXTS = {"2026-5": SPECS / "extracted_text_new.txt", "2026-3": SPECS / "extracted_text.txt"}
 LINKING_DOCS = {
     "strategy": STRATEGY_DIR / "Core-Auth-Regression-Test-Validation-Strategy.md",
     "strategy README": STRATEGY_DIR / "README.md",
@@ -396,7 +396,7 @@ def check_record(record, catalog, linked, manifest, gitignore, atl105, status_te
         window = " ".join(lines[first - 1:last]) if lines and first else ""
         if not all(fragment in window for fragment in ATL105_FRAGMENTS):
             misplaced.append(f"{version} lines {first}-{last}")
-    out.append(result("Integration", "ATL105 Section 3.3 refers to Secure Transport on the pinned lines (2026-4 and "
+    out.append(result("Integration", "ATL105 Section 3.3 refers to Secure Transport on the pinned lines (2026-5 and "
                       "2026-3)", not misplaced, ", ".join(misplaced)))
 
     try:

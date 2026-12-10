@@ -16,7 +16,7 @@ PLAN = KB / "training-plan.json"
 PAGES = KB / "pages.json"
 MANIFEST = KB / "ingestion-manifest.json"
 PETRO_KB = SPECS / "kb" / "petroleum-2025-1"
-ATL105_TEXT = {"2026-3": SPECS / "extracted_text.txt", "2026-4": SPECS / "extracted_text_new.txt"}
+ATL105_TEXT = {"2026-3": SPECS / "extracted_text.txt", "2026-5": SPECS / "extracted_text_new.txt"}
 OUTPUT_NAMES = ("training-package.json", "training-report.md")
 DRAFT = "DRAFT_REVIEW_REQUIRED"
 DRAFTED_PHASES = (0, 1, 2, 3, 4, 5, 6, 7)
@@ -204,7 +204,7 @@ def validate_atl105_reconciliation(cfg: dict, sources: dict, catalog: dict) -> l
     e2 = cfg_atl105 = {
         "2026-3": atl105_evidence(sources, "2026-3", 358,
             "Credit, debit, and EBT cards: Please refer to the most recent version of BUYPASS", "13-25"),
-        "2026-4": atl105_evidence(sources, "2026-4", 365,
+        "2026-5": atl105_evidence(sources, "2026-5", 365,
             "Credit, debit, and EBT cards: Please refer to the most recent version of BUYPASS", "13-25"),
     }
     results.append({
@@ -216,7 +216,7 @@ def validate_atl105_reconciliation(cfg: dict, sources: dict, catalog: dict) -> l
 
     section = cfg["atl105CardTypeIdSection"]
     anchor_2026_3 = atl105_evidence(sources, "2026-3", section["pdfPages"]["2026-3"], section["anchorQuote"], section["printedPage"])
-    anchor_2026_4 = atl105_evidence(sources, "2026-4", section["pdfPages"]["2026-4"], section["anchorQuote"], section["printedPage"])
+    anchor_2026_5 = atl105_evidence(sources, "2026-5", section["pdfPages"]["2026-5"], section["anchorQuote"], section["printedPage"])
     atl105_ids = set(section["declaredCardTypeIds"])
     manual_ids = {c["cardTypeId"] for c in catalog["cards"]}
     only_atl105 = sorted(atl105_ids - manual_ids)
@@ -226,7 +226,7 @@ def validate_atl105_reconciliation(cfg: dict, sources: dict, catalog: dict) -> l
         "disposition": "ALIGNED_WITH_EXCEPTIONS", "reviewRequired": True,
         "question": "Confirm STAR's absence from the IIN manual and the manual's additional fleet/network codes are intentional scope differences, not omissions.",
         "note": f"ATL105-only codes: {only_atl105}; IIN-manual-only codes: {only_manual}.",
-        "atl105": [anchor_2026_3, anchor_2026_4],
+        "atl105": [anchor_2026_3, anchor_2026_5],
     })
 
     for item in cfg["internalConsistency"]:

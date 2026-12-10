@@ -3,7 +3,7 @@
 **Overall request remains incomplete. This is a fully reviewed Appendix F batch.**
 
 - 380 legacy row-classification assertions adjudicated.
-- All 380 detailed source rows match across ATL105 2026-3 and 2026-4,
+- All 380 detailed source rows match across ATL105 2026-3 and 2026-5,
   including description, code interval, table and original oracle/source anchor.
 - Their intervals partition 000-999 without gaps or overlaps.
 - 23 retained source units derived line by line: rows,

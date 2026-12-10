@@ -1,4 +1,4 @@
-# PSPC BR Coverage — ATL105 2026-4 Conexxus Payment System Product Codes
+# PSPC BR Coverage — ATL105 2026-5 Conexxus Payment System Product Codes
 
 > Business-requirement coverage for the Conexxus PSPC reference ingested into the ATL105 Test Solution.
 > Training memory: [README](README.md). Test-level detail: [Test Coverage](Test%20Coverage.md).
@@ -21,19 +21,19 @@
 | SME-approved BRs | 0 | 0 | 0 |
 | Package status | `PARTIALLY_COVERED` | `PARTIALLY_COVERED` | — |
 
-The ATL105 anchor version is 2026-4. The previously missing reference, Appendix K-27 Table ID 034 → PSPC, is now resolved (SEG111-SME-012 `ANSWERED`). ATL105 doesn't bind a PSPC version, so both supplied versions are trained.
+The ATL105 anchor version is 2026-5. The previously missing reference, Appendix K-27 Table ID 034 → PSPC, is now resolved (SEG111-SME-012 `ANSWERED`). ATL105 doesn't bind a PSPC version, so both supplied versions are trained.
 
 "Covered" means that an authored BR has executable, source-anchored test data, and that `PaymentSystemProductCodeOracleTest` replays it with no failures. It is **not** SME approval or certification of production eligibility. All BRs remain `REVIEW_REQUIRED` until an SME signs off.
 
 ## ATL105 reference → BR traceability
 
-| ATL105 2026-4 anchor | Previously | BRs now covering it |
+| ATL105 2026-5 anchor | Previously | BRs now covering it |
 |---|---|---|
-| Appendix K-27 (lines 36323-36324): "refer to the Conexxus PSPC reference document" | Missing document; values not trainable | `BR-PSPC-T034-VALUES`, `BR-PSPC-T034-VERSION`, `BR-PSPC-VERSION-DIFF`, plus 413 `BR-PSPC-ROW-*` (v4.1) and 394 `BR-PSPC37-ROW-*` (v3.7) |
-| Appendix K-26 (36291-36310): Table 034 layout, opt-in and program scope | Catalog title only (`AppendixKTableCatalog`) | `BR-PSPC-T034-STRUCTURE`, `BR-PSPC-T034-OPT-IN`, `BR-PSPC-T034-PROGRAM`, `BR-PSPC-T034-PACKING` |
-| Appendix I-46 (31849-31882): Table 049 Sub Table 18 Purchase Restriction Method | Table 049 knowledge, review-gated | `BR-PSPC-T034-OPT-IN`, `BR-PSPC-T034-PROGRAM` |
-| Section 13.2 Element 118 (24752-24754): Element 116 value `034` | Value catalog BR `AI-112-001-034` (presence only) | Linked through `BR-PSPC-T034-STRUCTURE` |
-| Appendix F-1 (28593-28612): Element 77 authority | Appendix F oracle (2026-3) | `BR-PSPC-XWALK-E77`, `BR-PSPC37-XWALK-E77`, `BR-PSPC-FORMAT`; 2026-4 identity check |
+| Appendix K-27 (lines 36328-36329): "refer to the Conexxus PSPC reference document" | Missing document; values not trainable | `BR-PSPC-T034-VALUES`, `BR-PSPC-T034-VERSION`, `BR-PSPC-VERSION-DIFF`, plus 413 `BR-PSPC-ROW-*` (v4.1) and 394 `BR-PSPC37-ROW-*` (v3.7) |
+| Appendix K-26 (36296-36315): Table 034 layout, opt-in and program scope | Catalog title only (`AppendixKTableCatalog`) | `BR-PSPC-T034-STRUCTURE`, `BR-PSPC-T034-OPT-IN`, `BR-PSPC-T034-PROGRAM`, `BR-PSPC-T034-PACKING` |
+| Appendix I-46 (31854-31887): Table 049 Sub Table 18 Purchase Restriction Method | Table 049 knowledge, review-gated | `BR-PSPC-T034-OPT-IN`, `BR-PSPC-T034-PROGRAM` |
+| Section 13.2 Element 118 (24757-24759): Element 116 value `034` | Value catalog BR `AI-112-001-034` (presence only) | Linked through `BR-PSPC-T034-STRUCTURE` |
+| Appendix F-1 (28598-28617): Element 77 authority | Appendix F oracle (2026-3) | `BR-PSPC-XWALK-E77`, `BR-PSPC37-XWALK-E77`, `BR-PSPC-FORMAT`; 2026-5 identity check |
 
 ## BR catalog
 
@@ -115,7 +115,7 @@ Each PSPC source row is one BR. The BR preserves the row's exact description, ca
 | Table 034 BRs | Title-level catalog entry only | 5 BRs, 21 TDs | 6 BRs, 32 TDs (new `BR-PSPC-T034-VERSION`) |
 | Element 77 vs external standard | Not assessed | v4.1 crosswalk, 142 divergent | v3.7 crosswalk, 104 divergent; Appendix F shown to follow the numbering from before the v3.5 deprecations |
 | Version drift | Not assessed | — | 1,000-code diff; 62 version-sensitive codes |
-| Appendix F version currency | 2026-3 only | Verified identical in 2026-4 | Unchanged |
+| Appendix F version currency | 2026-3 only | Verified identical in 2026-5 | Unchanged |
 | SEG111-SME-012 | OPEN | ANSWERED (v4.1) | ANSWERED (v3.7 + v4.1; binding still open) |
 
 ## Remaining BR gaps

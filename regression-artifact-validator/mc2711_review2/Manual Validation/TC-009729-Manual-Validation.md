@@ -2,7 +2,7 @@
 
 **BUYPASS ATL105 MasterCard Credit MERCHANT 01 POS EMV Contact Chip Purchase/Capture Variable Information one byte over its documented maximum length → declined**
 
-A step-by-step path to check this test case and its test data by hand against ATL105 and to confirm or reject what the AI validation reported. The ATL105 text needed for every check is copied into [section 11](#s11) (each line was found on the stated page), so the specification does not have to be opened. The same release is the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf` (byte-identical to the validator's copy).
+A step-by-step path to check this test case and its test data by hand against ATL105 and to confirm or reject what the AI validation reported. The ATL105 text needed for every check is copied into [section 11](#s11) (each line was found on the stated page), so the specification does not have to be opened. The same release is the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf` (byte-identical to the validator's copy).
 
 | Item | Value |
 |---|---|
@@ -14,7 +14,7 @@ A step-by-step path to check this test case and its test data by hand against AT
 | Type / polarity | `single_rule_broken` Single rule broken / Negative |
 | Template | `G-NR-7fa15ac1b2` |
 | Status in the test case | `needs_client_input` |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026) |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026) |
 
 **How to read this guide**
 
@@ -318,7 +318,7 @@ Your conclusion: ☐ Agree ☐ Disagree - note: ____________
 | Where | test case request -> Variable Information Data Segment -> Variable Information (source_page), every step |
 | Value | `p.246` |
 | ATL105 | [APP-I-005](#x-app-i-005) Appendix I. Variable Information Data Layouts - Point-of-Service Entry Mode Information (Table 005), PDF p.555 (printed Appendix I-6): "Point-of-Service Entry Mode Information" |
-| Why | The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.246 (printed 12-29) does not contain it; it is on PDF p.555 (printed Appendix I-6). |
+| Why | The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.246 (printed 12-29) does not contain it; it is on PDF p.555 (printed Appendix I-6). |
 | What it should be | Change the cited page from 246 to 555. The data values are not affected. |
 | Defect id (summary / sheet) | Q-02 |
 
@@ -326,7 +326,7 @@ Your conclusion: ☐ Agree ☐ Disagree - note: ____________
 
 1. Where: test case request -> Variable Information Data Segment -> Variable Information (source_page), every step - value `p.246`.
 2. ATL105: Appendix I. Variable Information Data Layouts - Point-of-Service Entry Mode Information (Table 005), PDF p.555 (printed Appendix I-6): "Point-of-Service Entry Mode Information".
-3. Compare: The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.246 (printed 12-29) does not contain it; it is on PDF p.555 (printed Appendix I-6).
+3. Compare: The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.246 (printed 12-29) does not contain it; it is on PDF p.555 (printed Appendix I-6).
 
 Your conclusion: ☐ Agree ☐ Disagree - note: ____________
 
@@ -511,7 +511,7 @@ Your conclusion: ☐ Agree ☐ Disagree - note: ____________
 
 ## 11. ATL105 text used in this guide
 
-Copied from the BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026). Each line below was found on the stated PDF page when this guide was generated.
+Copied from the BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026). Each line below was found on the stated PDF page when this guide was generated.
 
 <a id="x-s10-1-1"></a>
 

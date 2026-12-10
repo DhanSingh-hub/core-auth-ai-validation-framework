@@ -1,7 +1,7 @@
 # ATL105 MasterCard Credit – Additional Defect D-11
 
 **Date:** 2026-11-03
-**Specification:** BUYPASS ATL105 Message Format Specifications, Release 2026-4 (PDF page numbers)
+**Specification:** BUYPASS ATL105 Message Format Specifications, Release 2026-5 (PDF page numbers)
 **Found during:** preparation of the EMV defect log (`EMV_Defect_Log.md`). It was not included in `ATL105_MC_Credit_Consolidated_Defects.md`.
 **Independent check:** a scan of every multi-leg EMV test case for a Sequence Number shared between a Totals Request and a financial request on the same terminal found exactly these 4 test cases.
 
@@ -31,7 +31,7 @@
 
 ### ATL105 reference
 
-| Section / element | PDF page (2026-4) | Text |
+| Section / element | PDF page (2026-5) | Text |
 |---|---|---|
 | Element 86 Sequence Number | p.409 | *"Processing Rules: Each transaction has a unique Sequence Number. It is included on all transaction types, and originates at the device."* |
 | Element 86 Sequence Number | p.409 | *"In the case of a purchase reversal/void or time-out reversal transaction, the Sequence Number must be the same as in the original transaction request."* The Return is not one of these follow-on types. |

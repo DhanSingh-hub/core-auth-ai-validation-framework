@@ -30,7 +30,7 @@ class NewFormatValidationTest(unittest.TestCase):
         cls.documents = {version: fixtures.sample(version) for version in sorted(validator.VERSIONS)}
 
     def setUp(self):
-        self.document = copy.deepcopy(self.documents["2026-4"])
+        self.document = copy.deepcopy(self.documents["2026-5"])
 
     def test_independent_release_chains_execute_without_expectation_mismatches(self):
         for version, document in self.documents.items():
@@ -46,7 +46,7 @@ class NewFormatValidationTest(unittest.TestCase):
             self.assertEqual(normalized["manifest"]["specificationVersion"], version)
 
     def test_baseline_profile_counts_and_no_false_full_readiness(self):
-        expected = {"2026-3": (3, 23), "2026-4": (10, 80)}
+        expected = {"2026-3": (3, 23), "2026-5": (10, 80)}
         for version, (rules, cases) in expected.items():
             report, normalized = validator.validate(self.documents[version])
             self.assertEqual(len(report["supportedRuleProfiles"]), rules)
@@ -73,7 +73,7 @@ class NewFormatValidationTest(unittest.TestCase):
     def test_source_hash_mismatch_is_not_silently_retrained(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            target = root / validator.SOURCE_FILES["2026-4"][0]
+            target = root / validator.SOURCE_FILES["2026-5"][0]
             target.parent.mkdir(parents=True)
             target.write_text("modified independent source", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "hash changed"):
@@ -82,16 +82,16 @@ class NewFormatValidationTest(unittest.TestCase):
     def test_source_symlink_cannot_escape_trusted_root(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            target = root / validator.SOURCE_FILES["2026-4"][0]
+            target = root / validator.SOURCE_FILES["2026-5"][0]
             target.parent.mkdir(parents=True)
             # Path traversal is independently tested even on Windows without symlink privilege.
-            old = validator.SOURCE_FILES["2026-4"]
+            old = validator.SOURCE_FILES["2026-5"]
             try:
-                validator.SOURCE_FILES["2026-4"] = ("../outside.txt", old[1])
+                validator.SOURCE_FILES["2026-5"] = ("../outside.txt", old[1])
                 with self.assertRaisesRegex(ValueError, "escapes"):
                     validator.validate(self.document, root)
             finally:
-                validator.SOURCE_FILES["2026-4"] = old
+                validator.SOURCE_FILES["2026-5"] = old
 
     def test_mixed_release_manifest_context_and_anchors_are_rejected(self):
         mutations = [
@@ -112,7 +112,7 @@ class NewFormatValidationTest(unittest.TestCase):
             document = only_rule(self.document, "sequence")
             for kind in validator.KINDS:
                 for row in document[kind]:
-                    row["businessContext"] = fixtures.context("2026-4", group)
+                    row["businessContext"] = fixtures.context("2026-5", group)
             report, _ = validator.validate(document)
             self.assertEqual(report["testExpectationAgreement"], "PASS", group)
             self.assertEqual(report["networkEligibility"], "REVIEW_REQUIRED")
@@ -229,49 +229,49 @@ class NewFormatValidationTest(unittest.TestCase):
         for version in validator.VERSIONS:
             for size in [1, 12, 13, 18, 19, 20]:
                 observation = fixtures.token_observation(version, size=size)
-                expected = 1 <= size <= 19 if version == "2026-4" else 13 <= size <= 18
+                expected = 1 <= size <= 19 if version == "2026-5" else 13 <= size <= 18
                 self.assertEqual(validator.token_tables(observation, version, False)["status"],
                                  "PASS" if expected else "FAIL")
-        observation = fixtures.token_observation("2026-4")
+        observation = fixtures.token_observation("2026-5")
         observation["tables"][0]["value"] = "A" * 18
-        self.assertEqual(validator.token_tables(observation, "2026-4", False)["status"], "FAIL")
+        self.assertEqual(validator.token_tables(observation, "2026-5", False)["status"], "FAIL")
         for expiry, expected in [("3001", "PASS"), ("3012", "PASS"), ("3000", "FAIL"),
                                  ("3013", "FAIL"), ("30AA", "FAIL"), ("30011", "FAIL")]:
-            observation = fixtures.token_observation("2026-4")
+            observation = fixtures.token_observation("2026-5")
             observation["tables"][1]["value"] = expiry
-            self.assertEqual(validator.token_tables(observation, "2026-4", False)["status"], expected)
+            self.assertEqual(validator.token_tables(observation, "2026-5", False)["status"], expected)
 
     def test_response_table_ids_are_not_interpreted_as_request_expiry(self):
-        observation = fixtures.token_observation("2026-4", response=True)
+        observation = fixtures.token_observation("2026-5", response=True)
         for value, expected in [("T", "PASS"), ("P", "PASS"), ("Y", "FAIL"), ("3012", "FAIL")]:
             observation["tables"][1].update(value=value, length=f"{len(value):03}")
-            self.assertEqual(validator.token_tables(observation, "2026-4", True)["status"], expected)
-        self.assertEqual(validator.token_tables(observation, "2026-4", False)["status"], "FAIL")
+            self.assertEqual(validator.token_tables(observation, "2026-5", True)["status"], expected)
+        self.assertEqual(validator.token_tables(observation, "2026-5", False)["status"], "FAIL")
 
     def test_table007_is_new_and_unknown_tables_are_not_silent_pass(self):
-        observation = fixtures.token_observation("2026-4")
+        observation = fixtures.token_observation("2026-5")
         observation["tables"] = [observation["tables"][-1]]
-        self.assertEqual(validator.token_tables(observation, "2026-4", False)["status"], "PASS")
+        self.assertEqual(validator.token_tables(observation, "2026-5", False)["status"], "PASS")
         self.assertEqual(validator.token_tables(observation, "2026-3", False)["status"], "NOT_ASSESSED")
         observation["tables"][0]["value"] = "N"
-        self.assertEqual(validator.token_tables(observation, "2026-4", False)["status"], "FAIL")
+        self.assertEqual(validator.token_tables(observation, "2026-5", False)["status"], "FAIL")
 
     def test_token_section_999_byte_cap(self):
-        observation = fixtures.token_observation("2026-4")
+        observation = fixtures.token_observation("2026-5")
         observation["tables"] = [{"id": "001", "length": "019", "value": "8" * 19}] * 40
-        self.assertEqual(validator.token_tables(observation, "2026-4", False)["status"], "FAIL")
+        self.assertEqual(validator.token_tables(observation, "2026-5", False)["status"], "FAIL")
 
     def test_wire_bytes_exact_separator_length_and_missing_evidence(self):
         for response in [False, True]:
-            observation = fixtures.token_observation("2026-4", response)
-            self.assertEqual(validator.token_wire(observation, "2026-4", response)["status"], "PASS")
+            observation = fixtures.token_observation("2026-5", response)
+            self.assertEqual(validator.token_wire(observation, "2026-5", response)["status"], "PASS")
             for change in [{"wireHex": "00"}, {"segmentLength": "001"}, {"wireHex": "z0"},
                            {"wireHex": "00 11"}, {"wireHex": 10}]:
                 bad = {**observation, **change}
-                self.assertEqual(validator.token_wire(bad, "2026-4", response)["status"], "FAIL")
+                self.assertEqual(validator.token_wire(bad, "2026-5", response)["status"], "FAIL")
             no_wire = copy.deepcopy(observation)
             no_wire.pop("wireHex")
-            self.assertEqual(validator.token_wire(no_wire, "2026-4", response)["status"], "NOT_ASSESSED")
+            self.assertEqual(validator.token_wire(no_wire, "2026-5", response)["status"], "NOT_ASSESSED")
             self.assertEqual(validator.token_wire(observation, "2026-3", response)["status"], "NOT_ASSESSED")
 
     def test_fixed_wire_vectors_independent_of_fixture_length_builder(self):
@@ -281,12 +281,12 @@ class NewFormatValidationTest(unittest.TestCase):
         response = {"segmentType": "154", "segmentLength": "013",
                     "tables": [{"id": "002", "length": "001", "value": "T"}],
                     "wireHex": b"154013002001T".hex()}
-        self.assertEqual(validator.token_wire(request, "2026-4", False)["status"], "PASS")
-        self.assertEqual(validator.token_wire(response, "2026-4", True)["status"], "PASS")
+        self.assertEqual(validator.token_wire(request, "2026-5", False)["status"], "PASS")
+        self.assertEqual(validator.token_wire(response, "2026-5", True)["status"], "PASS")
         request["wireHex"] = b"153\x1c014\x1c004001Y".hex()
         response["wireHex"] = b"154\x1c013002001T".hex()
-        self.assertEqual(validator.token_wire(request, "2026-4", False)["status"], "FAIL")
-        self.assertEqual(validator.token_wire(response, "2026-4", True)["status"], "FAIL")
+        self.assertEqual(validator.token_wire(request, "2026-5", False)["status"], "FAIL")
+        self.assertEqual(validator.token_wire(response, "2026-5", True)["status"], "FAIL")
 
     def test_expected_wire_negative_is_separate_from_field_result(self):
         document = only_rule(self.document, "token-response")
@@ -312,9 +312,9 @@ class NewFormatValidationTest(unittest.TestCase):
         self.assertEqual(validator.ia_lifecycle(observation)["status"], "NOT_ASSESSED")
 
     def test_network_specific_table82_absence_is_not_universal_failure(self):
-        profile = validator.profiles("2026-4")["ia-table82"]
+        profile = validator.profiles("2026-5")["ia-table82"]
         for group in ["DISCOVER", "VISA", "MASTERCARD", "AMEX"]:
-            outcome = validator.assess(profile, {"present": False}, fixtures.context("2026-4", group))
+            outcome = validator.assess(profile, {"present": False}, fixtures.context("2026-5", group))
             self.assertEqual(outcome["status"], "FAIL" if group == "DISCOVER" else "NOT_ASSESSED")
 
     def test_discover_india_country_role_and_recommendation_are_not_generic_mandates(self):
@@ -329,7 +329,7 @@ class NewFormatValidationTest(unittest.TestCase):
                     row["businessContext"].update(changes)
             report, _ = validator.validate(altered)
             self.assertEqual(report["assessedAssertionCount"], 0)
-        profile = validator.profiles("2026-4")["discover-india056"]
+        profile = validator.profiles("2026-5")["discover-india056"]
         for value, expected in [("01", "FAIL"), ("02", "PASS"), ("99", "PASS"),
                                 ("UD", "PASS"), ("UC", "PASS"), ("AA", "FAIL")]:
             observation = {"subtableId": "01", "paymentRole": "INITIAL", "present": True, "length": "02", "value": value}
@@ -343,7 +343,7 @@ class NewFormatValidationTest(unittest.TestCase):
             self.assertEqual(validator.discover_india(observation, profile)["status"], expected)
 
     def test_device_extensions_do_not_reject_future_reserved_range(self):
-        profile = validator.profiles("2026-4")["device022"]
+        profile = validator.profiles("2026-5")["device022"]
         for value in ["35", "36", "37"]:
             self.assertEqual(validator.assess(profile, {"deviceType": value}, {})["status"], "PASS")
         for value in ["38", "99"]:
@@ -351,8 +351,8 @@ class NewFormatValidationTest(unittest.TestCase):
         self.assertEqual(validator.assess(profile, {"deviceType": 35}, {})["status"], "FAIL")
 
     def test_table063_network_scope_and_should_continuity_do_not_invent_declines(self):
-        profile = validator.profiles("2026-4")["ia-table063"]
-        context = fixtures.context("2026-4", "MASTERCARD")
+        profile = validator.profiles("2026-5")["ia-table063"]
+        context = fixtures.context("2026-5", "MASTERCARD")
         context["industryUsage"] = "INCREMENTAL_AUTH"
         self.assertTrue(validator.scoped(profile, context))
         self.assertEqual(validator.assess(profile, {"present": False}, context)["status"], "FAIL")
@@ -388,7 +388,7 @@ class NewFormatValidationTest(unittest.TestCase):
         self.assertTrue(registered["countsExcludedFromSegmentCatalogSummary"])
         for version, profile_key, case_key in [
             ("2026-3", "baselineProfileCount", "baselineDraftCaseCount"),
-            ("2026-4", "targetProfileCount", "targetDraftCaseCount"),
+            ("2026-5", "targetProfileCount", "targetDraftCaseCount"),
         ]:
             self.assertEqual(registered[profile_key], len(self.documents[version]["businessRequirements"]))
             self.assertEqual(registered[case_key], len(self.documents[version]["testCases"]))

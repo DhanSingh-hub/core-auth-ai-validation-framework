@@ -2,7 +2,7 @@
 
 **Delivery reviewed:** 2026-10-29  
 **Report date:** 2026-10-30  
-**Specification baseline:** ATL105 2026-4  
+**Specification baseline:** ATL105 2026-5  
 **Status:** Open; submitted for AI-team investigation and correction  
 **Scope:** BR/scenario/TC linkage, supplied test data, composed transaction flows,
 readiness metadata, approval provenance and delivery completeness.
@@ -73,7 +73,7 @@ cases. Do not sum issue counts into an invalid-TC total.
 **Expected:** Card B's payment obtains an independent authorization. It must not
 be converted to a preauthorized purchase using card A's approval reference.
 
-**Specification basis:** ATL105 2026-4, Section 13.2, Element 5, Approval Number:
+**Specification basis:** ATL105 2026-5, Section 13.2, Element 5, Approval Number:
 including the element in a Purchase Request makes it preauthorized and BUYPASS
 does not go out for authorization.
 

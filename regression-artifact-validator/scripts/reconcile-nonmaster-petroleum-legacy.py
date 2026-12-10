@@ -85,7 +85,7 @@ def reconcile(doc, legacy, companions, old_text, new_text):
             "legacyBrId": identity, "legacyStatement": historical[identity]["title"],
             "source": {
                 "old": {"version": "2026-3", "page": page_old, "sha256": base.OLD_HASH},
-                "new": {"version": "2026-4", "page": page_new,
+                "new": {"version": "2026-5", "page": page_new,
                         "sha256": base.gates.SOURCE_SHA256},
                 "quoteSha256": hashlib.sha256(quote.encode("utf-8")).hexdigest(),
             },

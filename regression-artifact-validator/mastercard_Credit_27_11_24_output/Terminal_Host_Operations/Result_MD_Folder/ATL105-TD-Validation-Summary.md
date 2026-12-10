@@ -1,7 +1,7 @@
 # ATL105 validation of 5 test cases of the run and their 7 test data files
 
 **Run:** [terminal_and_host_operations](../../../mastercard_Credit_27_11_24/terminal_and_host_operations/) (MasterCard Credit run of 27 Nov 2026), build `mastercard-credit-generated-0cdd09bc67`  
-**Specification:** BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026). The attached PDF (`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf`) is byte-identical (SHA-256) to the 2026-4 PDF whose text the validator reads, so every page number below can be opened in that PDF.  
+**Specification:** BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026). The attached PDF (`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf`) is byte-identical (SHA-256) to the 2026-5 PDF whose text the validator reads, so every page number below can be opened in that PDF.  
 **PDF p.** = page number in the PDF viewer; **printed** = page number in the ATL105 page footer.
 
 ATL105 result of each test case, every segment and field: [TC-010726](TC-010726.md), [TC-010722](TC-010722.md), [TC-010758](TC-010758.md), [TC-010728](TC-010728.md), [TC-010547](TC-010547.md). Detailed step-by-step guides for 0 test cases: .

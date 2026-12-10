@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate AI-generated test_cases.jsonl against the BUYPASS ATL105 Message Format Specification.
 
-Spec facts come from the extracted text of the ATL105 PDF (2026-4 by default) and the
+Spec facts come from the extracted text of the ATL105 PDF (2026-5 by default) and the
 Chapter 13 element reference. Every finding cites the spec page / element it is based on.
 """
 
@@ -294,18 +294,18 @@ class Validator:
                 continue
             near = [p for p in (page - 1, page + 1) if found(self.pages, p)]
             if near:
-                self.add(tc, None, "REVIEW", "QUOTE_PAGE_DRIFT", f"spec_basis p.{page}", f"'{q[:80]}' found on p.{near[0]}", "2026-4 PDF")
+                self.add(tc, None, "REVIEW", "QUOTE_PAGE_DRIFT", f"spec_basis p.{page}", f"'{q[:80]}' found on p.{near[0]}", "2026-5 PDF")
                 continue
             anywhere = [p for p in self.pages if found(self.pages, p)]
             if anywhere:
-                self.add(tc, None, "REVIEW", "QUOTE_WRONG_PAGE", f"spec_basis p.{page}", f"'{q[:80]}' found on p.{anywhere[:3]}", "2026-4 PDF")
+                self.add(tc, None, "REVIEW", "QUOTE_WRONG_PAGE", f"spec_basis p.{page}", f"'{q[:80]}' found on p.{anywhere[:3]}", "2026-5 PDF")
             elif self.prior_pages and any(found(self.prior_pages, p) for p in self.prior_pages):
-                self.add(tc, None, "REVIEW", "QUOTE_ONLY_IN_2026_3", f"spec_basis p.{page}", f"'{q[:80]}'", "2026-3 vs 2026-4 PDF")
+                self.add(tc, None, "REVIEW", "QUOTE_ONLY_IN_2026_3", f"spec_basis p.{page}", f"'{q[:80]}'", "2026-3 vs 2026-5 PDF")
             elif all(squash(w) in self.pages.get(page, "") for w in re.findall(r"[A-Za-z0-9]{2,}", q)):
                 self.add(tc, None, "REVIEW", "QUOTE_PARAPHRASED", f"spec_basis p.{page}",
-                         f"'{q[:80]}' is not verbatim; all its words occur on p.{page}", "2026-4 PDF")
+                         f"'{q[:80]}' is not verbatim; all its words occur on p.{page}", "2026-5 PDF")
             else:
-                self.add(tc, None, "FAIL", "QUOTE_NOT_IN_SPEC", f"spec_basis p.{page}", f"'{q[:100]}' not found in spec", "2026-4 PDF")
+                self.add(tc, None, "FAIL", "QUOTE_NOT_IN_SPEC", f"spec_basis p.{page}", f"'{q[:100]}' not found in spec", "2026-5 PDF")
 
     def check_response(self, tc, step, er, role):
         rc = ((er or {}).get("response_code") or {})

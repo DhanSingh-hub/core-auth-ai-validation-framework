@@ -2,7 +2,7 @@
 """Scenario-wise ATL105 test data validation report (transaction category x entry mode) for one card program.
 
 Converts the records of <data>/test_cases/test_cases.jsonl into the input format of validate-td-against-atl105-spec.py,
-validates their test data field by field against ATL105 2026-4 (every quoted spec text is re-verified on its page), and
+validates their test data field by field against ATL105 2026-5 (every quoted spec text is re-verified on its page), and
 writes '<out>/':
   README.md                                                       overview and defect matrix
   Consolidated_Defect_Report.md                                   every defect field by field (for the development team)
@@ -34,7 +34,7 @@ DATA_LABEL = "MasterCard Credit/mastercard_credit"
 PROGRAM = "MasterCard Credit"  # set from the catalog's dimension_labels in main()
 ALL = False  # --all: every test case of the catalog instead of the sample
 RERUN = "python scripts/build-entry-mode-validation-report.py"
-PDF = "specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf"
+PDF = "specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf"
 TODAY = tdv.TODAY
 REPORT = "{}_ATL105_Field_Validation.md"
 
@@ -1951,10 +1951,10 @@ class Writer:
                     L += [f"    {x['mode']['folder']}/", f"      {x['mode']['folder']}_Findings.md"]
                     L += ([f"      TC-xxxxxx_ATL105_Field_Validation.md   ({len(x['runs'])} reports, one per test case)"] if ALL
                           else [f"      {REPORT.format(r.id)}" for r in x["runs"]])
-        L += ["```", "", "## Page numbers: 2026-4 versus 2026-3", "",
+        L += ["```", "", "## Page numbers: 2026-5 versus 2026-3", "",
               f"All pages here are PDF pages of the {self.refs.spec.version} edition. The model report used the 2026-3 edition, so "
               "the same text is on a different page. Both columns were found by searching the text of each edition:", "",
-              "| Spec text | 2026-3 edition | 2026-4 edition (this report) |", "|---|---|---|"]
+              "| Spec text | 2026-3 edition | 2026-5 edition (this report) |", "|---|---|---|"]
         prior = self.refs.prior
         for label, rid in (("Element 188 EMV Card Sequence Number", "EL188"), ("Element 191 EMV Additional Information Indicator", "EL191"),
                            ("Element 192 EMV Additional Information Length", "EL192"), ("Appendix T-1 EMV Table Data", "APPT-1"),

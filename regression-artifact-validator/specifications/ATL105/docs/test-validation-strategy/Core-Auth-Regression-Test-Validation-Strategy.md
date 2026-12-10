@@ -3,7 +3,7 @@
 **Template basis:** TFF Test Strategy Document - June 19_comments.docx  
 **Audience:** AI Solution Team, Test Validation Team, Fiserv Business/Development Team  
 **Current foundation specification:** BUYPASS Platform ATL105 Message Format Specification 2026-3  
-**Current input release:** BUYPASS Platform ATL105 Message Format Specifications 2026-4 (October 09, 2026), ingested as hash-pinned overlays; the core segment rule catalogs remain pinned to 2026-3  
+**Current input release:** BUYPASS Platform ATL105 Message Format Specifications 2026-5 (November 06, 2026), ingested as hash-pinned overlays; the core segment rule catalogs remain pinned to 2026-3  
 **Companion EMV reference:** Fiserv EMV and Chip Implementation Guide v2025.RG20, which ATL105 §10.14 requires to be used with ATL105; ingested 2026-10-27 (see [EMV Companion Reference Training Knowledge](ATL105-EMV-Implementation-Guide-Training-Knowledge.md))  
 **Transport reference:** Secure Transport (Datawire), the Internet transport that ATL105 §3.3 refers to; 13 documents ingested 2026-10-28 at documentation level (see [Secure Transport Reference Training Knowledge](SecureTransport-Training-Knowledge.md))  
 **Current foundation implementation:** ATL105 validation platform, first proven with Segment 100  
@@ -38,17 +38,17 @@
 | Version | Date | Author/Owner | Change | Status |
 | --- | --- | --- | --- | --- |
 | 0.13 | 2026-11-03 | Core Auth Test Validation Team | Added [non-Mastercard v2](../../test-output/test-solution-independent-review/nonmaster-model-v2/REPORT.md): 18 additional program contexts, source/version-preserved Petroleum rules and reverified Visa/Voyager companions, complete scoped Standard/application-body shape checks and TC-intent-bound physical observations. Remaining semantic/conditional-oracle repository work stays distinct from external blockers; no baseline or execution promotion. | Working review |
-| 0.12 | 2026-11-03 | Core Auth Test Validation Team | Added [non-Mastercard 2026-4 draft model](../../test-output/test-solution-independent-review/nonmaster-model-v1/REPORT.md): Amex, Visa, Discover, Diners, JCB, Interlink and STAR conditional chains; separate Visa AE and Discover AF lifecycle predicates; source/legacy review inventories; frozen Amex/Interlink native failures and identity-bound candidates. Program-specific completeness, semantic denominator approval and full wire/host execution remain pending. | Working review |
+| 0.12 | 2026-11-03 | Core Auth Test Validation Team | Added [non-Mastercard 2026-5 draft model](../../test-output/test-solution-independent-review/nonmaster-model-v1/REPORT.md): Amex, Visa, Discover, Diners, JCB, Interlink and STAR conditional chains; separate Visa AE and Discover AF lifecycle predicates; source/legacy review inventories; frozen Amex/Interlink native failures and identity-bound candidates. Program-specific completeness, semantic denominator approval and full wire/host execution remain pending. | Working review |
 | 0.11 | 2026-11-03 | Core Auth Test Validation Team | Added [Mastercard/Maestro v2 reconciliation](../../test-output/test-solution-independent-review/mc-maestro-model-v2/REPORT.md): 38 draft BRs, all legacy anchors/source units retained with release and overlap triage, delivery identity bindings, bounded ASCII Segment 100 mutation fixtures and all physical JSON TD observations. Complete semantic denominator and external approval/execution remain blocked; v1 is preserved. | Working review |
-| 0.10 | 2026-11-03 | Core Auth Test Validation Team | Added [Mastercard/Maestro 2026-4 model overlay](../../test-output/test-solution-independent-review/mc-maestro-model-v1/REPORT.md), source-pinned draft atomic rules, applicability/denominator register, logical control/mutant chains, retained legacy/Fleet companion review inventories and delivery-bound unconfirmed AI candidates. Governance remains IN_PROGRESS with complete denominator, approval and execution blockers. | Working review |
+| 0.10 | 2026-11-03 | Core Auth Test Validation Team | Added [Mastercard/Maestro 2026-5 model overlay](../../test-output/test-solution-independent-review/mc-maestro-model-v1/REPORT.md), source-pinned draft atomic rules, applicability/denominator register, logical control/mutant chains, retained legacy/Fleet companion review inventories and delivery-bound unconfirmed AI candidates. Governance remains IN_PROGRESS with complete denominator, approval and execution blockers. | Working review |
 | 0.9 | 2026-11-03 | Core Auth Test Validation Team | Published [Mastercard/Maestro consolidation](../../test-output/ai-solution-independent-review/2026-10-31-mastercard-business-br-coverage-v1/CONSOLIDATED.md) with physical card-type evidence, declared-but-unrepresented Maestro alternatives, product-context limits and non-semantic producer-ID union reach. No validation gate or readiness promotion. | Working review |
-| 0.8 | 2026-11-03 | Core Auth Test Validation Team | Added the [31 October native Mastercard delivery review](../../test-output/ai-solution-independent-review/2026-10-31-mastercard-business-br-coverage-v1/REPORT.md): hash-bound Credit/Fleet inventories, separate Maestro section, structural versus explicit predicate lineage and bounded native-gate findings. Independent 2026-4 BR coverage remains unassessed; historical Purchase training coverage is not reused. | Working review |
+| 0.8 | 2026-11-03 | Core Auth Test Validation Team | Added the [31 October native Mastercard delivery review](../../test-output/ai-solution-independent-review/2026-10-31-mastercard-business-br-coverage-v1/REPORT.md): hash-bound Credit/Fleet inventories, separate Maestro section, structural versus explicit predicate lineage and bounded native-gate findings. Independent 2026-5 BR coverage remains unassessed; historical Purchase training coverage is not reused. | Working review |
 | 0.2 | 2026-09-16 | Core Auth Test Validation Team | Added Test Team solution design, AI artifact validation value, and risk-based manual testing | Working review |
 | 0.3 | 2026-10-17 | Core Auth Test Validation Team | Trained QE-Fiserv SME feedback as 33 enforced rules (AIV-025) and applied them to the full 10 October AI delivery | Working review |
 | 0.4 | 2026-10-26 | Core Auth Test Validation Team | Added business transaction-context validation and coverage (Mastercard Credit Purchase), the training gate, merchant test-data evidence rule, deliverable TD09 and risk R008 | Working review |
 | 0.5 | 2026-10-27 | Core Auth Test Validation Team | Ingested the missing ATL105 external reference Conexxus Payment System Product Codes v4.1 (Appendix K-27 Table 034), with an Element 77 crosswalk, PSPC BR/Test Coverage and Validation Strategy | Working review |
 | 0.6 | 2026-10-27 | Core Auth Test Validation Team | Ingested Conexxus PSPC v3.7 (`PaymentSystemProductCodes_3.pdf`). Trained both versions with a v3.7 → v4.1 diff (62 version-sensitive codes). Unbound Table 034 codes are judged against both versions. Recorded the Appendix F lineage and the [PSPC training record](Conexxus-PSPC-Training-Record.md). | Working review |
-| 0.7 | 2026-10-27 | Core Auth Test Validation Team | Ingested the EMV and Chip Implementation Guide v2025.RG20, the companion document that ATL105 2026-4 §10.14 refers to and that was missing in earlier training. Added the EMV companion intake section and precedence rules; guide-derived tag, cross-field, lifecycle, AID, fallback, response and CAPK rules; the Appendix S exponent correction; EMV scope, data, tools and environment notes; deliverable TD10; risks R009 and R010; and Appendix C. Merged with Develop: removed the merge-conflict markers committed in this table and renumbered the PSPC rows from 0.4/0.5 to 0.5/0.6. | Working review |
+| 0.7 | 2026-10-27 | Core Auth Test Validation Team | Ingested the EMV and Chip Implementation Guide v2025.RG20, the companion document that ATL105 2026-5 §10.14 refers to and that was missing in earlier training. Added the EMV companion intake section and precedence rules; guide-derived tag, cross-field, lifecycle, AID, fallback, response and CAPK rules; the Appendix S exponent correction; EMV scope, data, tools and environment notes; deliverable TD10; risks R009 and R010; and Appendix C. Merged with Develop: removed the merge-conflict markers committed in this table and renumbered the PSPC rows from 0.4/0.5 to 0.5/0.6. | Working review |
 | 0.8 | 2026-10-28 | Core Auth Test Validation Team | Verified the EMV guide ingestion against the PDF: all 92 body RQs and their page citations; Tables 7, 10, 14/15, 25 and 28; the AID lists; the EBT list; and every quotation. Corrected eight paraphrased quotations, wrote the abbreviated non-brand AIDs in full, and transcribed the Fuelman values that exist only as images. Added EMV-TS-054 to EMV-TS-072 so every non-INFO rule has a scenario (72 in total). Added the repeatable check `scripts/verify-emv-guide-ingestion.py` and its regression test, and updated the intake procedure status. | Working review |
 | 0.9 | 2026-10-28 | Core Auth Test Validation Team | Ingested the Secure Transport (Datawire) documents that ATL105 §3.3 refers to for Internet connectivity. **Sources:** 13 files (two generic guides and the Rapid Connect package), 292 PDF pages, split chapter/phase-wise into 107 local files proven complete. **Training, at documentation level:** 687 rules (416 testable) in a KB rule catalog, 125 scenarios, 104 conflicts (including the 1250-byte payload limit against the 4,000-byte §11.8.1 request), 19 SME queries, 9 gaps and 8 backlog items. **Strategy:** added the Secure Transport intake section, the external-reference row, deliverable TD11, risks R011 and R012, the Datawire staging environment and Appendix D. **Elsewhere:** register item TT-0016, `referenceTraining.secureTransport`, and the build/verify scripts and their test. The sources stay local because they are confidential and this repository is public. | Working review |
 
@@ -208,7 +208,7 @@ The workbook's September counts (including 3,072/6,291 and the reported scenario
 
 ### EMV Companion Reference Intake (October 2026)
 
-ATL105 2026-4 §10.14 (EMV Processing Requirements, p.10-80; the same note is at 2026-3 p.10-79) says:
+ATL105 2026-5 §10.14 (EMV Processing Requirements, p.10-80; the same note is at 2026-3 p.10-79) says:
 
 > "Refer to First Data EMV Implementation Guide ... The EMV Implementation Guide must be used in conjunction with the ATL105 Message Format Specifications."
 
@@ -272,7 +272,7 @@ These are listed in the knowledge file and must not be invented.
 
 | Step | Status |
 | --- | --- |
-| 1. Locate every dependency | Done: §10.14 (2026-3 p.10-79; 2026-4 p.10-80) and Appendix R |
+| 1. Locate every dependency | Done: §10.14 (2026-3 p.10-79; 2026-5 p.10-80) and Appendix R |
 | 2. Authority | Done: ATL105 governs, and the guide is companion guidance |
 | 3. Version drift | Partial: the §10.14 reference note is present in both releases; a full Appendix R/S/T release diff is pending |
 | 4. Store the source | Partial: SHA-256 recorded. The PDF is kept locally in `docs/specs/` but stays untracked, and its text extraction is not committed, because this repository is public. The verification script re-checks the local copy against the recorded SHA-256. |
@@ -286,7 +286,7 @@ Each code change must follow the handbook's Automatic Update Rule.
 
 ### Secure Transport Reference Intake (October 2026)
 
-ATL105 2026-4 §3.3 Telecommunications Requirements (p.3-2; the same text is in 2026-3) says:
+ATL105 2026-5 §3.3 Telecommunications Requirements (p.3-2; the same text is in 2026-3) says:
 
 > "For additional Internet support information, please refer to the Secure Transport section on the First Data® Web site (https://www.firstdata.com/en_us/customer-center/merchants/support/secure-transport-api)"
 
@@ -333,9 +333,9 @@ The queries are listed in the record because the communication register accepts 
 
 | Step | Status |
 | --- | --- |
-| 1. Locate every dependency | Done: §3.3, identical in 2026-3 and 2026-4, plus the related §2.3, §3.2, §3.3.2, §7.1, §11.8.1 and Appendix A anchors |
+| 1. Locate every dependency | Done: §3.3, identical in 2026-3 and 2026-5, plus the related §2.3, §3.2, §3.3.2, §7.1, §11.8.1 and Appendix A anchors |
 | 2. Authority | Done: ATL105 governs. The generic guides govern the payload transport, and the Rapid Connect package is evidence only. |
-| 3. Version drift | Done for §3.3: identical in 2026-3 and 2026-4 |
+| 3. Version drift | Done for §3.3: identical in 2026-3 and 2026-5 |
 | 4. Store the source | Done locally: 13 hash-pinned files, page-marked text and verbatim chapter files. Not committed, because the repository is public. |
 | 5-8. Oracle, validator, chain package, crosswalk | Pending (backlog B-ST-01 to B-ST-06) |
 | 9. Tests | Partial: ingestion fidelity is tested by [`verify-secure-transport-ingestion.py`](../../../../scripts/verify-secure-transport-ingestion.py) and [`test_verify_secure_transport_ingestion.py`](../../../../scripts/test_verify_secure_transport_ingestion.py) |
@@ -414,7 +414,7 @@ The business BR stays at business level; segment-level Test Solution BRs are tra
 
 Some ATL105 rules delegate their value lists to documents outside the specification. Each external document is treated as a source. It is line-anchored, carries its own oracle, generator, chain package and tests, and has its own BR coverage, test coverage and validation strategy:
 
-| External reference | ATL105 2026-4 dependency | Authority | Training package |
+| External reference | ATL105 2026-5 dependency | Authority | Training package |
 | --- | --- | --- | --- |
 | Conexxus Payment System Product Codes (PSPC) v3.7 (2015-09-04) and v4.1 (2022-05-12) | Appendix K-27: Table ID 034 Host-based Purchase Restriction values; gated by Appendix I-46 Table 049 Sub Table 18. ATL105 names no PSPC version. | Normative for Table 034 values; an unbound code must hold in both versions. Informative only for Element 77, which stays governed by Appendix F. | [Training record](Conexxus-PSPC-Training-Record.md), [README](pspc-payment-system-product-codes/README.md), [BR Coverage](pspc-payment-system-product-codes/BR%20Coverage.md), [Test Coverage](pspc-payment-system-product-codes/Test%20Coverage.md), [Validation Strategy](pspc-payment-system-product-codes/Validation%20Strategy.md) |
 | Fiserv EMV and Chip Implementation Guide v2025.RG20 (2025-08-12), formerly the "First Data EMV Implementation Guide" | §10.14 EMV Processing Requirements: "must be used in conjunction with the ATL105 Message Format Specifications". Also the Appendix R full tag list ("contact your BUYPASS representative"), Segments 130/131/132 and Appendices R/S/T. | Companion guidance. ATL105 overrides it on any conflict, as the guide itself states. Guide-derived rules stay `PROVISIONAL`. | [Training memory](ATL105-EMV-Implementation-Guide-Training-Knowledge.md), documentation level only. Oracle, chain package, tests and per-reference coverage documents are pending (backlog B-04, B-05, B-07, B-11). |
@@ -596,7 +596,7 @@ For every new or changed rule, the trainer records the handbook's **Required Tra
 
 | Memory store | Location | What it holds |
 | --- | --- | --- |
-| Source transcriptions | `specifications/ATL105/docs/specs/extracted_text.txt` (2026-3), `extracted_text_new.txt` (2026-4), `extracted_text_pspc_v4.1.txt` and `extracted_text_pspc_v3.7.txt` (Conexxus PSPC). The Secure Transport text and chapter/phase split are local only, in `specifications/ATL105/docs/specs/secure-transport/`, and are identified by the tracked [manifest](../specs/kb/secure-transport/secure-transport-source-manifest.json). | Line-anchored text that every rule cites |
+| Source transcriptions | `specifications/ATL105/docs/specs/extracted_text.txt` (2026-3), `extracted_text_new.txt` (2026-5), `extracted_text_pspc_v4.1.txt` and `extracted_text_pspc_v3.7.txt` (Conexxus PSPC). The Secure Transport text and chapter/phase split are local only, in `specifications/ATL105/docs/specs/secure-transport/`, and are identified by the tracked [manifest](../specs/kb/secure-transport/secure-transport-source-manifest.json). | Line-anchored text that every rule cites |
 | Knowledge base | `specifications/ATL105/docs/specs/kb/` ([index](../specs/kb/00-index.md)) | Segment, element and appendix training notes, rule catalogs (including the Secure Transport [rule catalog](../specs/kb/secure-transport/secure-transport-rule-catalog.md)), SME/TBA notes |
 | Training handbook | [COMMON-LLM-SEGMENT-TRAINING-STRATEGY.md](../specs/kb/COMMON-LLM-SEGMENT-TRAINING-STRATEGY.md) | Mandatory process, gates, rules and lessons learned |
 | Strategy and coverage documents | `specifications/ATL105/docs/test-validation-strategy/` (this folder) | Strategy, validation plan, controls, per-reference training records (for example [Conexxus-PSPC-Training-Record.md](Conexxus-PSPC-Training-Record.md), [ATL105-EMV-Implementation-Guide-Training-Knowledge.md](ATL105-EMV-Implementation-Guide-Training-Knowledge.md) and [SecureTransport-Training-Knowledge.md](SecureTransport-Training-Knowledge.md)), and per-reference BR/Test Coverage and Validation Strategy |
@@ -614,7 +614,7 @@ Use this procedure whenever ATL105 delegates values or rules to a document outsi
 
 1. **Locate every dependency.** Search both ATL105 versions for the reference name and its synonyms. Record each anchor: section, page, line, and the field or table.
 2. **Confirm whether ATL105 already carries a copy.** For example, Appendix F is a copy of the product-code list. Decide which source is authoritative per field, and record that authority hierarchy.
-3. **Check version drift.** Diff the relevant ATL105 sections between the baseline (2026-3) and the current release (2026-4). Reuse existing oracles only when they are identical.
+3. **Check version drift.** Diff the relevant ATL105 sections between the baseline (2026-3) and the current release (2026-5). Reuse existing oracles only when they are identical.
 4. **Store the source.** Copy the supplied file into `docs/specs/` under a versioned name, record its SHA-256, and extract it to page-marked `extracted_text_<ref>_v<version>.txt`.
 5. **Build the source oracle.** Generate the oracle with a parser that:
    - preserves every row, verbatim description, range, page and line;
@@ -638,15 +638,15 @@ Use this procedure whenever ATL105 delegates values or rules to a document outsi
 
 ### Worked Training Record: Conexxus Payment System Product Codes (PSPC) v4.1 and v3.7
 
-**Trigger.** ATL105 was trained before this external reference was available. ATL105 2026-4 Appendix K-27 says: "For a full list of values supported in this field, please refer to the Conexxus PSPC reference document." The gap was open as `SEG111-SME-012` (training issue `APPI-T049-Q010`). The user supplied `private___resources_PaymentSystemProductCodes.pdf` on 2026-10-27 and asked for it to be ingested and trained.
+**Trigger.** ATL105 was trained before this external reference was available. ATL105 2026-5 Appendix K-27 says: "For a full list of values supported in this field, please refer to the Conexxus PSPC reference document." The gap was open as `SEG111-SME-012` (training issue `APPI-T049-Q010`). The user supplied `private___resources_PaymentSystemProductCodes.pdf` on 2026-10-27 and asked for it to be ingested and trained.
 
 **Steps executed (2026-10-27):**
 
 | # | Step | Result / evidence |
 | --- | --- | --- |
 | 1 | Identified the document | Conexxus Payment System Product Codes **v4.1**, May 12 2022, 18 pages. Conexxus is the Registration Authority for the ASC X9.104 Part 2 product codes. SHA-256 `D2FB4F47D2C3AD3D77FBAA2FAF19FB15148799BDEC3B968E05D57ADDA15C1C19`. |
-| 2 | Searched ATL105 2026-3 and 2026-4 for `PSPC`, `Conexxus`, `PCATS`, `Payment System Product`, `Purchase Restriction` | Six dependencies found and anchored (next table). |
-| 3 | Diffed Appendix F 2026-3 vs 2026-4 (521 normalized body lines) | Identical, so the existing 2026-3 Appendix F oracle stays valid for 2026-4. Table 034 and Sub Table 18 text are also unchanged; only the line numbers moved. |
+| 2 | Searched ATL105 2026-3 and 2026-5 for `PSPC`, `Conexxus`, `PCATS`, `Payment System Product`, `Purchase Restriction` | Six dependencies found and anchored (next table). |
+| 3 | Diffed Appendix F 2026-3 vs 2026-5 (521 normalized body lines) | Identical, so the existing 2026-3 Appendix F oracle stays valid for 2026-5. Table 034 and Sub Table 18 text are also unchanged; only the line numbers moved. |
 | 4 | Stored the source | `docs/specs/Conexxus_Payment_System_Product_Codes_Version_4.1_2022-05-12.pdf`; extracted with `pypdf` to `docs/specs/extracted_text_pspc_v4.1.txt` (728 lines, page-marked). |
 | 5 | Prototyped the parser (Python), then implemented it in Java | 413 source rows, every code `000`-`999` exactly once. Handled: the `000` row layout quirk, wrapped rows `333`/`338`, the `∗` footnote on `032`/`033`, and category header ranges that are not rows. |
 | 6 | Classified assignment states | `ASSIGNED`, `DEPRECATED` (`<Deprecated>` marker), `RESERVED_CONEXXUS`, `RESERVED_PROPRIETARY`, `RESERVED_PREAUTHORIZATION` (`071`-`075`), `UNUSED` (`000`). |
@@ -655,21 +655,21 @@ Use this procedure whenever ATL105 delegates values or rules to a document outsi
 | 9 | Built `PaymentSystemProductCodeOracle` | Three modes: `CLASSIFICATION`, `ELEMENT_77_CROSSWALK`, `HOST_PURCHASE_RESTRICTION`. `transactionEligibility` is always `NOT_EVALUATED`. |
 | 10 | Generated the crosswalk of all 1,000 codes against Appendix F | 221 match, 621 neither assigned, 17 BUYPASS proprietary assignments, 1 both unused. **142 REVIEW_REQUIRED**: 83 description differs, 38 PSPC-only assigned, 13 Appendix F-only assigned, 6 PSPC deprecated. |
 | 11 | Generated the chain package | 420 BRs, 2,032 TS/TC/TD: 1,000 classification, 11 format, 1,000 crosswalk and 21 Table 034 TDs. |
-| 12 | Wrote `PaymentSystemProductCodeOracleTest` (6 tests) | Source fidelity, 2026-4 anchors, classification examples, crosswalk, Table 034 gating, full replay of 2,032 TDs. All pass. |
+| 12 | Wrote `PaymentSystemProductCodeOracleTest` (6 tests) | Source fidelity, 2026-5 anchors, classification examples, crosswalk, Table 034 gating, full replay of 2,032 TDs. All pass. |
 | 13 | Updated the register | `SEG111-SME-012` → `ANSWERED` with resolution and evidence; regenerated the 54 register views. `SEG111-SME-003` is unchanged. |
 | 14 | Updated status and the knowledge base | Added `training-status.json` → `referenceTraining.conexxusPaymentSystemProductCodes`. Linked from the KB index, Appendix I/K overview, Appendix I README, Appendix F training note, appendix gap-closure register, and Segment 112 BR `AI-112-001-034`. |
 | 15 | Ran the regression tests | Green: PSPC (6), Appendix F (5), Appendix K catalog (3), communication register (8), repository structure (4), training-status consistency (1), canonical denominator (9). `AppendixCoverageConsistencyTest` already failed before this change on unrelated Appendix R/AE counts. |
 
-**ATL105 2026-4 dependencies on PSPC (memory):**
+**ATL105 2026-5 dependencies on PSPC (memory):**
 
 | Anchor | Lines | Rule learned | Authority |
 | --- | --- | --- | --- |
-| Appendix K-27, Table 034 note | 36323-36324 | Table 034 value list = Conexxus PSPC | PSPC (normative) |
-| Appendix K-26, Table 034 layout | 36291-36310 | Table ID n3 `034`; Table Data `ans32`, 1-32 bytes; received only when the request sent Purchase Restriction Method `2` or `3` and the network returned a value; Visa Fleet EMV 2.0 and MC Enhanced Fleet EMV only | ATL105 |
-| Appendix I-46, Table 049 Sub Table 18 | 31849-31882 | `0` none, `1` chip only, `2` host only, `3` both. Mandatory for MC Enhanced Fleet (MCF/MGF) auth, pre-auth and completion. If absent, BUYPASS defaults to no restrictions. | ATL105 |
-| Appendix I-47 notice | 31895-31898 | MC Enhanced not in First Data production before June 2026 | ATL105 |
-| Section 13.2, Element 118 | 24752-24754 | Element 116 = `034` carries Host-based Purchase Restriction | ATL105 |
-| Appendix F-1 | 28593-28612 | Appendix F codes are the valid Element 77 entries | ATL105 Appendix F (PSPC informative only) |
+| Appendix K-27, Table 034 note | 36328-36329 | Table 034 value list = Conexxus PSPC | PSPC (normative) |
+| Appendix K-26, Table 034 layout | 36296-36315 | Table ID n3 `034`; Table Data `ans32`, 1-32 bytes; received only when the request sent Purchase Restriction Method `2` or `3` and the network returned a value; Visa Fleet EMV 2.0 and MC Enhanced Fleet EMV only | ATL105 |
+| Appendix I-46, Table 049 Sub Table 18 | 31854-31887 | `0` none, `1` chip only, `2` host only, `3` both. Mandatory for MC Enhanced Fleet (MCF/MGF) auth, pre-auth and completion. If absent, BUYPASS defaults to no restrictions. | ATL105 |
+| Appendix I-47 notice | 31900-31903 | MC Enhanced not in First Data production before March 2027 | ATL105 |
+| Section 13.2, Element 118 | 24757-24759 | Element 116 = `034` carries Host-based Purchase Restriction | ATL105 |
+| Appendix F-1 | 28598-28617 | Appendix F codes are the valid Element 77 entries | ATL105 Appendix F (PSPC informative only) |
 
 **Decisions recorded (memory):**
 
@@ -692,7 +692,7 @@ Use this procedure whenever ATL105 delegates values or rules to a document outsi
 
 | # | Step | Result / evidence |
 | --- | --- | --- |
-| 16 | Identified the second document | PSPC v3.7, not a copy of v4.1. ATL105 2026-4 still names no version, so both versions are trained. |
+| 16 | Identified the second document | PSPC v3.7, not a copy of v4.1. ATL105 2026-5 still names no version, so both versions are trained. |
 | 17 | Stored the source | `docs/specs/Conexxus_Payment_System_Product_Codes_Version_3.7_2015-09-04.pdf`; `docs/specs/extracted_text_pspc_v3.7.txt` (596 lines) |
 | 18 | Made the generator version-aware | `Source` records (`V37`, `V41`) with per-version paths and ID prefixes. Handles wrapped lone-code rows (v3.7 `179`). v3.7 reserves `700`-`799` (no Cannabinoids table). Release-note codes parsed generically (`325`-`332` in v3.7). |
 | 19 | Parsed v3.7 | 394 rows; codes `000`-`999` exactly once; 312 assigned, 25 deprecated |
@@ -1081,7 +1081,7 @@ A new specification shall be integrated through a specification pack without cha
 | Item | Value |
 | --- | --- |
 | Companion document | Fiserv EMV and Chip Implementation Guide, Generic Edition v2025.RG20 (12 August 2025), formerly the "First Data EMV Implementation Guide" named in ATL105 §10.14 |
-| Binding | SHA-256 `A79B133C950CA2A0734E8D38D07AAE140A254E0069A4FC3F61D653CCC1489EF4`; ingested 2026-10-27 against ATL105 2026-4 (SHA-256 `568C04D3081CAC6C5CC545ADEE9C6F8F3A34334E788FDF5EE0260FFEF57C77AF`) |
+| Binding | SHA-256 `A79B133C950CA2A0734E8D38D07AAE140A254E0069A4FC3F61D653CCC1489EF4`; ingested 2026-10-27 against ATL105 2026-5 (SHA-256 `660db85a28b4de4cc7fff9288a1e1d45ba7d26967bd436c5d713252535ccd43f`) |
 | ATL105 scope served | §10.14; Segments 130, 131, 132; Appendices R, S, T; Elements 30, 83, 187-194 in EMV contexts |
 | Persistent knowledge (memory) | [ATL105-EMV-Implementation-Guide-Training-Knowledge.md](ATL105-EMV-Implementation-Guide-Training-Knowledge.md) |
 | Rule families | Tag catalog (EMVIG-TAG, 14), cross-field (EMVIG-XF, 11), lifecycle (EMVIG-LC, 17), AID/brand/routing (EMVIG-AID, 10), fallback (EMVIG-FB, 7), response (EMVIG-RSP, 6), CAPK (EMVIG-CAPK, 8) |
@@ -1097,7 +1097,7 @@ A new specification shall be integrated through a specification pack without cha
 | --- | --- |
 | Reference | Secure Transport (Datawire), the Internet transport that ATL105 §3.3 refers to: "the Secure Transport section on the First Data® Web site". The section names no document, and its URL is stale. |
 | Documents | 13 files supplied on 2026-10-28. Generic: Unix Source Code API Guide 4.6.3 (2015) and XML Interface Reference Guide 3.3 (June 2022). The Datawire package for Rapid Connect (2021-2022): XML/SOAP guide 1.26, SRS guide 1.9, parameters, TLS ciphers, root CAs, SRS steps, compliance form 3.4.4, re-certification script 1.4, `rcxml.xsd`, the SRS schema and the READ_ME. |
-| Binding | Every SHA-256 is pinned in the [manifest](../specs/kb/secure-transport/secure-transport-source-manifest.json). The ATL105 anchor is 2026-4 `extracted_text_new.txt` lines 2813-2815 (PDF p.49, printed 3-2); 2026-3 is identical. |
+| Binding | Every SHA-256 is pinned in the [manifest](../specs/kb/secure-transport/secure-transport-source-manifest.json). The ATL105 anchor is 2026-5 `extracted_text_new.txt` lines 2813-2815 (PDF p.49, printed 3-2); 2026-3 is identical. |
 | Storage | Local only, in the git-ignored `docs/specs/secure-transport/`: sources, page-marked text, 107 chapter/phase files, 19 rendered pages and the reading digests |
 | ATL105 scope served | The §3.3 Internet path, plus §2.3 (time-out reversals), §3.2 (identifiers), §3.3.2 (diverse connections), §7.1/7.2 (Communications Test), §11.8.1 (4,000-byte request) and Appendix A (TCP/IP header) |
 | Persistent knowledge (memory) | [SecureTransport-Training-Knowledge.md](SecureTransport-Training-Knowledge.md), the [rule catalog](../specs/kb/secure-transport/secure-transport-rule-catalog.md) and the [KB note](../specs/kb/secure-transport/README.md) |

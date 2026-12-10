@@ -5,7 +5,7 @@
 | Product / program | BUYPASS ATL105 – Interlink Debit – Authorization Only |
 | Scenario | BR1_TS13 Authorization Only – Credential on File (scenario status: unconfirmed) |
 | Entry mode | Credential on File (Table 005 PAN entry mode `10` = credential on file) |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-4** (October 09, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf` |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-5** (November 06, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf` |
 | Test data under review | `interlink_debit/test_data` |
 | Test case catalog | `interlink_debit/test_cases/test_cases.jsonl` (lines 244, 245, 246, 247, 248, 249, 250) |
 | Validator | `scripts/validate-td-against-atl105-spec.py` (field-by-field ATL105 rules; every quoted spec text re-verified on its page), run by `scripts/build-entry-mode-validation-report.py` |
@@ -15,7 +15,7 @@
 
 Per-test-case evidence: the `TC-xxxxxx_ATL105_Field_Validation.md` reports in this folder (index in §8). All scenarios: [../../README.md](../../README.md).
 
-Page numbers are PDF pages of the 2026-4 edition (printed page in brackets where given). The model report used the older 2026-3 edition, so its page numbers differ (see the README).
+Page numbers are PDF pages of the 2026-5 edition (printed page in brackets where given). The model report used the older 2026-3 edition, so its page numbers differ (see the README).
 
 ---
 
@@ -36,7 +36,7 @@ Every field of every test data file was checked against the ATL105 layouts and e
 | Expected response codes | Expected Response Code of each step fits the step; open ('?') codes are listed | Element 83 p.404 |
 | TC-declared checks | Every `rule_checks` and `link_defs` entry of the test case executed against the test data | TC catalog |
 | Generation fidelity | Every test data value compared with the test case request value | TC catalog |
-| Spec citations | Every `spec_basis` quote and cited page of the test case checked against the 2026-4 text | TC catalog |
+| Spec citations | Every `spec_basis` quote and cited page of the test case checked against the 2026-5 text | TC catalog |
 | Device-only test cases | TC-003134: no host message, so no test data; the ATL105 text each quotes is checked on its page and its device procedure is listed in its report | TC catalog |
 
 Verdicts: **PASS** conforms to ATL105 · **FAIL** violates ATL105 or the test case's own objective · **BLOCKED** holds instruction text that must be replaced by a run-time value before sending · **REVIEW** not decidable from the spec or the test data alone (placeholder, BUYPASS-assigned or run-time value, spec gap, citation) · **INFO** note for the message builder.
@@ -326,7 +326,7 @@ Aggregated over all 13 test data files of this scenario.
 
 | ID | Item | Why it is open | Test cases | Where in ATL105 | Needed from |
 |---|---|---|---|---|---|
-| Q-01 | Outdated page cited for the POS Entry Mode table (Table 005) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. | TC-003130, TC-003131, TC-003132, TC-003133, TC-003135, TC-003136 | Appendix I, PDF p.555 (printed I-6) | Test case generator (citation) |
+| Q-01 | Outdated page cited for the POS Entry Mode table (Table 005) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. | TC-003130, TC-003131, TC-003132, TC-003133, TC-003135, TC-003136 | Appendix I, PDF p.555 (printed I-6) | Test case generator (citation) |
 | Q-02 | The quote cited for p.512 is not word-for-word in ATL105 | The test case quotes "48 Interlink - Authorizer Type: Debit" for p.512. Not word-for-word: all its words are on the cited page, but not in this form. | TC-003130, TC-003131, TC-003132, TC-003133, TC-003134, TC-003135, TC-003136 | – | Test case generator (citation) |
 | Q-03 | The Terminal Identifier is a placeholder | The test case flags the merchant as a placeholder (MERCHANT_PLACEHOLDER), so 'JX72948216050257001' was generated, not assigned by BUYPASS. Its State Code (positions 3-4) '72' = Yukon (YT), Canada. | TC-003130, TC-003131, TC-003132, TC-003133, TC-003135, TC-003136 | Element 102, PDF p.417 (printed 13-77); Appendix D, PDF p.517 (printed D-4) | Client merchant list / BUYPASS |
 | Q-04 | Credential on File with a PIN debit card is not described for this network | ATL105 requires PIN entry on every debit transaction except the Purchase Reversal, but a stored-credential transaction has no cardholder at the terminal to enter a PIN. ATL105 describes debit Credential on File transactions (bill payment, recurring, installment) only for Accel and STAR (Element 12). | TC-003130, TC-003131, TC-003132, TC-003133, TC-003135, TC-003136 | Section 10.2.1.3, PDF p.96 (printed 10-17); Element 12, PDF p.372 (printed 13-32) | BUYPASS / SME |
@@ -351,7 +351,7 @@ Aggregated over all 13 test data files of this scenario.
 6. **Element 84 Segment Length (Totals Request):** Segment 105 length = Fields 1–14 + 14 Field Separators + the Category Total Data Section, which has no separators (Card Label 4 + Count 5 + Amount 8 = 17) (Section 12.6). Do not count a separator after Fields 15–17 and use the 4-character Card Label (D-19). (D-20).
 7. **Elements 16, 15, 42 Card Type Total Count, Card Type Total Amount, Grand Total:** Compute the device totals from the steps before the Totals Request (Section 9.2): approved Purchase/Capture or Completion +1 / +amount; approved Reversal −1 / −amount; Merchandise Return +1 / −amount; Authorization Only into the AO bucket, which the grand total leaves out. A purchase that never got a response and was reversed is not in the totals. A card bucket whose net count is zero is not sent. (D-21).
 8. **Expected responses:** replace the open `?` Response Codes with the code each step must return (Q-08).
-9. **Citations:** cite the 2026-4 pages and the section that matches the transaction (Q-01, Q-02, Q-05). The data values are not affected.
+9. **Citations:** cite the 2026-5 pages and the section that matches the transaction (Q-01, Q-02, Q-05). The data values are not affected.
 10. **Terminal:** replace the placeholder Terminal Identifier with the BUYPASS-assigned one before execution (Q-03).
 
 ---

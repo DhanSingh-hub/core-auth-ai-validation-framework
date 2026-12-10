@@ -145,7 +145,7 @@ def build() -> dict[str, str]:
             "schemaVersion": 1, "source": source, **gates,
             "authority": "SUPPLEMENTAL_SOURCE_DRAFT_NOT_EXECUTABLE_ORACLE",
             "atl105Compatibility": {
-                "trainedBaseline": "2026-3", "availableRelease": "2026-4",
+                "trainedBaseline": "2026-3", "availableRelease": "2026-5",
                 "crossVersionReconciliation": "REVIEW_REQUIRED",
                 "appendixIdentity": "DOCUMENT_SCOPED_NEVER_ALIAS_PETROLEUM_APPENDICES_TO_ATL105",
             },
@@ -169,7 +169,7 @@ def build() -> dict[str, str]:
             "Text extraction and bookmark coverage do not prove preservation of diagram or table semantics.",
             "Only explicitly curated, quoted statements enter the draft lesson list.",
             "No source conflict, fleet eligibility or monetary outcome is resolved by ingestion.",
-            "Petroleum 2025-1 does not replace ATL105 2026-3 or the unreconciled 2026-4 release.",
+            "Petroleum 2025-1 does not replace ATL105 2026-3 or the unreconciled 2026-5 release.",
             "No canonical BR chains, rule counts, execution gates or SME approvals are promoted.",
         ],
     })

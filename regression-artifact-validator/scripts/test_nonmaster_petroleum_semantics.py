@@ -114,7 +114,7 @@ class PetroleumSemanticTest(unittest.TestCase):
         for action in ("version", "context", "status", "authority"):
             cfg, companions = copy.deepcopy(self.configurations), copy.deepcopy(self.companions)
             if action == "version":
-                cfg["VISA_FLEET"]["sourceVersion"] = "2026-4"
+                cfg["VISA_FLEET"]["sourceVersion"] = "2026-5"
             elif action == "context":
                 cfg["VISA_FLEET"]["contextId"] = "VISA_CREDIT"
             elif action == "status":
@@ -206,7 +206,7 @@ class PetroleumSemanticTest(unittest.TestCase):
     def test_published_governance_and_counts_do_not_claim_whole_spec_completion(self):
         module = Path(__file__).resolve().parent.parent
         training = model.base.gates.load(module / "specifications" / "ATL105" / "training-status.json")
-        entry = training["transactionContextTraining"]["NONMASTER_PROGRAMS_2026_4"]
+        entry = training["transactionContextTraining"]["NONMASTER_PROGRAMS_2026_5"]
         for key in ("petroleumSemanticReviewReport", "petroleumSemanticReviewGenerator",
                     "petroleumSemanticReviewRegressionTest"):
             self.assertTrue((module / entry[key]).is_file())

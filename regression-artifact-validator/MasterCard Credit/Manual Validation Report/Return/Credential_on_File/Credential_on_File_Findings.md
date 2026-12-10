@@ -5,7 +5,7 @@
 | Product / program | BUYPASS ATL105 – MasterCard Credit – Merchandise Return |
 | Scenario | BR1_TS27 Merchandise Return – Credential on File (scenario status: unconfirmed) |
 | Entry mode | Credential on File (Table 005 PAN entry mode `10` = credential on file) |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-4** (October 09, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf` |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-5** (November 06, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf` |
 | Test data under review | `MasterCard Credit/mastercard_credit/test_data` |
 | Test case catalog | `MasterCard Credit/mastercard_credit/test_cases/test_cases.jsonl` (lines 437, 438) |
 | Validator | `scripts/validate-td-against-atl105-spec.py` (field-by-field ATL105 rules; every quoted spec text re-verified on its page), run by `scripts/build-entry-mode-validation-report.py` |
@@ -15,7 +15,7 @@
 
 Per-test-case evidence: the `TC-xxxxxx_ATL105_Field_Validation.md` reports in this folder (index in §8). All scenarios: [../../README.md](../../README.md).
 
-Page numbers are PDF pages of the 2026-4 edition (printed page in brackets where given). The model report used the older 2026-3 edition, so its page numbers differ (see the README).
+Page numbers are PDF pages of the 2026-5 edition (printed page in brackets where given). The model report used the older 2026-3 edition, so its page numbers differ (see the README).
 
 ---
 
@@ -34,7 +34,7 @@ Every field of every test data file was checked against the ATL105 layouts and e
 | Expected response codes | Expected Response Code of each step fits the step; open ('?') codes are listed | Element 83 p.404 |
 | TC-declared checks | Every `rule_checks` and `link_defs` entry of the test case executed against the test data | TC catalog |
 | Generation fidelity | Every test data value compared with the test case request value | TC catalog |
-| Spec citations | Every `spec_basis` quote and cited page of the test case checked against the 2026-4 text | TC catalog |
+| Spec citations | Every `spec_basis` quote and cited page of the test case checked against the 2026-5 text | TC catalog |
 
 Verdicts: **PASS** conforms to ATL105 · **FAIL** violates ATL105 or the test case's own objective · **BLOCKED** holds instruction text that must be replaced by a run-time value before sending · **REVIEW** not decidable from the spec or the test data alone (placeholder, BUYPASS-assigned or run-time value, spec gap, citation) · **INFO** note for the message builder.
 
@@ -137,7 +137,7 @@ Aggregated over all 3 test data files of this scenario.
 |---|---|---|---|---|---|
 | Q-01 | Expiry format for stored credentials is not stated | The stored-credential steps send the expiry as MMYY, the format for manually entered cards. ATL105 also says that card data the merchant stored is sent as Account Number = YYMM. Entry mode 10 uses stored credentials, and the spec does not say which of the two applies. | TC-002158, TC-002159 | Element 12, PDF p.372 (printed 13-32); Section 10.1.8.2, PDF p.94 (printed 10-15) | BUYPASS / SME |
 | Q-02 | The test case does not state the expected Response Code | The expected response is left open ('?'), so a run cannot pass or fail on the Response Code. Element 83 has a separate approval code for each kind of transaction. | TC-002158, TC-002159 | Element 83, PDF p.404 (printed 13-64) | Test case owner |
-| Q-03 | Outdated page cited for the POS Entry Mode table (Table 005) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. | TC-002158, TC-002159 | Appendix I, PDF p.555 (printed I-6) | Test case generator (citation) |
+| Q-03 | Outdated page cited for the POS Entry Mode table (Table 005) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. | TC-002158, TC-002159 | Appendix I, PDF p.555 (printed I-6) | Test case generator (citation) |
 | Q-04 | The quote cited for p.511 is not word-for-word in ATL105 | The test case quotes "03 MasterCard - Authorizer Type: Credit" for p.511. Not word-for-word: all its words are on the cited page, but not in this form. | TC-002158, TC-002159 | Appendix C, PDF p.511 (printed C-1) | Test case generator (citation) |
 | Q-05 | The Terminal Identifier is a placeholder | The test case flags the merchant as a placeholder (MERCHANT_PLACEHOLDER), so 'JX72948216050257001' was generated, not assigned by BUYPASS. Its State Code (positions 3-4) '72' = Yukon (YT), Canada. | TC-002158, TC-002159 | Element 102, PDF p.417 (printed 13-77); Appendix D, PDF p.517 (printed D-4) | Client merchant list / BUYPASS |
 
@@ -149,7 +149,7 @@ Aggregated over all 3 test data files of this scenario.
    - Credential on File (entry mode 10): add Table 032 sub-table 08 (`C`, or `I` on the transaction that stores the credential), Table 049 sub-table 02 (Transaction Initiation Indicator) and Table 056 sub-table 09 (MasterCard MIT/CIT category) (D-09).
 2. **Table 030 (POS Condition Code):** add it to every EMV request and every Credential on File request (10 digits, values from Appendix Q, for the certified terminal) – Appendix I. Variable Information Data Layouts - POS Condition Code (Table 030), p.568 (printed Appendix I-19): *"Required for all EMV transactions, all internet based transactions (Ex: Mobile Commerce, ecommerce and In App), and all Credential on File transactions."* (D-12).
 3. **Expected responses:** replace the open `?` Response Codes with the code each step must return (Q-02).
-4. **Citations:** cite the 2026-4 pages and the section that matches the transaction (Q-03, Q-04). The data values are not affected.
+4. **Citations:** cite the 2026-5 pages and the section that matches the transaction (Q-03, Q-04). The data values are not affected.
 5. **Terminal:** replace the placeholder Terminal Identifier with the BUYPASS-assigned one before execution (Q-05).
 
 ---

@@ -1,6 +1,6 @@
 # Manual Validation - 0 test cases of the MasterCard Credit run of 27 Nov 2026
 
-Step-by-step guides to check by hand each test case and its test data in the run [terminal_and_host_operations](../../../mastercard_Credit_27_11_24/terminal_and_host_operations/) against BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026) - the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf` - and to confirm or reject what the AI validation reported. The ATL105 text needed for every check is copied into section 11 of each guide with its PDF page and printed page, so the specification does not have to be opened.
+Step-by-step guides to check by hand each test case and its test data in the run [terminal_and_host_operations](../../../mastercard_Credit_27_11_24/terminal_and_host_operations/) against BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026) - the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf` - and to confirm or reject what the AI validation reported. The ATL105 text needed for every check is copied into section 11 of each guide with its PDF page and printed page, so the specification does not have to be opened.
 
 **Result:** FAIL 2 · BLOCKED 1 · REVIEW 1 · DEVICE 1.
 
@@ -25,5 +25,5 @@ The same results in compact form (every segment and field with the ATL105 rule, 
 
 - `python knowledge_base/atl105_kb.py validate-run --run mastercard_Credit_27_11_24`
 - The trained ATL105 validator (`scripts/validate-td-against-atl105-spec.py`) and the extended checks ran on all 213 test cases of the run, so the checks across test cases see every test case; the documents are written for the test cases above.
-- Every ATL105 text in the guides was found on its PDF page in `specifications/ATL105/docs/specs/extracted_text_new.txt` (release 2026-4) when the guides were written.
+- Every ATL105 text in the guides was found on its PDF page in `specifications/ATL105/docs/specs/extracted_text_new.txt` (release 2026-5) when the guides were written.
 

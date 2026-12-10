@@ -3,7 +3,7 @@
 **Delivery reviewed:** `mastercard_credit_output_1611\mastercard_credit_new`, build
 `buypass-atl105-mastercard-credit-generated-923e8c2eac`, run `20261116T152226421085Z` ("plan v12")  
 **Report date:** 2026-11-17  
-**Specification baseline:** ATL105 2026-4 (page numbers are PDF pages)  
+**Specification baseline:** ATL105 2026-5 (page numbers are PDF pages)  
 **Status:** Open; submitted for AI-team investigation and correction  
 **Scope:** Test case (TC) to test data (TD) consistency, field values in the delivered
 TD, expected results, acceptance contexts, readiness metadata, client-input contract,
@@ -521,7 +521,7 @@ differ from either Round-5 report, this register takes precedence:
 **Method**
 
 - This was an offline structural and semantic audit of all 3,205 TCs and 3,479 TD
-  files, checked against ATL105 2026-4.
+  files, checked against ATL105 2026-5.
 - The Java `TestDataSpecFieldValidationRunner` was run on a 42-TC sample: 33 FAIL and
   9 PASS_WITH_REVIEW. 30 of the FAILs include the Appendix T framing rule (review).
 - Each rule cited here was checked against the specification text.

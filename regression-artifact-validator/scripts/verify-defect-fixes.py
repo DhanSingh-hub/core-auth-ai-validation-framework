@@ -1275,7 +1275,7 @@ def write_consolidated(out, w, register, seen, reviews_all, facts, totals_method
          "AMEX_Credit_Defect_Log.md (A-xx), MasterCard_Credit_Consolidated_Defect_Report.md (D-xx), "
          "MasterCard_Fleet_Consolidated_Defects.md (FL-xx); Interlink_Debit_Consolidated_Defect_Report.md (D-xx). "
          + (f"**{maestro['name']} had no log** – its defects were found now (§4)." if maestro else "") + " |",
-         "| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026) |",
+         "| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026) |",
          "| Method | Every defect rule was run on every test data file of both runs; the previous-run counts reproduce the logs. "
          "Test case IDs are renumbered in the new run, so every previously failing file was traced to its new file by "
          "transaction category + entry mode + template and step. |",

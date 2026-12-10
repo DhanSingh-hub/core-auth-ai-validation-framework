@@ -9,7 +9,7 @@ Generated 2026-10-31 10:24 UTC from this folder's own artifacts only (`requireme
 | Item | Value |
 |---|---|
 | Business Requirement | `BR-EAD513C5` (BR1) BUYPASS ATL105 Interlink Debit |
-| Spec | ATL105 2026-4 (`SRC-ATL105-PDF-001`) |
+| Spec | ATL105 2026-5 (`SRC-ATL105-PDF-001`) |
 | Selection | platform=BUYPASS, spec=ATL105, network=INTERLINK, program=DEBIT |
 | Dimension mapping | candidate |
 | Build | `buypass-atl105-interlink-debit-5d305cd6cb` |

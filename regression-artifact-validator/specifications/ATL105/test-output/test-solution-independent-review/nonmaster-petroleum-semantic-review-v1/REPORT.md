@@ -9,7 +9,7 @@ exhaustive legacy overlap, an approved denominator or complete test/host validit
 - 49 named current/legacy counterpart relationships; none automatically merged.
 - 51 source comparison decisions remain open.
 - 59 BRs depend on those open decisions.
-- Petroleum remains **2025-1**; ATL105 2026-3 and 2026-4 comparisons keep their own hashes.
+- Petroleum remains **2025-1**; ATL105 2026-3 and 2026-5 comparisons keep their own hashes.
 - No logical control/mutant PASS proves every clause in a compound BR.
 
 ## Important retained boundaries

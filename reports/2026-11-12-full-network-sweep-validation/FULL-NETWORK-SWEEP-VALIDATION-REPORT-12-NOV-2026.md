@@ -3,7 +3,7 @@
 **Prepared:** 12 November 2026
 **Audience:** AI generation team, Test Model team, BA/SME and QA execution team
 **Delivery under review:** `C:\Users\F5QGZOJ\Downloads\builds\builds` (104 build directories)
-**Baseline:** ATL105 2026-4, transaction catalog `2026-10-30.1`
+**Baseline:** ATL105 2026-5, transaction catalog `2026-10-30.1`
 **Build timestamp:** 2026-10-31, 10:06-11:10 UTC (single ~64-minute batch)
 **Delivery state:** All 104 directories report `state: CANDIDATE`, `mapping_status: candidate` - nothing in this delivery has been promoted/approved.
 **Scope of this review:** independent structural, BR, coverage and end-to-end artefact validation of the delivered files as received. No change was made to any file under `Downloads\builds\builds`.
@@ -12,7 +12,7 @@
 
 The delivery contains **104 build directories**, which resolve to **99 unique BUYPASS network x program packages** plus **5 duplicate "priority" extracts** (Amex Credit, Interlink Debit, Maestro Direct Debit, Mastercard Credit, Mastercard Fleet) that carry rendered test data on top of their identical full-sweep counterpart.
 
-Cross-checking test-case IDs (e.g. `TC-001722`, `TC-001748`) confirms the **5 priority packages are the same build content already reviewed in the [31-Oct-2026 report](../2026-10-31-ai-team-delivery-defects/AI-TEAM-DETAILED-ISSUE-REPORT-31-OCT-2026.md)**; those 8 previously-recorded issues (stale traceability references, Element 188 rendering width, obsolete archive, reused TC identities, etc.) still apply and are **not re-verified here**. The net-new content in this delivery is the **other 94 packages** - the first full sweep of every BUYPASS network/program combination for ATL105 2026-4 - which had no prior BR catalog, coverage report, or defect review anywhere in this workspace.
+Cross-checking test-case IDs (e.g. `TC-001722`, `TC-001748`) confirms the **5 priority packages are the same build content already reviewed in the [31-Oct-2026 report](../2026-10-31-ai-team-delivery-defects/AI-TEAM-DETAILED-ISSUE-REPORT-31-OCT-2026.md)**; those 8 previously-recorded issues (stale traceability references, Element 188 rendering width, obsolete archive, reused TC identities, etc.) still apply and are **not re-verified here**. The net-new content in this delivery is the **other 94 packages** - the first full sweep of every BUYPASS network/program combination for ATL105 2026-5 - which had no prior BR catalog, coverage report, or defect review anywhere in this workspace.
 
 Headline results across all **99 unique packages (22,153 test cases, 3,746 scenarios)**:
 
@@ -37,7 +37,7 @@ Five issues were found through direct structural and self-validation checks, plu
 
 ```
 104 build directories
- = 99 unique (program, network) packages          <- the full ATL105 2026-4 BUYPASS network sweep
+ = 99 unique (program, network) packages          <- the full ATL105 2026-5 BUYPASS network sweep
  +  5 duplicate "priority" extracts (same content, + rendered test data):
       buypass-atl105-amex-credit-f04f342cff         == buypass-atl105-full-set-f04f342cff        (CREDIT / AMERICAN_EXPRESS)
       buypass-atl105-interlink-debit-5d305cd6cb     == buypass-atl105-full-set-5d305cd6cb        (DEBIT / INTERLINK)
@@ -50,7 +50,7 @@ Each pair shares an identical scenario count, test-case count and hash lineage; 
 
 ### 2.2 Batch identity and consistency
 
-- All 104 manifests share **one** `knowledge_base_hash`, **one** `inputs_combined` hash and **one** `dimension_mapping_hash` - the whole batch was built against a single, unchanging knowledge-base snapshot (`spec_version 2026-4`, `transaction_catalog_version 2026-10-30.1`). No drift was detected mid-batch.
+- All 104 manifests share **one** `knowledge_base_hash`, **one** `inputs_combined` hash and **one** `dimension_mapping_hash` - the whole batch was built against a single, unchanging knowledge-base snapshot (`spec_version 2026-5`, `transaction_catalog_version 2026-10-30.1`). No drift was detected mid-batch.
 - The 94-package sweep ran as a single orchestrated run (`run_id 20261031T103409468465Z`, 10:34-11:10 UTC); the 5 priority packages were built individually just before it (10:06-10:34 UTC, distinct run_ids each).
 - `merchant_provenance` is `"placeholder"` on **all 104** directories, including the 5 "rendered" priority packages - none of this delivery uses production/final merchant data yet.
 - `state: CANDIDATE` / `mapping_status: candidate` on all 104 - nothing has been promoted.
@@ -165,7 +165,7 @@ See **N12-04** in the issue register for the `client_flow_coverage` gap.
 
 ### 5.4 Spec-gap acknowledgement
 
-51 test cases across 26 packages (including Mastercard Credit and Amex Credit) carry `by_status: blocked_spec_gap` - the generator's own flag that the pinned ATL105 2026-4 text does not resolve a specific combination. These are correctly excluded from "ready"/"pending_sme" counts but are not yet routed to BA/SME for resolution (**N12-05**).
+51 test cases across 26 packages (including Mastercard Credit and Amex Credit) carry `by_status: blocked_spec_gap` - the generator's own flag that the pinned ATL105 2026-5 text does not resolve a specific combination. These are correctly excluded from "ready"/"pending_sme" counts but are not yet routed to BA/SME for resolution (**N12-05**).
 
 ## 6. Issue register
 
@@ -183,7 +183,7 @@ Full detail, acceptance criteria and affected scope for each item: [ISSUE-REGIST
 ## 7. Scope boundaries and what was not done
 
 - The 5 priority-network packages' previously-reported issues (31-Oct report: traceability references, EMV Element 188 rendering width, obsolete embedded archive, reused TC identities, split-tender EMV dependency) were **not re-verified** here; they remain open per that report.
-- Excluded-combination and supporting-rule **page citations were spot-checked for plausibility only**, not verified line-by-line against the ATL105 2026-4 source PDF. A dedicated citation-verification pass (as already exists for Mastercard Credit via `scripts/validate-mastercard-fr-matrix.py`) would be needed to certify the 94 new networks' citations.
+- Excluded-combination and supporting-rule **page citations were spot-checked for plausibility only**, not verified line-by-line against the ATL105 2026-5 source PDF. A dedicated citation-verification pass (as already exists for Mastercard Credit via `scripts/validate-mastercard-fr-matrix.py`) would be needed to certify the 94 new networks' citations.
 - `test_cases/test_cases.jsonl` contents were validated for well-formed JSON, for the packages' own internal `test_case_validation.json`/`coverage_report.json` checks, and - per the N12-01/N12-06 correction - for each test case's own embedded `verification.status`/`reasons`/`rule_checks` fields directly. Independent host/execution verification (e.g. running the 22,153 test cases against a BUYPASS simulator) was not performed and is unrelated to this file-level review.
 - The existing `regression-artifact-validator/scripts/delivery_gates.py` ("native ATL105 business-model delivery exports" gate) targets a different, later-stage package layout (`requirements_scenarios/business_requirements.json` + root `run_set.json`) and does not apply as-is to this `pack/`+`test_cases/` layout; it was not run against this delivery.
 

@@ -1,6 +1,6 @@
 # Traceability Matrix — Business Requirement -> Test Scenario -> Test Case -> Test Data
 
-**Specification:** BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf · Spec ID `ATL105` · Version `2026-4`
+**Specification:** BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf · Spec ID `ATL105` · Version `2026-5`
 **Build:** `interlink-debit-edd2ee88d4` · Filter `interlink-debit` · Selection `{"network": ["INTERLINK"], "platform": ["BUYPASS"], "program": ["DEBIT"], "spec": ["ATL105"]}`
 **Review status as of:** 2026-11-05T14:38:02.451817+00:00 (approval ledger; regenerate with `business_model/cli.py --report <build>`)
 **Generated:** 2026-11-05T14:38:03.204659+00:00

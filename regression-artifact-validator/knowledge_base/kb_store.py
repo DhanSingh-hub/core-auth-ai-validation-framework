@@ -33,7 +33,7 @@ VALIDATOR_SCRIPT = MODULE_DIR / "scripts" / "validate-run-and-build-manual-valid
 MSGSPEC_DIR = MODULE_DIR / "specifications" / "ATL105" / "docs" / "specs"
 # ATL105 Message Format Specifications PDFs: release -> (file, PDF pages). The BA checks findings by hand in MANUAL_SPEC.
 MSGSPECS = {"2026-3": ("BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf", 722),
-            "2026-4": ("BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf", 730)}
+            "2026-5": ("BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf", 730)}
 MANUAL_SPEC = "2026-3"
 
 SPEC_RELEASE = "2026-5"
@@ -109,7 +109,7 @@ CREATE TABLE IF NOT EXISTS spec_flag (
   id INTEGER PRIMARY KEY, flag TEXT NOT NULL, page INTEGER NOT NULL, context TEXT NOT NULL);
 
 -- ---------------------------------------------------------------- ATL105 Message Format Specifications PDFs (rebuilt)
--- Every page of the 2026-3 / 2026-4 PDFs with its printed page label, and where each element, segment and Appendix I table
+-- Every page of the 2026-3 / 2026-5 PDFs with its printed page label, and where each element, segment and Appendix I table
 -- is defined, so that a sheet can say on which PDF page a finding can be checked by hand.
 CREATE TABLE IF NOT EXISTS msgspec_page (
   release TEXT NOT NULL, page INTEGER NOT NULL, printed TEXT, text TEXT NOT NULL, sq TEXT NOT NULL,

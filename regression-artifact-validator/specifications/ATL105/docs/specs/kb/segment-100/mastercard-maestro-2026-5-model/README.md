@@ -1,8 +1,8 @@
-# Mastercard / Maestro ATL105 2026-4 model overlay
+# Mastercard / Maestro ATL105 2026-5 model overlay
 
 [rules.json](rules.json) is a source-authored **draft**, not a copy of AI rules or
 an approved replacement for the 2026-3 model. Every quote must match its page in
-the hash-pinned 2026-4 extracted text. The overlay supplies explicit applicability
+the hash-pinned 2026-5 extracted text. The overlay supplies explicit applicability
 conditions and paired logical control/mutant fixtures for 26 obligations across
 42 rule/context combinations. The fixtures are not complete physical requests,
 actual device observations, valid cryptograms or host-response oracles.

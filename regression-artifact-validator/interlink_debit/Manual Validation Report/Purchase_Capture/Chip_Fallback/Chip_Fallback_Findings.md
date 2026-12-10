@@ -5,7 +5,7 @@
 | Product / program | BUYPASS ATL105 – Interlink Debit – Purchase/Capture |
 | Scenario | BR1_TS5 Purchase/Capture – Chip Fallback (scenario status: unconfirmed) |
 | Entry mode | Chip Fallback (Table 005 PAN entry mode `79` = chip fallback to manual, `80` = chip fallback to swipe) |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-4** (October 09, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf` |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-5** (November 06, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf` |
 | Test data under review | `interlink_debit/test_data` |
 | Test case catalog | `interlink_debit/test_cases/test_cases.jsonl` (lines 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148) |
 | Validator | `scripts/validate-td-against-atl105-spec.py` (field-by-field ATL105 rules; every quoted spec text re-verified on its page), run by `scripts/build-entry-mode-validation-report.py` |
@@ -15,7 +15,7 @@
 
 Per-test-case evidence: the `TC-xxxxxx_ATL105_Field_Validation.md` reports in this folder (index in §8). All scenarios: [../../README.md](../../README.md).
 
-Page numbers are PDF pages of the 2026-4 edition (printed page in brackets where given). The model report used the older 2026-3 edition, so its page numbers differ (see the README).
+Page numbers are PDF pages of the 2026-5 edition (printed page in brackets where given). The model report used the older 2026-3 edition, so its page numbers differ (see the README).
 
 ---
 
@@ -36,7 +36,7 @@ Every field of every test data file was checked against the ATL105 layouts and e
 | Expected response codes | Expected Response Code of each step fits the step; open ('?') codes are listed | Element 83 p.404 |
 | TC-declared checks | Every `rule_checks` and `link_defs` entry of the test case executed against the test data | TC catalog |
 | Generation fidelity | Every test data value compared with the test case request value | TC catalog |
-| Spec citations | Every `spec_basis` quote and cited page of the test case checked against the 2026-4 text | TC catalog |
+| Spec citations | Every `spec_basis` quote and cited page of the test case checked against the 2026-5 text | TC catalog |
 | Device-only test cases | TC-003028 and TC-003029: no host message, so no test data; the ATL105 text each quotes is checked on its page and its device procedure is listed in its report | TC catalog |
 
 Verdicts: **PASS** conforms to ATL105 · **FAIL** violates ATL105 or the test case's own objective · **BLOCKED** holds instruction text that must be replaced by a run-time value before sending · **REVIEW** not decidable from the spec or the test data alone (placeholder, BUYPASS-assigned or run-time value, spec gap, citation) · **INFO** note for the message builder.
@@ -649,7 +649,7 @@ Aggregated over all 61 test data files of this scenario.
 
 | ID | Item | Why it is open | Test cases | Where in ATL105 | Needed from |
 |---|---|---|---|---|---|
-| Q-01 | Outdated page cited for the POS Entry Mode table (Table 005) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. | TC-003005, TC-003006, TC-003007, TC-003008, TC-003009, TC-003010, TC-003011, TC-003012, TC-003013, TC-003014, TC-003015, TC-003016, TC-003017, TC-003018, TC-003019, TC-003020, TC-003021, TC-003022, TC-003023, TC-003024, TC-003025, TC-003026, TC-003027, TC-003030, TC-003031, TC-003032, TC-003033, TC-003034 | Appendix I, PDF p.555 (printed I-6) | Test case generator (citation) |
+| Q-01 | Outdated page cited for the POS Entry Mode table (Table 005) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. | TC-003005, TC-003006, TC-003007, TC-003008, TC-003009, TC-003010, TC-003011, TC-003012, TC-003013, TC-003014, TC-003015, TC-003016, TC-003017, TC-003018, TC-003019, TC-003020, TC-003021, TC-003022, TC-003023, TC-003024, TC-003025, TC-003026, TC-003027, TC-003030, TC-003031, TC-003032, TC-003033, TC-003034 | Appendix I, PDF p.555 (printed I-6) | Test case generator (citation) |
 | Q-02 | The quote cited for p.512 is not word-for-word in ATL105 | The test case quotes "48 Interlink - Authorizer Type: Debit" for p.512. Not word-for-word: all its words are on the cited page, but not in this form. | TC-003005, TC-003006, TC-003007, TC-003008, TC-003009, TC-003010, TC-003011, TC-003012, TC-003013, TC-003014, TC-003015, TC-003016, TC-003017, TC-003018, TC-003019, TC-003020, TC-003021, TC-003022, TC-003023, TC-003024, TC-003025, TC-003026, TC-003027, TC-003028, TC-003029, TC-003030, TC-003031, TC-003032, TC-003033, TC-003034 | – | Test case generator (citation) |
 | Q-03 | The Terminal Identifier is a placeholder | The test case flags the merchant as a placeholder (MERCHANT_PLACEHOLDER), so 'JX72948216050257001' was generated, not assigned by BUYPASS. Its State Code (positions 3-4) '72' = Yukon (YT), Canada. | TC-003005, TC-003006, TC-003007, TC-003008, TC-003009, TC-003010, TC-003011, TC-003012, TC-003013, TC-003014, TC-003015, TC-003016, TC-003017, TC-003018, TC-003019, TC-003020, TC-003021, TC-003022, TC-003023, TC-003024, TC-003025, TC-003026, TC-003027, TC-003030, TC-003031, TC-003032, TC-003033, TC-003034 | Element 102, PDF p.417 (printed 13-77); Appendix D, PDF p.517 (printed D-4) | Client merchant list / BUYPASS |
 | Q-04 | The device version fields of the Totals Request are generated values | ATL105 requires the device's hardware, software and firmware versions on a Totals Request. The test case generated random values, so they do not identify a certified device. | TC-003011, TC-003012, TC-003013, TC-003014, TC-003015, TC-003016, TC-003025, TC-003026 | Element 43, PDF p.386 (printed 13-46); Element 96, PDF p.414 (printed 13-74); Element 39, PDF p.384 (printed 13-44) | Client (versions of the certified device) |
@@ -690,7 +690,7 @@ Aggregated over all 61 test data files of this scenario.
 7. **Element 84 Segment Length (Totals Request):** Segment 105 length = Fields 1–14 + 14 Field Separators + the Category Total Data Section, which has no separators (Card Label 4 + Count 5 + Amount 8 = 17) (Section 12.6). Do not count a separator after Fields 15–17 and use the 4-character Card Label (D-19). (D-20).
 8. **Elements 16, 15, 42 Card Type Total Count, Card Type Total Amount, Grand Total:** Compute the device totals from the steps before the Totals Request (Section 9.2): approved Purchase/Capture or Completion +1 / +amount; approved Reversal −1 / −amount; Merchandise Return +1 / −amount; Authorization Only into the AO bucket, which the grand total leaves out. A purchase that never got a response and was reversed is not in the totals. A card bucket whose net count is zero is not sent. (D-21).
 9. **Expected responses:** replace the open `?` Response Codes with the code each step must return (Q-05).
-10. **Citations:** cite the 2026-4 pages and the section that matches the transaction (Q-01, Q-02, Q-07). The data values are not affected.
+10. **Citations:** cite the 2026-5 pages and the section that matches the transaction (Q-01, Q-02, Q-07). The data values are not affected.
 11. **Terminal:** replace the placeholder Terminal Identifier with the BUYPASS-assigned one before execution (Q-03).
 
 ---

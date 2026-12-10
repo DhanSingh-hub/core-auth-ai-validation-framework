@@ -135,7 +135,7 @@ def main(argv=None):
     p.add_argument("--element", help="element number, e.g. 12")
     p.add_argument("--segment", help="segment number, e.g. 100")
     p.add_argument("--table", help="Appendix I table, e.g. 005")
-    p.add_argument("--release", default="2026-3", choices=["2026-3", "2026-4"])
+    p.add_argument("--release", default="2026-3", choices=["2026-3", "2026-5"])
 
     p = sub.add_parser("check-citations", help="fail if a document cites a rule id, quote or compendium page that does not exist")
     p.add_argument("files", nargs="+")

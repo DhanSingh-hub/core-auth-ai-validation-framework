@@ -9,7 +9,7 @@ This sheet validates the AI-generated run `mastercard_Credit_27_11_24` (main run
 | Item | Value |
 |---|---|
 | Run | [mastercard_Credit_27_11_24](../mastercard_Credit_27_11_24/) - MasterCard Credit run, build `mastercard-credit-generated-942cca839b` (only this run was used; its files were checked against the run's own MANIFEST.json - see the appendix) |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026) - the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf` |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026) - the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf` |
 | Test cases | [TC-009723](#tc-009723), [TC-009729](#tc-009729), [TC-009730](#tc-009730), [TC-009226](#tc-009226), [TC-009250](#tc-009250), [TC-009135](#tc-009135), [TC-009227](#tc-009227), [TC-009719](#tc-009719), [TC-009388](#tc-009388), [TC-008874](#tc-008874), [TC-009434](#tc-009434) |
 | AI result | FAIL 7 · BLOCKED 3 · REVIEW 1 |
 | Readiness | 5 `needs_client_input`, 5 `requires_review`, 1 `ready` |
@@ -957,7 +957,7 @@ This run declares its run-time links and client values in `test_data_meta/<file>
 ### Why it matters
 
 - The test case quotes "Prompt Code: AN max 4" for p.400. Not word-for-word: all its words are on the cited page, but not in this form.
-- The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.246 (printed 12-29) does not contain it; it is on PDF p.555 (printed Appendix I-6).
+- The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.246 (printed 12-29) does not contain it; it is on PDF p.555 (printed Appendix I-6).
 
 **BA explanation:** "Some quotes the generator wrote into the test cases cite the wrong page, give no page, or are not ATL105 text. They do not change the request, but a reviewer following the citation will not find the rule."
 
@@ -3297,7 +3297,7 @@ Not checked field by field: 477 requests of request types the validator has no t
 
 ## ATL105 v2026-5 compendium grounding
 
-The validator quotes the ATL105 specification text of release 2026-4 (above). Every defect kind of this sheet is also linked to the rules of the BUYPASS ATL105 v2026-5 Reference Compendium (847 rules, recorded in `knowledge_base/atl105_knowledge.db`). **Basis** = the compendium rule states the requirement the defect checks; **related** = rules to read with the finding; **outside the compendium** = the requirement is in a chapter the compendium does not cover, so the 2026-4 text quoted above is the only basis. Each rule id below was checked against the knowledge base when this sheet was written.
+The validator quotes the ATL105 specification text of release 2026-5 (above). Every defect kind of this sheet is also linked to the rules of the BUYPASS ATL105 v2026-5 Reference Compendium (847 rules, recorded in `knowledge_base/atl105_knowledge.db`). **Basis** = the compendium rule states the requirement the defect checks; **related** = rules to read with the finding; **outside the compendium** = the requirement is in a chapter the compendium does not cover, so the 2026-5 text quoted above is the only basis. Each rule id below was checked against the knowledge base when this sheet was written.
 
 | Defect id | Defect | Test cases in the run | Compendium basis (v2026-5) | Related rules | Outside the compendium |
 |---|---|---:|---|---|---|

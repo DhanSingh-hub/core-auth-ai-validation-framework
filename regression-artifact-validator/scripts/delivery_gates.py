@@ -12,7 +12,7 @@ from pathlib import Path, PureWindowsPath
 
 
 SOURCE = Path(__file__).resolve().parents[1] / "specifications" / "ATL105" / "docs" / "specs" / "extracted_text_new.txt"
-SOURCE_SHA256 = "93f11336ae817266df786c8a83541f96ae680ea08629117a775d362c8b45a497"
+SOURCE_SHA256 = "f18efc7f91971f5519905298be714684e1a8f7bc9ec6cf632604b8453350c2bf"
 
 
 def parse_json(text: str, context: str):
@@ -141,8 +141,8 @@ def trace_rows(trace: dict):
 
 def validate_package(root: Path, previous: Path | None = None) -> dict:
     br = load(root / "requirements_scenarios" / "business_requirements.json")
-    if br["meta"]["spec_version"] != "2026-4":
-        raise ValueError("Native delivery gates currently support ATL105 2026-4 only")
+    if br["meta"]["spec_version"] != "2026-5":
+        raise ValueError("Native delivery gates currently support ATL105 2026-5 only")
     cases = read_cases(root)
     run = load(root / "run_set.json")
     trace = load(root / "reports" / "traceability_matrix_full.json")

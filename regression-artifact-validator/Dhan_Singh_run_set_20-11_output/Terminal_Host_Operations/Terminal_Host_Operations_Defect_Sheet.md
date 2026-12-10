@@ -7,7 +7,7 @@ Terminal & host operations part of the run set `Dhan_Singh_run_set_20-11`: total
 | Item | Value |
 |---|---|
 | Run | [terminal_and_host_operations](../../Dhan_Singh_run_set_20-11/terminal_and_host_operations/) - MasterCard Credit run of 19 Nov 2026, build `buypass-atl105-mastercard-credit-generated-6181e6cf0e` (only this run was used; its files were checked against the run's own MANIFEST.json - see the appendix) |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026) - the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf` |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026) - the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf` |
 | Test cases | [TC-078259](#tc-078259), [TC-078299](#tc-078299), [TC-078269](#tc-078269) |
 | AI result | BLOCKED 2 · REVIEW 1 |
 | Readiness | 2 `needs_client_input`, 1 `ready` |

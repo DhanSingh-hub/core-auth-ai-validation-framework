@@ -138,7 +138,7 @@ def validate(document: dict, root: Path) -> tuple[dict, list[dict], list[dict]]:
                                  "TRANSARMOR-REGISTRATION"} and row.get("teaching", True):
                     raise ValueError("Release overlay/external contract cannot enter teaching content")
                 if row.get("teaching", True) and "afOverlay" in row["sources"]:
-                    raise ValueError("2026-4 overlay cannot enter 2026-3 teaching")
+                    raise ValueError("2026-5 overlay cannot enter 2026-3 teaching")
             else:
                 if not row["scope"].strip() or not row["name"].strip() or len(row["legs"]) < 2:
                     raise ValueError(f"Incomplete flow: {row['id']}")
@@ -553,7 +553,7 @@ def render(document: dict, sources: dict, networks: list[dict], cards: list[dict
               "flows": document["flows"], "requirements": requirements, "questions": document["questions"],
               "businessNavigation": navigation}
     training = {**safety, "artifact": "ATL105-ALL-NETWORK-DRAFT-TEACHING-SUPPLEMENT",
-                "policy": "Only curated source-linked statements/classifications. No eligibility cross-product, unanswered question, 2026-4 overlay or downstream contract is teaching truth. Location/hash checks do not certify semantics.",
+                "policy": "Only curated source-linked statements/classifications. No eligibility cross-product, unanswered question, 2026-5 overlay or downstream contract is teaching truth. Location/hash checks do not certify semantics.",
                 "lessons": [{"id": row["id"].replace("NET-REQ-", "NET-LESSON-", 1),
                              "statement": row["statement"], "applicability": row["scope"],
                              "validationLevel": row["validationLevel"], "status": STATUS,
@@ -603,7 +603,7 @@ def render(document: dict, sources: dict, networks: list[dict], cards: list[dict
         "Source matching establishes location and byte hashes, NOT semantic correctness. "
         "Issuer status, merchant eligibility, routing, fleet external sources, security, settlement and "
         "source ambiguities remain separately review-gated. Visa Appendix AE stays 2026-3; Appendix AF "
-        "2026-4 is an excluded, question-gated overlay, not silently adopted.\n\n"
+        "2026-5 is an excluded, question-gated overlay, not silently adopted.\n\n"
         "Commercial usage is orthogonal to funding program. Presence, entry mode and channel are separate, "
         "with unresolved values explicitly retained; a contactless entry is not an e-commerce channel. "
         "Prepaid/commercial eligibility and unresolved library mappings are BA gaps, not implicit support. "

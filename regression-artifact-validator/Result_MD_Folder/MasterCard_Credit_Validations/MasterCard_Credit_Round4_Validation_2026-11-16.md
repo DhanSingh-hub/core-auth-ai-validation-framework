@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | For | AI Dev team – please review each item and record your response in §3 / §4 |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications **Release 2026-4** (October 09, 2026). Page numbers are **PDF pages** of the 2026-4 PDF (`specifications/ATL105/docs/specs`). |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications **Release 2026-5** (November 06, 2026). Page numbers are **PDF pages** of the 2026-5 PDF (`specifications/ATL105/docs/specs`). |
 | Delivery reviewed | `C:\Users\F5QGZOJ\Downloads\mastercard_credit_output\mastercard_credit_new - Copy (2)` – build `buypass-atl105-mastercard-credit-generated-cdf683cfd7`, run `20261113T174819423244Z`, built 2026-11-13 17:48 UTC, state `CANDIDATE`, `tc_generator: generated` ("plan v10"), catalog `generated-2026-11-13.2`, `merchant_provenance: placeholder` |
 | Baseline | Round 3 revalidation of the `5-10` delivery – [Consolidated_Revalidation_AllProducts_2026-11-06_Round3.md](../Consolidated_Revalidation_AllProducts_2026-11-06_Round3.md) §2, and the defect register in [Consolidated_Defect_Log_AMEX-Credit_MC-Credit_MC-Fleet.md](../Consolidated_Defect_Log_AMEX-Credit_MC-Credit_MC-Fleet.md) (CD-01 – CD-20, RV-xx) |
 | Method | (1) Every test-data file of all three packages parsed and checked catalog-wide against the ATL105 layouts / element rules (scripted; full list in [MC_Credit_Round4_Findings.csv](./MC_Credit_Round4_Findings.csv)). (2) Field-by-field `TestDataSpecFieldValidationRunner` (Java, trained Appendix R/T/I/J oracles) on a 35-TC representative sample → [TC_Reports/README.md](./TC_Reports/README.md). (3) Manual inspection of every flagged pattern against the raw JSON and the spec text. |
@@ -310,7 +310,7 @@ The operations package has 47 TCs / 42 TD files. The structural defects are in R
 - The `FOLLOW-ON-SAME-EXPIRY` FAIL on TC-021571 / TC-022444 is a pre-RV-01 rule and not a defect.
 - The `APPG-TXN-TYPE` FAIL on TC-024336 is a runner false positive: TT `4` is correct for a CAT purchase.
 - All other FAILs match the scripted findings: R4-03, R4-07, CD-08, R4-02, R4-10 and R4-05.
-- The runner's header cites spec 2026-3. Every rule used is unchanged in 2026-4 (verified in Round 1).
+- The runner's header cites spec 2026-3. Every rule used is unchanged in 2026-5 (verified in Round 1).
 
 ## 8. Overall assessment and recommendations
 

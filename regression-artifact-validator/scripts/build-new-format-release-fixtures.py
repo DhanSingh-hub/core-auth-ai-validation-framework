@@ -34,10 +34,10 @@ def token_observation(version: str, response: bool = False, size: int = 18) -> d
     token = "8" * size
     tables = [{"id": "001", "length": f"{size:03}", "value": token},
               {"id": "002", "length": "001" if response else "004", "value": "T" if response else "3012"}]
-    if version == "2026-4" and not response:
+    if version == "2026-5" and not response:
         tables.append({"id": "007", "length": "001", "value": "Y"})
     observation = {"segmentType": "154" if response else "153", "tables": tables}
-    if version == "2026-4":
+    if version == "2026-5":
         body = "".join(table["id"] + table["length"] + table["value"] for table in tables)
         prefix = observation["segmentType"] + ("" if response else "\x1c")
         length = len(prefix) + 3 + len(body)
@@ -69,7 +69,7 @@ def vectors(rule: str, version: str) -> list[tuple[str, dict, str, str | None]]:
     if rule == "online-refund":
         valid = {"merchantParticipating": True, "onlineApprovalWanted": True, "indicatorPresent": True,
                  "tableId": "032", "subtableId": "11", "length": "001", "value": "Y"}
-        if version == "2026-4":
+        if version == "2026-5":
             return [("RETIRED", valid, "NOT_ASSESSED", None)]
         return [("VALID", valid, "PASS", None),
                 ("MISSING", {**valid, "indicatorPresent": False}, "FAIL", None),
@@ -78,12 +78,12 @@ def vectors(rule: str, version: str) -> list[tuple[str, dict, str, str | None]]:
     if rule in {"token-request", "token-response"}:
         response = rule == "token-response"
         valid = token_observation(version, response)
-        rows = [("VALID", valid, "PASS", "PASS" if version == "2026-4" else None)]
+        rows = [("VALID", valid, "PASS", "PASS" if version == "2026-5" else None)]
         for size in [12, 13, 18, 19, 20]:
-            passed = 1 <= size <= 19 if version == "2026-4" else 13 <= size <= 18
+            passed = 1 <= size <= 19 if version == "2026-5" else 13 <= size <= 18
             rows.append((f"SIZE{size}", token_observation(version, response, size),
                          "PASS" if passed else "FAIL",
-                         ("PASS" if passed else "NOT_ASSESSED") if version == "2026-4" else None))
+                         ("PASS" if passed else "NOT_ASSESSED") if version == "2026-5" else None))
         for suffix, mutate in [
             ("WRONG_LENGTH", lambda x: x["tables"][0].update(length="001")),
             ("UNKNOWN_TAG", lambda x: x["tables"][0].update(id="999")),
@@ -93,7 +93,7 @@ def vectors(rule: str, version: str) -> list[tuple[str, dict, str, str | None]]:
             changed = copy.deepcopy(valid)
             mutate(changed)
             rows.append((suffix, changed, "NOT_ASSESSED" if suffix == "UNKNOWN_TAG" else "FAIL", None))
-        if version == "2026-4":
+        if version == "2026-5":
             bad_wire = copy.deepcopy(valid)
             bad_wire["wireHex"] = valid["wireHex"][:-2] + "30"
             rows.append(("WIRE_CHANGED", bad_wire, "PASS", "FAIL"))
@@ -248,10 +248,10 @@ def build() -> dict[str, str]:
         "builderSha256": validator.shared.fingerprint(Path(__file__).read_bytes()),
         "policy": "Scoped predicate execution is not approved BR coverage or host execution",
     })
-    target = validator.profiles("2026-4")
+    target = validator.profiles("2026-5")
     baseline = validator.profiles("2026-3")
     files["release-crosswalk.json"] = validator.shared.json_text({
-        "baselineVersion": "2026-3", "targetVersion": "2026-4", "status": "DRAFT_REVIEW_REQUIRED",
+        "baselineVersion": "2026-3", "targetVersion": "2026-5", "status": "DRAFT_REVIEW_REQUIRED",
         "scope": "IMPLEMENTED_SUPPLEMENT_PROFILES_ONLY_NOT_ALL_EXISTING_ARTEFACTS",
         "rules": [{"rule": rule, "relationship": (
             "RETIRED" if rule == "online-refund" else "MODIFIED" if rule == "token-request" else

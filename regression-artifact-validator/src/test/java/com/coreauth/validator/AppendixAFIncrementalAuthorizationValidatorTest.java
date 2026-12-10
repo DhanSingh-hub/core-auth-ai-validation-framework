@@ -25,16 +25,16 @@ class AppendixAFIncrementalAuthorizationValidatorTest {
     }
 
     @Test
-    void sourceCatalogAndCoverageModelArePinnedToThe2026_4AfPage() throws Exception {
+    void sourceCatalogAndCoverageModelArePinnedToThe2026_5AfPage() throws Exception {
         JsonNode catalog = read("docs/specs/kb/appendix-af-rule-catalog.json");
         JsonNode model = read("test-output/test-json/appendices/appendix-af-segment-100-coverage.json");
         String afQuotes = Files.readString(Path.of(ROOT + "docs/specs/kb/appendix-af-source-quotes.txt"));
         String table82Quotes = Files.readString(Path.of(ROOT + "docs/specs/kb/appendix-af-table82-source-quotes.txt"));
-        assertThat(catalog.path("specificationVersion").asText()).isEqualTo("2026-4");
+        assertThat(catalog.path("specificationVersion").asText()).isEqualTo("2026-5");
         assertThat(catalog.path("sourcePdfPage").asInt()).isEqualTo(730);
         assertThat(catalog.path("sourcePrintedPage").asText()).isEqualTo("AF-1");
         assertThat(catalog.path("sourceDocumentSha256").asText())
-                .isEqualTo("568c04d3081cac6c5cc545adee9c6f8f3a34334e788fdf5ee0260ffef57c77af");
+                .isEqualTo("660db85a28b4de4cc7fff9288a1e1d45ba7d26967bd436c5d713252535ccd43f");
         assertThat(catalog.path("sourceQuotesFile").asText()).isEqualTo("docs/specs/kb/appendix-af-source-quotes.txt");
         assertThat(catalog.path("rules")).hasSize(9);
         for (JsonNode rule : catalog.path("rules")) {
@@ -54,7 +54,7 @@ class AppendixAFIncrementalAuthorizationValidatorTest {
         Set<String> testCaseIds = new HashSet<>(model.path("testCases").findValuesAsText("id"));
         assertThat(brIds).hasSize(9);
         for (JsonNode br : model.path("businessRequirements")) {
-            assertThat(br.path("sourceAnchor").path("version").asText()).isEqualTo("2026-4");
+            assertThat(br.path("sourceAnchor").path("version").asText()).isEqualTo("2026-5");
             assertThat(br.path("status").asText()).isEqualTo("REVIEW_REQUIRED");
         }
         for (JsonNode scenario : model.path("testScenarios")) {
@@ -72,7 +72,7 @@ class AppendixAFIncrementalAuthorizationValidatorTest {
         }
         assertThat(model.path("testDataReadinessSummary").path("executable").asInt()).isZero();
         JsonNode afTraining = read("training-status.json").path("appendixTraining").path("AF");
-        assertThat(afTraining.path("specificationVersion").asText()).isEqualTo("2026-4");
+        assertThat(afTraining.path("specificationVersion").asText()).isEqualTo("2026-5");
         assertThat(afTraining.path("draftRuleCount").asInt()).isEqualTo(9);
         assertThat(afTraining.path("logicalFixtureCount").asInt()).isEqualTo(21);
         assertThat(afTraining.path("countsExcludedFromSegmentCatalogSummary").asBoolean()).isTrue();
@@ -82,7 +82,7 @@ class AppendixAFIncrementalAuthorizationValidatorTest {
     void replaysAllPersistedCasesAgainstTheLogicalValidator() throws Exception {
         JsonNode fixture = mapper.readTree(Path.of("src/test/resources/atl105/appendix-af-logical-flows.json").toFile());
         JsonNode model = read("test-output/test-json/appendices/appendix-af-segment-100-coverage.json");
-        assertThat(fixture.path("specificationVersion").asText()).isEqualTo("2026-4");
+        assertThat(fixture.path("specificationVersion").asText()).isEqualTo("2026-5");
         assertThat(fixture.path("executionCertified").asBoolean()).isFalse();
         assertThat(model.path("testData")).hasSize(fixture.path("cases").size());
         assertThat(fixture.path("baseFlow").path("steps").findValuesAsText("role")).contains("IA_REVERSAL").doesNotContain("PARTIAL_REVERSAL");

@@ -21,7 +21,7 @@ from kb_store import (MANUAL_SPEC, MSGSPEC_DIR, MSGSPECS, PDF_PATH, connect, ens
 
 EASY_MARK = "<!-- ATL105-KB:EASY-READ -->"
 NOT_SHOWN = ("INTENDED", "AI_NA", "INFO", "SCOPE")  # not defects: intended violations of negative tests, information
-OTHER_SPEC = "2026-4"
+OTHER_SPEC = "2026-5"
 SECTIONS = ("fix", "ask", "wait", "not")  # where the validator's category and the AI / SME verdict put a finding
 RESULT = "\u274c Defect - fix needed"
 HIDDEN = {  # what the defects-only sheet leaves out (it stays in the technical sheet): section -> (one, many)

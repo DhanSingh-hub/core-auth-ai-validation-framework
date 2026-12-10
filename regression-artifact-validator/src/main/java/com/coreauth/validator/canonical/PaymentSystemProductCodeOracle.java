@@ -14,7 +14,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Evaluates Conexxus Payment System Product Codes (PSPC) referenced by ATL105 2026-4:
+ * Evaluates Conexxus Payment System Product Codes (PSPC) referenced by ATL105 2026-5:
  * CLASSIFICATION of a PSPC code, ELEMENT_77_CROSSWALK against ATL105 Appendix F,
  * VERSION_DIFF between the supplied PSPC versions, and HOST_PURCHASE_RESTRICTION
  * for Appendix K Table ID 034. ATL105 names no PSPC version, so an unbound Table 034
@@ -155,7 +155,7 @@ public final class PaymentSystemProductCodeOracle {
                 : "Applicable only to Visa Fleet EMV 2.0 and MasterCard Enhanced Fleet EMV transactions");
         if (VISA_FLEET.equals(program)) programCheck.put("registerId", "SEG111-SME-003");
         if (MASTERCARD_ENHANCED_FLEET.equals(program)) {
-            result.put("availabilityNotice", "Appendix I-47: MasterCard Enhanced functionality expected in First Data production no earlier than June 2026");
+            result.put("availabilityNotice", "Appendix I-47: MasterCard Enhanced functionality expected in First Data production no earlier than March 2027");
         }
         JsonNode codes = payload.path("productCodes");
         ArrayNode codeResults = result.putArray("productCodeResults");

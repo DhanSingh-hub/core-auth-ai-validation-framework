@@ -1,6 +1,6 @@
 Hi Team,
 
-We reviewed the test cases and test data in the 17-11 MasterCard Credit delivery (3 packages, 240 scenarios, 3,205 test cases) against ATL105 2026-4.
+We reviewed the test cases and test data in the 17-11 MasterCard Credit delivery (3 packages, 240 scenarios, 3,205 test cases) against ATL105 2026-5.
 
 Several issues must be fixed before the delivery can be treated as validated and ready for execution. 1,667 test cases (52%) have at least one defect. The attached issue register lists 14 issues: 10 High and 4 Medium.
 

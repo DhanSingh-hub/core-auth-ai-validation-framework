@@ -15,7 +15,7 @@ import java.util.List;
 public final class GenerateAppendixAFPhysicalWireCandidate {
     public static final String FILE_NAME = "appendix-af-physical-wire-candidate-v1.json";
     private static final char FIELD_SEPARATOR = '\u001c';
-    private static final String AF_PDF_SHA256 = "568c04d3081cac6c5cc545adee9c6f8f3a34334e788fdf5ee0260ffef57c77af";
+    private static final String AF_PDF_SHA256 = "660db85a28b4de4cc7fff9288a1e1d45ba7d26967bd436c5d713252535ccd43f";
     private static final List<String> STANDARD_ORDER = List.of("85", "84", "44", "102", "78", "2", "12", "33",
             "79", "41", "58", "99", "17", "86", "5", "49", "121");
     private final ObjectMapper mapper = new ObjectMapper();
@@ -58,7 +58,7 @@ public final class GenerateAppendixAFPhysicalWireCandidate {
             throw new IllegalStateException("Required source quotes for the wire candidate are not present");
         }
                 if (!AF_PDF_SHA256.equalsIgnoreCase(catalog.path("sourceDocumentSha256").asText())) {
-                        throw new IllegalStateException("Appendix AF source hash does not match the reviewed 2026-4 release");
+                        throw new IllegalStateException("Appendix AF source hash does not match the reviewed 2026-5 release");
                 }
 
         ObjectNode standard = standardFields();
@@ -85,7 +85,7 @@ public final class GenerateAppendixAFPhysicalWireCandidate {
         }
 
         ObjectNode candidate = mapper.createObjectNode().put("artifact", "ATL105-APPENDIX-AF-PHYSICAL-WIRE-CANDIDATE")
-                .put("status", "REVIEW_REQUIRED").put("specificationVersion", "2026-4")
+                .put("status", "REVIEW_REQUIRED").put("specificationVersion", "2026-5")
                 .put("baseEnvelopeVersion", "2026-3")
                 .put("scope", "Synthetic Financial Transaction Request ATL105 application payload; not transport framing or host evidence")
                 .put("executionReady", false).put("hostExecuted", false);
@@ -120,7 +120,7 @@ public final class GenerateAppendixAFPhysicalWireCandidate {
                 .put("afTransactionIdAlias", terminalTransactionNumber)
                 .put("afTransactionIdSerializedAsSeparateField", false);
         variableOutput.put("table82IndicatorEncodingStatus", "SOURCE_CONFIRMED")
-                .put("table82IndicatorEncodingReason", "ATL105 2026-4 Chapter 13.2 Element 113 explicitly says Element 111 value 082 is Incremental Auth Data; Appendix I Table 82 supplies Table ID 82, N3 length 004, and N4 Terminal Transaction Number.")
+                .put("table82IndicatorEncodingReason", "ATL105 2026-5 Chapter 13.2 Element 113 explicitly says Element 111 value 082 is Incremental Auth Data; Appendix I Table 82 supplies Table ID 82, N3 length 004, and N4 Terminal Transaction Number.")
                 .put("afTransactionIdMappingStatus", "SOURCE_DERIVED_REVIEW_REQUIRED")
                 .put("afTransactionIdMappingReason", "Appendix AF says Table 82 Incremental Auth Data contains Transaction ID; Appendix I defines the table's N4 payload as Terminal Transaction Number. The candidate binds the logical alias to that one N4 value, serialized once; authorized SME/business confirmation remains pending.")
                 .put("afTransactionIdSerializedAsTable82N4", true);
@@ -172,7 +172,7 @@ public final class GenerateAppendixAFPhysicalWireCandidate {
                 .put("serializedSegment", standardWire);
         layoutSegments.addObject().put("segment", "111").put("dataSection", 3).put("fieldNumber", 8);
         ObjectNode response = candidate.putObject("response").put("status", "SYNTHETIC_LAYOUT_ONLY")
-                .put("sourceLayout", "ATL105 2026-4 Section 11.1.2, PDF pages 171-172")
+                .put("sourceLayout", "ATL105 2026-5 Section 11.1.2, PDF pages 171-172")
                 .put("sourceEvidenceFile", "docs/specs/kb/appendix-af-response-wire-source-quotes.txt")
                 .put("sourceEvidenceSha256", sha256(responseSource))
                 .put("hostCapture", false).put("expectedBusinessOutcome", "NOT_ASSESSED")
@@ -209,7 +209,7 @@ public final class GenerateAppendixAFPhysicalWireCandidate {
         responseLayout.set("elements", responseElements.deepCopy());
         responseLayout.putArray("segments");
         candidate.putArray("limitations")
-                .add("The full 2026-4 PDF is external to this repository; the candidate binds to its pinned hash and reviewed extracted source quotes.")
+                .add("The full 2026-5 PDF is external to this repository; the candidate binds to its pinned hash and reviewed extracted source quotes.")
                 .add("The source-derived AF Transaction ID to Table 82 N4 alias still awaits authorized SME/business confirmation.")
                 .add("The response is synthetic layout data, not a captured host response or expected-outcome oracle; TCP/IP/TPDU framing is not included.")
                 .add("Synthetic field values are for local structural wire checks only; no card/network compatibility or approval result is asserted.");
