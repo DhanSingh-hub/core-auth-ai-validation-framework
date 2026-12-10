@@ -640,12 +640,13 @@ def grounding_md(con, vr, env, dmap, run_key, segs, tables):
             if d not in present:
                 present.append(d)
     cur = defect_counts(env)
+    rel = env.spec.version
     L = ["## ATL105 v2026-5 compendium grounding", "",
-         "The validator quotes the ATL105 specification text of release 2026-5 (above). Every defect kind of this sheet is also "
+         f"The validator quotes the ATL105 specification text of release {rel} (above). Every defect kind of this sheet is also "
          f"linked to the rules of the BUYPASS ATL105 v{SPEC_RELEASE} Reference Compendium (847 rules, recorded in "
          "`knowledge_base/atl105_knowledge.db`). **Basis** = the compendium rule states the requirement the defect checks; "
          "**related** = rules to read with the finding; **outside the compendium** = the requirement is in a chapter the "
-         "compendium does not cover, so the 2026-5 text quoted above is the only basis. Each rule id below was checked against "
+         f"compendium does not cover, so the {rel} text quoted above is the only basis. Each rule id below was checked against "
          "the knowledge base when this sheet was written.", "",
          "| Defect id | Defect | Test cases in the run | Compendium basis (v2026-5) | Related rules | Outside the compendium |",
          "|---|---|---:|---|---|---|"]

@@ -88,8 +88,8 @@ class CitationGuardrails(unittest.TestCase):
 
 
 class ManualSpecPages(unittest.TestCase):
-    """The ATL105 2026-3 PDF pages the easy-read sheet points to: a sentence is placed only where it is word for word, and
-    check-citations re-checks every page and quote."""
+    """The pages of the pinned ATL105 PDF the easy-read sheet points to: a sentence is placed only where it is word for word,
+    and check-citations re-checks every page and quote."""
     def setUp(self):
         self.con = sqlite3.connect(":memory:")
         self.con.row_factory = sqlite3.Row
@@ -97,8 +97,8 @@ class ManualSpecPages(unittest.TestCase):
         for page, printed, text in ((92, "10-15", "The host message should only contain the Account Number, followed by"),
                                     (93, "10-16", "an account delimiter (=), followed by the 4 digit Expiration Date."),
                                     (150, "10-73", "The host message should only contain the Account Number, as above.")):
-            self.con.execute("INSERT INTO msgspec_page(release, page, printed, text, sq) VALUES ('2026-3', ?, ?, ?, ?)",
-                             (page, printed, text, kb_store.spec_sq(text)))
+            self.con.execute("INSERT INTO msgspec_page(release, page, printed, text, sq) VALUES (?, ?, ?, ?, ?)",
+                             (kb_store.MANUAL_SPEC, page, printed, text, kb_store.spec_sq(text)))
 
     def tearDown(self):
         self.con.close()
@@ -114,13 +114,17 @@ class ManualSpecPages(unittest.TestCase):
         self.assertIsNone(kb_easy.locate(self.con, "Account Number"))  # too short to place reliably
 
     def test_pages_and_quotes_of_the_pdf_are_checked(self):
-        line = '- **ATL105 2026-3, PDF p.{}** (printed 10-15), Section 10.1.8.2: "{}" - [open PDF](x.pdf#page={})'
+        rel = kb_store.MANUAL_SPEC
+        line = '- **ATL105 ' + rel + ', PDF p.{}** (printed 10-15), Section 10.1.8.2: "{}" - [open PDF](x.pdf#page={})'
         host = "The host message should only contain the Account Number, followed by an account delimiter (=)"
         self.assertFalse(kb_review.line_problems(self.con, line.format(92, host, 92))[0])
         self.assertTrue(kb_review.line_problems(self.con, line.format(150, host, 150))[0])
         self.assertIn("does not exist", kb_review.line_problems(self.con, line.format(999, host, 999))[0][0])
         self.assertIn("not in the knowledge base", kb_review.line_problems(
-            self.con, line.format(92, host, 92).replace("2026-3", "2026-9"))[0][0])
+            self.con, line.format(92, host, 92).replace(rel, "2026-9"))[0][0])
+        for retired in kb_store.RETIRED_SPECS:
+            self.assertIn(f"{retired} is a retired release", kb_review.line_problems(
+                self.con, line.format(92, host, 92).replace(rel, retired))[0][0])
 
 
 class DeclaredStandIns(unittest.TestCase):
@@ -309,15 +313,18 @@ class ReviewLoop(unittest.TestCase):
 
     def test_a_point_outside_the_compendium_is_grounded_in_the_atl105_pdf_page(self):
         quote = "The host message should only contain the Account Number"
+        with kb_store.connect() as con:
+            page = kb_easy.locate(con, quote)["page"]  # its page in the pinned release's PDF
         base = ["add-finding", "--run-key", "T:main:1", "--tc", "TC-2", "--defect", "D-16", "--verdict", "NEW_DEFECT",
                 "--confidence", "high", "--rationale", "the follow-on sends the expiry as MMYY", "--quote", quote]
         self.assertEqual(atl105_kb.main(base), 1)  # NEW_DEFECT needs its source
         self.assertEqual(atl105_kb.main(base + ["--spec-page", "50"]), 1)  # the quote is not on that page
-        self.assertEqual(atl105_kb.main(base + ["--spec-page", "92"]), 0)
+        self.assertEqual(atl105_kb.main(base + ["--spec-page", str(page)]), 0)
         row = json.loads(kb_review.REVIEWS_LEDGER.read_text(encoding="utf-8").splitlines()[-1])
-        self.assertEqual(json.loads(row["compendium_rules"])["quote_source"], "ATL105 2026-3, PDF p.92")
+        source = f"ATL105 {kb_store.MANUAL_SPEC}, PDF p.{page}"
+        self.assertEqual(json.loads(row["compendium_rules"])["quote_source"], source)
         self.assertEqual(atl105_kb.main(["finalize", "--run-key", "T:main:1"]), 0)  # the PDF quote passes check-citations
-        self.assertIn(f'**ATL105 2026-3, PDF p.92** [result 1]: "{quote}"', self.sheet.read_text(encoding="utf-8"))
+        self.assertIn(f'**{source}** [result 1]: "{quote}"', self.sheet.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

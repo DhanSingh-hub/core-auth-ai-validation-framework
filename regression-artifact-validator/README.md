@@ -46,12 +46,23 @@ To validate a run from Copilot Chat:
 Follow #file:core-auth-ai-validation-framework/regression-artifact-validator/knowledge_base/prompts/ATL105_VALIDATION_PROMPT.md exactly. RUN_FOLDER=<run folder>
 ```
 
+New AI-team runs are validated against **ATL105 2026-5 only**, the Message Format Specifications release pinned in
+[atl105-spec-version.json](specifications/ATL105/docs/specs/atl105-spec-version.json). The run validator
+(`scripts/validate-run-and-build-manual-validation.py` and the validators it runs) reads the pinned text and stops on any
+other release; the knowledge base stores and cites only the pinned PDF. The 2026-3 text (`extracted_text.txt`) stays in
+`specifications/ATL105/docs/specs` for the training and model-building scripts built on it, which are not used to validate
+new runs. The 2026-4 PDF was removed; the scripts that read it now use the 2026-5 text in `extracted_text_new.txt`.
+`python scripts/atl105_spec_version.py` prints and checks the pinned release.
+
 ## Current validation state
 
 The additional [Petroleum Industry Processing specification, 2025-1](specifications/ATL105/docs/specs/BUYPASS_Platform_Petroleum_Industry_Processing_Specifications__2025-1.pdf)
 is ingested alongside both ATL105 releases. Its
 [knowledge pack](specifications/ATL105/docs/specs/kb/00-index.md#supplemental-petroleum-source-2025-1)
-provides 226 source pages, bookmarks and 13 source-quoted draft lessons.
+provides 226 source pages, bookmarks and 32 source-quoted draft lessons spanning Fleet One,
+Fuelman/Fleetwide, WEX, COMDATA, WEX OTR, AFP/receipt flows, EMV dependencies, and Petroleum
+Appendices A-B. These are source-grounded retrieval lessons, not complete rule catalogs or
+independently approved requirements.
 `petroleum-ingest-build`, `petroleum-ingest-check` and `petroleum-ingest-test`
 are reproducible launcher tasks. This is supplemental source-grounded knowledge,
 not model-weight training, complete Petroleum rule implementation or SME approval;

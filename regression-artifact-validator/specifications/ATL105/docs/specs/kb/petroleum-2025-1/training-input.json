@@ -85,6 +85,120 @@
       "scope": "Voyager fleet product data, section 9.1.10; not automatic eligibility for other card programs",
       "statement": "Voyager requires product data in fleet transactions and the sum of product amounts must equal the total transaction amount.",
       "evidence": [{"pdfPage": 75, "quote": "The Product Code Data must be sent in all fleet transactions."}, {"pdfPage": 75, "quote": "The sum of all the products in the product segment must equal the total transaction amount."}]
+    },
+    {
+      "id": "PETRO-2025-1-L014",
+      "scope": "Fleet One processing setup, section 5.1.2; card-program-specific",
+      "statement": "Fleet One processing requires Terminal Special Code 091 and recognition of Table Load card type 071, or an alternative method to determine Fleet One eligibility.",
+      "evidence": [{"pdfPage": 37, "quote": "Terminal Special code 091 enabled."}, {"pdfPage": 37, "quote": "Card Type code 071 sent in the Table Load response."}]
+    },
+    {
+      "id": "PETRO-2025-1-L015",
+      "scope": "Fuelman/Fleetwide Unit Number, section 6.1.10; do not treat a potential prompt as required",
+      "statement": "The specification identifies Unit Number as a potential prompt field on Corpay transactions; it does not state that this prompt is universally required.",
+      "evidence": [{"pdfPage": 2, "quote": "Added section"}, {"pdfPage": 42, "quote": "Unit Number is a potential prompt field on Corpay transactions."}]
+    },
+    {
+      "id": "PETRO-2025-1-L016",
+      "scope": "Fuelman/Fleetwide cardholder Driver ID, section 6.1.4",
+      "statement": "Fuelman and Fleetwide Driver IDs are unencrypted numeric values of 1 to 5 digits.",
+      "evidence": [{"pdfPage": 41, "quote": "The Driver ID for the Fuelman fleet card is a 1- through 5-digit number. It is unencrypted."}, {"pdfPage": 41, "quote": "The Driver ID for the Fleetwide fleet card is a 1- through 5-digit number. It is unencrypted."}]
+    },
+    {
+      "id": "PETRO-2025-1-L017",
+      "scope": "Fuelman/Fleetwide EMV AIDs, section 6.2.13; 2025-1 added AID values",
+      "statement": "Petroleum 2025-1 adds Fuelman AID values; validate card-type-to-AID mappings against the versioned table rather than assuming one generic fleet AID.",
+      "evidence": [{"pdfPage": 2, "quote": "Added additional Fuelman AID values under EMV Processing Requirements"}, {"pdfPage": 46, "quote": "Fuelman/Fleetwide A0 00 00 00 04 99 99 C0 00 17 00 01"}]
+    },
+    {
+      "id": "PETRO-2025-1-L018",
+      "scope": "Fuelman/Fleetwide chip-card removal, section 6.2.9; EMV lifecycle",
+      "statement": "If a chip card is removed before the terminal requests card removal, the transaction must be aborted.",
+      "evidence": [{"pdfPage": 45, "quote": "When the card is removed from the chip reader before a \u201ccard removal request\u201d from the terminal, the transaction must be aborted."}]
+    },
+    {
+      "id": "PETRO-2025-1-L019",
+      "scope": "WEX fleet store-and-forward, section 10.1.1; source leaves the responsible storing entity conditional",
+      "statement": "For the described WEX store-and-forward cases, either the device or BUYPASS may store transactions after a connection loss, and transactions are forwarded to the appropriate acquiring host after restoration.",
+      "evidence": [{"pdfPage": 94, "quote": "When either the device loses connection to BUYPASS, or the BUYPASS loses connection to WEX, one of the entities will take responsibility for storing the transactions."}, {"pdfPage": 94, "quote": "When the connection is restored, the transactions will be forwarded to the appropriate acquiring host."}]
+    },
+    {
+      "id": "PETRO-2025-1-L020",
+      "scope": "WEX fleet processing setup, section 10.1.2; card-program-specific",
+      "statement": "WEX fleet processing requires Terminal Special Code 068 and recognition of Table Load card type 059, or an alternative method to determine WEX fleet eligibility.",
+      "evidence": [{"pdfPage": 95, "quote": "Terminal Special Code 068 enabled."}, {"pdfPage": 95, "quote": "Card Type code 059 sent in the Table Load response."}]
+    },
+    {
+      "id": "PETRO-2025-1-L021",
+      "scope": "WEX fleet expiration and account checks, sections 10.1.6-10.1.7; keep receipt behavior separate from authorization data",
+      "statement": "WEX fleet requires device expiration validation, suppresses the expiration date on the cardholder receipt, and applies the specified Mod 10 check to account positions 7-13.",
+      "evidence": [{"pdfPage": 96, "quote": "The device must perform an expiration date validation on all WEX fleet card transactions."}, {"pdfPage": 96, "quote": "The card\u2019s Expiration Date is suppressed on the cardholder receipt."}, {"pdfPage": 96, "quote": "Mod 10 Check Digit Calculation is performed using positions 7\u201312 of the Account Number, applying the check digit to position 13 of the Account Number."}]
+    },
+    {
+      "id": "PETRO-2025-1-L022",
+      "scope": "WEX AFP authorization amount, section 10.1.10; do not replace the request amount with an inferred value",
+      "statement": "For WEX AFP transactions, the host may return an approved maximum dollar amount used to authorize the pump that differs from the original request amount.",
+      "evidence": [{"pdfPage": 97, "quote": "the WEX host returns an approved maximum dollar amount in the Authorization Response that is used to authorize the pump."}, {"pdfPage": 97, "quote": "This amount may differ from the amount in the original Authorization Request transmitted by the device."}]
+    },
+    {
+      "id": "PETRO-2025-1-L023",
+      "scope": "COMDATA prompt execution, section 11.1.3; transaction-specific requiredness and captured data",
+      "statement": "COMDATA prompt requirements vary by transaction; Unit Number is required for Account Verification, and prompts with no captured response must not be sent.",
+      "evidence": [{"pdfPage": 126, "quote": "Account Verification Unit Number R"}, {"pdfPage": 127, "quote": "Prompts where no data has been captured should not be sent to BUYPASS."}]
+    },
+    {
+      "id": "PETRO-2025-1-L024",
+      "scope": "COMDATA product data, section 11.1.7; authorization-request quantities",
+      "statement": "COMDATA authorization requests send available pump fuel products with unit price, quantity 1, and a total amount calculated from price and quantity.",
+      "evidence": [{"pdfPage": 128, "quote": "all fuel products available for dispensing at the pump should be sent in the Product Code Data segment"}, {"pdfPage": 128, "quote": "a product quantity of 1, and an appropriate total amount (unit price multiplied by quantity)."}]
+    },
+    {
+      "id": "PETRO-2025-1-L025",
+      "scope": "COMDATA transaction correlation, section 11.1.8; message-format details remain external",
+      "statement": "COMDATA terminals must support Universal Unique ID (UUID) in requests and responses, including receipt and capture of the response UUID.",
+      "evidence": [{"pdfPage": 128, "quote": "The terminal will need to support Universal Unique ID (UUID) in requests and responses."}, {"pdfPage": 128, "quote": "Receiving and capturing the UUID in the response"}]
+    },
+    {
+      "id": "PETRO-2025-1-L026",
+      "scope": "COMDATA receipts, section 11.1.9; final Sale or Completion approval code",
+      "statement": "COMDATA receipts must print the 6-digit CTL#; the following source sentence calls it CTR# when describing its presence in the final Sale or Completion Approval Code, so that terminology needs review.",
+      "evidence": [{"pdfPage": 129, "quote": "The 6-digit Comdata CTL# must be printed on all receipts."}, {"pdfPage": 129, "quote": "This CTR# is found in the Approval Code from Fiserv on the final transaction (a Sale or a Completion)."}]
+    },
+    {
+      "id": "PETRO-2025-1-L027",
+      "scope": "WEX OTR purchase restrictions and entry, section 15.2.4-15.2.5; online/offline behavior differs",
+      "statement": "Manual entry is not allowed for WEX OTR cards; in online processing, an omitted product category is considered not allowed.",
+      "evidence": [{"pdfPage": 138, "quote": "Manual entry is not allowed for any WEX OTR card."}, {"pdfPage": 138, "quote": "Any product category not included in the authorization response is considered not allowed."}]
+    },
+    {
+      "id": "PETRO-2025-1-L028",
+      "scope": "WEX OTR product-category mapping, section 15.2.7; do not invent missing Dynamic Card Table mappings",
+      "statement": "The specification locates WEX OTR product categories in the Product portion of the Dynamic Card Table; do not infer missing category mappings from product names alone.",
+      "evidence": [{"pdfPage": 139, "quote": "Product categories are included in the Product portion of the Dynamic Card Table."}]
+    },
+    {
+      "id": "PETRO-2025-1-L029",
+      "scope": "WEX OTR Money Code authorization, section 16.1.6; separate transaction type",
+      "statement": "WEX OTR Money Code transactions are approved for the full amount or declined; partial authorization is not supported.",
+      "evidence": [{"pdfPage": 141, "quote": "There is no partial authorization for Money Code transactions."}]
+    },
+    {
+      "id": "PETRO-2025-1-L030",
+      "scope": "Petroleum EMV processing, Chapter 17; external implementation guide dependency",
+      "statement": "Petroleum's EMV chapter requires the First Data EMV Implementation Guide to be used with this specification; Chapter 17 alone is not a complete EMV rule source.",
+      "evidence": [{"pdfPage": 142, "quote": "The EMV Implementation Guide must be used in conjunction with the Petroleum Industry Processing Specifications."}]
+    },
+    {
+      "id": "PETRO-2025-1-L031",
+      "scope": "Petroleum Appendix A prompt requirements; do not generalize a prompt matrix across card programs",
+      "statement": "Device prompt requirements are summarized by fleet card type and entry mode, so applicability must be evaluated in that context.",
+      "evidence": [{"pdfPage": 143, "quote": "according to fleet card type (in alphabetical order) and entry mode (swiped/keyed)"}]
+    },
+    {
+      "id": "PETRO-2025-1-L032",
+      "scope": "Petroleum Appendix B fuel product codes; distinguish each fuel type",
+      "statement": "A unique product code is required for each type of fuel purchase.",
+      "evidence": [{"pdfPage": 149, "quote": "A unique Product Code must be sent for each type of fuel purchase."}]
     }
   ],
   "openQuestions": [
@@ -92,6 +206,7 @@
     {"id": "PETRO-Q002", "owner": "Fleet processing SME", "question": "Confirm monetary components, units, precision, rounding, taxes and discounts before implementing product-total reconciliation.", "status": "REVIEW_REQUIRED"},
     {"id": "PETRO-Q003", "owner": "Test Solution owner", "question": "Derive approved card-specific BR/TS/TC/TD chains and independent oracles; preserve generic Mastercard credit versus fleet applicability.", "status": "REVIEW_REQUIRED"},
     {"id": "PETRO-Q004", "owner": "Source reviewer", "question": "Review extracted tables, track layouts and diagrams against the original PDF; text extraction is not layout certification.", "status": "REVIEW_REQUIRED"},
-    {"id": "PETRO-Q005", "owner": "BUYPASS SME", "question": "Resolve the Introduction's Voyager section-10 references against the version's chapter-9 bookmarks before using section identities as rule anchors.", "status": "REVIEW_REQUIRED"}
+    {"id": "PETRO-Q005", "owner": "BUYPASS SME", "question": "Resolve the Introduction's Voyager section-10 references against the version's chapter-9 bookmarks before using section identities as rule anchors.", "status": "REVIEW_REQUIRED"},
+    {"id": "PETRO-Q006", "owner": "BUYPASS SME", "question": "Confirm whether the COMDATA receipt reference to a 6-digit CTL# and the following sentence's CTR# are the same identifier before implementing receipt validation.", "status": "REVIEW_REQUIRED"}
   ]
 }

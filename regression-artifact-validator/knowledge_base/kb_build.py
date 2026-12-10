@@ -13,9 +13,9 @@ import sys
 from collections import Counter, defaultdict
 
 from kb_store import (DB_PATH, DEFECT_MAP_PATH, EXPECTED_PAGES, EXPECTED_RULES, EXPECTED_STATUS, FAMILIES, KB_DEFECTS,
-                      MSGSPEC_DIR, MSGSPECS, PDF_PATH, PROMPT_PATH, RULE_ID_RE, RULES_JSONL, SOURCE_DIR, SPEC_RELEASE, TEXT_PATH,
-                      VALIDATOR_SCRIPT, connect, ensure_schema, jdump, jload, meta, now_iso, set_meta, sha256_file, sha256_text,
-                      spec_sq, squash)
+                      MSGSPEC_DIR, MSGSPECS, PDF_PATH, PROMPT_PATH, RULE_ID_RE, RULES_JSONL, SOURCE_DIR, SPEC_PIN, SPEC_RELEASE,
+                      TEXT_PATH, VALIDATOR_SCRIPT, connect, ensure_schema, jdump, jload, meta, now_iso, set_meta, sha256_file,
+                      sha256_text, spec_sq, squash)
 
 BUILDER_VERSION = "1.0"
 DOCUMENTED_ELEMENT_GAPS = [9, 10, 19, 60, 67, 68, 69, 70, 71, 110, 167, 181]  # compendium p47 and p209
@@ -598,6 +598,11 @@ def verify_msgspecs(con, errors, info):
         pdf = MSGSPEC_DIR / fname
         if pdf.exists() and sha256_file(pdf) != m.get("sha256"):
             errors.append(f"ATL105 {rel}: {fname} changed since the knowledge base was built - run 'build'")
+        if m.get("sha256") != SPEC_PIN["pdf"]["sha256"]:
+            errors.append(f"ATL105 {rel}: the stored PDF is not the one pinned in atl105-spec-version.json")
+    stale = [r[0] for r in con.execute("SELECT DISTINCT release FROM msgspec_page") if r[0] not in MSGSPECS]
+    if stale:
+        errors.append(f"the knowledge base still stores retired ATL105 release(s) {', '.join(stale)} - run 'build'")
 
 
 # ---------------------------------------------------------------------------------------------------------- build
