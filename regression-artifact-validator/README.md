@@ -51,7 +51,10 @@ Follow #file:core-auth-ai-validation-framework/regression-artifact-validator/kno
 The additional [Petroleum Industry Processing specification, 2025-1](specifications/ATL105/docs/specs/BUYPASS_Platform_Petroleum_Industry_Processing_Specifications__2025-1.pdf)
 is ingested alongside both ATL105 releases. Its
 [knowledge pack](specifications/ATL105/docs/specs/kb/00-index.md#supplemental-petroleum-source-2025-1)
-provides 226 source pages, bookmarks and 13 source-quoted draft lessons.
+provides 226 source pages, bookmarks and 32 source-quoted draft lessons spanning Fleet One,
+Fuelman/Fleetwide, WEX, COMDATA, WEX OTR, AFP/receipt flows, EMV dependencies, and Petroleum
+Appendices A-B. These are source-grounded retrieval lessons, not complete rule catalogs or
+independently approved requirements.
 `petroleum-ingest-build`, `petroleum-ingest-check` and `petroleum-ingest-test`
 are reproducible launcher tasks. This is supplemental source-grounded knowledge,
 not model-weight training, complete Petroleum rule implementation or SME approval;

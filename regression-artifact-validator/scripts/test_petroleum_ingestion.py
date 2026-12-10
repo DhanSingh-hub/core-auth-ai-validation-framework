@@ -37,7 +37,7 @@ class PetroleumIngestionTest(unittest.TestCase):
         self.assertEqual(manifest["appendixCount"], 13)
 
     def test_draft_training_is_bounded_and_citations_resolve(self):
-        self.assertEqual(len(self.training["lessons"]), 13)
+        self.assertEqual(len(self.training["lessons"]), 32)
         self.assertEqual(self.training["status"], "DRAFT_REVIEW_REQUIRED")
         self.assertFalse(self.training["certified"])
         self.assertFalse(self.training["executionReady"])
@@ -54,6 +54,34 @@ class PetroleumIngestionTest(unittest.TestCase):
                 self.assertEqual(c["textSha256"], p["textSha256"])
                 self.assertEqual(c["pageId"], p["id"])
                 self.assertEqual(c["sourceSha256"], self.config["sourceSha256"])
+
+    def test_remaining_fleet_programs_and_shared_flows_have_source_anchored_lessons(self):
+        lessons = {lesson["id"]: lesson for lesson in self.training["lessons"]}
+        expected_pages = {
+            "PETRO-2025-1-L014": {37},
+            "PETRO-2025-1-L015": {2, 42},
+            "PETRO-2025-1-L016": {41},
+            "PETRO-2025-1-L017": {2, 46},
+            "PETRO-2025-1-L018": {45},
+            "PETRO-2025-1-L019": {94},
+            "PETRO-2025-1-L020": {95},
+            "PETRO-2025-1-L021": {96},
+            "PETRO-2025-1-L022": {97},
+            "PETRO-2025-1-L023": {126, 127},
+            "PETRO-2025-1-L024": {128},
+            "PETRO-2025-1-L025": {128},
+            "PETRO-2025-1-L026": {129},
+            "PETRO-2025-1-L027": {138},
+            "PETRO-2025-1-L028": {139},
+            "PETRO-2025-1-L029": {141},
+            "PETRO-2025-1-L030": {142},
+            "PETRO-2025-1-L031": {143},
+            "PETRO-2025-1-L032": {149},
+        }
+        self.assertTrue(expected_pages.keys() <= lessons.keys())
+        for lesson_id, pages in expected_pages.items():
+            self.assertTrue(pages <= {e["pdfPage"] for e in lessons[lesson_id]["evidence"]}, lesson_id)
+            self.assertEqual(lessons[lesson_id]["status"], review.STATUS)
 
     def test_document_versions_and_appendices_remain_separate(self):
         compatibility = self.training["atl105Compatibility"]
