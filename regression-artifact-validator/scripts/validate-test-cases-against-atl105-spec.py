@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Validate AI-generated test_cases.jsonl against the BUYPASS ATL105 Message Format Specification.
 
-Spec facts come from the extracted text of the ATL105 PDF (2026-4 by default) and the
-Chapter 13 element reference. Every finding cites the spec page / element it is based on.
+Spec facts come from the extracted text of the ATL105 PDF of the release pinned in
+specifications/ATL105/docs/specs/atl105-spec-version.json and the Chapter 13 element reference.
+Every finding cites the spec page / element it is based on.
 """
 
 import argparse
 import csv
+import importlib.util
 import json
 import re
 import unicodedata
@@ -15,8 +17,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ATL = ROOT / "specifications" / "ATL105"
-DEFAULT_SPEC = ATL / "docs" / "specs" / "extracted_text_new.txt"
-PRIOR_SPEC = ATL / "docs" / "specs" / "extracted_text.txt"
+_pin = importlib.util.spec_from_file_location("atl105_spec_version", ROOT / "scripts" / "atl105_spec_version.py")
+SPEC_VERSION = importlib.util.module_from_spec(_pin)
+_pin.loader.exec_module(SPEC_VERSION)
+DEFAULT_SPEC = SPEC_VERSION.TEXT_PATH
+PRIOR_SPEC = None  # new runs are validated against the pinned release only: no older release is read
 ELEMENT_REF = ATL / "test-output" / "test-solution-independent-review" / "atl105-all-elements-reference.json"
 
 # Appendix G p.545-546
@@ -292,20 +297,21 @@ class Validator:
                 return all(p in pages.get(pg, "") for p in parts)
             if found(self.pages, page):
                 continue
+            pdf = f"{SPEC_VERSION.RELEASE} PDF"
             near = [p for p in (page - 1, page + 1) if found(self.pages, p)]
             if near:
-                self.add(tc, None, "REVIEW", "QUOTE_PAGE_DRIFT", f"spec_basis p.{page}", f"'{q[:80]}' found on p.{near[0]}", "2026-4 PDF")
+                self.add(tc, None, "REVIEW", "QUOTE_PAGE_DRIFT", f"spec_basis p.{page}", f"'{q[:80]}' found on p.{near[0]}", pdf)
                 continue
             anywhere = [p for p in self.pages if found(self.pages, p)]
             if anywhere:
-                self.add(tc, None, "REVIEW", "QUOTE_WRONG_PAGE", f"spec_basis p.{page}", f"'{q[:80]}' found on p.{anywhere[:3]}", "2026-4 PDF")
+                self.add(tc, None, "REVIEW", "QUOTE_WRONG_PAGE", f"spec_basis p.{page}", f"'{q[:80]}' found on p.{anywhere[:3]}", pdf)
             elif self.prior_pages and any(found(self.prior_pages, p) for p in self.prior_pages):
                 self.add(tc, None, "REVIEW", "QUOTE_ONLY_IN_2026_3", f"spec_basis p.{page}", f"'{q[:80]}'", "2026-3 vs 2026-4 PDF")
             elif all(squash(w) in self.pages.get(page, "") for w in re.findall(r"[A-Za-z0-9]{2,}", q)):
                 self.add(tc, None, "REVIEW", "QUOTE_PARAPHRASED", f"spec_basis p.{page}",
-                         f"'{q[:80]}' is not verbatim; all its words occur on p.{page}", "2026-4 PDF")
+                         f"'{q[:80]}' is not verbatim; all its words occur on p.{page}", pdf)
             else:
-                self.add(tc, None, "FAIL", "QUOTE_NOT_IN_SPEC", f"spec_basis p.{page}", f"'{q[:100]}' not found in spec", "2026-4 PDF")
+                self.add(tc, None, "FAIL", "QUOTE_NOT_IN_SPEC", f"spec_basis p.{page}", f"'{q[:100]}' not found in spec", pdf)
 
     def check_response(self, tc, step, er, role):
         rc = ((er or {}).get("response_code") or {})
@@ -381,9 +387,10 @@ def main():
     ap.add_argument("--spec-text", default=str(DEFAULT_SPEC))
     ap.add_argument("--out", default=str(ROOT / "test-output" / "test-cases-spec-validation"))
     a = ap.parse_args()
+    SPEC_VERSION.require_release(SPEC_VERSION.release_of_text(a.spec_text), f"--spec-text {a.spec_text}")
 
     rows = [json.loads(l) for l in open(a.test_cases, encoding="utf-8") if l.strip()]
-    v = Validator(load_pages(Path(a.spec_text)), load_pages(PRIOR_SPEC) if PRIOR_SPEC.exists() else {},
+    v = Validator(load_pages(Path(a.spec_text)), load_pages(PRIOR_SPEC) if PRIOR_SPEC and PRIOR_SPEC.exists() else {},
                   json.loads(ELEMENT_REF.read_text(encoding="utf-8")))
     for tc in rows:
         v.check(tc)

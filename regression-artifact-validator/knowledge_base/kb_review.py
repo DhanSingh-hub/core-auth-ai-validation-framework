@@ -15,8 +15,9 @@ from collections import Counter
 from pathlib import Path
 
 from kb_runs import AI_BEGIN, AI_END, WORKLIST, apply_review, esc, insert, resolve_run_key, write_ledger
-from kb_store import (DECISIONS_LEDGER, EXPECTED_PAGES, MANUAL_SPEC, REVIEWS_LEDGER, SPEC_RELEASE, TRAINING_DIR, append_jsonl,
-                      check_quote, check_rule_ids, check_spec_quote, connect, jdump, jload, meta, now_iso, rule_tokens, spec_sq)
+from kb_store import (DECISIONS_LEDGER, EXPECTED_PAGES, MANUAL_SPEC, RETIRED_SPECS, REVIEWS_LEDGER, SPEC_RELEASE, TRAINING_DIR,
+                      append_jsonl, check_quote, check_rule_ids, check_spec_quote, connect, jdump, jload, meta, now_iso,
+                      rule_tokens, spec_sq)
 
 COMP_PAGE = re.compile(r"\bcompendium p(?:age|\.)\s?(\d{1,4})(?:\s?[-–]\s?(\d{1,4}))?", re.I)
 # Explicit attribution only: '**SEG-RULE-012** (compendium p.38; spec p12-8) [tag]: "quote"', 'SEG-RULE-012 says "quote"',
@@ -24,8 +25,8 @@ COMP_PAGE = re.compile(r"\bcompendium p(?:age|\.)\s?(\d{1,4})(?:\s?[-–]\s?(\d{
 _TAIL = r"\**(?:\s*\([^)\n]*\))?(?:\s*\[[^\]\n]*\])?\s*(?::|\bsays\b|\bstates\b)\s*[\"\u201c](.*)[\"\u201d]"
 RULE_QUOTE = re.compile(r"(?i)\**\b((?:SEG|ELEM-[AB]|VARINFO|ADDINFO|CODE)-RULE-\d{3})\b" + _TAIL)
 PAGE_QUOTE = re.compile(r"(?i)\**\bcompendium p\.?\s?(\d{1,4})\b" + _TAIL)
-# ATL105 Message Format Specifications PDF pages, as the easy-read sheet cites them: '**ATL105 2026-3, PDF p.92** (printed
-# 10-15), Section ...: "quote"'. The page must exist, and a quote must be on that page (or run on to the next one).
+# ATL105 Message Format Specifications PDF pages, as the easy-read sheet cites them: '**ATL105 <pinned release>, PDF p.92**
+# (printed 10-15), Section ...: "quote"'. The page must exist, and a quote must be on that page (or run on to the next one).
 SPEC_PAGE = re.compile(r"\bATL105 (20\d\d-\d+), PDF p\.(\d+)")
 SPEC_QUOTE = re.compile(r"\*\*ATL105 (20\d\d-\d+), PDF p\.(\d+)\*\*[^\n]*?:\s*[\"\u201c](.*)[\"\u201d]")
 NEEDS_SOURCE = ("COMPLIANT", "NEW_DEFECT", "RESOLVED_BY_V2026_5")
@@ -206,7 +207,10 @@ def line_problems(con, line, pages=EXPECTED_PAGES):
         counts["ATL105 PDF pages"] += 1
         rel, page = m.group(1), int(m.group(2))
         n = con.execute("SELECT MAX(page) FROM msgspec_page WHERE release = ?", (rel,)).fetchone()[0]
-        if not n:
+        if rel in RETIRED_SPECS:
+            problems.append(f"ATL105 {rel} PDF p.{page}: {rel} is a retired release - cite ATL105 {MANUAL_SPEC}, the release "
+                            "pinned in atl105-spec-version.json")
+        elif not n:
             problems.append(f"ATL105 {rel} PDF p.{page}: that PDF is not in the knowledge base, so the page cannot be checked")
         elif not 1 <= page <= n:
             problems.append(f"ATL105 {rel} PDF p.{page} does not exist (1-{n})")

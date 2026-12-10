@@ -2,7 +2,8 @@
 """Scenario-wise ATL105 test data validation report (transaction category x entry mode) for one card program.
 
 Converts the records of <data>/test_cases/test_cases.jsonl into the input format of validate-td-against-atl105-spec.py,
-validates their test data field by field against ATL105 2026-4 (every quoted spec text is re-verified on its page), and
+validates their test data field by field against the ATL105 release pinned in
+specifications/ATL105/docs/specs/atl105-spec-version.json (every quoted spec text is re-verified on its page), and
 writes '<out>/':
   README.md                                                       overview and defect matrix
   Consolidated_Defect_Report.md                                   every defect field by field (for the development team)
@@ -34,7 +35,7 @@ DATA_LABEL = "MasterCard Credit/mastercard_credit"
 PROGRAM = "MasterCard Credit"  # set from the catalog's dimension_labels in main()
 ALL = False  # --all: every test case of the catalog instead of the sample
 RERUN = "python scripts/build-entry-mode-validation-report.py"
-PDF = "specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf"
+PDF = "specifications/ATL105/docs/specs/" + tcv.SPEC_VERSION.PDF_PATH.name
 TODAY = tdv.TODAY
 REPORT = "{}_ATL105_Field_Validation.md"
 
@@ -666,8 +667,9 @@ class Writer:
              f"| Overall result | {overall} |", "",
              "Per-test-case evidence: the `TC-xxxxxx_ATL105_Field_Validation.md` reports in this folder (index in §8). All "
              "scenarios: [../../README.md](../../README.md).", "",
-             f"Page numbers are PDF pages of the {self.refs.spec.version} edition (printed page in brackets where given). The model "
-             "report used the older 2026-3 edition, so its page numbers differ (see the README).", "", "---", ""]
+             f"Page numbers are PDF pages of the {self.refs.spec.version} edition (printed page in brackets where given)."
+             + (f" The model report used the older {self.refs.prior.version} edition, so its page numbers differ (see the "
+                "README)." if self.refs.prior else ""), "", "---", ""]
         L += self.section1(mode, runs, emv)
         L += self.section2(mode, runs)
         L += self.section3(mode, runs, common, emv)
@@ -1951,11 +1953,14 @@ class Writer:
                     L += [f"    {x['mode']['folder']}/", f"      {x['mode']['folder']}_Findings.md"]
                     L += ([f"      TC-xxxxxx_ATL105_Field_Validation.md   ({len(x['runs'])} reports, one per test case)"] if ALL
                           else [f"      {REPORT.format(r.id)}" for r in x["runs"]])
-        L += ["```", "", "## Page numbers: 2026-4 versus 2026-3", "",
-              f"All pages here are PDF pages of the {self.refs.spec.version} edition. The model report used the 2026-3 edition, so "
-              "the same text is on a different page. Both columns were found by searching the text of each edition:", "",
-              "| Spec text | 2026-3 edition | 2026-4 edition (this report) |", "|---|---|---|"]
+        L += ["```", ""]
         prior = self.refs.prior
+        if prior:  # only when an older edition was passed explicitly (--prior-spec-text)
+            L += [f"## Page numbers: {self.refs.spec.version} versus {prior.version}", "",
+                  f"All pages here are PDF pages of the {self.refs.spec.version} edition. The model report used the "
+                  f"{prior.version} edition, so the same text is on a different page. Both columns were found by searching the "
+                  "text of each edition:", "",
+                  f"| Spec text | {prior.version} edition | {self.refs.spec.version} edition (this report) |", "|---|---|---|"]
         for label, rid in (("Element 188 EMV Card Sequence Number", "EL188"), ("Element 191 EMV Additional Information Indicator", "EL191"),
                            ("Element 192 EMV Additional Information Length", "EL192"), ("Appendix T-1 EMV Table Data", "APPT-1"),
                            ("Element 58 Nonfuel Amount", "EL58"), ("Section 10.14.2.1 Expiration Date (EMV)", "S10.14.2.1"),
@@ -1969,16 +1974,16 @@ class Writer:
                            ("Appendix J entry mode 10 Credential on file", "APPJ-10"),
                            ("Section 10.2.1.3 PIN Entry (debit)", "S10.2.1.3-PIN"), ("Section 10.2.1.4 Manual Entry (debit)", "S10.2.1.4"),
                            ("Section 12.6 Totals Data Segment", "S12.6-FS"), ("Element 13 Card Label", "EL13"),
-                           ("Section 9.2 Local Totals", "S9.2-PUR")):
+                           ("Section 9.2 Local Totals", "S9.2-PUR")) if prior else ():
             if rid not in self.refs.catalog or (rid.startswith(("S10.2", "S12.6", "EL13", "S9.2")) and rid not in self.refs.used):
                 continue
             new = self.refs.catalog[rid][1]
-            old = prior.pages_with(self.refs.catalog[rid][2]) if prior else []
+            old = prior.pages_with(self.refs.catalog[rid][2])
             L.append(f"| {label} | {f'p.{min(old, key=lambda p: abs(p - new))}' if old else '?'} | {self.pg(rid)} |")
-        L += ["", "## Re-run", "", "From `regression-artifact-validator`:", "", "```powershell", "$env:PYTHONUTF8 = '1'",
-              RERUN, "```", "",
+        L += ([""] if prior else []) + ["## Re-run", "", "From `regression-artifact-validator`:", "", "```powershell",
+                                        "$env:PYTHONUTF8 = '1'", RERUN, "```", "",
               "The builder converts the test case records, runs `scripts/validate-td-against-atl105-spec.py` on their test "
-              f"data and re-verifies every quoted ATL105 text against `specifications/ATL105/docs/specs/extracted_text_new.txt` "
+              f"data and re-verifies every quoted ATL105 text against `specifications/ATL105/docs/specs/{tcv.DEFAULT_SPEC.name}` "
               f"(the text of the {self.refs.spec.version} PDF).", ""]
         (self.out / "README.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
@@ -2130,7 +2135,8 @@ def main():
                                   "'MasterCard Credit/Manual Validation Report')")
     ap.add_argument("--all", action="store_true", help="validate every test case of the catalog instead of the sample")
     ap.add_argument("--spec-text", default=str(tcv.DEFAULT_SPEC))
-    ap.add_argument("--prior-spec-text", default=str(tcv.PRIOR_SPEC))
+    ap.add_argument("--prior-spec-text", default="", help="not used by default: new runs are validated against the pinned "
+                                                          "ATL105 release only")
     a = ap.parse_args()
 
     data = Path(a.data).resolve()
@@ -2142,7 +2148,8 @@ def main():
     RERUN = ("python scripts/build-entry-mode-validation-report.py" + (f' --data "{DATA_LABEL}"' if data != DATA.resolve() else "")
              + (" --all" if ALL else "") + (f' --out "{a.out}"' if a.out else ""))
     spec = tdv.Spec(Path(a.spec_text))
-    prior = tdv.Spec(Path(a.prior_spec_text)) if Path(a.prior_spec_text).exists() else None
+    tcv.SPEC_VERSION.require_release(spec.version, f"--spec-text {a.spec_text}")
+    prior = tdv.Spec(Path(a.prior_spec_text)) if a.prior_spec_text and Path(a.prior_spec_text).is_file() else None
     states = spec.state_codes()
     refs = tdv.Refs(spec, prior, states)
     ref_json = json.loads(tcv.ELEMENT_REF.read_text(encoding="utf-8"))

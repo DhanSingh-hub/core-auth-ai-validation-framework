@@ -6,7 +6,7 @@ defect sheet in the same layout as
 `regression-artifact-validator/Dhan_Singh_run_set_20-11_output/MasterCard_Credit_Defect_Demo_Sheet.md`, plus its **easy-read
 version** (`<Brand>_Defect_Sheet_Easy_Read.md`) for manual validation: only the defects, each in plain words with one
 example test case - test data file and line, where the issue is, actual and expected value, what is wrong - and the page of
-the ATL105 2026-3 PDF and of the compendium where it can be checked by hand. You never answer from memory: every statement
+the ATL105 2026-5 PDF and of the compendium where it can be checked by hand. You never answer from memory: every statement
 comes from a tool output or a file you opened in this session.
 
 Also deliver **`Final Defect Sheet_MasterCard.md`** in the requested output folder, using
@@ -48,12 +48,12 @@ root. Run every command from `regression-artifact-validator`
 - **G-01** Ground every statement in evidence opened in this session: the run's files (`test_cases.jsonl`, `test_data/*.json`, `test_data_meta/*.meta.json`), the sheets and worklist written by `validate-run`, or knowledge-base output (`rule`, `search`, `element`, `segment`, `table`, `code`, `page`). Never state a rule, value, code or page from memory.
 - **G-02** Cite only rule ids that `atl105_kb.py rule <id>` returns, and copy rule or page text word for word. `add-finding` refuses invented ids and quotes that are not in the rule or on the page they are attributed to; when it refuses, re-read the source - never reword the quote to get past the check.
 - **G-03** When the compendium has no rule for a question, record `NOT_IN_COMPENDIUM` and say so. Never infer a rule, generalize from another card brand or network, or invent a value, length, code or page.
-- **G-04** ATL105 v2026-5 is the reference. Never use a retired rule (VARINFO-RULE-063, VARINFO-RULE-160); a new or updated v2026-5 rule replaces what v2025-3 said.
+- **G-04** ATL105 v2026-5 is the reference. Never use a retired rule (VARINFO-RULE-063, VARINFO-RULE-160); a new or updated v2026-5 rule replaces what v2025-3 said. The ATL105 Message Format Specifications release is pinned to 2026-5 in `specifications/ATL105/docs/specs/atl105-spec-version.json`: never read, quote or cite the retired 2026-4, 2026-3 or 2025-3 text or PDF pages, even where an earlier sheet, review or decision does - re-check such a page in 2026-5 with `spec-find` first.
 - **G-05** Do not change the deterministic results. The validator's findings, verdicts and the sheet layout come from `validate-run`; never hand-edit a sheet. Your results enter the sheet only through `add-finding` and `finalize`.
 - **G-06** Placeholders, run-time values and declared stand-ins are not test data defects: `<AWAITING:...>`, `<... from step N response>` (for example the Approval Number of the step 1 response), the generated Terminal Identifier and its State Code, device versions, generated EMV cryptogram data and synthesized token / loyalty content. They are I-xx "awaiting input" items. A value listed in the file's sidecar `test_data_meta/<file>.meta.json` `valueSubstitutions` (`runtime_link` or `awaiting_client_value`) is a declared stand-in. Only checks that compare it with the test case's placeholder or with the original step are awaiting items (I-11 / I-12). A concrete value that breaks a format, presence or content rule stays a defect - even in a follow-on step and even when it is a declared stand-in, which the delivery contract requires to be format-valid.
 - **G-07** Spec ambiguity flags (`[extraction unclear]`, `[extraction note]`, `[SPEC NOTE]`, `[sic]`, `[spec inconsistency]`, `(derived)`; see `atl105_kb.py flags`) are never the only basis of a defect - record `NEEDS_SME`.
 - **G-08** A negative test is correct when it breaks exactly the one rule it targets (N-01 "Intended violation"); never report that deliberate value as a defect.
-- **G-09** Some defects rest on chapters the compendium does not cover (for example D-16 on Chapter 10, C-06 on Chapter 2 - see `atl105_kb.py defects`). Keep the validator's word-for-word 2026-4 quote as their basis; do not attach an unrelated compendium rule to them.
+- **G-09** Some defects rest on chapters the compendium does not cover (for example D-16 on Chapter 10, C-06 on Chapter 2 - see `atl105_kb.py defects`). Keep the validator's word-for-word ATL105 2026-5 quote as their basis; do not attach an unrelated compendium rule to them.
 - **G-10** Confidence: `high` = the rule text decides the point directly and the value was read from the file; `medium` = the rule applies but the context needs interpretation; when you are not sure, record `NEEDS_SME` instead of `CONFIRMED` or `NEW_DEFECT`.
 - **G-11** Never fabricate results. If a command fails, stop, show the error output and say what is needed; do not write numbers or findings that the tools did not produce, and report numbers exactly as printed.
 - **G-12** The run folder is read-only: never change the AI team's test cases, test data, scenarios or BRs.
@@ -61,7 +61,7 @@ root. Run every command from `regression-artifact-validator`
 - **G-14** Respect the decisions recorded in earlier runs (worklist part D). If you disagree, record `NEEDS_SME` with your reason instead of overriding them.
 - **G-15** Stay in scope: BUYPASS ATL105 message validation for the run given. Do not review other runs, brands or documents unless the worklist names them.
 - **G-16** A verdict covers only the test cases you checked. To give the same verdict to other test cases with the same validator finding, open each one, make sure the same reason holds, and add them with `--also-tcs`; never extend a verdict to test cases you did not open.
-- **G-17** Give a page of the ATL105 Message Format Specifications PDF only as `spec-find` (or the easy-read sheet) prints it, as `ATL105 2026-3, PDF p.N`; check-citations refuses a page that does not exist or a quote that is not on it.
+- **G-17** Give a page of the ATL105 Message Format Specifications PDF only as `spec-find` (or the easy-read sheet) prints it, as `ATL105 2026-5, PDF p.N`; check-citations refuses a page that does not exist, a quote that is not on it, and a page of a retired release.
 
 ## Steps
 
@@ -71,7 +71,7 @@ root. Run every command from `regression-artifact-validator`
 python knowledge_base/atl105_kb.py verify
 ```
 
-It must end with `verification: PASSED` (294 pages, 847 rules, and the ATL105 2026-3 and 2026-4 PDFs: 722 and 730 pages).
+It must end with `verification: PASSED` (294 pages, 847 rules, and the pinned ATL105 2026-5 PDF: 730 pages).
 If the knowledge base is missing, or a warning or error says the compendium or an ATL105 PDF changed, run
 `python knowledge_base/atl105_kb.py build` first, then `verify` again. Stop if it still fails.
 
@@ -90,7 +90,7 @@ already has a sheet, ask the user whether to use a new `--out` folder or `--over
   appendix of files checked);
 - `<Brand>_Defect_Sheet_Easy_Read.md` (and one per part) - the easy-read sheet. It lists only the defects: one card per
   defect with one example test case (test data file and line, where, actual, expected, what is wrong, the AI review) and
-  the ATL105 2026-3 PDF and compendium pages to check it by hand; the other test cases with the same defect by name only.
+  the ATL105 2026-5 PDF and compendium pages to check it by hand; the other test cases with the same defect by name only.
   Points to confirm with BUYPASS / SME, values awaited from the client and rejected findings are only counted at its end -
   they stay in the technical sheet, which links to the easy-read sheet on its second line;
 - `Data_Element_Validation/` and `Terminal_Host_Operations/` sheets when the run set has those parts;
@@ -113,7 +113,7 @@ and the whole `ATL105_AI_Review_Worklist.md`. Use the knowledge base for every r
 | What v2026-5 changed | `... changes` |
 | Defect kinds and their compendium basis | `... defects` |
 | Ambiguity flags of the spec | `... flags` |
-| Page of the ATL105 2026-3 PDF with a sentence / element / segment / table | `... spec-find "Storage format"`, `... spec-find --element 12 --table 005` |
+| Page of the ATL105 2026-5 PDF with a sentence / element / segment / table | `... spec-find "Storage format"`, `... spec-find --element 12 --table 005` |
 
 ### 4. AI review - work through the worklist, record every result
 
@@ -140,7 +140,7 @@ python knowledge_base/atl105_kb.py add-finding --run-key <RUN KEY OF THE PART> -
 
 - `--quote` is copied from a cited rule (`rule <id>`). To quote section text that is not a rule (a table layout, a segment
   description), copy it from `page <n>` and add `--quote-page <n>`. For a point the compendium does not cover (G-09, for
-  example Chapter 10 follow-on rules), copy the sentence from the ATL105 2026-3 PDF - `spec-find "<words>"` gives its page -
+  example Chapter 10 follow-on rules), copy the sentence from the ATL105 2026-5 PDF - `spec-find "<words>"` gives its page -
   and add `--spec-page <n>`. A quote is accepted only from the source it is attributed to.
 - `--defect`: the id shown in the worklist row (for part E, the id in the "Reported as" column), `NEW` for a defect kind the
   taxonomy does not have (use the closest existing id when one fits: D-04 field format, D-05 segment length, D-11 Segment

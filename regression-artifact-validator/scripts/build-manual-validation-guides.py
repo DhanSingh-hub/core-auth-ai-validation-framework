@@ -1318,8 +1318,8 @@ class Guide:
                     f"Read {x(PAGE_X.get(cited, 'APP-H-548'))}: in release {self.spec.version}, {self.pg(cited)} is the "
                     "decline-code table of Appendix H, not Table 005.",
                     f"Read {x('APP-I-005')}: Table 005 (Point-of-Service Entry Mode Information) is on {self.pg(t005)}.",
-                    f"Conclusion: the page number is out of date (Table 005 was on p.{cited} in the older 2026-3 edition). The "
-                    "data values are not affected."]
+                    f"Conclusion: the page number is out of date (in release {self.spec.version} Table 005 is on "
+                    f"{self.pg(t005)}, not on p.{cited}). The data values are not affected."]
         if rule == "QUOTE_CONTEXT":
             page = int(re.search(r"p\.(\d+)", f["label"]).group(1))
             return [f"Open {jl}, `spec_basis`: the entry with `page` {page} quotes {quoted(f['value'])}",
@@ -1494,7 +1494,7 @@ def write_readme(out, env, recs):
               "5. Complete the sign-off in section 12.", "",
               "## Sources", "",
               f"- ATL105: {tdv.SPEC_TITLE}, release {spec.version} ({spec.date}), text from "
-              "`specifications/ATL105/docs/specs/extracted_text_new.txt`. 'PDF p.' is the page in the PDF viewer; 'printed' is "
+              f"`specifications/ATL105/docs/specs/{tcv.DEFAULT_SPEC.name}`. 'PDF p.' is the page in the PDF viewer; 'printed' is "
               "the page number in the page footer.",
               "- Test cases: [test_cases/test_cases.jsonl](../test_cases/test_cases.jsonl) (full records) and "
               "[test_cases/TEST_CASES.md](../test_cases/TEST_CASES.md) (summary).",
@@ -1512,7 +1512,8 @@ def main():
     ap.add_argument("--test-cases", default=str(ROOT / "test_cases"))
     ap.add_argument("--test-data", default=str(ROOT / "test_data"))
     ap.add_argument("--spec-text", default=str(tcv.DEFAULT_SPEC))
-    ap.add_argument("--prior-spec-text", default=str(tcv.PRIOR_SPEC))
+    ap.add_argument("--prior-spec-text", default="", help="not used by default: new runs are validated against the pinned "
+                                                          "ATL105 release only")
     ap.add_argument("--out", default=str(ROOT / "Manual Validation"))
     a = ap.parse_args()
 
@@ -1520,7 +1521,8 @@ def main():
     ref_json = json.loads(tcv.ELEMENT_REF.read_text(encoding="utf-8"))
     ref = {e["element"]: e for e in ref_json["elements"]}
     spec = tdv.Spec(Path(a.spec_text))
-    prior = tdv.Spec(Path(a.prior_spec_text)) if Path(a.prior_spec_text).exists() else None
+    tcv.SPEC_VERSION.require_release(spec.version, f"--spec-text {a.spec_text}")
+    prior = tdv.Spec(Path(a.prior_spec_text)) if a.prior_spec_text and Path(a.prior_spec_text).is_file() else None
     states = spec.state_codes()
     refs = tdv.Refs(spec, prior, states)
     qv = tcv.Validator(spec.sq, {}, ref_json)

@@ -1,6 +1,7 @@
 """Easy-read defect sheet: only the defects of a validated run - what the AI team must correct - in plain words, with ONE
 example test case each: its test data file and line, where the defect is, the actual and the expected value, what is wrong
-and what the AI review decided, and where to check it by hand in the ATL105 Message Format Specifications PDF (2026-3) and
+and what the AI review decided, and where to check it by hand in the ATL105 Message Format Specifications PDF (the release
+pinned in specifications/ATL105/docs/specs/atl105-spec-version.json) and
 in the compendium. The other test cases with the same defect are listed by name only. Points to confirm with BUYPASS / SME,
 values awaited from the client and findings the AI review rejected are not listed; they stay in the technical sheet.
 
@@ -21,7 +22,6 @@ from kb_store import (MANUAL_SPEC, MSGSPEC_DIR, MSGSPECS, PDF_PATH, connect, ens
 
 EASY_MARK = "<!-- ATL105-KB:EASY-READ -->"
 NOT_SHOWN = ("INTENDED", "AI_NA", "INFO", "SCOPE")  # not defects: intended violations of negative tests, information
-OTHER_SPEC = "2026-4"
 SECTIONS = ("fix", "ask", "wait", "not")  # where the validator's category and the AI / SME verdict put a finding
 RESULT = "\u274c Defect - fix needed"
 HIDDEN = {  # what the defects-only sheet leaves out (it stays in the technical sheet): section -> (one, many)
@@ -485,7 +485,7 @@ def td_md(card, run_dir, out):
 
 
 def spec_md(con, card, out):
-    """Where to check the problem by hand: ATL105 2026-3 PDF pages (sentences found word for word, definitions of the
+    """Where to check the problem by hand: pages of the pinned ATL105 PDF (sentences found word for word, definitions of the
     element / segment / table) and the compendium (rules and pages). A link to the page ends each line, after the quote,
     so that check-citations can read the quote."""
     f, d, rel, new = card["f"], card["d"], MANUAL_SPEC, card.get("new")
@@ -507,12 +507,9 @@ def spec_md(con, card, out):
                          f"\"{esc(a['text'])}\"" + (" (the sentence runs on to the next page)" if loc["span"] else "")
                          + f" - [open PDF]({pdf[rel]}#page={loc['page']})")
                 continue
-            other = locate(con, a["text"], OTHER_SPEC, near=a.get("page"), printed=a.get("printed")) \
-                if spec_ready(con, OTHER_SPEC) else None
-            if other:
-                L.append(f"- Not word for word in the {rel} PDF (text of a later release): **ATL105 {OTHER_SPEC}, PDF "
-                         f"p.{other['page']}**{printed_txt(other['printed'])}, {esc(a['section'])}: \"{esc(a['text'])}\" - "
-                         f"[open PDF]({pdf[OTHER_SPEC]}#page={other['page']})")
+            if len(spec_sq(a["text"])) >= 15:  # shorter texts are not placed at all (too ambiguous), see locate()
+                L.append(f"- Not word for word in the ATL105 {rel} PDF, so no page is given - re-check it in ATL105 {rel} "
+                         f"(`spec-find`) before relying on it: {esc(a['section'])} - {esc(a['text'])}")
         targets = [("element", el, "Element")] if el else ([("segment", d.get("seg"), "Segment")] if d.get("seg") else [])
         tables = re.findall(r"\bTable (\d{3})\b", f["field"] or "") if new else list(d.get("tables") or [])
         targets += [("table", t, "Table") for t in dict.fromkeys(tables)]
@@ -522,17 +519,11 @@ def spec_md(con, card, out):
                 L.append(f"- **ATL105 {rel}, PDF p.{a['page']}**{printed_txt(a['printed'])}: definition of {word} {k} "
                          f"{esc(a['name'])} (format, length and values) - [open PDF]({pdf[rel]}#page={a['page']})")
                 continue
-            b = anchor(con, kind, k, OTHER_SPEC) if spec_ready(con, OTHER_SPEC) else None
-            if b:
-                L.append(f"- {word} {k} is not defined in the {rel} PDF - it is new in a later release: **ATL105 {OTHER_SPEC}, "
-                         f"PDF p.{b['page']}**{printed_txt(b['printed'])}, {esc(b['name'])} - "
-                         f"[open PDF]({pdf[OTHER_SPEC]}#page={b['page']})")
-                continue
             heading = con.execute({"element": "SELECT heading FROM element WHERE element_no = ?",
                                    "segment": "SELECT heading FROM segment WHERE seg_no = ?",
                                    "table": "SELECT heading FROM info_table WHERE table_key = 'I-' || ?"}[kind], (k,)).fetchone()
             newer = heading and re.search(r"\(new v(20\d\d-\d+)\)", heading[0])
-            L.append(f"- {word} {k} is not defined in the ATL105 {rel} or {OTHER_SPEC} PDF"
+            L.append(f"- {word} {k} is not defined in the ATL105 {rel} PDF"
                      + (f" - the compendium marks it as new in v{newer.group(1)}, so check it in the compendium below"
                         if newer else " - check it in the compendium below"))
     rv = card["review"]
@@ -544,8 +535,10 @@ def spec_md(con, card, out):
             L.append(f"- **{src}** [AI review]: \"{rv['quote']}\" - [open compendium]({comp}#page={src.split('.')[-1]})")
         elif rv["quote"] and src and src.startswith("ATL105 "):
             pm = re.match(r"ATL105 (\S+), PDF p\.(\d+)", src)
-            L.append(f"- **{src}** [AI review]: \"{rv['quote']}\" - [open PDF]({pdf.get(pm.group(1), pdf[MANUAL_SPEC])}#page="
-                     f"{pm.group(2)})")
+            if pm and pm.group(1) in pdf:
+                L.append(f"- **{src}** [AI review]: \"{rv['quote']}\" - [open PDF]({pdf[pm.group(1)]}#page={pm.group(2)})")
+            else:  # recorded before the pinned release: shown, but never linked to the pinned PDF's page of that number
+                L.append(f"- **{src}** [AI review, retired release - re-check it in ATL105 {MANUAL_SPEC}]: \"{rv['quote']}\"")
         elif rv["quote"] and src:
             row = con.execute("SELECT compendium_page FROM spec_rule WHERE rule_id = ?", (src,)).fetchone()
             if row:
@@ -787,7 +780,7 @@ def render(con, run, cards, tcs, parts=None):
               "information)"]) + f" - they are in [{tech_name}]({link(out / tech_name, out)}) ('Defects in this sheet' and "
           "'AI review').",
           f"- PDF pages are pages of the ATL105 {MANUAL_SPEC} PDF (the page number the PDF viewer shows), located in the knowledge "
-          "base by searching the exact sentence; a sentence that is only in a later release says so.",
+          "base by searching the exact sentence; a sentence that is not word for word in it says so.",
           f"- Regenerate: `python knowledge_base/atl105_kb.py easy-sheet --run-key {run['run_key']}`", ""]
     return "\n".join(L)
 

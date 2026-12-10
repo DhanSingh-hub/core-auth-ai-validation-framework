@@ -46,6 +46,13 @@ To validate a run from Copilot Chat:
 Follow #file:core-auth-ai-validation-framework/regression-artifact-validator/knowledge_base/prompts/ATL105_VALIDATION_PROMPT.md exactly. RUN_FOLDER=<run folder>
 ```
 
+New AI-team runs are validated against **ATL105 2026-5 only**, the Message Format Specifications release pinned in
+[atl105-spec-version.json](specifications/ATL105/docs/specs/atl105-spec-version.json). The run validator
+(`scripts/validate-run-and-build-manual-validation.py` and the validators it runs) reads the pinned text and stops on any
+other release; the knowledge base stores and cites only the pinned PDF. The 2026-3 and 2026-4 files stay in
+`specifications/ATL105/docs/specs` for the training and model-building scripts built on them, which are not used to validate
+new runs. `python scripts/atl105_spec_version.py` prints and checks the pinned release.
+
 ## Current validation state
 
 The additional [Petroleum Industry Processing specification, 2025-1](specifications/ATL105/docs/specs/BUYPASS_Platform_Petroleum_Industry_Processing_Specifications__2025-1.pdf)

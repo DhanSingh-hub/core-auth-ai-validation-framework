@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from kb_store import utf8_stdout  # noqa: E402
+from kb_store import MANUAL_SPEC, MSGSPECS, utf8_stdout  # noqa: E402
 
 
 def main(argv=None):
@@ -98,8 +98,8 @@ def main(argv=None):
     p.add_argument("--quote", default="", help="words copied from one of the cited rules (or from the --quote-page)")
     p.add_argument("--quote-page", type=int, help="compendium page the --quote is copied from, for section text that is not "
                                                   "a rule (e.g. a table layout)")
-    p.add_argument("--spec-page", type=int, help="page of the ATL105 2026-3 PDF the --quote is copied from, for a point the "
-                                                 "compendium does not cover (e.g. Chapter 10); see 'spec-find'")
+    p.add_argument("--spec-page", type=int, help=f"page of the ATL105 {MANUAL_SPEC} PDF the --quote is copied from, for a "
+                                                 "point the compendium does not cover (e.g. Chapter 10); see 'spec-find'")
     p.add_argument("--supersedes", help="id of an earlier result of this run set that this one corrects (first 8+ "
                                         "characters, see 'history --run-key'); the earlier one is kept but no longer shown")
     p.add_argument("--rule", help="validator rule of the one finding the result is about (e.g. X_PIN_BLOCK_FORMAT), when the "
@@ -127,15 +127,16 @@ def main(argv=None):
     p.add_argument("--run-key", required=True)
 
     p = sub.add_parser("easy-sheet", help="(re)write the easy-read sheet(s) of a validated run: one example test case per "
-                                          "problem with test data, where, actual, expected and the ATL105 2026-3 PDF page")
+                                          "problem with test data, where, actual, expected and the ATL105 "
+                                          f"{MANUAL_SPEC} PDF page")
     p.add_argument("--run-key", required=True, help="run key of any part of the run set (or latest)")
 
-    p = sub.add_parser("spec-find", help="on which page of the ATL105 2026-3 PDF a text, element, segment or table is")
+    p = sub.add_parser("spec-find", help=f"on which page of the ATL105 {MANUAL_SPEC} PDF a text, element, segment or table is")
     p.add_argument("text", nargs="?", help="words to find, e.g. \"Storage format\"")
     p.add_argument("--element", help="element number, e.g. 12")
     p.add_argument("--segment", help="segment number, e.g. 100")
     p.add_argument("--table", help="Appendix I table, e.g. 005")
-    p.add_argument("--release", default="2026-3", choices=["2026-3", "2026-4"])
+    p.add_argument("--release", default=MANUAL_SPEC, choices=sorted(MSGSPECS))
 
     p = sub.add_parser("check-citations", help="fail if a document cites a rule id, quote or compendium page that does not exist")
     p.add_argument("files", nargs="+")

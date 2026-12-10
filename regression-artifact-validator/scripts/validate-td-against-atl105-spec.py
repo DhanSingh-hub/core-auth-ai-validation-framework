@@ -2491,7 +2491,8 @@ def main():
     ap.add_argument("--metadata", default=str(ROOT / "Manual_Keyed Transaction" / "inputs" / "tc-001867-001871.metadata.json"))
     ap.add_argument("--test-data", default=str(ROOT / "test_data"))
     ap.add_argument("--spec-text", default=str(tcv.DEFAULT_SPEC))
-    ap.add_argument("--prior-spec-text", default=str(tcv.PRIOR_SPEC))
+    ap.add_argument("--prior-spec-text", default="", help="not used by default: new runs are validated against the pinned "
+                                                          "ATL105 release only")
     ap.add_argument("--out", default=str(ROOT / "Manual_Keyed Transaction"))
     a = ap.parse_args()
 
@@ -2499,7 +2500,8 @@ def main():
     ref_json = json.loads(tcv.ELEMENT_REF.read_text(encoding="utf-8"))
     ref = {e["element"]: e for e in ref_json["elements"]}
     spec = Spec(Path(a.spec_text))
-    prior = Spec(Path(a.prior_spec_text)) if Path(a.prior_spec_text).exists() else None
+    tcv.SPEC_VERSION.require_release(spec.version, f"--spec-text {a.spec_text}")
+    prior = Spec(Path(a.prior_spec_text)) if a.prior_spec_text and Path(a.prior_spec_text).is_file() else None
     states = spec.state_codes()
     refs = Refs(spec, prior, states)
     qv = tcv.Validator(spec.sq, {}, ref_json)
