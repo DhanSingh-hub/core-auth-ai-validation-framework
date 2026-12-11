@@ -1,4 +1,4 @@
-# Mastercard / Maestro 2026-4 Test Model Improvement
+# Mastercard / Maestro 2026-5 Test Model Improvement
 
 ## Outcome
 - Independent, source-pinned atomic draft rules: **26**.
@@ -11,13 +11,13 @@
 - Execution readiness: **BLOCKED**. No legacy package or AI delivery was modified.
 
 ## What improved
-1. A distinct 2026-4 overlay pins every literal quote to its PDF page and text SHA-256.
+1. A distinct 2026-5 overlay pins every literal quote to its PDF page and text SHA-256.
 2. Each rule has explicit network/program context and transaction preconditions; generic credit
    rules are not silently inherited by Fleet, and debit rules exclude Signature Debit as Credit.
 3. Every context gets source-linked positive/control and single-predicate negative/mutant vectors.
    Logical observations are synthetic, not wire messages, device measurements or issuer outcomes.
 4. Every legacy BR is retained with existing structural chain counts, source anchors and three
-   unresolved context decisions. No heuristic exclusion or 2026-4 relabelling occurs.
+   unresolved context decisions. No heuristic exclusion or 2026-5 relabelling occurs.
 5. A delivery-hash-bound crosswalk records same-page lexical candidates and physical-chain
    evidence separately. Missing candidates mean NOT_ASSESSED, never AI_ONLY or proven absence.
 6. Eight persisted BA/SME decision groups cover completeness/overlap, Fleet inheritance,

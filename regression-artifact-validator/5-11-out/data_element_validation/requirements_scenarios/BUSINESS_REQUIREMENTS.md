@@ -9,7 +9,7 @@ Selection: **platform=BUYPASS, spec=ATL105**. A Business Requirement (BR) is one
 
 | BR | Name | Spec | Scenarios | valid | valid (conditional) | requires SME | multi-leg | with gaps | excluded | supporting rules |
 |---|---|---|---|---|---|---|---|---|---|---|
-| BRDE | BUYPASS ATL105 Data Element Validation | ATL105 2026-4 | 41 | 41 | 0 | 0 | 0 | 0 | 0 | 0 |
+| BRDE | BUYPASS ATL105 Data Element Validation | ATL105 2026-5 | 41 | 41 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## BRDE. BUYPASS ATL105 Data Element Validation
 

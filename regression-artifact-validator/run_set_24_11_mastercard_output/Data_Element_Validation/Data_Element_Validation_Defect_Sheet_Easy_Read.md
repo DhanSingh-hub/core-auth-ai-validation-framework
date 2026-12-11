@@ -11,7 +11,7 @@ Run `run_set_24_11_mastercard`, data element validation part, 813 test cases · 
 3. Open the [compendium](../../ATL105_Reference_Compendium.pdf) at the page given and read the rule.
 4. If the example is right, the other test cases listed under it have the same defect.
 
-Page numbers: the **Check it by hand** lines give pages of the 2026-3 PDF. The validator reads the 2026-4 release, so page numbers inside its own texts (Actual, Expected, What is the issue) are pages of the 2026-4 PDF and are marked '2026-4 PDF p.N'; the printed page in the footer is usually the same in both.
+Page numbers: the **Check it by hand** lines give pages of the 2026-3 PDF. The validator reads the 2026-5 release, so page numbers inside its own texts (Actual, Expected, What is the issue) are pages of the 2026-5 PDF and are marked '2026-5 PDF p.N'; the printed page in the footer is usually the same in both.
 
 <details><summary>Words used in this sheet (click to open)</summary>
 
@@ -1491,7 +1491,7 @@ The other 782 test cases with the same defect: almost every test case of this pa
 | **Where is the issue** | the test case record ([test_cases.jsonl line 242](../../run_set_24_11_mastercard/data_element_validation/test_cases/test_cases.jsonl#L242)) → `request -> Variable Information Data Segment -> Variable Information (source_page), every step` |
 | **Actual** | `request -> Variable Information Data Segment -> Variable Information (source_page), every step` = `null` |
 | **Expected** | Change the cited page from 246 to 555. The data values are not affected. |
-| **What is the issue** | The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-4, 2026-4 PDF p.246 (printed 12-29) does not contain it; it is on 2026-4 PDF p.555 (printed Appendix I-6). |
+| **What is the issue** | The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-5, 2026-5 PDF p.246 (printed 12-29) does not contain it; it is on 2026-5 PDF p.555 (printed Appendix I-6). |
 
 **Check it by hand:**
 

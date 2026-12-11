@@ -180,7 +180,7 @@ def parse_appendix(text, release, scope):
                 or line in {"BUYPASS\u00ae Platform ATL105 Message Format Specifications",
                             "Software Version: ATL105",
                             "Specification Release Version: " + release["version"],
-                            "October 09, 2026" if release["version"] == "2026-4" else "August 07, 2026"}
+                            "November 06, 2026" if release["version"] == "2026-5" else "August 07, 2026"}
                 or line == f"Appendix F-{offset}"
                 or range_heading
                 or line in TABLE_INTRODUCTIONS or offset == 1 and line in OVERVIEW
@@ -276,7 +276,7 @@ def derive(scope, old_text, new_text, oracle, legacy, units, current, companion_
             or scope["scope"] != "APPENDIX_F_ROW_CLASSIFICATION_NOT_TRANSACTION_ACCEPTANCE"):
         raise ValueError("Only draft classification scope is supported")
     versions = {row["version"]: row for row in scope["releases"]}
-    if set(versions) != {"2026-3", "2026-4"} or len(scope["releases"]) != 2:
+    if set(versions) != {"2026-3", "2026-5"} or len(scope["releases"]) != 2:
         raise ValueError("Exactly two explicit release authorities required")
     if scope["conflict"] != {
             "codes": ["895", "896"], "overviewPage": 1, "detailedPage": 19,
@@ -286,7 +286,7 @@ def derive(scope, old_text, new_text, oracle, legacy, units, current, companion_
                         "Preserve both claims; do not silently reject or accept disputed codes.")}:
         raise ValueError("Source conflict must remain explicit and unresolved")
     old, _, _ = parse_appendix(old_text, versions["2026-3"], scope)
-    new, line_ledger, obligations = parse_appendix(new_text, versions["2026-4"], scope)
+    new, line_ledger, obligations = parse_appendix(new_text, versions["2026-5"], scope)
     original_rows = {row["startCode"]: row for row in oracle["rows"]}
     if (oracle["version"] != "2026-3" or len(original_rows) != len(oracle["rows"])
             or set(original_rows) != {row["startCode"] for row in old}):
@@ -358,7 +358,7 @@ def derive(scope, old_text, new_text, oracle, legacy, units, current, companion_
     source_ledger = []
     for unit in units:
         page = int(unit["page"])
-        if not versions["2026-4"]["firstPage"] <= page <= versions["2026-4"]["lastPage"]:
+        if not versions["2026-5"]["firstPage"] <= page <= versions["2026-5"]["lastPage"]:
             continue
         start, end = int(unit["startLine"]), int(unit["endLine"])
         text = base.norm(" ".join(new_lines[start - 1:end]))
@@ -386,7 +386,7 @@ def report(summary):
         "# Non-Mastercard Appendix F semantic derivation", "",
         "**Overall request remains incomplete. This is a fully reviewed Appendix F batch.**", "",
         f"- {c['legacyClassificationAssertions']} legacy row-classification assertions adjudicated.",
-        "- All 380 detailed source rows match across ATL105 2026-3 and 2026-4,",
+        "- All 380 detailed source rows match across ATL105 2026-3 and 2026-5,",
         "  including description, code interval, table and original oracle/source anchor.",
         "- Their intervals partition 000-999 without gaps or overlaps.",
         f"- {c['sourceUnitsDerived']} retained source units derived line by line: rows,",

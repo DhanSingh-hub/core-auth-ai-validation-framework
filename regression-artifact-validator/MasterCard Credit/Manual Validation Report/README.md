@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Product / program | BUYPASS ATL105 – MasterCard Credit – Purchase/Capture, Mail/Phone Purchase, Authorization Only, Mail/Phone Authorization Only, Merchandise Return, Balance Inquiry |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-4** (October 09, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf` |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-5** (November 06, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf` |
 | Test data under review | `MasterCard Credit/mastercard_credit/test_data` |
 | Test case catalog | `MasterCard Credit/mastercard_credit/test_cases/test_cases.jsonl` (450 test cases in 36 scenarios, BR1_TS1 to BR1_TS36) |
 | Scope | 118 test cases (up to 5 per scenario) and 185 test data files |
@@ -329,11 +329,11 @@ Manual Validation Report/
       TC-002171_ATL105_Field_Validation.md
 ```
 
-## Page numbers: 2026-4 versus 2026-3
+## Page numbers: 2026-5 versus 2026-3
 
-All pages here are PDF pages of the 2026-4 edition. The model report used the 2026-3 edition, so the same text is on a different page. Both columns were found by searching the text of each edition:
+All pages here are PDF pages of the 2026-5 edition. The model report used the 2026-3 edition, so the same text is on a different page. Both columns were found by searching the text of each edition:
 
-| Spec text | 2026-3 edition | 2026-4 edition (this report) |
+| Spec text | 2026-3 edition | 2026-5 edition (this report) |
 |---|---|---|
 | Element 188 EMV Card Sequence Number | p.470 | p.477 |
 | Element 191 EMV Additional Information Indicator | p.472 | p.479 |
@@ -359,5 +359,5 @@ $env:PYTHONUTF8 = '1'
 python scripts/build-entry-mode-validation-report.py
 ```
 
-The builder converts the selected test case records, runs `scripts/validate-td-against-atl105-spec.py` on their test data and re-verifies every quoted ATL105 text against `specifications/ATL105/docs/specs/extracted_text_new.txt` (the text of the 2026-4 PDF).
+The builder converts the selected test case records, runs `scripts/validate-td-against-atl105-spec.py` on their test data and re-verifies every quoted ATL105 text against `specifications/ATL105/docs/specs/extracted_text_new.txt` (the text of the 2026-5 PDF).
 

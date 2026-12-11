@@ -1,19 +1,19 @@
 # Conexxus Payment System Product Codes (PSPC) — ATL105 Reference Training
 
-> Training memory for the Test Solution. This note records what ATL105 2026-4 delegates to the external
+> Training memory for the Test Solution. This note records what ATL105 2026-5 delegates to the external
 > Conexxus PSPC document, what that document says, and how the Test Solution must apply it.
 > Companion documents: [BR Coverage](BR%20Coverage.md), [Test Coverage](Test%20Coverage.md),
 > [Validation Strategy](Validation%20Strategy.md).
 
 ## Why this exists
 
-The ATL105 specification was trained before this external reference was available. ATL105 2026-4 says
+The ATL105 specification was trained before this external reference was available. ATL105 2026-5 says
 "For a full list of values supported in this field, please refer to the Conexxus PSPC reference document"
 (Appendix K-27), but the document itself was missing. The gap was recorded as register item
 [SEG111-SME-012](../../../registers/atl105-communication-register.json) (training issue `APPI-T049-Q010`).
 The document has now been supplied and ingested. SEG111-SME-012 is `ANSWERED`.
 
-**2026-10-27 update:** a second copy, PSPC **v3.7** (September 4, 2015), was supplied as `PaymentSystemProductCodes_3.pdf`. ATL105 2026-4 does not say which PSPC version applies, so both versions are now trained. The two versions disagree on 62 codes. Unless a version is stated, Table 034 is judged against both, and any code where their verdicts differ is `REVIEW_REQUIRED`.
+**2026-10-27 update:** a second copy, PSPC **v3.7** (September 4, 2015), was supplied as `PaymentSystemProductCodes_3.pdf`. ATL105 2026-5 does not say which PSPC version applies, so both versions are now trained. The two versions disagree on 62 codes. Unless a version is stated, Table 034 is judged against both, and any code where their verdicts differ is `REVIEW_REQUIRED`.
 
 ## Sources
 
@@ -21,26 +21,26 @@ The document has now been supplied and ingested. SEG111-SME-012 is `ANSWERED`.
 |---|---|---|
 | Conexxus Payment System Product Codes | 4.1, May 12, 2022 (ASC X9.104 Part 2 registry, Conexxus is Registration Authority) | [PDF](../../specs/Conexxus_Payment_System_Product_Codes_Version_4.1_2022-05-12.pdf), [line-anchored text](../../specs/extracted_text_pspc_v4.1.txt) |
 | Conexxus Payment System Product Codes | 3.7, September 4, 2015 (the minor release before the 4.x reuse of deprecated codes) | [PDF](../../specs/Conexxus_Payment_System_Product_Codes_Version_3.7_2015-09-04.pdf), [line-anchored text](../../specs/extracted_text_pspc_v3.7.txt) |
-| BUYPASS ATL105 Message Format Specifications | 2026-4, October 09, 2026 | [extracted_text_new.txt](../../specs/extracted_text_new.txt) |
+| BUYPASS ATL105 Message Format Specifications | 2026-5, November 06, 2026 | [extracted_text_new.txt](../../specs/extracted_text_new.txt) |
 | BUYPASS ATL105 Message Format Specifications | 2026-3 (Appendix F oracle baseline) | [extracted_text.txt](../../specs/extracted_text.txt) |
 
 The PSPC text was extracted with `pypdf` into the same `--- PAGE N ---` layout as the ATL105 extracts. SHA-256 of the supplied PDFs:
 - v4.1: `D2FB4F47D2C3AD3D77FBAA2FAF19FB15148799BDEC3B968E05D57ADDA15C1C19`
 - v3.7: `3BFE56DAF181CD25661787CDD61BFE921A89DDE68B179EAB13CFEC32FB0F4B21`
 
-## Where ATL105 2026-4 depends on PSPC
+## Where ATL105 2026-5 depends on PSPC
 
-| ATL105 2026-4 location | Lines | What it says | Training effect |
+| ATL105 2026-5 location | Lines | What it says | Training effect |
 |---|---|---|---|
-| Appendix K-27, Table ID 034 note | 36323-36324 | Full list of supported values: refer to the Conexxus PSPC reference document | **Gap filled.** Table 034 product codes are resolved against PSPC v3.7 and v4.1. With no version stated, a code is accepted only when both versions agree. |
-| Appendix K-26, Table ID 034 Host-based Purchase Restriction | 36291-36310 | Table ID n3 `034`; Table Data `ans32`, variable up to 32 bytes; received only if the merchant sent Purchase Restriction Method `2` or `3` and the network returned a value; Visa Fleet EMV 2.0 and MasterCard Enhanced Fleet EMV only | Structural and gating rules |
-| Appendix I-46, Table 049 Sub Table ID 18 Purchase Restriction Method | 31849-31882 | `0` Neither, `1` Chip-Based Only, `2` Host-Based Only, `3` Both; mandatory for MC Enhanced Fleet (MCF/MGF) authorization, pre-auth and completion; if absent BUYPASS defaults to no restrictions supported | Request opt-in for Table 034 |
-| Appendix I-47 availability notice | 31895-31898 | MasterCard Enhanced functionality expected in First Data production no earlier than June 2026 | Informational; certification only before then |
-| Section 13.2 Element 118 description | 24752-24754 | When Element 116 is `034`, Host-based Purchase Restriction is included | Additional Information Indicator selector |
-| Appendix F-1 "Valid Payment Systems Product Codes" | 28593-28612 | Appendix F codes are the valid entries for Element 77 (Segments 102/157) | **Element 77 stays governed by Appendix F**, not by PSPC |
+| Appendix K-27, Table ID 034 note | 36328-36329 | Full list of supported values: refer to the Conexxus PSPC reference document | **Gap filled.** Table 034 product codes are resolved against PSPC v3.7 and v4.1. With no version stated, a code is accepted only when both versions agree. |
+| Appendix K-26, Table ID 034 Host-based Purchase Restriction | 36296-36315 | Table ID n3 `034`; Table Data `ans32`, variable up to 32 bytes; received only if the merchant sent Purchase Restriction Method `2` or `3` and the network returned a value; Visa Fleet EMV 2.0 and MasterCard Enhanced Fleet EMV only | Structural and gating rules |
+| Appendix I-46, Table 049 Sub Table ID 18 Purchase Restriction Method | 31854-31887 | `0` Neither, `1` Chip-Based Only, `2` Host-Based Only, `3` Both; mandatory for MC Enhanced Fleet (MCF/MGF) authorization, pre-auth and completion; if absent BUYPASS defaults to no restrictions supported | Request opt-in for Table 034 |
+| Appendix I-47 availability notice | 31900-31903 | MasterCard Enhanced functionality expected in First Data production no earlier than March 2027 | Informational; certification only before then |
+| Section 13.2 Element 118 description | 24757-24759 | When Element 116 is `034`, Host-based Purchase Restriction is included | Additional Information Indicator selector |
+| Appendix F-1 "Valid Payment Systems Product Codes" | 28598-28617 | Appendix F codes are the valid entries for Element 77 (Segments 102/157) | **Element 77 stays governed by Appendix F**, not by PSPC |
 
-Appendix F is byte-identical between 2026-3 and 2026-4 (521 normalized body lines), so the existing
-[Appendix F oracle](../../../../../src/main/resources/atl105/appendix-f-product-code-oracle.json) remains valid for 2026-4.
+Appendix F is byte-identical between 2026-3 and 2026-5 (521 normalized body lines), so the existing
+[Appendix F oracle](../../../../../src/main/resources/atl105/appendix-f-product-code-oracle.json) remains valid for 2026-5.
 
 ## Model decision sequence
 
@@ -235,7 +235,7 @@ The remaining `DESCRIPTION_DIFFERS` rows are wording-only (plurals, "Non-Taxable
 
 | Artifact | Purpose |
 |---|---|
-| [pspc-product-code-oracle.json](../../../../../src/main/resources/atl105/pspc-product-code-oracle.json) | v4.1: 413 line-anchored PSPC rows, release-note codes, ATL105 2026-4 anchors, Appendix F version check |
+| [pspc-product-code-oracle.json](../../../../../src/main/resources/atl105/pspc-product-code-oracle.json) | v4.1: 413 line-anchored PSPC rows, release-note codes, ATL105 2026-5 anchors, Appendix F version check |
 | [pspc-product-code-oracle-v3.7.json](../../../../../src/main/resources/atl105/pspc-product-code-oracle-v3.7.json) | v3.7: 394 line-anchored PSPC rows, release-note codes, the same ATL105 anchors |
 | [PaymentSystemProductCodeOracle](../../../../../src/main/java/com/coreauth/validator/canonical/PaymentSystemProductCodeOracle.java) | Evaluator. Modes: `CLASSIFICATION`, `ELEMENT_77_CROSSWALK`, `VERSION_DIFF`, `HOST_PURCHASE_RESTRICTION`; optional `referenceVersion` (`3.7` or `4.1`) |
 | [GeneratePaymentSystemProductCodeCoverage](../../../../../src/main/java/com/coreauth/validator/coverage/GeneratePaymentSystemProductCodeCoverage.java) | Version-aware source parser and independent chain, crosswalk and diff generator |

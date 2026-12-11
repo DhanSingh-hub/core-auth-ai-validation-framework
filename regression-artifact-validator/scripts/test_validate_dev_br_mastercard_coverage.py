@@ -43,7 +43,7 @@ class DevBrMastercardCoverageTest(unittest.TestCase):
         self.assertEqual((summary["Scenarios"], summary["excluded"], summary["supporting rules"]), ("108", "212", "785"))
         self.assertEqual(self.report["devDelivery"]["programs"], {"Credit": 68, "Fleet": 40})
 
-    def test_every_inventory_quote_resolves_on_its_2026_4_page(self):
+    def test_every_inventory_quote_resolves_on_its_2026_5_page(self):
         self.assertEqual(len(self.curated["specInventory"]), 78)
         self.assertEqual(len(self.report["specCoverage"]), 103)
         pages, _ = validation.load_spec(validation.SPEC_V4)

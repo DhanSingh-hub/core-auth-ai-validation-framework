@@ -1,4 +1,4 @@
-# PSPC Test Coverage — ATL105 2026-4 Conexxus Payment System Product Codes
+# PSPC Test Coverage — ATL105 2026-5 Conexxus Payment System Product Codes
 
 > Test-level coverage for the PSPC reference (v3.7 and v4.1). BR view: [BR Coverage](BR%20Coverage.md).
 > Rules applied: [Validation Strategy](Validation%20Strategy.md). Memory: [README](README.md).
@@ -25,7 +25,7 @@ mvn '-Dtest=PaymentSystemProductCodeOracleTest' test
 | Test | What it proves |
 |---|---|
 | `committedOraclesMatchEveryPspcSourceRowAndCoverAllCodesOnce` | For both v4.1 (413 rows) and v3.7 (394 rows): the committed oracle equals a fresh parse, every row's description and codes appear on its anchored lines, codes `000`-`999` occur exactly once, and the assignment row counts are fixed. |
-| `atl105ReferencesResolveInVersion2026Dash4AndAppendixFIsUnchanged` | Both oracles carry the six ATL105 2026-4 anchors, and each anchor's literal is re-read from the extract. Both list supplied versions `3.7` and `4.1`. Appendix F 2026-3 equals 2026-4 (521 lines). |
+| `atl105ReferencesResolveInVersion2026Dash4AndAppendixFIsUnchanged` | Both oracles carry the six ATL105 2026-5 anchors, and each anchor's literal is re-read from the extract. Both list supplied versions `3.7` and `4.1`. Appendix F 2026-3 equals 2026-5 (521 lines). |
 | `classifiesSourceDefinedCategoriesAssignmentsAndExceptions` | 40 version-specific boundary and exception codes (25 v4.1, 15 v3.7). Default version is 4.1; unsupported versions fail. The release-note codes of each version are assigned in that version. |
 | `element77CrosswalkKeepsAppendixFAuthoritativeAndFlagsDivergence` | 18 relation examples across both versions; Appendix F stays the authority. |
 | `versionDiffIdentifiesCodesWhoseMeaningChangedBetweenSuppliedVersions` | 13 diff examples covering every relation, fixed relation counts (905/33/24/12/13/6/7), and the committed diff CSV equal to the regenerated one. |

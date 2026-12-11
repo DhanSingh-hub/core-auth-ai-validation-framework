@@ -30,15 +30,15 @@ def build_matrix(chain: dict, context: dict, sources: dict, atl105_evidence) -> 
             "Matrix transactions must match the scoped supported transactions in order")
     require(matrix["cardType"] == "060", "Voyager Table Load card type must be 060")
     card_evidence = [atl105_evidence(sources, item) for item in matrix["cardTypeEvidence"]]
-    require({item["version"] for item in card_evidence} == {"2026-3", "2026-4"}, "Voyager card type needs both ATL105 releases")
+    require({item["version"] for item in card_evidence} == {"2026-3", "2026-5"}, "Voyager card type needs both ATL105 releases")
     require(all(item["quote"].startswith("060 Voyager") for item in card_evidence), "Card type evidence does not quote Voyager 060")
     prompt_rule = [atl105_evidence(sources, item) for item in matrix["promptCodeRule"]]
-    require({item["version"] for item in prompt_rule} == {"2026-3", "2026-4"}, "Prompt Code rule needs both ATL105 releases")
+    require({item["version"] for item in prompt_rule} == {"2026-3", "2026-5"}, "Prompt Code rule needs both ATL105 releases")
 
     transactions = []
     for item in matrix["transactions"]:
         evidence = [atl105_evidence(sources, quote) for quote in item["atl105"]]
-        require({entry["version"] for entry in evidence} == {"2026-3", "2026-4"},
+        require({entry["version"] for entry in evidence} == {"2026-3", "2026-5"},
                 f"Transaction {item['code']} needs both ATL105 releases")
         require(any(entry["quote"].startswith(item["code"] + " ") for entry in evidence),
                 f"Transaction code {item['code']} is not quoted")

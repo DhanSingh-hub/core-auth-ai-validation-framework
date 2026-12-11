@@ -8,9 +8,9 @@
 | Can it run as-is? | No - fix the FAIL items first |
 | Test data | `MasterCard Credit/mastercard_credit/test_data/TD-TC-002115.step1.auth-only.json`, `MasterCard Credit/mastercard_credit/test_data/TD-TC-002115.step2.completion.json`, `MasterCard Credit/mastercard_credit/test_data/TD-TC-002115.step3.timeout-reversal.json`, `MasterCard Credit/mastercard_credit/test_data/TD-TC-002115.step4.completion-resubmitted.json` |
 | Template / status | `T6-AUT-COMPLETION-TOR` / `requires_review` |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026) |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026) |
 
-All page references are to the BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026). "PDF p." is the page number shown in the PDF viewer; "printed" is the page number in the document footer.
+All page references are to the BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026). "PDF p." is the page number shown in the PDF viewer; "printed" is the page number in the document footer.
 
 - **FAIL** - a value in the test data breaks an ATL105 rule. It must be fixed.
 - **BLOCKED** - the field holds instruction text instead of a value. It must be filled in from the step 1 response before the message can be sent.
@@ -166,7 +166,7 @@ All page references are to the BUYPASS Platform ATL105 Message Format Specificat
 - **Value:** `p.548`
 - **What ATL105 says:**
   - Appendix I. Variable Information Data Layouts - Point-of-Service Entry Mode Information (Table 005), PDF p.555 (printed Appendix I-6): "Point-of-Service Entry Mode Information"
-- **Why:** The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition.
+- **Why:** The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition.
 - **What it should be / action:** Change the cited page from 548 to 555. The data values are not affected.
 
 ### 14. The Approval Number rule cites the wrong section - REVIEW

@@ -1,6 +1,6 @@
 """Build the local-only Secure Transport chapter/phase split and its tracked manifest.
 
-ATL105 2026-4 Section 3.3 (Telecommunications Requirements, PDF p.49, printed p.3-2; the same text is in 2026-3)
+ATL105 2026-5 Section 3.3 (Telecommunications Requirements, PDF p.49, printed p.3-2; the same text is in 2026-3)
 sends integrators to "the Secure Transport section on the First Data Web site" for Internet support information.
 The Secure Transport documents supplied on 2026-10-28 are First Data/Fiserv confidential and this repository is
 public, so:
@@ -581,7 +581,7 @@ def local_index(entries):
             "> First Data/Fiserv confidential. This folder is git-ignored because the repository is public.\n"
             "> Regenerate it with `python scripts/build-secure-transport-ingestion.py`; verify it with\n"
             "> `python scripts/verify-secure-transport-ingestion.py`.\n\n"
-            "ATL105 2026-4 Section 3.3 (PDF p.49, printed p.3-2) refers to \"the Secure Transport section on the "
+            "ATL105 2026-5 Section 3.3 (PDF p.49, printed p.3-2) refers to \"the Secure Transport section on the "
             "First Data Web site\" for Internet support information. The trained knowledge is in "
             f"[SecureTransport-Training-Knowledge.md]({relative(RECORD, LOCAL)}).\n\n"
             "| ID | Document | Version | Date | Family | Extent | Chapters |\n"
@@ -607,7 +607,7 @@ def main():
                       "the training record are tracked."},
         "atl105Reference": {
             "specification": "BUYPASS Platform ATL105 Message Format Specifications",
-            "versions": {"2026-4": {"extract": "docs/specs/extracted_text_new.txt", "lines": [2813, 2815],
+            "versions": {"2026-5": {"extract": "docs/specs/extracted_text_new.txt", "lines": [2817, 2819],
                                     "pdfPage": 49, "printedPage": "3-2"},
                          "2026-3": {"extract": "docs/specs/extracted_text.txt", "lines": [2621, 2623],
                                     "printedPage": "3-2"}},

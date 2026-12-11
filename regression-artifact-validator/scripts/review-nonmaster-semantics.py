@@ -176,7 +176,7 @@ def review(doc, package, legacy, units, old_pages):
             else "REPOSITORY_STATEMENT_RECOVERY_REQUIRED",
             "overlapDisposition": "EXPLICIT_SCOPED_RELATIONS_RECORDED_NOT_EXHAUSTIVE" if relations
             else "NOT_ADJUDICATED_NO_ABSENCE_INFERENCE",
-            "applicability": "NOT_APPROVED_FOR_2026_4_NONMASTER_CONTEXTS",
+            "applicability": "NOT_APPROVED_FOR_2026_5_NONMASTER_CONTEXTS",
             "denominatorEligibility": "BLOCKED_PENDING_SEMANTIC_DERIVATION_AND_APPROVAL",
         })
     source_ledger = []

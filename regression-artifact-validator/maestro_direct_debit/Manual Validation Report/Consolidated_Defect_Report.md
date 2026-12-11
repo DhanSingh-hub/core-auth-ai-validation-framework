@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Product / program | BUYPASS ATL105 – Maestro Direct Debit – Purchase/Capture, Authorization Only, Merchandise Return |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-4** (October 09, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf` |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-5** (November 06, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf` |
 | Test data under review | `maestro_direct_debit/test_data` |
 | Test case catalog | `maestro_direct_debit/test_cases/test_cases.jsonl` (278 test cases in 21 scenarios) |
 | Validator | `scripts/validate-td-against-atl105-spec.py` (field-by-field ATL105 rules; every quoted spec text re-verified on its page), run by `scripts/build-entry-mode-validation-report.py` |
@@ -14,7 +14,7 @@
 
 Per-scenario detail: the findings reports listed in §8. Per-test-case detail: the `TC-xxxxxx_ATL105_Field_Validation.md` reports linked in every table. Test data links open the file at the line shown. Every finding is also in [Consolidated_Defect_Sheet.xlsx](./Consolidated_Defect_Sheet.xlsx) (one row per field finding, filterable).
 
-Page numbers are PDF pages of the 2026-4 edition (printed page in brackets). Defect IDs are the same as in the scenario findings reports and the README.
+Page numbers are PDF pages of the 2026-5 edition (printed page in brackets). Defect IDs are the same as in the scenario findings reports and the README.
 
 ---
 
@@ -1325,7 +1325,7 @@ Consolidated from §6 of the findings reports. These do not make a test case FAI
 | Q-01 | Exact corrected value of Element 192 / framing of Element 118 for indicator 001 (affects D-02) | Appendix T (p.701) lists *"Table ID n3 Fixed value: 001"* and *"Table Length n Fixed"* but never states the Table Length width: `EMVYES` alone (length `006`) or framed with Table ID + Table Length. | 72 | TS1, TS2, TS8, TS9, TS15, TS16 | Appendix T, PDF p.701 (printed T-1) | BUYPASS / SME or a certified device trace |
 | Q-02 | The CA Public Key File Checksum is a sample value | The format is right (25 digits), but the value must be the checksum received in the device's last CA Public Key File Load; the test case marks it as a configured test-data value. (example: TC-003165) | 72 | TS1, TS2, TS8, TS9, TS15, TS16 | Element 187, PDF p.477 (printed 13-137) | Host CA Public Key file |
 | Q-03 | Cryptogram, ATC, unpredictable number, TVR and IAD are generated placeholders | ATL105 requires the exact values from the card-to-terminal interface; generated values cannot be authenticated by the issuer. (example: TC-003165) | 72 | TS1, TS2, TS8, TS9, TS15, TS16 | Element 190, PDF p.478 (printed 13-138) | Card simulator / HSM |
-| Q-04 | Outdated page cited for the POS Entry Mode table (Table 005) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. (example: TC-003165) | 249 | all | Appendix I, PDF p.555 (printed I-6) | Test case generator (citation) |
+| Q-04 | Outdated page cited for the POS Entry Mode table (Table 005) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. (example: TC-003165) | 249 | all | Appendix I, PDF p.555 (printed I-6) | Test case generator (citation) |
 | Q-05 | The quote cited for p.512 is not word-for-word in ATL105 | The test case quotes "40 Maestro Direct - Authorizer Type: Debit" for p.512. Not word-for-word: all its words are on the cited page, but not in this form. (example: TC-003165) | 278 | all | – | Test case generator (citation) |
 | Q-06 | The Terminal Identifier is a placeholder | The test case flags the merchant as a placeholder (MERCHANT_PLACEHOLDER), so 'JX72948216050257001' was generated, not assigned by BUYPASS. Its State Code (positions 3-4) '72' = Yukon (YT), Canada. (example: TC-003165) | 249 | all | Element 102, PDF p.417 (printed 13-77); Appendix D, PDF p.517 (printed D-4) | Client merchant list / BUYPASS |
 | Q-07 | The device version fields of the Totals Request are generated values | ATL105 requires the device's hardware, software and firmware versions on a Totals Request. The test case generated random values, so they do not identify a certified device. (example: TC-003171) | 63 | TS1, TS2, TS3, TS4, TS5, TS6, TS7, TS8, TS9, TS10, TS11, TS12, TS13, TS14 | Element 43, PDF p.386 (printed 13-46); Element 96, PDF p.414 (printed 13-74); Element 39, PDF p.384 (printed 13-44) | Client (versions of the certified device) |
@@ -1380,7 +1380,7 @@ Consolidated from §6 of the findings reports. These do not make a test case FAI
 | 12 | Element 84 Segment Length (Totals Request) | Segment 105 length = Fields 1–14 + 14 Field Separators + the Category Total Data Section, which has no separators (Card Label 4 + Count 5 + Amount 8 = 17) (Section 12.6). Do not count a separator after Fields 15–17 and use the 4-character Card Label (D-19). | [D-20](#d-20) | declared Segment Length = Fields 1–14 + 14 + 17 |
 | 13 | Elements 16, 15, 42 Card Type Total Count, Card Type Total Amount, Grand Total | Compute the device totals from the steps before the Totals Request (Section 9.2): approved Purchase/Capture or Completion +1 / +amount; approved Reversal −1 / −amount; Merchandise Return +1 / −amount; Authorization Only into the AO bucket, which the grand total leaves out. A purchase that never got a response and was reversed is not in the totals. A card bucket whose net count is zero is not sent. | [D-21](#d-21) | count, amount and grand total = the sums over the approved steps before the Totals Request |
 | 14 | All Segment Length fields | Recalculate every Segment Length after the fixes above (Segment 100: 17 fields + 17 Field Separators; Segment 130: as in Section 12.20; Segment 105: Fields 1–14 + 14 Field Separators + Card Label, Count and Amount without separators). | D-01, D-02, D-14, D-19, D-20 | declared length = recalculated length |
-| 15 | ATL105 citations in the test cases | Cite the 2026-4 pages and the section that matches the transaction (citation items in §6). The data values are not affected. | – | every quote found word-for-word on the cited page |
+| 15 | ATL105 citations in the test cases | Cite the 2026-5 pages and the section that matches the transaction (citation items in §6). The data values are not affected. | – | every quote found word-for-word on the cited page |
 | 16 | Element 102 Terminal Identifier | Replace the placeholder Terminal Identifier with the BUYPASS-assigned one before execution (§6). | – | Terminal Identifier from the client merchant list |
 
 ---

@@ -3,7 +3,7 @@
 **Prepared:** 02 November 2026  
 **Audience:** AI generation team, Test Model team, BA/SME and QA execution team  
 **Delivery:** 31-10-out  
-**Baseline:** ATL105 2026-4  
+**Baseline:** ATL105 2026-5  
 **Original-delivery disposition:** Changes required  
 **Suggested ownership:** Proposed below; assignment to be confirmed by the teams.
 

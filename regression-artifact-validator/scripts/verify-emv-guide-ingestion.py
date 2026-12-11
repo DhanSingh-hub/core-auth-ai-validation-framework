@@ -479,7 +479,7 @@ def check_source(pages, sha, record, atl105_text, internal_text):
                       not unmatched, " | ".join(unmatched) or "none"))
 
     anchor = "Refer to First Data EMV Implementation Guide"
-    out.append(result("ATL105 anchor", f"ATL105 still states \"{anchor}\" (2026-4 and 2026-3 extractions)",
+    out.append(result("ATL105 anchor", f"ATL105 still states \"{anchor}\" (2026-5 and 2026-3 extractions)",
                       atl105_text.count(anchor) >= len(ATL105_TEXTS), f"{atl105_text.count(anchor)} occurrences"))
     return out
 

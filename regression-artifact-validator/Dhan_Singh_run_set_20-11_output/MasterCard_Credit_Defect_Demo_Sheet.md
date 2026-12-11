@@ -7,7 +7,7 @@ This sheet repeats the BA analysis of the 16-11 run on the new run set `Dhan_Sin
 | Item | Value |
 |---|---|
 | Run | [Dhan_Singh_run_set_20-11](../Dhan_Singh_run_set_20-11/) - MasterCard Credit run of 19 Nov 2026, build `buypass-atl105-mastercard-credit-generated-42c2d5f6ba` (only this run was used; its files were checked against the run's own MANIFEST.json - see the appendix) |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026) - the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf` |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026) - the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf` |
 | Test cases | [TC-076120](#tc-076120), [TC-076166](#tc-076166), [TC-076167](#tc-076167), [TC-076168](#tc-076168), [TC-076658](#tc-076658), [TC-075618](#tc-075618), [TC-075654](#tc-075654), [TC-075699](#tc-075699), [TC-075657](#tc-075657), [TC-076586](#tc-076586), [TC-075650](#tc-075650), [TC-075755](#tc-075755), [TC-075656](#tc-075656), [TC-075757](#tc-075757), [TC-075685](#tc-075685), [TC-075670](#tc-075670), [TC-077181](#tc-077181), [TC-077186](#tc-077186), [TC-077193](#tc-077193), [TC-077219](#tc-077219), [TC-076596](#tc-076596), [TC-076613](#tc-076613), [TC-075751](#tc-075751), [TC-075667](#tc-075667), [TC-076423](#tc-076423), [TC-077185](#tc-077185), [TC-077206](#tc-077206), [TC-077218](#tc-077218), [TC-076725](#tc-076725), [TC-076723](#tc-076723), [TC-075601](#tc-075601), [TC-075810](#tc-075810), [TC-075855](#tc-075855), [TC-076597](#tc-076597), [TC-076780](#tc-076780), [TC-077179](#tc-077179), [TC-077203](#tc-077203) |
 | AI result | FAIL 23 · BLOCKED 14 |
 | Readiness | 16 `ready`, 12 `requires_review`, 7 `needs_client_input`, 1 `blocked_verification`, 1 `blocked_no_test_data` |
@@ -22,7 +22,7 @@ These are composition defects in the delivered test cases and test data, found b
 
 ## What changed since the 16-11 run
 
-The same validator (same ATL105 rules, same release 2026-4 text) was run on the 16-11 run
+The same validator (same ATL105 rules, same release 2026-5 text) was run on the 16-11 run
 (`DhanSingh_mastercard_credit_output_16_11/mastercard_credit_new_16_11`, 2,129 test cases, 2,422 test data files:
 FAIL 245 · BLOCKED 1,748 · DEVICE 136) and on the main MasterCard Credit run of the 20-11 run set (1,623 test cases, 2,010 test data files:
 FAIL 296 · BLOCKED 1,184 · DEVICE 143), so the counts below can be compared. The 20-11 run is a regenerated set: test case ids, names and scenario numbers
@@ -2119,7 +2119,7 @@ I-10 (claimed table awaited without placeholder).
 - The test case quotes "The following credit cards are supported for EMV processing: ... MasterCard" for p.161. Found on a neighbouring page, not the cited one (p.160).
 - The test case quotes "0 = False 1 = True Sub Table ID "04" Local Tax Included Indicator Field Attributes Description Sub-Table an2 Fixed Value:" for p.632. Not word-for-word: all its words are on the cited page, but not in this form.
 - The spec_basis entry quotes "EMV Chip Data Length: N max 3" with page = null, so it cannot be traced to ATL105. The text is a summary of the element's attributes, not an ATL105 sentence.
-- The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.246 (printed 12-29) does not contain it; it is on PDF p.555 (printed Appendix I-6).
+- The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.246 (printed 12-29) does not contain it; it is on PDF p.555 (printed Appendix I-6).
 - The spec_basis entry gives a rule id and a page but no ATL105 text, so the basis cannot be checked word for word.
 
 **BA explanation:** "Some quotes the generator wrote into the test cases cite the wrong page, give no page, or are not ATL105 text. They do not change the request, but a reviewer following the citation will not find the rule."

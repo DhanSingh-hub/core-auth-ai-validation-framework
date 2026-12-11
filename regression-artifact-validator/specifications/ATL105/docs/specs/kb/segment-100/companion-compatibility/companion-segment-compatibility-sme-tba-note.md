@@ -10,7 +10,7 @@ This is a learning and validation note, not a business approval record.
 
 The reusable [business coverage assessment contract](../../../../../../../contract/business-coverage.md)
 and launcher task `business-coverage-companion-pilot` provide a separate,
-source-pinned ATL105 2026-4 pilot for Segment 100 presence, conditional Segment
+source-pinned ATL105 2026-5 pilot for Segment 100 presence, conditional Segment
 130 presence, and logical segment-count observations. It includes draft
 positive, negative, boundary and conditional fixtures, not a complete companion
 inventory, complete serialized requests, business approval or host execution.

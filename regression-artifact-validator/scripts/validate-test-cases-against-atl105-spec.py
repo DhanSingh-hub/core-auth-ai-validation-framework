@@ -306,7 +306,7 @@ class Validator:
             if anywhere:
                 self.add(tc, None, "REVIEW", "QUOTE_WRONG_PAGE", f"spec_basis p.{page}", f"'{q[:80]}' found on p.{anywhere[:3]}", pdf)
             elif self.prior_pages and any(found(self.prior_pages, p) for p in self.prior_pages):
-                self.add(tc, None, "REVIEW", "QUOTE_ONLY_IN_2026_3", f"spec_basis p.{page}", f"'{q[:80]}'", "2026-3 vs 2026-4 PDF")
+                self.add(tc, None, "REVIEW", "QUOTE_ONLY_IN_2026_3", f"spec_basis p.{page}", f"'{q[:80]}'", "2026-3 vs 2026-5 PDF")
             elif all(squash(w) in self.pages.get(page, "") for w in re.findall(r"[A-Za-z0-9]{2,}", q)):
                 self.add(tc, None, "REVIEW", "QUOTE_PARAPHRASED", f"spec_basis p.{page}",
                          f"'{q[:80]}' is not verbatim; all its words occur on p.{page}", pdf)

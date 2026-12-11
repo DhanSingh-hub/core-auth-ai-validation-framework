@@ -5,7 +5,7 @@
 
 Hi &lt;name&gt;,
 
-We checked the 16-Nov MasterCard Credit run against the BUYPASS ATL105 Message Format Specifications, release 2026-4. The run has 1,861 test cases and 2,147 test data files.
+We checked the 16-Nov MasterCard Credit run against the BUYPASS ATL105 Message Format Specifications, release 2026-5. The run has 1,861 test cases and 2,147 test data files.
 
 | Result | Test cases |
 |---|---:|

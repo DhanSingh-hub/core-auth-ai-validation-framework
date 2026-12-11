@@ -7,7 +7,7 @@
 
 Hi &lt;name&gt;,
 
-We checked every test case and every test data file in the MasterCard Credit run delivered on 16 Nov 2026 against the *BUYPASS Platform ATL105 Message Format Specifications*, release 2026-4 (October 09, 2026). This is the PDF delivered with the run.
+We checked every test case and every test data file in the MasterCard Credit run delivered on 16 Nov 2026 against the *BUYPASS Platform ATL105 Message Format Specifications*, release 2026-5 (November 06, 2026). This is the PDF delivered with the run.
 
 This mail lists the issues that come from the generator. For each issue it gives:
 
@@ -23,7 +23,7 @@ This mail lists the issues that come from the generator. For each issue it gives
 | Build | `buypass-atl105-mastercard-credit-generated-cdf683cfd7` |
 | Test cases | 1,861 (`test_cases/test_cases.jsonl`) |
 | Test data files | 2,147 (`test_data/`) |
-| Specification | ATL105 release 2026-4, October 09, 2026 |
+| Specification | ATL105 release 2026-5, November 06, 2026 |
 | Not part of this check | `data_element_validation` (1,029 test cases), `terminal_and_host_operations` (47 test cases) |
 
 *PDF p.* is the page number in the PDF viewer. *Printed* is the page number in the ATL105 page footer.
@@ -397,7 +397,7 @@ A device that receives the approval has no reason to send a Time-out Reversal.
 
 ## 5. ATL105 quotes in the test cases (Medium)
 
-Every `spec_basis` quote was searched on its cited page in the 2026-4 text.
+Every `spec_basis` quote was searched on its cited page in the 2026-5 text.
 
 | Id | Problem | Test cases (findings) | Example |
 |---|---|---:|---|
@@ -408,7 +408,7 @@ Every `spec_basis` quote was searched on its cited page in the 2026-4 text.
 
 **Fix**
 
-- Copy quotes word for word from the 2026-4 text, with 2026-4 page numbers.
+- Copy quotes word for word from the 2026-5 text, with 2026-5 page numbers.
 - Never put internal notes or verification remarks into `spec_basis`.
 - Filter device checkpoints and basis quotes by acceptance context and transaction type.
 

@@ -1,6 +1,6 @@
 # Traceability Matrix — Business Requirement -> Test Scenario -> Test Case -> Test Data
 
-**Specification:** BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf · Spec ID `ATL105` · Version `2026-4`
+**Specification:** BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf · Spec ID `ATL105` · Version `2026-5`
 **Build:** `data-element-validation-727aaa7bd4` · Filter `data-element-validation` · Selection `{"br_kind": ["DATA_ELEMENT"], "platform": ["BUYPASS"], "spec": ["ATL105"]}`
 **Review status as of:** 2026-11-05T10:28:01.458117+00:00 (approval ledger; regenerate with `business_model/cli.py --report <build>`)
 **Generated:** 2026-11-05T10:28:01.829903+00:00

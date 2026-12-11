@@ -9,7 +9,7 @@ Selection: **platform=BUYPASS, spec=ATL105, network=MASTERCARD, program=FLEET**.
 
 | BR | Name | Spec | Scenarios | valid | valid (conditional) | requires SME | multi-leg | with gaps | excluded | supporting rules |
 |---|---|---|---|---|---|---|---|---|---|---|
-| BR1 | BUYPASS ATL105 MasterCard Fleet | ATL105 2026-4 | 24 | 5 | 6 | 12 | 0 | 0 | 120 | 793 |
+| BR1 | BUYPASS ATL105 MasterCard Fleet | ATL105 2026-5 | 24 | 5 | 6 | 12 | 0 | 0 | 120 | 793 |
 
 ## BR1. BUYPASS ATL105 MasterCard Fleet
 

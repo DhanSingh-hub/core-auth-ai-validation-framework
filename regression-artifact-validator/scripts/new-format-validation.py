@@ -18,14 +18,14 @@ SPEC.loader.exec_module(network)
 shared = network.shared
 PACK = shared.PACK
 OUTPUT = PACK / "test-output" / "test-solution-independent-review" / "new-format-release-readiness-v2"
-VERSIONS = {"2026-3", "2026-4"}
+VERSIONS = {"2026-3", "2026-5"}
 KINDS = ("businessRequirements", "testScenarios", "testCases", "testData")
 OUTCOMES = {"PASS", "FAIL", "NOT_ASSESSED"}
 SOURCE_FILES = {
     "2026-3": ("docs/specs/extracted_text.txt",
                "6d03bf09f25b9126975b584aef83c21d1b7b081cabccfb9af3b89d46a26d06aa"),
-    "2026-4": ("docs/specs/extracted_text_new.txt",
-               "93f11336ae817266df786c8a83541f96ae680ea08629117a775d362c8b45a497"),
+    "2026-5": ("docs/specs/extracted_text_new.txt",
+               "f18efc7f91971f5519905298be714684e1a8f7bc9ec6cf632604b8453350c2bf"),
 }
 NETWORKS = {*network.NETWORK_GROUPS, "NYCE", "PULSE", "ACCEL", "SHAZAM", "INTERLINK", "MAESTRO", "STAR"}
 
@@ -126,12 +126,12 @@ def profiles(version: str, root: Path = PACK) -> dict[str, dict]:
                        "Variable Value: 013-018" if version == "2026-3" else "Format: YYMM"],
         },
     }
-    if version == "2026-4":
+    if version == "2026-5":
         definitions.update({
             "token-response": {
                 "section": "12.50", "segment": "154", "layer": "field",
                 "claim": {"subject": "Segment154.Tables", "operator": "releaseTableProfile",
-                          "profile": "ATL105-2026-4-154", "modality": "must",
+                          "profile": "ATL105-2026-5-154", "modality": "must",
                           "conditions": {"direction": "RESPONSE"}},
                 "pages": [338, 339, 340],
                 "quotes": ["12.50 Network Token Data Response Segment", "Auth Indicator 3rd Try",
@@ -294,7 +294,7 @@ def token_tables(observation: dict, version: str, response: bool) -> dict:
         return result("FAIL", "Required token data section is observed empty")
     findings = []
     encoded_length = 0
-    allowed = {f"{i:03}" for i in range(1, 6 if response else 8 if version == "2026-4" else 7)}
+    allowed = {f"{i:03}" for i in range(1, 6 if response else 8 if version == "2026-5" else 7)}
     for table in tables:
         if not isinstance(table, dict):
             return result("FAIL", "Token table must be an object")
@@ -311,12 +311,12 @@ def token_tables(observation: dict, version: str, response: bool) -> dict:
         encoded_length += 6 + len(value)
         valid = True
         if tag == "001":
-            valid = 1 <= len(value) <= 19 if version == "2026-4" else 13 <= len(value) <= 18
-            if version == "2026-4" and not response:
+            valid = 1 <= len(value) <= 19 if version == "2026-5" else 13 <= len(value) <= 18
+            if version == "2026-5" and not response:
                 valid = valid and re.fullmatch(r"[0-9]+", value) is not None
         else:
             valid = len(value) == (4 if tag == "002" and not response else 1)
-        if version == "2026-4":
+        if version == "2026-5":
             if response and tag != "001":
                 valid = valid and value in {"T", "P"}
             elif not response and tag == "002":
@@ -465,7 +465,7 @@ def assess(profile: dict, observation: dict, context: dict) -> dict:
         return result("PASS" if digits(value, 6) and 1 <= int(value) <= 999999 else "FAIL",
                       "Six ASCII digits in 000001-999999; not lifetime uniqueness")
     if rule_id == "online-refund":
-        if version == "2026-4":
+        if version == "2026-5":
             return result("NOT_ASSESSED", "RETIRED_SOURCE: X and I/032/11 Reserved; no replacement host behavior inferred")
         present = observation.get("indicatorPresent")
         if not isinstance(present, bool):

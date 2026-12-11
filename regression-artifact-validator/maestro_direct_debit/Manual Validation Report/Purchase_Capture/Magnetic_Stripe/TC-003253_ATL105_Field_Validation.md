@@ -8,9 +8,9 @@
 | Can it run as-is? | Yes, once the real Terminal Identifier is supplied |
 | Test data | none – device-only test case: no message is sent to BUYPASS |
 | Template / status | `T11-DEBIT-NO-MANUAL` / `pending_sme` |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026) |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026) |
 
-All page references are to the BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026). "PDF p." is the page number shown in the PDF viewer; "printed" is the page number in the document footer.
+All page references are to the BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026). "PDF p." is the page number shown in the PDF viewer; "printed" is the page number in the document footer.
 
 - **FAIL** - a value in the test data breaks an ATL105 rule. It must be fixed.
 - **BLOCKED** - the field holds instruction text instead of a value. It must be filled in from the step 1 response before the message can be sent.

@@ -16,7 +16,7 @@ SPEC = importlib.util.spec_from_file_location(
     "nonmaster_shared", Path(__file__).with_name("build-mastercard-maestro-model.py"))
 base = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(base)
-MODEL = base.MODEL.parent.parent / "nonmaster-2026-4-rules.json"
+MODEL = base.MODEL.parent.parent / "nonmaster-2026-5-rules.json"
 OUTPUT = base.REVIEW / "nonmaster-model-v1"
 NETWORK_REVIEW = base.REVIEW / "all-network-requirements-review-v1"
 CONTEXTS = {"AMEX_CREDIT", "VISA_CREDIT", "DISCOVER_CREDIT", "DINERS_CREDIT",
@@ -72,7 +72,7 @@ def evaluate(predicate, facts):
 
 def document():
     doc = base.gates.load(MODEL)
-    if (doc["schemaVersion"] != 1 or doc["specificationVersion"] != "2026-4"
+    if (doc["schemaVersion"] != 1 or doc["specificationVersion"] != "2026-5"
             or doc["status"] != "DRAFT_REVIEW_REQUIRED" or doc["baselineChanged"] is not False
             or set(doc["contexts"]) != CONTEXTS):
         raise ValueError("Invalid draft release/context contract")
@@ -93,7 +93,7 @@ def document():
 
 def build_model(doc, source, old):
     if (doc["status"] != "DRAFT_REVIEW_REQUIRED" or doc["baselineChanged"] is not False
-            or doc["specificationVersion"] != "2026-4" or set(doc["contexts"]) != CONTEXTS):
+            or doc["specificationVersion"] != "2026-5" or set(doc["contexts"]) != CONTEXTS):
         raise ValueError("Cannot promote draft model or change release/context scope")
     base.unique(doc["rules"])
     pages = base.source_pages(source)
@@ -114,7 +114,7 @@ def build_model(doc, source, old):
         if len(changed) != 1:
             raise ValueError("One isolated mutated observation required")
         br = "BR-" + rule["id"]
-        anchor = {"specification": "ATL105", "version": "2026-4",
+        anchor = {"specification": "ATL105", "version": "2026-5",
                   "section": rule["section"], "page": rule["page"]}
         model["businessRequirements"].append({
             "id": br, "statement": rule["statement"], "sourceAnchors": [anchor],
@@ -209,7 +209,7 @@ def assess_deliveries(doc, delivery, frozen):
         result["issues"] = sorted(result["issues"], key=lambda x: json.dumps(x, sort_keys=True))
         native.append(result)
         support = base.gates.load(root / "requirements_scenarios" / "scenario_supporting_rules.json")
-        if support["meta"]["spec_version"] != "2026-4":
+        if support["meta"]["spec_version"] != "2026-5":
             raise ValueError("AI source release mismatch")
         cases = base.gates.read_cases(root)
         base.unique(cases)
@@ -311,7 +311,7 @@ def csv_text(rows):
 
 def report(summary):
     c = summary["counts"]
-    lines = ["# Non-Mastercard 2026-4 independent draft model", "",
+    lines = ["# Non-Mastercard 2026-5 independent draft model", "",
              f"- {c['rules']} source-pinned BRs; {c['scenarios']} TS; {c['cases']} TC / {c['data']} logical TD.",
              f"- {c['legacyRules']} legacy BRs release-compared; no automatic applicability or overlap approval.",
              f"- {c['sourcePages']} pages / {c['sourceUnits']} source units retained, not a classified denominator.",
@@ -389,7 +389,7 @@ def run(delivery, output=OUTPUT, check=False):
     native, physical, crosswalk, ai = assess_deliveries(doc, delivery, frozen)
     scopes = scope_register(doc, previous)
     summary = {
-        "artifact": "NONMASTER_2026_4_DRAFT_MODEL", "specificationVersion": "2026-4",
+        "artifact": "NONMASTER_2026_5_DRAFT_MODEL", "specificationVersion": "2026-5",
         "counts": {"rules": len(doc["rules"]), "scenarios": len(denominator),
                    "cases": len(model["testCases"]), "data": len(model["testData"]),
                    "legacyRules": len(release), "overlapCandidates": len(overlaps),
@@ -405,7 +405,7 @@ def run(delivery, output=OUTPUT, check=False):
         "semanticAssessmentStatus": "NOT_ASSESSED", "readiness": "BLOCKED", "limits": LIMITS}
     outputs = {"summary.json": summary, "model-package.json": model, "scope-register.json": scopes,
                "shared-review-register.json": {
-                   "status": "HISTORICAL_2026_3_REVIEW_NOT_ADOPTED_AS_2026_4",
+                   "status": "HISTORICAL_2026_3_REVIEW_NOT_ADOPTED_AS_2026_5",
                    "requirements": previous["requirements"], "flows": previous["flows"],
                    "meaning": "Retained whole shared library; not additional approved BRs or network permissions."},
                "delivery-crosswalk.json": crosswalk, "native-gates.json": native,

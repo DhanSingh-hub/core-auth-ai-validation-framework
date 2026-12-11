@@ -11,7 +11,7 @@ Run `run_set_24_11_mastercard`, main part, 973 test cases · run key `run_set_24
 3. Open the [compendium](../ATL105_Reference_Compendium.pdf) at the page given and read the rule.
 4. If the example is right, the other test cases listed under it have the same defect.
 
-Page numbers: the **Check it by hand** lines give pages of the 2026-3 PDF. The validator reads the 2026-4 release, so page numbers inside its own texts (Actual, Expected, What is the issue) are pages of the 2026-4 PDF and are marked '2026-4 PDF p.N'; the printed page in the footer is usually the same in both.
+Page numbers: the **Check it by hand** lines give pages of the 2026-3 PDF. The validator reads the 2026-5 release, so page numbers inside its own texts (Actual, Expected, What is the issue) are pages of the 2026-5 PDF and are marked '2026-5 PDF p.N'; the printed page in the footer is usually the same in both.
 
 <details><summary>Words used in this sheet (click to open)</summary>
 
@@ -90,7 +90,7 @@ The test case or its test data breaks ATL105 and must be corrected by the AI tea
 | **Actual** | `0928` |
 | **Expected** | `CardDiscretionaryBlockData` = `2809` - the expiry as YYMM (the original's MMYY `0928` with month and year swapped), as every follow-on transaction sends it. |
 | **What is the issue** | Step 2 is a reversal of step 1, a keyed card whose expiry is MMYY '0928' (September 2028). A follow-on transaction sends the stored card data as Account Number = YYMM, i.e. '2809'; the file repeats '0928', which read as YYMM is month '28' - not a valid month. |
-| **AI review** | **CONFIRMED** (high): Step 2 is a Purchase Reversal (Transaction Type 8) of a keyed purchase; release 2026-4 Sections 10.1.8.2 and 10.1.1.2 (quoted in this sheet) send a follow-up as Account Number = YYMM, so '0928' read as YYMM is month 28. The requirement is outside the compendium (G-09), and the recorded BA guidance keeps this D-16 case a defect; the test case's own open item raises the same question. |
+| **AI review** | **CONFIRMED** (high): Step 2 is a Purchase Reversal (Transaction Type 8) of a keyed purchase; release 2026-5 Sections 10.1.8.2 and 10.1.1.2 (quoted in this sheet) send a follow-up as Account Number = YYMM, so '0928' read as YYMM is month 28. The requirement is outside the compendium (G-09), and the recorded BA guidance keeps this D-16 case a defect; the test case's own open item raises the same question. |
 
 **The test data lines - actual, then expected** (`TD-TC-000219.step2.reversal.json`):
 
@@ -372,7 +372,7 @@ Only this test case has this defect.
 | **Where is the issue** | the test case record ([test_cases.jsonl line 950](../run_set_24_11_mastercard/test_cases/test_cases.jsonl#L950)) → `test_objective` |
 | **Actual** | `test_objective` = `NFC Payment Tokenization Data Segment (segment 123) omitted where p.688 requires it`; expected Response Code `1`; `spec_basis[0]` = p.688: "Payment tokens must not have the same value as a cardholder PAN." |
 | **Expected** | Remove the test or rewrite it around a rule ATL105 states. |
-| **What is the issue** | 2026-4 PDF p.688 (printed Appendix O-1) does not mention NFC Payment Tokenization Data Segment at all. The test case's own citation for p.688 (spec_basis, ATL105) reads "Payment tokens must not have the same value as a cardholder PAN." - it says nothing about NFC Payment Tokenization Data Segment. Section 11.1 lists Segment 123 as conditional (C): it is sent only when the transaction needs its data, and nothing in this MasterCard Credit test needs it - so leaving it out is correct and BUYPASS has no reason to decline. |
+| **What is the issue** | 2026-5 PDF p.688 (printed Appendix O-1) does not mention NFC Payment Tokenization Data Segment at all. The test case's own citation for p.688 (spec_basis, ATL105) reads "Payment tokens must not have the same value as a cardholder PAN." - it says nothing about NFC Payment Tokenization Data Segment. Section 11.1 lists Segment 123 as conditional (C): it is sent only when the transaction needs its data, and nothing in this MasterCard Credit test needs it - so leaving it out is correct and BUYPASS has no reason to decline. |
 | **AI review** | **CONFIRMED** (high): Segment 123 is required only for tokenized transactions and for MasterCard Token, DSRP or Visa TAVV data; this purchase has none, so leaving Segment 123 out is correct and the expected decline has no ATL105 basis. |
 
 **Check it by hand:**
@@ -478,7 +478,7 @@ Only this test case has this defect.
 
 **Check it by hand:**
 
-- Table 082 is not defined in the ATL105 2026-3 or 2026-4 PDF - the compendium marks it as new in v2026-5, so check it in the compendium below
+- Table 082 is not defined in the ATL105 2026-3 or 2026-5 PDF - the compendium marks it as new in v2026-5, so check it in the compendium below
 - **compendium p.247** [AI review]: "Table Length N3 Fixed length 004 Terminal Transaction Number N4" - [open compendium](../ATL105_Reference_Compendium.pdf#page=247)
 - **CODE-RULE-063** (compendium p.293): "Incremental Auth (App AF): Seg 111 Table 082 Incremental Auth Data (Terminal Transaction Number, unique per terminal for each open IA) should be on all IA transaction types; mandatory for Discover; optional but strongly recommended for Visa/MC/Amex (with Table 063). (new v2026-5) pAF-1, pI-88" - [open compendium](../ATL105_Reference_Compendium.pdf#page=293)
 - **Compendium p.247**: Table 082 Incremental Auth Data, the table in the compendium - [open compendium](../ATL105_Reference_Compendium.pdf#page=247)
@@ -845,7 +845,7 @@ Only this test case has this defect.
 - **ELEM-A-RULE-054** (compendium p.80): "Encrypted PIN Block Data (33) AN ≤36 = KSN (16–20) + PIN block (16); DUKPT; required for debit/EBT; not for completion; FS inserted if absent. p13-42" - [open compendium](../ATL105_Reference_Compendium.pdf#page=80)
 - **Compendium p.63**: Element 33 Encrypted PIN Block Data, the field in the compendium - [open compendium](../ATL105_Reference_Compendium.pdf#page=63)
 
-**Note:** the AI review checked this same validator finding on TC-000040 and rejected it (medium confidence): The stand-in has the element's own layout (AN, 36 characters = a 20-character KSN + a 16-character PIN block); whether it is a real DUKPT block depends only on the value the client supplies, and neither the compendium nor the 2026-4 Element 33 text asks more of it. The finding's own text gives 36 characters, inside the 32-36 range. The test cases of this defect were not reviewed one by one - check whether that reason applies to each of them.
+**Note:** the AI review checked this same validator finding on TC-000040 and rejected it (medium confidence): The stand-in has the element's own layout (AN, 36 characters = a 20-character KSN + a 16-character PIN block); whether it is a real DUKPT block depends only on the value the client supplies, and neither the compendium nor the 2026-5 Element 33 text asks more of it. The finding's own text gives 36 characters, inside the 32-36 range. The test cases of this defect were not reviewed one by one - check whether that reason applies to each of them.
 
 <details><summary>The other 5 test cases with the same defect (names only - click to open)</summary>
 
@@ -952,8 +952,8 @@ The validator reports the same finding for 93 more test cases; they were not rev
 | **Test data** | step 1: [TD-TC-000030.step1.purchase.json](../run_set_24_11_mastercard/test_data/TD-TC-000030.step1.purchase.json) · step 2: [TD-TC-000030.step2.void.json](../run_set_24_11_mastercard/test_data/TD-TC-000030.step2.void.json) |
 | **Where is the issue** | the test case record ([test_cases.jsonl line 30](../run_set_24_11_mastercard/test_cases/test_cases.jsonl#L30)) → `spec_basis[1]` |
 | **Actual** | `spec_basis[1]` = p.87: "A Split Tender transaction results when a Partial Approval is returned to the POS in the transaction response." |
-| **Expected** | Cite Section 10.1.2.1 Partial Approval Transaction, 2026-4 PDF p.84 (printed 10-5) as the main basis for a normal MasterCard credit card. |
-| **What is the issue** | The quote is word-for-word, but it comes from Section 10.1.6.1.3 Split Tender Processing (part of 10.1.6 Healthcare Auto-Substantiation Service), 2026-4 PDF p.87 (printed 10-8); that section is about FSA/HRA healthcare benefit cards. |
+| **Expected** | Cite Section 10.1.2.1 Partial Approval Transaction, 2026-5 PDF p.84 (printed 10-5) as the main basis for a normal MasterCard credit card. |
+| **What is the issue** | The quote is word-for-word, but it comes from Section 10.1.6.1.3 Split Tender Processing (part of 10.1.6 Healthcare Auto-Substantiation Service), 2026-5 PDF p.87 (printed 10-8); that section is about FSA/HRA healthcare benefit cards. |
 
 **Check it by hand:**
 
@@ -1155,7 +1155,7 @@ The validator reports the same finding for 93 more test cases; they were not rev
 
 **Check it by hand:**
 
-- Not word for word in the 2026-3 PDF (text of a later release): **ATL105 2026-4, PDF p.312** (printed 12-95), Section 12.38 Network Token Data Request Segment: "This data is applicable only to subsequent transactions (Example: Reversal, Completion, Cancellation)." - [open PDF](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf#page=312)
+- Not word for word in the 2026-3 PDF (text of a later release): **ATL105 2026-5, PDF p.312** (printed 12-95), Section 12.38 Network Token Data Request Segment: "This data is applicable only to subsequent transactions (Example: Reversal, Completion, Cancellation)." - [open PDF](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf#page=312)
 - **ATL105 2026-3, PDF p.307** (printed 12-93), Section 12.38 Network Token Data Request Segment: "All or some of the Network Token sub-segment data is specified below. Data is in <tag><len><data> format." - [open PDF](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=307)
 - **ATL105 2026-3, PDF p.548** (printed Appendix I-6): definition of Table 006 Currency Code (format, length and values) - [open PDF](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=548)
 - **Compendium p.228**: Table 006 Currency Code, the table in the compendium - [open compendium](../ATL105_Reference_Compendium.pdf#page=228)
@@ -1194,7 +1194,7 @@ The validator reports the same finding for 93 more test cases; they were not rev
 | **Where is the issue** | the test case record ([test_cases.jsonl line 958](../run_set_24_11_mastercard/test_cases/test_cases.jsonl#L958)) → `test_objective` |
 | **Actual** | `test_objective` = `EMV Request Data Segment (segment 130) omitted where p.77 requires it` |
 | **Expected** | Cite Section 11.8 (Segment 130 required for all EMV financial transactions) as the basis. |
-| **What is the issue** | Segment 130 is required for all EMV financial transactions and step 1 is a chip read (Table 005 entry mode 05), so the negative test is valid - but 2026-4 PDF p.77 (printed 9-13) does not say so. |
+| **What is the issue** | Segment 130 is required for all EMV financial transactions and step 1 is a chip read (Table 005 entry mode 05), so the negative test is valid - but 2026-5 PDF p.77 (printed 9-13) does not say so. |
 
 **Check it by hand:**
 
@@ -1217,7 +1217,7 @@ Only this test case has this defect.
 | **Where is the issue** | the test case record ([test_cases.jsonl line 960](../run_set_24_11_mastercard/test_cases/test_cases.jsonl#L960)) → `request -> Variable Information Data Segment -> Variable Information (source_page), every step` |
 | **Actual** | `request -> Variable Information Data Segment -> Variable Information (source_page), every step` = `null` |
 | **Expected** | Change the cited page from 246 to 555. The data values are not affected. |
-| **What is the issue** | The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-4, 2026-4 PDF p.246 (printed 12-29) does not contain it; it is on 2026-4 PDF p.555 (printed Appendix I-6). |
+| **What is the issue** | The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-5, 2026-5 PDF p.246 (printed 12-29) does not contain it; it is on 2026-5 PDF p.555 (printed Appendix I-6). |
 
 **Check it by hand:**
 

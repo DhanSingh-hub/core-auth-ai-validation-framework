@@ -95,7 +95,7 @@ class PetroleumContextTrainingTest(unittest.TestCase):
         self.assertLessEqual(rules, referenced)
         for item in self.package["reconciliation"]:
             if item["disposition"] in train.EVIDENCED:
-                self.assertEqual({e["version"] for e in item["atl105"]}, {"2026-3", "2026-4"})
+                self.assertEqual({e["version"] for e in item["atl105"]}, {"2026-3", "2026-5"})
             if item["disposition"] != "ALIGNED":
                 self.assertTrue(item["reviewRequired"])
                 self.assertTrue(item["question"])
@@ -153,7 +153,7 @@ class PetroleumContextTrainingTest(unittest.TestCase):
         self.assertNotIn("102", codes["fuelCodes"])
         self.assertIn("102", codes["definedCodes"])
         self.assertNotIn("541", codes["definedCodes"])
-        for version in ("2026-3", "2026-4"):
+        for version in ("2026-3", "2026-5"):
             comparison = codes["atl105Comparison"][version]
             self.assertEqual((comparison["appendix"], comparison["shared"], comparison["onlyAtl105"]), ("F", 377, ["541-549"]))
         self.assertEqual(len(self.package["bookmarkCoverage"]["appendices"]), 2)
@@ -165,7 +165,7 @@ class PetroleumContextTrainingTest(unittest.TestCase):
                                 reconciliation=[r for r in c["reconciliation"] if r["id"] != "MCF-R22"]), "without inventory items"),
             (lambda c: c["catalog"]["productCodes"]["expectedDifferences"].update(onlyAtl105=[]), "declared exceptions"),
             (lambda c: c["catalog"]["productCodes"].update(fuelCategories=["Motor fuel codes", "Jet fuel codes"]), "Unknown fuel category"),
-            (lambda c: c["catalog"]["productCodes"]["atl105"]["2026-4"].update(pages=[516, 537]), "is not Appendix F"),
+            (lambda c: c["catalog"]["productCodes"]["atl105"]["2026-5"].update(pages=[516, 537]), "is not Appendix F"),
             (lambda c: c["reconciliation"][19].update(inventoryRefs=["MCF-I30"]), "both sides"),
         ):
             with self.assertRaisesRegex(ValueError, message):

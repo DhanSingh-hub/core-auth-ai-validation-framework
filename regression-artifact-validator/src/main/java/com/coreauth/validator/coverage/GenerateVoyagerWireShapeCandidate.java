@@ -52,9 +52,9 @@ public final class GenerateVoyagerWireShapeCandidate {
         String text3 = Files.readString(atl105_3, StandardCharsets.UTF_8);
         String text4 = Files.readString(atl105_4, StandardCharsets.UTF_8);
         requireSourceEvidence(text3, "2026-3");
-        requireSourceEvidence(text4, "2026-4");
+        requireSourceEvidence(text4, "2026-5");
         requireFleetAndProductEvidence(text3, "2026-3");
-        requireFleetAndProductEvidence(text4, "2026-4");
+        requireFleetAndProductEvidence(text4, "2026-5");
         String petroleumHash = sha256(petroleumPdf);
         if (!PETROLEUM_PDF_SHA256.equals(petroleumHash)) {
             throw new IllegalStateException("Petroleum source PDF hash does not match the reviewed Voyager training package");
@@ -119,7 +119,7 @@ public final class GenerateVoyagerWireShapeCandidate {
                 .put("scope", "Synthetic ATL105 Voyager three-segment application-payload shape; not producer output or an execution-ready transaction");
         ObjectNode evidence = candidate.putObject("sourceEvidence");
         evidence.put("atl105_2026_3_path", relative(atl105_3)).put("atl105_2026_3_sha256", sha256(atl105_3))
-                .put("atl105_2026_4_path", relative(atl105_4)).put("atl105_2026_4_sha256", sha256(atl105_4))
+                .put("atl105_2026_5_path", relative(atl105_4)).put("atl105_2026_5_sha256", sha256(atl105_4))
                 .put("petroleum_2025_1_pdf_path", relative(petroleumPdf)).put("petroleum_2025_1_pdf_sha256", petroleumHash)
                 .put("atl105StandardLayout", "Section 12.1, printed pages 12-7 to 12-9")
                 .put("atl105FleetSegmentRequirement", "Section 12.2, printed page 12-9")

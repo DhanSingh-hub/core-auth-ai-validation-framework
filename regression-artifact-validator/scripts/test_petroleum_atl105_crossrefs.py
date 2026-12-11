@@ -40,10 +40,10 @@ class PetroleumAtl105CrossReferencesTest(unittest.TestCase):
                 self.assertEqual(evidence["pageTextSha256"], crossrefs.sha256(page_text.encode("utf-8")))
                 self.assertIn(crossrefs.normalized(evidence["sourceQuote"]), crossrefs.normalized(page_text))
         self.assertEqual(
-            self.training["references"][0]["atl105Evidence"]["2026-4"]["printedPage"], "10-44"
+            self.training["references"][0]["atl105Evidence"]["2026-5"]["printedPage"], "10-44"
         )
         self.assertEqual(
-            self.training["references"][1]["atl105Evidence"]["2026-4"]["printedPage"], "13-25"
+            self.training["references"][1]["atl105Evidence"]["2026-5"]["printedPage"], "13-25"
         )
 
     def test_cross_reference_training_preserves_scope_and_review_gates(self):

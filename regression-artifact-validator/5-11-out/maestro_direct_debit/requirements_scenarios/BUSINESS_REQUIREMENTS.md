@@ -9,7 +9,7 @@ Selection: **platform=BUYPASS, spec=ATL105, network=MAESTRO_DIRECT, program=DEBI
 
 | BR | Name | Spec | Scenarios | valid | valid (conditional) | requires SME | multi-leg | with gaps | excluded | supporting rules |
 |---|---|---|---|---|---|---|---|---|---|---|
-| BR1 | BUYPASS ATL105 Maestro Direct Debit | ATL105 2026-4 | 24 | 8 | 0 | 16 | 0 | 0 | 112 | 404 |
+| BR1 | BUYPASS ATL105 Maestro Direct Debit | ATL105 2026-5 | 24 | 8 | 0 | 16 | 0 | 0 | 112 | 404 |
 
 ## BR1. BUYPASS ATL105 Maestro Direct Debit
 

@@ -1,6 +1,6 @@
 # Traceability Matrix — Business Requirement -> Test Scenario -> Test Case -> Test Data
 
-**Specification:** BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf · Spec ID `ATL105` · Version `2026-4`
+**Specification:** BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf · Spec ID `ATL105` · Version `2026-5`
 **Build:** `maestro-direct-debit-969c5e0626` · Filter `maestro-direct-debit` · Selection `{"network": ["MAESTRO_DIRECT"], "platform": ["BUYPASS"], "program": ["DEBIT"], "spec": ["ATL105"]}`
 **Review status as of:** 2026-11-05T09:02:16.066990+00:00 (approval ledger; regenerate with `business_model/cli.py --report <build>`)
 **Generated:** 2026-11-05T09:02:16.712919+00:00

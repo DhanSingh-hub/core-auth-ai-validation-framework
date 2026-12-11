@@ -5,7 +5,7 @@
 Mastercard Credit and Mastercard Fleet are the primary scope. Maestro Direct Debit is a
 separate companion section and is never added to the Mastercard totals.
 Confirmed independent ATL105 BR coverage: **NOT CALCULABLE / NOT ASSESSED**.
-The delivery declares ATL105 2026-4; no release-qualified independent denominator or
+The delivery declares ATL105 2026-5; no release-qualified independent denominator or
 delivery-bound semantic crosswalk is established by this audit. The historical
 2026-3 Mastercard Purchase 168/189 training result is not AI-delivery coverage.
 Named native-gate outcomes are shown below; execution remains BLOCKED.
@@ -34,7 +34,7 @@ These totals are package-qualified artifact counts, not a deduplicated BR denomi
 ## mastercard_credit
 
 - Declared build time: `2026-10-31T10:06:57.878016+00:00`.
-- Declared release: `2026-4`.
+- Declared release: `2026-5`.
 - TC status inventory (producer declarations): `{'blocked_spec_gap': 2, 'needs_client_input': 61, 'pending_sme': 61, 'ready': 180, 'requires_review': 146}`.
 - Scenario status inventory (producer declarations): `{'valid': 26, 'unconfirmed': 8, 'spec_implied': 2}`.
 - Supporting rules marked requires_review by producer: 354.
@@ -54,7 +54,7 @@ These totals are package-qualified artifact counts, not a deduplicated BR denomi
 ## mastercard_fleet
 
 - Declared build time: `2026-10-31T10:10:59.238091+00:00`.
-- Declared release: `2026-4`.
+- Declared release: `2026-5`.
 - TC status inventory (producer declarations): `{'needs_client_input': 13, 'pending_sme': 144, 'ready': 76, 'requires_review': 66}`.
 - Scenario status inventory (producer declarations): `{'unconfirmed': 12, 'valid_conditional': 6, 'valid': 5, 'spec_implied': 1}`.
 - Supporting rules marked requires_review by producer: 537.
@@ -74,7 +74,7 @@ These totals are package-qualified artifact counts, not a deduplicated BR denomi
 ## maestro_direct_debit
 
 - Declared build time: `2026-10-31T10:21:01.546243+00:00`.
-- Declared release: `2026-4`.
+- Declared release: `2026-5`.
 - TC status inventory (producer declarations): `{'needs_client_input': 48, 'pending_sme': 198, 'ready': 6, 'requires_review': 26}`.
 - Scenario status inventory (producer declarations): `{'unconfirmed': 20, 'valid': 8}`.
 - Supporting rules marked requires_review by producer: 261.
@@ -112,7 +112,7 @@ bounded source-predicate violations, not observed issuer declines.
 1. Freeze inputs with SHA-256; input-manifest.csv includes every file in the three
    selected packages, including unreferenced TD and archives. Hashes are rechecked
    before writing this report. Source/reference hashes are in summary.json.
-2. Establish an independently derived, release-pinned 2026-4 denominator for Credit
+2. Establish an independently derived, release-pinned 2026-5 denominator for Credit
    and Fleet separately. Do not transfer matches by reused producer BR IDs.
 3. Review supporting-rule applicability, including cross-program and companion-source
    rules, then map objectives and source-backed assertions to independent BRs.

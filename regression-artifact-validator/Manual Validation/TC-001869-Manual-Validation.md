@@ -12,7 +12,7 @@ This guide is a step-by-step path for checking this test case and its test data 
 | Test data | [TD-TC-001869.json](../test_data/TD-TC-001869.json) |
 | Template / type | `T2-RFID-TERMINAL` / T2 - Card capture path |
 | Status in the test case | `ready` |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026) |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026) |
 
 ## How to read this guide
 
@@ -324,13 +324,13 @@ Your conclusion: ☐ Agree ☐ Disagree - note: ____________
 | Where | test case request -> Variable Information Data Segment -> Variable Information Indicator / Length / Information (source_page), every step |
 | Value | `p.548` |
 | ATL105 | [APP-I-005](#x-app-i-005) Appendix I, PDF p.555 (printed I-6): "Point-of-Service Entry Mode Information" |
-| Why (AI) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. |
+| Why (AI) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. |
 | What it should be (AI) | Change the cited page from 548 to 555. The data values are not affected. |
 
 **How to confirm by hand**
 
 1. Open [test_cases.jsonl line 148](../test_cases/test_cases.jsonl#L148). In `request["Variable Information Data Segment"]["Variable Information Indicator"]` (and `Variable Information Length`, `Variable Information`) `source_page` = 548.
-2. Read [APP-H-548](#x-app-h-548): in release 2026-4, PDF p.548 (printed Appendix H-2) is the decline-code table of Appendix H, not Table 005.
+2. Read [APP-H-548](#x-app-h-548): in release 2026-5, PDF p.548 (printed Appendix H-2) is the decline-code table of Appendix H, not Table 005.
 3. Read [APP-I-005](#x-app-i-005): Table 005 (Point-of-Service Entry Mode Information) is on PDF p.555 (printed Appendix I-6).
 4. Conclusion: the page number is out of date (Table 005 was on p.548 in the older 2026-3 edition). The data values are not affected.
 
@@ -426,7 +426,7 @@ Sequence Numbers sent on the terminal (a reversal reuses the number of its origi
 
 ## 11. ATL105 text used in this guide
 
-Copied from the BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026). Each line below was found on the stated PDF page when this guide was generated. Table rows keep the ATL105 column order.
+Copied from the BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026). Each line below was found on the stated PDF page when this guide was generated. Table rows keep the ATL105 column order.
 
 <a id="x-s10-1-1"></a>
 

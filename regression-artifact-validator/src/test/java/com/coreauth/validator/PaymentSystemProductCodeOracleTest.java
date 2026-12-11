@@ -56,13 +56,13 @@ class PaymentSystemProductCodeOracleTest {
     }
 
     @Test
-    void atl105ReferencesResolveInVersion2026Dash4AndAppendixFIsUnchanged() throws Exception {
-        List<String> spec = Files.readAllLines(GeneratePaymentSystemProductCodeCoverage.ATL105_2026_4, StandardCharsets.UTF_8);
+    void atl105ReferencesResolveInVersion2026Dash5AndAppendixFIsUnchanged() throws Exception {
+        List<String> spec = Files.readAllLines(GeneratePaymentSystemProductCodeCoverage.ATL105_2026_5, StandardCharsets.UTF_8);
         Map<String, String> literals = Map.of(
                 "APPX-K-034-PSPC-REFERENCE", "Conexxus PSPC reference document.",
                 "APPX-K-034-LAYOUT", "ans32 Variable length of up to 32 bytes.",
                 "APPX-I-049-18-PURCHASE-RESTRICTION-METHOD", "Both Chip and Host Based",
-                "APPX-I-049-18-MC-AVAILABILITY", "no earlier than June 2026",
+                "APPX-I-049-18-MC-AVAILABILITY", "no earlier than March 2027",
                 "ELEMENT-116-VALUE-034", "Host-based Purchase Restriction is included",
                 "APPX-F-ELEMENT-77-AUTHORITY", "These codes are valid entries for Element No. 77, Product Code");
         for (Source source : GeneratePaymentSystemProductCodeCoverage.SOURCES) {
@@ -70,14 +70,14 @@ class PaymentSystemProductCodeOracleTest {
             assertThat(resource.path("suppliedVersions")).extracting(JsonNode::asText).containsExactly("3.7", "4.1");
             assertThat(resource.path("atl105References")).hasSize(literals.size());
             for (JsonNode ref : resource.path("atl105References")) {
-                assertThat(ref.path("version").asText()).isEqualTo("2026-4");
+                assertThat(ref.path("version").asText()).isEqualTo("2026-5");
                 String text = String.join(" ", spec.subList(ref.path("startLine").asInt() - 1, ref.path("endLine").asInt()));
                 assertThat(text).as(ref.path("id").asText()).contains(literals.get(ref.path("id").asText()));
             }
             assertThat(resource.path("appendixFVersionCheck").path("identicalBody").asBoolean()).isTrue();
         }
         assertThat(GeneratePaymentSystemProductCodeCoverage.appendixFBody(GeneratePaymentSystemProductCodeCoverage.ATL105_2026_3))
-                .isEqualTo(GeneratePaymentSystemProductCodeCoverage.appendixFBody(GeneratePaymentSystemProductCodeCoverage.ATL105_2026_4))
+                .isEqualTo(GeneratePaymentSystemProductCodeCoverage.appendixFBody(GeneratePaymentSystemProductCodeCoverage.ATL105_2026_5))
                 .hasSize(521);
     }
 
@@ -229,7 +229,7 @@ class PaymentSystemProductCodeOracleTest {
         JsonNode mastercard = oracle.evaluate(host("034", "001062", "3", mc, null, "001", "062"));
         assertThat(mastercard.path("outcome").asText()).isEqualTo("PASS");
         assertThat(mastercard.path("referenceVersion").asText()).isEqualTo("UNBOUND");
-        assertThat(mastercard.path("availabilityNotice").asText()).contains("June 2026");
+        assertThat(mastercard.path("availabilityNotice").asText()).contains("March 2027");
         assertThat(mastercard.path("productCodeResults").get(1).path("v4.1").path("description").asText()).isEqualTo("DEF (Diesel Exhaust Fluid)");
         assertThat(oracle.evaluate(host("034", "001", "1", mc, null, "001")).path("outcome").asText()).isEqualTo("FAIL");
         assertThat(oracle.evaluate(host("034", "x".repeat(32), "2", mc, null, "001")).path("outcome").asText()).isEqualTo("PASS");

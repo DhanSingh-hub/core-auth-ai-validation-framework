@@ -51,7 +51,7 @@ class PetroleumVoyagerTest(unittest.TestCase):
         self.assertEqual([x["totalLength"] for x in catalog["trackLayouts"].values()], [68, 39])
         self.assertEqual(catalog["productCodes"]["rowCount"], 377)
         self.assertEqual(catalog["productCodes"]["atl105Comparison"]["2026-3"]["onlyAtl105"], ["541-549"])
-        self.assertEqual(catalog["productCodes"]["atl105Comparison"]["2026-4"]["onlyAtl105"], ["541-549"])
+        self.assertEqual(catalog["productCodes"]["atl105Comparison"]["2026-5"]["onlyAtl105"], ["541-549"])
 
     def test_emv_rules_and_known_source_gaps_are_explicit(self):
         catalog = self.package["catalog"]

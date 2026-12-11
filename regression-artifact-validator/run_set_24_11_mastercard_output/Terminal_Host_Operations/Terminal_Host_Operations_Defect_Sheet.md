@@ -9,7 +9,7 @@ Terminal & host operations part of the run set `run_set_24_11_mastercard`. The s
 | Item | Value |
 |---|---|
 | Run | [terminal_and_host_operations](../../run_set_24_11_mastercard/terminal_and_host_operations/) - MasterCard Credit run of 24 Nov 2026, build `mastercard-credit-generated-6a83879d81` (only this run was used; its files were checked against the run's own MANIFEST.json - see the appendix) |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026) - the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf` |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026) - the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf` |
 | Test cases | [TC-001961](#tc-001961), [TC-001957](#tc-001957), [TC-001993](#tc-001993), [TC-001963](#tc-001963), [TC-001788](#tc-001788) |
 | AI result | FAIL 2 · BLOCKED 1 · REVIEW 1 · DEVICE 1 |
 | Readiness | 2 `blocked_verification`, 2 `needs_client_input`, 1 `ready` |
@@ -1044,7 +1044,7 @@ The risk is misleading test results and coverage, not a demonstrated host defect
 
 ## ATL105 v2026-5 compendium grounding
 
-The validator quotes the ATL105 specification text of release 2026-4 (above). Every defect kind of this sheet is also linked to the rules of the BUYPASS ATL105 v2026-5 Reference Compendium (847 rules, recorded in `knowledge_base/atl105_knowledge.db`). **Basis** = the compendium rule states the requirement the defect checks; **related** = rules to read with the finding; **outside the compendium** = the requirement is in a chapter the compendium does not cover, so the 2026-4 text quoted above is the only basis. Each rule id below was checked against the knowledge base when this sheet was written.
+The validator quotes the ATL105 specification text of release 2026-5 (above). Every defect kind of this sheet is also linked to the rules of the BUYPASS ATL105 v2026-5 Reference Compendium (847 rules, recorded in `knowledge_base/atl105_knowledge.db`). **Basis** = the compendium rule states the requirement the defect checks; **related** = rules to read with the finding; **outside the compendium** = the requirement is in a chapter the compendium does not cover, so the 2026-5 text quoted above is the only basis. Each rule id below was checked against the knowledge base when this sheet was written.
 
 | Defect id | Defect | Test cases in the run | Compendium basis (v2026-5) | Related rules | Outside the compendium |
 |---|---|---:|---|---|---|

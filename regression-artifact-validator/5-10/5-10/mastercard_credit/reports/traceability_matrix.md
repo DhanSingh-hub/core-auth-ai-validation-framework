@@ -1,6 +1,6 @@
 # Traceability Matrix — Business Requirement -> Test Scenario -> Test Case -> Test Data
 
-**Specification:** BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf · Spec ID `ATL105` · Version `2026-4`
+**Specification:** BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf · Spec ID `ATL105` · Version `2026-5`
 **Build:** `mastercard-credit-012cb1d498` · Filter `mastercard-credit` · Selection `{"network": ["MASTERCARD"], "platform": ["BUYPASS"], "program": ["CREDIT"], "spec": ["ATL105"]}`
 **Review status as of:** 2026-11-05T14:25:03.579332+00:00 (approval ledger; regenerate with `business_model/cli.py --report <build>`)
 **Generated:** 2026-11-05T14:25:04.615277+00:00

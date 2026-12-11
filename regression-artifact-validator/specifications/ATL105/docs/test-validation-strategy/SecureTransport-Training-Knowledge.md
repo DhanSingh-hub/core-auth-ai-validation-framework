@@ -1,6 +1,6 @@
 # ATL105 Secure Transport Reference: Training Knowledge
 
-> **What this is:** the trained memory of the 13 Secure Transport (Datawire) documents. ATL105 2026-4 Section 3.3 sends Internet connectivity to "the Secure Transport section on the First Data® Web site". The documents were supplied and ingested on 2026-10-28.
+> **What this is:** the trained memory of the 13 Secure Transport (Datawire) documents. ATL105 2026-5 Section 3.3 sends Internet connectivity to "the Secure Transport section on the First Data® Web site". The documents were supplied and ingested on 2026-10-28.
 >
 > - **Sources:** hash-pinned in the [source manifest](../specs/kb/secure-transport/secure-transport-source-manifest.json). They are kept locally in `docs/specs/secure-transport/` and never committed: they are First Data/Fiserv confidential, and this repository is public.
 > - **Depth and status:** documentation level, with no executable oracle yet. Every rule is `PROVISIONAL`.
@@ -27,7 +27,7 @@
 
 ## 1. Why These Documents Were Ingested
 
-ATL105 2026-4 Section 3.3 Telecommunications Requirements (PDF p.49, printed p.3-2; `extracted_text_new.txt` lines 2805-2815) lists three companion sources for connectivity. The third one is:
+ATL105 2026-5 Section 3.3 Telecommunications Requirements (PDF p.49, printed p.3-2; `extracted_text_new.txt` lines 2809-2819) lists three companion sources for connectivity. The third one is:
 
 > "For additional Internet support information, please refer to the Secure Transport section on the First Data® Web site (https://www.firstdata.com/en_us/customer-center/merchants/support/secure-transport-api)"
 
@@ -379,11 +379,11 @@ The Rapid Connect certification form adds HTTP rules: 4XX means no retry and no 
 
 ## 8. ATL105 Integration Map
 
-Every place where ATL105 2026-4 touches the Internet transport, with its Secure Transport counterpart. Line numbers refer to `docs/specs/extracted_text_new.txt`.
+Every place where ATL105 2026-5 touches the Internet transport, with its Secure Transport counterpart. Line numbers refer to `docs/specs/extracted_text_new.txt`.
 
 | # | ATL105 anchor | What ATL105 says | Secure Transport counterpart | Consequence for testing |
 | --- | --- | --- | --- | --- |
-| 1 | Section 3.3 Telecommunications Requirements, third bullet (lines 2813-2815, PDF p.49, printed 3-2) | Internet support is in "the Secure Transport section on the First Data® Web site". | All 13 documents. The printed URL is stale ([GAP-ST-01](#12-gaps-and-missing-references)). | Rules stay `PROVISIONAL` until an SME names the governing documents ([Q-ST-01](#11-open-sme-queries)). |
+| 1 | Section 3.3 Telecommunications Requirements, third bullet (lines 2817-2819, PDF p.49, printed 3-2) | Internet support is in "the Secure Transport section on the First Data® Web site". | All 13 documents. The printed URL is stale ([GAP-ST-01](#12-gaps-and-missing-references)). | Rules stay `PROVISIONAL` until an SME names the governing documents ([Q-ST-01](#11-open-sme-queries)). |
 | 2 | Section 3.3, first bullet (lines 2809-2810) | Dial support: refer to the BUYPASS Platform Multithreaded Asynchronous Protocol Specifications. | Not supplied ([GAP-ST-02](#12-gaps-and-missing-references)). Secure Transport carries the message "as it would over a dial-up or frame relay circuit" (ST-XML-API p.7). | Whether dial framing is part of the payload is unknown ([Q-ST-06](#11-open-sme-queries)). |
 | 3 | Section 3.3, second bullet, and Appendix A TCP/IP Message Header (lines 27594-27619, PDF p.503) | Leased-line TCP/IP uses a BUYPASS header: 2-byte big-endian Message Length, TPDU Protocol ID `0x60`, 2-byte TPDU Destination Address, 2-byte TPDU Source Address. | The HTTP request and the XML envelope delimit the message. No guide mentions the Appendix A header. | Do not add or expect the Appendix A header inside a Secure Transport payload until confirmed ([Q-ST-06](#11-open-sme-queries)). |
 | 4 | Sections 7.1 and 7.2 Communications Test (lines 3249-3262, PDF p.59) | "STX Message Format Version Identifier Number of Segments FS COMMTEST ETX"; the response ends in `COMM_TEST_PASSED`. | Ping checks reachability at transport level (ST-XML-API pp.36-39). The Rapid Connect forms forbid the UMF EchoTest over Datawire (ST-RC-CERT-FORM §04; ST-RC-RECERT §05). That ban is Rapid Connect only. | Whether an ATL105 Communications Test is sent over Secure Transport is open ([Q-ST-15](#11-open-sme-queries)). |
@@ -533,7 +533,7 @@ Conflicts are kept, never resolved by guessing. In the **Detail and tester actio
 
 | ID | Conflict | Detail and tester action | Impact |
 | --- | --- | --- | --- |
-| CF-ST-01 | Payload size versus ATL105 message length | ATL105 2026-4 Section 11.8.1 allows an EMV Financial Transaction Request of up to 4,000 bytes (line 10334). ST-UNIX-API limits the payload to 1250 bytes per request and per response (errors 47 and 51; pp.51-52, p.62). ST-XML-API gives no number (ReturnCode `005`; p.72). **Do:** flag any ATL105 test message over 1250 bytes that is meant for the Unix library as `REVIEW_REQUIRED`, and never shorten the message ([Q-ST-08](#11-open-sme-queries)). | HIGH |
+| CF-ST-01 | Payload size versus ATL105 message length | ATL105 2026-5 Section 11.8.1 allows an EMV Financial Transaction Request of up to 4,000 bytes (line 10334). ST-UNIX-API limits the payload to 1250 bytes per request and per response (errors 47 and 51; pp.51-52, p.62). ST-XML-API gives no number (ReturnCode `005`; p.72). **Do:** flag any ATL105 test message over 1250 bytes that is meant for the Unix library as `REVIEW_REQUIRED`, and never shorten the message ([Q-ST-08](#11-open-sme-queries)). | HIGH |
 | CF-ST-02 | Payload encodings differ by family | The generic guides encode the processor's native message as `datawire` (the default) or `base64` (ST-XML-API p.40, p.60, p.76). The Rapid Connect package encodes a Rapid Connect XML message as `xml_escape` or `cdata` (ST-RC-GUIDE p.17; ST-RC-XSD-RCXML lines 19-32). The Rapid Connect encodings cannot carry the STX, FS and ETX control characters of an ATL105 message. **Do:** expect a generic encoding for ATL105; report a Rapid Connect encoding applied to ATL105 as a finding ([Q-ST-07](#11-open-sme-queries)). | HIGH |
 | CF-ST-03 | Security baseline | ST-UNIX-API (2015) enables TLSv1, TLSv1.1 and TLSv1.2 by default and states no cipher or host-name rule (p.45). The 2021-2022 Rapid Connect documents require TLS 1.2 with four AES-GCM suites, two DigiCert roots and RFC 6125 host-name verification (ST-RC-TLS p.2; ST-RC-ROOTCA p.2; ST-RC-CERT-FORM §06). **Do:** expect the stricter baseline as `REVIEW`; do not report it as a BUYPASS certification fact ([Q-ST-05](#11-open-sme-queries)). | HIGH |
 | CF-ST-04 | Return-code actions differ across three sources | For code `204`: ST-XML-API says retry and reverse (p.72); ST-UNIX-API says retry and do not reverse, processor received No (p.63); ST-RC-GUIDE says reverse and do not retry (p.87). For `203` and `205`, processor received is Unknown in ST-XML-API but Yes in ST-UNIX-API and ST-RC-GUIDE. Code `201` exists only for Rapid Connect; `005` and `012` only in ST-XML-API. **Do:** apply the table of the interface in use ([section 7.3](#73-returncode-handling-across-the-three-sources)); for BUYPASS keep the outcome `REVIEW_REQUIRED` ([Q-ST-12](#11-open-sme-queries)). | HIGH |

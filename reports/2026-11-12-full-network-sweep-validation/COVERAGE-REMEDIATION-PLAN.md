@@ -52,7 +52,7 @@ Resolving all 17 cluster-program questions closes **all 1,895 gaps in all 50 pac
 
 ### Phase 1 - SME/BA decision (one pass per cluster-program pair, not per network)
 
-For each of the up to 17 cluster-program cells in Section 2/3, BA/SME answers, against the pinned ATL105 2026-4 source:
+For each of the up to 17 cluster-program cells in Section 2/3, BA/SME answers, against the pinned ATL105 2026-5 source:
 - **Does this program support this transaction/leg category at all**, and if so **on which entry modes**?
 - Record the citation (page/quote) the same way `excluded_combinations.csv` already does for confirmed-unsupported pairs, so the answer is auditable.
 

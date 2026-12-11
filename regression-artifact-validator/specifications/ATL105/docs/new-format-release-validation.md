@@ -3,7 +3,7 @@
 ## Implemented scope
 
 The Test Solution now has an explicit **V2 multi-chain review adapter** for
-ATL105 2026-3 and 2026-4. It implements source-bound structured claims, scoped
+ATL105 2026-3 and 2026-5. It implements source-bound structured claims, scoped
 field predicates, local token-segment byte comparison and logical lifecycle
 checks in one run. It preserves the previous V1 Element 86 sample.
 
@@ -15,7 +15,7 @@ natural-language entailment engine or a host runner.
 | Release | Independent profiles | Concrete draft chains |
 | --- | --- | --- |
 | 2026-3 | Sequence, original online-refund indicator, token request tables | 3 BR / 3 TS / 23 TC / 23 TD |
-| 2026-4 | Sequence; retired refund source; token request; token response; original-information carry-forward; AF lifecycle; IA Table82; device022 extensions; Discover India056 subtables01-07; Table063 terminal number | 10 BR / 10 TS / 80 TC / 80 TD |
+| 2026-5 | Sequence; retired refund source; token request; token response; original-information carry-forward; AF lifecycle; IA Table82; device022 extensions; Discover India056 subtables01-07; Table063 terminal number | 10 BR / 10 TS / 80 TC / 80 TD |
 
 These are **supplemental source-derived drafts**, not approved canonical BR
 counts or the whole-spec denominator. They include expected failures and
@@ -34,7 +34,7 @@ Root:
     "packageId": "AI-LOCAL-PACKAGE-ID",
     "producer": "AI_SOLUTION",
     "specification": "ATL105",
-    "specificationVersion": "2026-4",
+    "specificationVersion": "2026-5",
     "strictExecutionContract": false
   },
   "businessRequirements": [],
@@ -46,7 +46,7 @@ Root:
 
 Each array must be nonempty in a submitted package. The empty arrays above
 illustrate the root shape only, not a valid executable sample. See the generated
-[2026-4 concrete package](../test-output/test-solution-independent-review/new-format-release-readiness-v2/2026-4-independent-br-ts-tc-td.json)
+[2026-5 concrete package](../test-output/test-solution-independent-review/new-format-release-readiness-v2/2026-5-independent-br-ts-tc-td.json)
 and [2026-3 package](../test-output/test-solution-independent-review/new-format-release-readiness-v2/2026-3-independent-br-ts-tc-td.json).
 
 Every record has a globally unique nonblank `id`, `status`,
@@ -113,8 +113,8 @@ intervals in the report. Changed source bytes fail closed pending review.
 - A different claim at the exact implemented anchor: FAIL.
 - Unknown anchor/profile/context: NOT_ASSESSED.
 - Mixed release in manifest/context/anchors: structural error.
-- A copied active Appendix X claim under 2026-4: semantic FAIL.
-- The correctly declared 2026-4 Reserved source: behavior remains NOT_ASSESSED.
+- A copied active Appendix X claim under 2026-5: semantic FAIL.
+- The correctly declared 2026-5 Reserved source: behavior remains NOT_ASSESSED.
   Retirement does not supply a replacement refund rule or host response code.
 
 Literal source/claim agreement does not prove the BR prose is equivalent,

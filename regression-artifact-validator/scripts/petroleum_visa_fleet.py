@@ -180,14 +180,14 @@ def build_matrix(chain: dict, context: dict, sources: dict, atl105_evidence) -> 
     require([t["petroleum"] for t in matrix["transactions"]] == supported,
             "Matrix transactions must match the scoped supported transactions in order")
     rule = [atl105_evidence(sources, e) for e in matrix["promptCodeRule"]]
-    require({e["version"] for e in rule} == {"2026-3", "2026-4"}, "Prompt Code rule needs both ATL105 releases")
+    require({e["version"] for e in rule} == {"2026-3", "2026-5"}, "Prompt Code rule needs both ATL105 releases")
     card_type = [atl105_evidence(sources, e) for e in matrix["cardTypeEvidence"]]
-    require({e["version"] for e in card_type} == {"2026-3", "2026-4"}, "Card type evidence needs both ATL105 releases")
+    require({e["version"] for e in card_type} == {"2026-3", "2026-5"}, "Card type evidence needs both ATL105 releases")
     require(all(e["quote"].startswith(matrix["cardType"] + " ") for e in card_type), "Card type evidence does not quote the code")
     transactions = []
     for t in matrix["transactions"]:
         evidence = [atl105_evidence(sources, e) for e in t["atl105"]]
-        require({e["version"] for e in evidence} == {"2026-3", "2026-4"}, f"Transaction {t['code']} needs both releases")
+        require({e["version"] for e in evidence} == {"2026-3", "2026-5"}, f"Transaction {t['code']} needs both releases")
         require(any(e["quote"].startswith(t["code"] + " ") for e in evidence), f"Transaction code {t['code']} is not quoted")
         require(t["role"] in matrix["entryModesByRole"], f"Unknown role {t['role']}")
         require(t["role"] != "REVIEW" or bool(t.get("reviewReason")), f"Transaction {t['code']} needs a review reason")

@@ -7,7 +7,7 @@ Manual validation of the 5 test cases TC-039912 to TC-039916 (previous ids TC-02
 | Item | Value |
 |---|---|
 | Run | [mastercard_credit_new_16_11](mastercard_credit_new_16_11/) - MasterCard Credit run of 16 Nov 2026 (plan v12), build `buypass-atl105-mastercard-credit-generated-923e8c2eac` (only this run was used; its files were checked against the run's own MANIFEST.json - see the appendix) |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026) - the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf` |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026) - the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf` |
 | Test cases | [TC-039912](#tc-039912), [TC-039913](#tc-039913), [TC-039914](#tc-039914), [TC-039915](#tc-039915), [TC-039916](#tc-039916) |
 | AI result | BLOCKED 5 |
 | Readiness | 5 `ready` |

@@ -210,7 +210,7 @@ class NonMasterModelTest(unittest.TestCase):
     def test_delivery_candidates_retain_identities_missing_files_and_unmatched_rules(self):
         rule = self.doc["rules"][0]
         support = {
-            "meta": {"spec_version": "2026-4"},
+            "meta": {"spec_version": "2026-5"},
             "rules": {
                 "AI-MATCH": {"rule_id": "AI-MATCH", "source_id": "SRC-ATL105-PDF-001",
                              "page": rule["page"], "statement": rule["quote"], "condition": "AI condition"},
@@ -260,7 +260,7 @@ class NonMasterModelTest(unittest.TestCase):
 
     def test_governance_and_framework_tasks_point_to_current_draft(self):
         status = model.base.gates.load(model.base.ATL / "training-status.json")
-        entry = status["transactionContextTraining"]["NONMASTER_2026_4"]
+        entry = status["transactionContextTraining"]["NONMASTER_2026_5"]
         self.assertEqual(entry["status"], "IN_PROGRESS")
         self.assertEqual(entry["counts"]["draftRules"], len(self.doc["rules"]))
         self.assertIsNone(entry["approvedDenominator"])

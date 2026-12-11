@@ -2,8 +2,8 @@
 
 **Disposition: review and proposal only; migration NOT performed.**
 
-**Current baseline:** ATL105 2026-3. **Proposed target:** ATL105 2026-4,
-released October 09, 2026. Preserve the old release, artefacts, decisions and
+**Current baseline:** ATL105 2026-3. **Proposed target:** ATL105 2026-5,
+released November 06, 2026. Preserve the old release, artefacts, decisions and
 delivery results. BA/SME templates and AI outputs are inputs to assess, not
 independent expected-behaviour sources.
 
@@ -32,10 +32,10 @@ The migration needs four connected workstreams:
 
 | ID | Priority | Finding | Required disposition |
 | --- | --- | --- | --- |
-| F01 | P0 | Appendix X and Table 032/Subtable 11 become Reserved in 2026-4. Existing Appendix X logic still models the old refund indicator. | Retain for 2026-3; prevent it from providing a 2026-4 semantic PASS. Retirement is not evidence that all refunds are prohibited or that a particular host decline code applies. |
+| F01 | P0 | Appendix X and Table 032/Subtable 11 become Reserved in 2026-5. Existing Appendix X logic still models the old refund indicator. | Retain for 2026-3; prevent it from providing a 2026-5 semantic PASS. Retirement is not evidence that all refunds are prohibited or that a particular host decline code applies. |
 | F02 | P0 | Section 12.38 changes Segment 153 request layout and lifecycle semantics; Section 12.50 adds Segment 154 response data. | Migrate request and response as a pair. Extend source inventory, adapter dispatch, predicates, physical data, lifecycle evidence and coverage. Existing 153 checks are not the new profile. |
 | F03 | P0 | Incremental-auth rules now span Appendix AF, Tables 063/82 and Elements 111/113. | Build versioned network/lifecycle profiles. Preserve source-specific mandatory versus recommended language and unresolved identity/approval-field mappings. |
-| F04 | P0 | The current semantic-claim gate and pilot explicitly bind 2026-3. The AF overlay is a separate bounded 2026-4 path. | Add deliberate release dispatch and cross-release refusal; do not simply replace all `2026-3` constants. |
+| F04 | P0 | The current semantic-claim gate and pilot explicitly bind 2026-3. The AF overlay is a separate bounded 2026-5 path. | Add deliberate release dispatch and cross-release refusal; do not simply replace all `2026-3` constants. |
 | F05 | P1 | Seven named review groups plus Debit/EBT are not an exhaustive full-document network inventory. The target tokenization chapter explicitly names additional debit networks. | Keep the agreed nine navigation groups, but retain additional source-supported network/routing contexts and request a taxonomy decision before changing top-level groups. |
 | F06 | P1 | All retained Chapter 12 source records have been reviewed, but chapter-wide normalization and code/case equivalence are incomplete. | Reuse the existing adjudications and actual execution links. Reconcile remaining records rather than declaring every unlinked clause a missing validator. |
 | F07 | P1 | Catalog counts, contextual drafts, placeholder chains and execution observations describe different populations. | Publish separate denominators and statuses; no global BR percentage until the in-scope atomic baseline is established. |
@@ -92,8 +92,8 @@ index/cross-reference updates, table-extraction layout and editorial changes
 contribute to this count. No baseline printed-page label disappears; the
 Appendix X **content** is nevertheless retired.
 
-The 2026-4 PDF SHA-256 is
-`568c04d3081cac6c5cc545adee9c6f8f3a34334e788fdf5ee0260ffef57c77af`,
+The 2026-5 PDF SHA-256 is
+`660db85a28b4de4cc7fff9288a1e1d45ba7d26967bd436c5d713252535ccd43f`,
 matching the existing AF catalog. PDF and text hashes are recorded separately:
 a matching catalog PDF hash does not prove the extraction faithfully preserves
 every table cell, image or diagram.
@@ -122,7 +122,7 @@ Chapter 12's legacy summary field names include "independent" and "distinct";
 its global atomic-denominator flags remain **false**. Do not reuse the
 1,978 reviewed-record or 1,962 alias-adjusted totals as a certified denominator.
 The older 601-rule snapshots and historical coverage percentages remain frozen
-historical reports, not current 2026-4 semantic coverage.
+historical reports, not current 2026-5 semantic coverage.
 
 ## 3. Verified release-impact register
 
@@ -134,7 +134,7 @@ identifiers for clauses.
 
 | Change | Target source locator | Verified impact and required tests |
 | --- | --- | --- |
-| Refund source retired | Appendix X-1, PDF 709; Appendix I-27, PDF 576, Table 032/Subtable 11 | Baseline indicator/lifecycle/order rules must remain version-scoped. Test old valid profile under 2026-3, retired source under 2026-4, missing replacement evidence and mixed-release chains. Do not invent replacement rules or host rejection codes. |
+| Refund source retired | Appendix X-1, PDF 709; Appendix I-27, PDF 576, Table 032/Subtable 11 | Baseline indicator/lifecycle/order rules must remain version-scoped. Test old valid profile under 2026-3, retired source under 2026-5, missing replacement evidence and mixed-release chains. Do not invent replacement rules or host rejection codes. |
 | Tokenization network scope expands | 10-62, PDF 141; 10-77/78, PDF 156/157 | Target prose/grid includes Discover and STAR/NYCE/PULSE/ACCEL/Shazam, alongside Visa/MC/AMEX/Interlink/Maestro contexts. Reconcile exact In App/NFC/COF cells visually before authoring eligibility assertions. This is more than a receipt-label change. |
 | Segment 153 framing and lifecycle | 12-93, PDF 310, Section 12.38 | Request direction, separator placement and exact original-request information carry-forward for follow-ups when both provisioned-network-token and Auth Optimization entitlement apply. Include changed PAN/expiry received in the original response; do not overwrite required original follow-up data with it. |
 | Segment 153 table constraints | 12-94/96, PDF 311-313 | Table 001 moves from the baseline 013-018 representation to numeric maximum 19; Table 002 has explicit YYMM semantics; Tables 003-006 gain explicit descriptions/applicability; Table 007 adds TransArmor billing context/value Y. Test release-specific widths, types, values, missing context and original/subsequent roles. Do not invent a minimum token length from the target maximum-only statement. |
@@ -168,7 +168,7 @@ identifiers for clauses.
   limitation. Reusing the method is appropriate; pretending it already accepts
   arbitrary releases is not.
 - [AppendixAFIncrementalAuthorizationValidator](../../../../src/main/java/com/coreauth/validator/canonical/AppendixAFIncrementalAuthorizationValidator.java)
-  already requires 2026-4 and checks bounded logical observations. Its warning
+  already requires 2026-5 and checks bounded logical observations. Its warning
   models AF Transaction ID as Table 82's N4 terminal number, while the
   [AF training note](../../docs/specs/kb/appendix-af-estimated-incremental-training.md)
   says the physical candidate does **not** map AF Transaction ID into that
@@ -177,7 +177,7 @@ identifiers for clauses.
 - AF source explicitly calls its approval reference "DE 39"; the earlier
   corrected core flow uses Element 5 for approval. Determine the exact
   source-to-wire mapping before normalizing either into the other. The AF
-  physical candidate also mixes a 2026-3 request layout and 2026-4 response
+  physical candidate also mixes a 2026-3 request layout and 2026-5 response
   layout and is explicitly review-only, not a migrated reference pair.
 
 ## 4. Whole-document restructuring map
@@ -464,7 +464,7 @@ do not introduce a second mandatory training handbook.
   not unquestioned training answers.
 - Separate source-derived drafts from reviewed/authorized lessons. Keep the
   source, interpretation, approval and execution statuses independently.
-- Add paired 2026-3/2026-4 lessons: active versus retired X, old versus new 153
+- Add paired 2026-3/2026-5 lessons: active versus retired X, old versus new 153
   tables, request versus response table meanings, new device values, country/
   lifecycle-specific stored credentials and AF versus AE.
 - Add intentionally wrong network/card-type, country-role, modality, field
@@ -513,7 +513,7 @@ complete merely because the first slice passes.
 - [ ] Every promoted target obligation has reviewed source, exact context,
       applicable positive/negative/boundary partitions and real assertions/data.
 - [ ] Release-specific tests cover all verified changes; no 2026-3-only rule
-      grants 2026-4 correctness; no old approved snapshot silently overwritten.
+      grants 2026-5 correctness; no old approved snapshot silently overwritten.
 - [ ] Required graph, semantic, physical, lifecycle and outcome evidence gates
       pass for the declared readiness level; unsupported gates remain explicit.
 - [ ] Required mutation thresholds met, including 100% source-critical catches;
@@ -547,7 +547,7 @@ reconciliation should continue without pretending it is all blocked on SMEs.
 
 | ID | Decision required | Evidence / blocked promotion |
 | --- | --- | --- |
-| Q01 | What replaces, if anything, the retired online-refund indicator guidance in 2026-4? Is there an approved addendum/host contract and effective-date policy? | X and I/032/11 are Reserved. No replacement outcome is assumed. |
+| Q01 | What replaces, if anything, the retired online-refund indicator guidance in 2026-5? Is there an approved addendum/host contract and effective-date policy? | X and I/032/11 are Reserved. No replacement outcome is assumed. |
 | Q02 | Confirm the physical relationship between Element 111 indicator 082, the printed N2 Table ID 82, and the enclosing Segment 111 representation. | 13-85/91 and I-87/88; do not normalize away the different widths. |
 | Q03 | Is AF Transaction ID exactly Table 82 Terminal Transaction Number? Confirm uniqueness scope, concurrency/history requirements and rollover/reuse. | AF prose, table wording and existing logical/physical model discrepancy. |
 | Q04 | How does AF's "Approval Code (DE 39)" map to ATL105 request/response fields and the Element 5 core approval representation? | Needed for approved original-response/follow-up wire correlation; no field-number substitution by analogy. |
@@ -575,4 +575,4 @@ commit/push repository changes.
 
 **Recommended next authorized action:** implement W0-W2 and the P0 vertical
 slices, preserving the existing baseline, then expand by verified gaps. Do not
-announce a completed 2026-4 Test model from a template conversion alone.
+announce a completed 2026-5 Test model from a template conversion alone.

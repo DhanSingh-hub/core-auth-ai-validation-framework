@@ -7,7 +7,7 @@ Data element validation part of the run set `Dhan_Singh_run_set_20-11`: negative
 | Item | Value |
 |---|---|
 | Run | [data_element_validation](../../Dhan_Singh_run_set_20-11/data_element_validation/) - MasterCard Credit run of 19 Nov 2026, build `buypass-atl105-mastercard-credit-generated-35c195d1e7` (only this run was used; its files were checked against the run's own MANIFEST.json - see the appendix) |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026) - the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf` |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026) - the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf` |
 | Test cases | [TC-077239](#tc-077239), [TC-077295](#tc-077295), [TC-077381](#tc-077381), [TC-077469](#tc-077469), [TC-077225](#tc-077225), [TC-077230](#tc-077230), [TC-077240](#tc-077240), [TC-077255](#tc-077255), [TC-077261](#tc-077261), [TC-078056](#tc-078056), [TC-078069](#tc-078069), [TC-077849](#tc-077849), [TC-077229](#tc-077229), [TC-078058](#tc-078058), [TC-077358](#tc-077358), [TC-077413](#tc-077413), [TC-077480](#tc-077480), [TC-077553](#tc-077553), [TC-077628](#tc-077628) |
 | AI result | FAIL 17 · BLOCKED 1 · REVIEW 1 |
 | Readiness | 12 `ready`, 2 `needs_client_input`, 2 `requires_review`, 1 `blocked_verification`, 1 `pending_sme`, 1 `blocked_no_test_data` |

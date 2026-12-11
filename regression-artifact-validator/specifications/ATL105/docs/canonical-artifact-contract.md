@@ -44,7 +44,7 @@ gates must not be inferred from a sample PASS.
 
 The [V2 release validation contract](new-format-release-validation.md) extends
 new-format intake to multiple independent BR/TS/TC/TD chains and distinct
-ATL105 2026-3/2026-4 source profiles. The original V1 sample remains supported.
+ATL105 2026-3/2026-5 source profiles. The original V1 sample remains supported.
 Producer IDs, fields and status claims are retained. Exact source-anchor and
 typed-claim checks, scoped observations, token-segment byte comparisons and
 logical lifecycle results are separate gates. Unsupported claims/contexts and
@@ -52,7 +52,7 @@ retired source behavior remain explicit; no producer approval grants readiness.
 
 This is a review envelope, not an alternate execution-ready canonical schema.
 The Java semantic sidecar below still supports 2026-3; V2 does not silently
-enable 2026-4 there. Full-message wire/capture provenance, negative effectiveness,
+enable 2026-5 there. Full-message wire/capture provenance, negative effectiveness,
 host evidence, whole-spec rule coverage and authorized approval remain required
 before complete-validation certification.
 

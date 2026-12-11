@@ -5,7 +5,7 @@
 | Product / program | BUYPASS ATL105 – MasterCard Credit – Authorization Only |
 | Scenario | BR1_TS15 Authorization Only – Manual/Keyed (scenario status: valid) |
 | Entry mode | Manual/Keyed (Table 005 PAN entry mode `01` = manual/keyed) |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-4** (October 09, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf` |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-5** (November 06, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf` |
 | Test data under review | `MasterCard Credit/mastercard_credit/test_data` |
 | Test case catalog | `MasterCard Credit/mastercard_credit/test_cases/test_cases.jsonl` (lines 358, 359, 360, 362, 366) |
 | Validator | `scripts/validate-td-against-atl105-spec.py` (field-by-field ATL105 rules; every quoted spec text re-verified on its page), run by `scripts/build-entry-mode-validation-report.py` |
@@ -15,7 +15,7 @@
 
 Per-test-case evidence: the `TC-xxxxxx_ATL105_Field_Validation.md` reports in this folder (index in §8). All scenarios: [../../README.md](../../README.md).
 
-Page numbers are PDF pages of the 2026-4 edition (printed page in brackets where given). The model report used the older 2026-3 edition, so its page numbers differ (see the README).
+Page numbers are PDF pages of the 2026-5 edition (printed page in brackets where given). The model report used the older 2026-3 edition, so its page numbers differ (see the README).
 
 ---
 
@@ -34,7 +34,7 @@ Every field of every test data file was checked against the ATL105 layouts and e
 | Expected response codes | Expected Response Code of each step fits the step; open ('?') codes are listed | Element 83 p.404 |
 | TC-declared checks | Every `rule_checks` and `link_defs` entry of the test case executed against the test data | TC catalog |
 | Generation fidelity | Every test data value compared with the test case request value | TC catalog |
-| Spec citations | Every `spec_basis` quote and cited page of the test case checked against the 2026-4 text | TC catalog |
+| Spec citations | Every `spec_basis` quote and cited page of the test case checked against the 2026-5 text | TC catalog |
 
 Verdicts: **PASS** conforms to ATL105 · **FAIL** violates ATL105 or the test case's own objective · **BLOCKED** holds instruction text that must be replaced by a run-time value before sending · **REVIEW** not decidable from the spec or the test data alone (placeholder, BUYPASS-assigned or run-time value, spec gap, citation) · **INFO** note for the message builder.
 
@@ -198,7 +198,7 @@ Aggregated over all 10 test data files of this scenario.
 
 | ID | Item | Why it is open | Test cases | Where in ATL105 | Needed from |
 |---|---|---|---|---|---|
-| Q-01 | Outdated page cited for the POS Entry Mode table (Table 005) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. | TC-002079, TC-002080, TC-002081, TC-002083, TC-002087 | Appendix I, PDF p.555 (printed I-6) | Test case generator (citation) |
+| Q-01 | Outdated page cited for the POS Entry Mode table (Table 005) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. | TC-002079, TC-002080, TC-002081, TC-002083, TC-002087 | Appendix I, PDF p.555 (printed I-6) | Test case generator (citation) |
 | Q-02 | The quote cited for p.511 is not word-for-word in ATL105 | The test case quotes "03 MasterCard - Authorizer Type: Credit" for p.511. Not word-for-word: all its words are on the cited page, but not in this form. | TC-002079, TC-002080, TC-002081, TC-002083, TC-002087 | Appendix C, PDF p.511 (printed C-1) | Test case generator (citation) |
 | Q-03 | The Terminal Identifier is a placeholder | The test case flags the merchant as a placeholder (MERCHANT_PLACEHOLDER), so 'JX72948216050257001' was generated, not assigned by BUYPASS. Its State Code (positions 3-4) '72' = Yukon (YT), Canada. | TC-002079, TC-002080, TC-002081, TC-002083, TC-002087 | Element 102, PDF p.417 (printed 13-77); Appendix D, PDF p.517 (printed D-4) | Client merchant list / BUYPASS |
 | Q-04 | Marked 'ready' although the terminal is a placeholder | The test case status is 'ready', but its Terminal Identifier is still a placeholder. | TC-002079, TC-002080, TC-002083 | Element 102, PDF p.417 (printed 13-77) | Test case owner |
@@ -214,7 +214,7 @@ Aggregated over all 10 test data files of this scenario.
 
 1. **Scenario fidelity:**
    - Follow-on amount after a partial approval: keep it a run-time value from the original response; any provisional amount must be at most 7 digits and not more than the original, and the Segment Length is computed after substitution (D-14).
-2. **Citations:** cite the 2026-4 pages and the section that matches the transaction (Q-01, Q-02, Q-06). The data values are not affected.
+2. **Citations:** cite the 2026-5 pages and the section that matches the transaction (Q-01, Q-02, Q-06). The data values are not affected.
 3. **Terminal:** replace the placeholder Terminal Identifier with the BUYPASS-assigned one before execution (Q-03).
 
 ---

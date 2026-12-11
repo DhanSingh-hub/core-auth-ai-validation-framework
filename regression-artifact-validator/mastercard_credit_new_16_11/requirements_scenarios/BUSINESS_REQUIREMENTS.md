@@ -9,7 +9,7 @@ Selection: **platform=BUYPASS, spec=ATL105, network=MASTERCARD, program=CREDIT**
 
 | BR | Name | Spec | Scenarios | valid | valid (conditional) | requires SME | multi-leg | with gaps | excluded | supporting rules |
 |---|---|---|---|---|---|---|---|---|---|---|
-| BR1 | BUYPASS ATL105 MasterCard Credit | ATL105 2026-4 | 36 | 26 | 0 | 8 | 0 | 0 | 90 | 576 |
+| BR1 | BUYPASS ATL105 MasterCard Credit | ATL105 2026-5 | 36 | 26 | 0 | 8 | 0 | 0 | 90 | 576 |
 
 ## BR1. BUYPASS ATL105 MasterCard Credit
 

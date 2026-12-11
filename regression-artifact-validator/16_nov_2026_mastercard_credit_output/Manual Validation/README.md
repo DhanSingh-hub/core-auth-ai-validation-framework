@@ -1,6 +1,6 @@
 # Manual Validation - 16 Nov 2026 MasterCard Credit run
 
-Validation of all 1,861 test cases and 2,147 test data files of the run [mastercard_credit_new - Copy (2)](../mastercard_credit_new%20-%20Copy%20%282%29/) against BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026) - the PDF attached to the run (`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf`, byte-identical to the validator's copy) - plus step-by-step manual validation guides for 5 test cases.
+Validation of all 1,861 test cases and 2,147 test data files of the run [mastercard_credit_new - Copy (2)](../mastercard_credit_new%20-%20Copy%20%282%29/) against BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026) - the PDF attached to the run (`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf`, byte-identical to the validator's copy) - plus step-by-step manual validation guides for 5 test cases.
 
 **Overall:** FAIL 154 · BLOCKED 1,570 · REVIEW 0 · PASS 0 · DEVICE (device-only) 137.
 
@@ -37,5 +37,5 @@ The first five test cases of scenario BR1_TS5 (Purchase/Capture – Manual / Key
 ## How the results were produced
 
 - `scripts/validate-run-and-build-manual-validation.py` runs the trained ATL105 validator (`scripts/validate-td-against-atl105-spec.py`) on every test case, adds the checks this run needs beyond the trained rules, classifies every finding and writes this folder. Re-run it after the test cases or test data change.
-- ATL105 text: `specifications/ATL105/docs/specs/extracted_text_new.txt` (release 2026-4). Every quoted text is checked against its PDF page on every run; the script stops if one is not found.
+- ATL105 text: `specifications/ATL105/docs/specs/extracted_text_new.txt` (release 2026-5). Every quoted text is checked against its PDF page on every run; the script stops if one is not found.
 

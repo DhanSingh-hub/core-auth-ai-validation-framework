@@ -160,7 +160,7 @@ def classify_source_units(text, units, scope, entries):
                 if not value:
                     continue
                 if value.startswith("Software Version:") or value.startswith("Specification Release Version:") \
-                        or re.match(r"^(?:August|October) \d{2}, \d{4}$", value) \
+                        or re.match(r"^(?:August|November) \d{2}, \d{4}$", value) \
                         or re.fullmatch(r"Appendix G-[12]", value):
                     kind = "SOURCE_PAGE_METADATA"
                 elif value.startswith("Appendix G. ") or value == "Valid Transaction Type Codes":
@@ -179,9 +179,9 @@ def classify_source_units(text, units, scope, entries):
                                 else "CODE_ROW_CONTINUATION")
                     elif value == "This appendix contains a list of valid Transaction Type codes.":
                         kind = "STATEMENT_OF_CODE_LIST_SCOPE"
-                    elif 29379 <= number <= 29402:
+                    elif 29384 <= number <= 29407:
                         kind = "PROSE_OBLIGATION"
-                    elif 29403 <= number <= 29404:
+                    elif 29408 <= number <= 29409:
                         kind = "CODE_WIDTH_AND_LIST_SCOPE"
                     else:
                         raise ValueError(f"Unclassified Appendix G source line {number}: {value}")
@@ -228,7 +228,7 @@ def adjudicate_legacy(scope, entries, legacy):
             "classification": entry["scope"],
             "sourcePages": {
                 "2026-3": {"pages": [538, 539], "sha256": base.OLD_HASH},
-                "2026-4": {"pages": [545, 546], "sha256": base.gates.SOURCE_SHA256},
+                "2026-5": {"pages": [545, 546], "sha256": base.gates.SOURCE_SHA256},
             },
             "releaseDecision": "CODE_AND_CLASSIFICATION_MATCH_BOTH_PINNED_RELEASES",
             "semanticBoundary": scope["rowDisposition"],
@@ -244,7 +244,7 @@ def adjudicate_legacy(scope, entries, legacy):
     rows.append({
         "legacyBrId": negative["legacyBrId"], **scope["negativeAssertion"],
         "sourcePages": {"2026-3": {"pages": [538, 539], "sha256": base.OLD_HASH},
-                        "2026-4": {"pages": [545, 546], "sha256": base.gates.SOURCE_SHA256},
+                        "2026-5": {"pages": [545, 546], "sha256": base.gates.SOURCE_SHA256},
                         },
         "automaticMerge": False, "atomicBusinessDenominator": False,
         "approvedDenominatorDelta": None, "status": "DRAFT_NEGATIVE_BOUNDARY_REVIEWED",
@@ -256,19 +256,19 @@ def derive(scope, old_text, new_text, catalog_text, legacy, units):
     if scope.get("schemaVersion") != 1 or scope.get("status") != "DRAFT_REVIEW_REQUIRED":
         raise ValueError("Appendix G scope must remain draft schema 1")
     expected_releases = {item["version"]: item for item in scope["releases"]}
-    if set(expected_releases) != {"2026-3", "2026-4"}:
+    if set(expected_releases) != {"2026-3", "2026-5"}:
         raise ValueError("Both pinned ATL105 releases are required")
     entries = canonical_entries(catalog_text, scope["appendixGCodeOrder"])
     release_data = {
         "2026-3": verify_release(old_text, expected_releases["2026-3"], entries, scope["sourceSpans"]),
-        "2026-4": verify_release(new_text, expected_releases["2026-4"], entries, scope["sourceSpans"]),
+        "2026-5": verify_release(new_text, expected_releases["2026-5"], entries, scope["sourceSpans"]),
     }
-    if release_data["2026-3"]["codes"] != release_data["2026-4"]["codes"]:
+    if release_data["2026-3"]["codes"] != release_data["2026-5"]["codes"]:
         raise ValueError("Appendix G code populations differ across releases")
-    if release_data["2026-3"]["bodySha256"] != release_data["2026-4"]["bodySha256"]:
+    if release_data["2026-3"]["bodySha256"] != release_data["2026-5"]["bodySha256"]:
         raise ValueError("Appendix G full normalized body differs across the pinned releases")
     old_pages = source_pages(old_text)
-    for span in release_data["2026-4"]["spans"]:
+    for span in release_data["2026-5"]["spans"]:
         old_page = span["page"] - 7
         old_body = norm(" ".join(body_page(old_pages[old_page], old_page)))
         if span["quote"] not in old_body:
@@ -278,7 +278,7 @@ def derive(scope, old_text, new_text, catalog_text, legacy, units):
         **span, "status": "DRAFT_SOURCE_OBLIGATION_DERIVED",
         "sourcePrecedence": "PINNED_RELEASE_TEXT_ONLY",
         "automaticDenominatorInclusion": False,
-    } for span in release_data["2026-4"]["spans"]]
+    } for span in release_data["2026-5"]["spans"]]
     assertions = adjudicate_legacy(scope, entries, legacy)
     return entries, source_units, source_obligations, assertions, release_data
 

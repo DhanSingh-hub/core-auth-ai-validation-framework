@@ -124,7 +124,7 @@ class ModelTest(unittest.TestCase):
             for package in model.CONTEXT_PACKAGE.values():
                 folder = root / package / "requirements_scenarios"
                 folder.mkdir(parents=True)
-                ai = {"meta": {"spec_version": "2026-4"}, "rules": {
+                ai = {"meta": {"spec_version": "2026-5"}, "rules": {
                     "MATCH": {"rule_id": "MATCH", "source_id": "SRC-ATL105-PDF-001",
                               "page": rule["page"], "statement": rule["quote"]},
                     "OTHER": {"rule_id": "OTHER", "source_id": "SRC-ATL105-PDF-001",
@@ -150,7 +150,7 @@ class ModelTest(unittest.TestCase):
 
     def test_training_governance_matches_draft_package(self):
         status = model.gates.load(model.ATL / "training-status.json")
-        entry = status["transactionContextTraining"]["MASTERCARD_MAESTRO_2026_4"]
+        entry = status["transactionContextTraining"]["MASTERCARD_MAESTRO_2026_5"]
         package = model.gates.load(model.ROOT / entry["evidence"])
         self.assertEqual(entry["status"], "IN_PROGRESS")
         self.assertFalse(entry["baselineChanged"])

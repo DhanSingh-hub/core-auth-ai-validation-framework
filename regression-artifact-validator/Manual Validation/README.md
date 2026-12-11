@@ -20,7 +20,7 @@ Step-by-step guides for checking the five ATL105 test cases and their test data 
 
 ## Sources
 
-- ATL105: BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026), text from `specifications/ATL105/docs/specs/extracted_text_new.txt`. 'PDF p.' is the page in the PDF viewer; 'printed' is the page number in the page footer.
+- ATL105: BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026), text from `specifications/ATL105/docs/specs/extracted_text_new.txt`. 'PDF p.' is the page in the PDF viewer; 'printed' is the page number in the page footer.
 - Test cases: [test_cases/test_cases.jsonl](../test_cases/test_cases.jsonl) (full records) and [test_cases/TEST_CASES.md](../test_cases/TEST_CASES.md) (summary).
 - Test data: [test_data](../test_data).
 - AI validator reports: [Result_MD_Folder](../Result_MD_Folder) - start with [ATL105-TD-Validation-Key-Findings.md](../Result_MD_Folder/ATL105-TD-Validation-Key-Findings.md).

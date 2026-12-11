@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Product / program | BUYPASS ATL105 – MasterCard Credit – Purchase/Capture, Mail/Phone Purchase, Authorization Only, Mail/Phone Authorization Only, Merchandise Return, Balance Inquiry |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-4** (October 09, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf` |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-5** (November 06, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf` |
 | Test data under review | `MasterCard Credit/mastercard_credit/test_data` |
 | Test case catalog | `MasterCard Credit/mastercard_credit/test_cases/test_cases.jsonl` (450 test cases in 36 scenarios) |
 | Validator | `scripts/validate-td-against-atl105-spec.py` (field-by-field ATL105 rules; every quoted spec text re-verified on its page), run by `scripts/build-entry-mode-validation-report.py` |
@@ -14,7 +14,7 @@
 
 Per-scenario detail: the findings reports listed in §8. Per-test-case detail: the `TC-xxxxxx_ATL105_Field_Validation.md` reports linked in every table. Test data links open the file at the line shown.
 
-Page numbers are PDF pages of the 2026-4 edition (printed page in brackets). Defect IDs are the same as in the scenario findings reports and the README.
+Page numbers are PDF pages of the 2026-5 edition (printed page in brackets). Defect IDs are the same as in the scenario findings reports and the README.
 
 ---
 
@@ -880,7 +880,7 @@ Consolidated from §6 of the findings reports. These do not make a test case FAI
 | Q-02 | The CA Public Key File Checksum is a sample value | The format is right (25 digits), but the value must be the checksum received in the device's last CA Public Key File Load; the test case marks it as a configured test-data value. (example: TC-001722) | 26 | TS1, TS2, TS11, TS12, TS21, TS22, TS29, TS30 | Element 187, PDF p.477 (printed 13-137) | Host CA Public Key file |
 | Q-03 | TVR says 'online PIN entered' on a transaction without online PIN | TVR byte 3 (`04`) sets 'Online PIN entered' (EMV Book 3), but the CVM Results (Tag 9F34 = 5E0302) say signature and Encrypted PIN Block Data is empty. The TVR is a generated placeholder; it must match the CVM once the chip data comes from a card simulator. (example: TC-001722) | 26 | TS1, TS2, TS11, TS12, TS21, TS22, TS29, TS30 | Element 190, PDF p.478 (printed 13-138) | Card simulator |
 | Q-04 | Cryptogram, ATC, unpredictable number, TVR and IAD are generated placeholders | ATL105 requires the exact values from the card-to-terminal interface; generated values cannot be authenticated by the issuer. (example: TC-001722) | 26 | TS1, TS2, TS11, TS12, TS21, TS22, TS29, TS30 | Element 190, PDF p.478 (printed 13-138) | Card simulator / HSM |
-| Q-05 | Outdated page cited for the POS Entry Mode table (Table 005) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. (example: TC-001722) | 118 | all | Appendix I, PDF p.555 (printed I-6) | Test case generator (citation) |
+| Q-05 | Outdated page cited for the POS Entry Mode table (Table 005) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. (example: TC-001722) | 118 | all | Appendix I, PDF p.555 (printed I-6) | Test case generator (citation) |
 | Q-06 | The quote cited for p.511 is not word-for-word in ATL105 | The test case quotes "03 MasterCard - Authorizer Type: Credit" for p.511. Not word-for-word: all its words are on the cited page, but not in this form. (example: TC-001722) | 118 | all | Appendix C, PDF p.511 (printed C-1) | Test case generator (citation) |
 | Q-07 | The quote cited for p.161 is on the neighbouring page | The test case quotes "The following credit cards are supported for EMV processing: ... MasterCard" for p.161. Found on a neighbouring page, not the cited one (p.160). (example: TC-001722) | 26 | TS1, TS2, TS11, TS12, TS21, TS22, TS29, TS30 | – | Test case generator (citation) |
 | Q-08 | The Terminal Identifier is a placeholder | The test case flags the merchant as a placeholder (MERCHANT_PLACEHOLDER), so 'JX72948216050257001' was generated, not assigned by BUYPASS. Its State Code (positions 3-4) '72' = Yukon (YT), Canada. (example: TC-001722) | 118 | all | Element 102, PDF p.417 (printed 13-77); Appendix D, PDF p.517 (printed D-4) | Client merchant list / BUYPASS |
@@ -924,7 +924,7 @@ Consolidated from §6 of the findings reports. These do not make a test case FAI
 | 13 | Element 188 EMV Card Sequence Number | Element 188 = Tag 5F34 right-aligned and zero-padded to 3 digits (`01` → `001`); 3 spaces when Tag 5F34 is absent. Recalculate the Segment 130 Segment Length afterwards. | [D-01](#d-01) | Element 188 has 3 characters and equals Tag 5F34 zero-padded |
 | 14 | Element 190 EMV Chip Data – Tag 9F34 CVM Results | Offline-PIN tests: generate the chip data from an offline-PIN transaction – Tag 9F34 with CVM code 01 or 04 (PIN verified by the card, e.g. `410302` or `440302`); Element 33 stays empty for credit. | [D-11](#d-11) | offline-PIN test cases: Tag 9F34 CVM code 01, 03, 04 or 05 |
 | 15 | All Segment Length fields | Recalculate every Segment Length after the fixes above (Segment 100: 17 fields + 17 Field Separators; Segment 130: as in Section 12.20). | D-01, D-02, D-05, D-14 | declared length = recalculated length |
-| 16 | ATL105 citations in the test cases | Cite the 2026-4 pages and the section that matches the transaction (citation items in §6). The data values are not affected. | – | every quote found word-for-word on the cited page |
+| 16 | ATL105 citations in the test cases | Cite the 2026-5 pages and the section that matches the transaction (citation items in §6). The data values are not affected. | – | every quote found word-for-word on the cited page |
 | 17 | Element 102 Terminal Identifier | Replace the placeholder Terminal Identifier with the BUYPASS-assigned one before execution (§6). | – | Terminal Identifier from the client merchant list |
 
 ---

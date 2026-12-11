@@ -161,7 +161,7 @@ class BusinessCoverageTest(unittest.TestCase):
         self.document["sources"][0]["version"] = "2026-3"
         with self.assertRaisesRegex(ValueError, "release mismatch"):
             self.assess()
-        self.document["sources"][0]["version"] = "2026-4"
+        self.document["sources"][0]["version"] = "2026-5"
         self.document["sources"][0]["sha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "Stale evidence"):
             self.assess()

@@ -178,7 +178,7 @@ class CompletionTest(unittest.TestCase):
     def test_current_governance_matches_rederived_v2_and_preserves_v1(self):
         package, register = model.base.build_overlay(self.document, self.source, self.old_source)
         status = model.base.gates.load(model.base.ATL / "training-status.json")
-        entry = status["transactionContextTraining"]["MASTERCARD_MAESTRO_2026_4"]
+        entry = status["transactionContextTraining"]["MASTERCARD_MAESTRO_2026_5"]
         self.assertEqual(entry["counts"]["draftRules"], len(package["businessRequirements"]))
         self.assertEqual(entry["counts"]["contextRows"], len(register))
         self.assertEqual(entry["counts"]["boundedWireFixtures"], len(offline.fixture_suite()))

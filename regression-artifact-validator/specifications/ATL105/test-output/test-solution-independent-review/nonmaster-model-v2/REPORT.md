@@ -23,7 +23,7 @@ or network-positive transaction. Companion bodies remain review-required without
 JSON declarations are not byte-level observations. Missing serialized producer output remains open.
 Field failures are not automatically AI defects: testcase polarity, negative class and intended
 violated element are retained for review; intentional negative data must not be repaired as a defect.
-Petroleum rules retain their 2025-1 authority; they are not relabelled ATL105 2026-4 rules.
+Petroleum rules retain their 2025-1 authority; they are not relabelled ATL105 2026-5 rules.
 WEX fleet SAF recovery, COMDATA card SAF prohibition, COMDATA fuel-price retry and WEX Money
 Code manual entry are deliberately separate. Generic PINless/EBT/check programs are not brands.
 

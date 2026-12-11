@@ -1,7 +1,7 @@
 # ATL105 validation of the run - all 1,861 test cases and 2,147 test data files
 
 **Run:** [mastercard_credit_new - Copy (2)](../mastercard_credit_new%20-%20Copy%20%282%29/) (`16_nov_2026_mastercard_credit_output`), build `buypass-atl105-mastercard-credit-generated-cdf683cfd7`  
-**Specification:** BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026). The PDF attached to the run (`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf`) is byte-identical (SHA-256) to the 2026-4 PDF whose text the validator reads, so every page number below can be opened in that PDF.  
+**Specification:** BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026). The PDF attached to the run (`BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf`) is byte-identical (SHA-256) to the 2026-5 PDF whose text the validator reads, so every page number below can be opened in that PDF.  
 **PDF p.** = page number in the PDF viewer; **printed** = page number in the ATL105 page footer.
 
 Manual step-by-step guides for 5 test cases: [TC-020803](TC-020803-Manual-Validation.md), [TC-020804](TC-020804-Manual-Validation.md), [TC-020805](TC-020805-Manual-Validation.md), [TC-020806](TC-020806-Manual-Validation.md), [TC-022362](TC-022362-Manual-Validation.md). Every finding of every test case is in the Excel sheet [ATL105_Run_Validation_All_Test_Cases.xlsx](ATL105_Run_Validation_All_Test_Cases.xlsx).
@@ -580,7 +580,7 @@ What is wrong (one example per kind of problem):
 - `QUOTE_PAGE_DRIFT` (TC-020705) - The test case quotes "The following credit cards are supported for EMV processing: ... MasterCard" for p.161. Found on a neighbouring page, not the cited one (p.160).
 - `QUOTE_WRONG_PAGE` (TC-020706) - The test case quotes "The Sequence Number must be the Sequence Number contained in the original transaction." for p.402. Found on a different page, not the cited one (p.84, p.89, p.98).
 - `QUOTE_WRONG_PAGE` (TC-020708) - The test case quotes "A TOR must be sent from the same device as the original financial transaction request that resulted in the TOR." for p.38. Found on a different page, not the cited one (p.40, p.45).
-- `CITATION_OUTDATED_PAGE` (TC-024355) - The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.246 (printed 12-29) does not contain it; it is on PDF p.555 (printed Appendix I-6).
+- `CITATION_OUTDATED_PAGE` (TC-024355) - The test case cites p.246 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.246 (printed 12-29) does not contain it; it is on PDF p.555 (printed Appendix I-6).
 
 | Test case | Step | Rule | Where (test data file / field) | Value | Expected / fix |
 |---|---|---|---|---|---|

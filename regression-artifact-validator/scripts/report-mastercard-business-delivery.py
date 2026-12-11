@@ -247,7 +247,7 @@ def render(results):
              "Mastercard Credit and Mastercard Fleet are the primary scope. Maestro Direct Debit is a",
              "separate companion section and is never added to the Mastercard totals.",
              "Confirmed independent ATL105 BR coverage: **NOT CALCULABLE / NOT ASSESSED**.",
-             "The delivery declares ATL105 2026-4; no release-qualified independent denominator or",
+             "The delivery declares ATL105 2026-5; no release-qualified independent denominator or",
              "delivery-bound semantic crosswalk is established by this audit. The historical",
              "2026-3 Mastercard Purchase 168/189 training result is not AI-delivery coverage.",
              "Named native-gate outcomes are shown below; execution remains BLOCKED.", "",
@@ -325,7 +325,7 @@ def render(results):
               "1. Freeze inputs with SHA-256; input-manifest.csv includes every file in the three",
               "   selected packages, including unreferenced TD and archives. Hashes are rechecked",
               "   before writing this report. Source/reference hashes are in summary.json.",
-              "2. Establish an independently derived, release-pinned 2026-4 denominator for Credit",
+              "2. Establish an independently derived, release-pinned 2026-5 denominator for Credit",
               "   and Fleet separately. Do not transfer matches by reused producer BR IDs.",
               "3. Review supporting-rule applicability, including cross-program and companion-source",
               "   rules, then map objectives and source-backed assertions to independent BRs.",
@@ -368,7 +368,7 @@ def main():
     for result in results:
         result["nativeGates"] = gates.validate_package(args.input / result["package"])
     references = [
-        ATL / "docs" / "specs" / "BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf",
+        ATL / "docs" / "specs" / "BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf",
         ATL / "test-output" / "test-solution-independent-review" / "mc-credit-purchase-br-coverage.json",
         ATL / "docs" / "specs" / "kb" / "segment-100" / "companion-compatibility" /
         "companion-segment-compatibility-sme-tba-note.md",

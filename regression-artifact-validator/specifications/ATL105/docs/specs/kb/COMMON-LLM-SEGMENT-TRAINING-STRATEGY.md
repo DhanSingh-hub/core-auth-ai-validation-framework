@@ -49,7 +49,7 @@ negative intent when reporting physical failures. The completion register record
 unfinished repository semantic/conditional-oracle work separately from external
 approval and execution; do not certify completeness by inventory counts.
 
-The [non-Mastercard 2026-4 draft model](../../../test-output/test-solution-independent-review/nonmaster-model-v1/REPORT.md)
+The [non-Mastercard 2026-5 draft model](../../../test-output/test-solution-independent-review/nonmaster-model-v1/REPORT.md)
 adds source-pinned conditional BR/TS/TC/TD chains for Amex, Visa, Discover, Diners,
 JCB, Interlink and STAR Signature Debit without replacing the 2026-3 baseline.
 Train network-specific clauses separately: Discover Appendix AF requires Table 82
@@ -93,7 +93,7 @@ and [controls AIV-023, AIV-025 and AIV-026](../../test-validation-strategy/AI-AR
 
 ## Automatic Update Rule
 
-The [2026-4 Mastercard/Maestro overlay](segment-100/mastercard-maestro-2026-4-model/README.md)
+The [2026-5 Mastercard/Maestro overlay](segment-100/mastercard-maestro-2026-5-model/README.md)
 is a bounded source-authored draft. The preserved v1 has 26 obligations; v2 has
 38 obligations, 66 context scenarios and 132 logical control/mutant TC/TD pairs.
 Each quote must match its declared page and
@@ -123,7 +123,7 @@ uses `report-mastercard-business-delivery.py` and the existing source-pinned
 native gates; Maestro Direct Debit is a separate network. Explicit TC
 `kb_rule_ids` plus physical TD remain unexecuted predicate lineage, not
 semantic confirmation. Freeze and recheck the input inventory, retain every
-unassessed rule, and keep the 2026-4 independent denominator/confirmed coverage
+unassessed rule, and keep the 2026-5 independent denominator/confirmed coverage
 null until release-qualified independent matching exists. The historical
 2026-3 Mastercard Purchase training denominator cannot replace it.
 
@@ -148,7 +148,7 @@ Keep unresolved or blocked BRs in a separately identified blocked/review collect
 
 When aggregating existing Test Solution evidence, standalone `testDataId`/`testCaseId`/`scenarioId` inventories may be normalized into canonical `testData[]` plus review-required TS/TC placeholders. This normalization may not fabricate a BR, source anchor, execution status, or segment identity: derive the segment only from an unambiguous payload `segmentType`; otherwise retain `CONTEXT_REVIEW_REQUIRED` and preserve the original file as provenance.
 
-The existing core segment rule catalogs are pinned to the ATL105 2026-3 extracted specification text. A later release must be ingested as a separately hash-pinned source overlay with release-specific source anchors; do not silently relabel 2026-3 rules or replace historical evidence. The automated gate must report catalog count, rule count, version consistency, complete anchors, duplicate anchors, and source-section presence for the exact release being checked. Passing this gate proves structural/source-address integrity, not business semantic correctness; composite section labels and appendix/title aliases remain `REVIEW_REQUIRED` until SME/TBA confirms the source mapping. The initial 2026-4 Appendix AF overlay is tracked separately in `appendix-af-rule-catalog.json`, `appendix-af-segment-100-coverage.json`, and `training-status.json`; it does not update the 2026-3 segment denominator or certify the rest of the 2026-4 specification.
+The existing core segment rule catalogs are pinned to the ATL105 2026-3 extracted specification text. A later release must be ingested as a separately hash-pinned source overlay with release-specific source anchors; do not silently relabel 2026-3 rules or replace historical evidence. The automated gate must report catalog count, rule count, version consistency, complete anchors, duplicate anchors, and source-section presence for the exact release being checked. Passing this gate proves structural/source-address integrity, not business semantic correctness; composite section labels and appendix/title aliases remain `REVIEW_REQUIRED` until SME/TBA confirms the source mapping. The initial 2026-5 Appendix AF overlay is tracked separately in `appendix-af-rule-catalog.json`, `appendix-af-segment-100-coverage.json`, and `training-status.json`; it does not update the 2026-3 segment denominator or certify the rest of the 2026-5 specification.
 
 Knowledge-base BR coverage must preserve composite evidence as multiple `sourceEvidenceSections`, resolve only unambiguous title aliases (for example `Totals Request` to ATL105 11.4.1.1), and retain appendix references as explicit evidence. The independent BR package may be generated before TS/TC/TD derivation, but it remains `REVIEW_REQUIRED` until semantic review and the complete BR -> TS -> TC -> request Test Data chain are present.
 
@@ -247,7 +247,7 @@ QEF-002 (BR→TS), QEF-008 (duplicates), QEF-011 (unresolved segment names) had 
 
 ## EMV Companion Reference Overlay (October 2026)
 
-ATL105 §10.14 (2026-4 p.10-80; 2026-3 p.10-79) requires the "First Data EMV Implementation Guide" to be used with ATL105. Appendix R defers the full EMV tag list to BUYPASS. That document was missing during earlier training.
+ATL105 §10.14 (2026-5 p.10-80; 2026-3 p.10-79) requires the "First Data EMV Implementation Guide" to be used with ATL105. Appendix R defers the full EMV tag list to BUYPASS. That document was missing during earlier training.
 
 It is now ingested as a **separately hash-pinned companion overlay**: Fiserv *EMV and Chip Implementation Guide* v2025.RG20, SHA-256 `A79B133C...489EF4`. The full training record is [ATL105 EMV Companion Reference Training Knowledge](../../test-validation-strategy/ATL105-EMV-Implementation-Guide-Training-Knowledge.md). Apply these rules whenever a segment, appendix or transaction context touches EMV (Segments 130/131/132, Appendices R/S/T, Elements 30, 83 and 187-194):
 
@@ -264,7 +264,7 @@ It is now ingested as a **separately hash-pinned companion overlay**: Fiserv *EM
 
 ## Secure Transport Transport-Layer Reference Overlay (October 2026)
 
-ATL105 §3.3 (2026-4 and 2026-3, p.3-2) points Internet connectivity to "the Secure Transport section on the First Data® Web site". It names no document, and the printed URL is stale.
+ATL105 §3.3 (2026-5 and 2026-3, p.3-2) points Internet connectivity to "the Secure Transport section on the First Data® Web site". It names no document, and the printed URL is stale.
 
 On 2026-10-28 the user supplied 13 Secure Transport (Datawire) files:
 
@@ -1079,8 +1079,8 @@ The overall test strategy (phases, governance, RACI, sign-off) is in [Core-Auth-
 | Date | Change |
 |---|---|
 | 2026-11-03 | Extended non-Mastercard draft evidence with 18 program contexts, separate Petroleum authority, rerun Visa/Voyager mutations, complete scoped application-body shape/entry-delimiter fixtures and intent-bound physical observations. Preserved v1 and explicitly separated remaining repository work from external blockers. |
-| 2026-11-03 | Added non-Mastercard 2026-4 source-pinned draft chains for seven named network/program contexts; distinct Visa AE and Discover AF lifecycle predicates, Interlink and STAR restrictions, hash-bound Amex/Interlink gates and candidate identities, source/legacy review registers, build/check/test tasks and synchronized governance. Complete semantic denominator and physical execution remain blocked. |
-| 2026-11-03 | Added source-pinned Mastercard/Maestro 2026-4 draft model and context/denominator register, logical control/mutant fixtures, full legacy and AI review registers, indexed Fleet companion evidence and non-confirming delivery-bound crosswalk; added build/check/test tasks and IN_PROGRESS governance entry. No baseline replacement or approval. |
+| 2026-11-03 | Added non-Mastercard 2026-5 source-pinned draft chains for seven named network/program contexts; distinct Visa AE and Discover AF lifecycle predicates, Interlink and STAR restrictions, hash-bound Amex/Interlink gates and candidate identities, source/legacy review registers, build/check/test tasks and synchronized governance. Complete semantic denominator and physical execution remain blocked. |
+| 2026-11-03 | Added source-pinned Mastercard/Maestro 2026-5 draft model and context/denominator register, logical control/mutant fixtures, full legacy and AI review registers, indexed Fleet companion evidence and non-confirming delivery-bound crosswalk; added build/check/test tasks and IN_PROGRESS governance entry. No baseline replacement or approval. |
 | 2026-11-03 | Added hash-bound native Mastercard business-delivery review with separate Credit/Fleet and Maestro scopes, scenario-broadcast versus explicit predicate lineage, physical-TD ledgers and existing bounded native gates. No semantic coverage or readiness promotion; synchronized validation plan, controls, strategy and regression checks. |
 | 2026-10-27 | Ingested a second external-reference version: Conexxus PSPC v3.7 alongside v4.1. When ATL105 names an external document without a version and more than one version is supplied, train every version. Add a per-code version diff, and judge unbound values against all versions; disagreement is `REVIEW_REQUIRED` with `versionSensitive: true`. The PSPC v3.7 → v4.1 diff has 62 sensitive codes, and Appendix F follows the numbering from before the v3.5 deprecations. Record: [Conexxus-PSPC-Training-Record.md](../../test-validation-strategy/Conexxus-PSPC-Training-Record.md). |
 | 2026-10-27 | Added external-reference document training. When ATL105 delegates values to an outside document, follow the 12-step procedure in the [strategy's Test Solution Training Procedure and Memory section](../../test-validation-strategy/Core-Auth-Regression-Test-Validation-Strategy.md#test-solution-training-procedure-and-memory). Steps: anchor every dependency, check ATL105 version drift, store and extract the source, build a fail-fast oracle, write an independent validator, generate the chain package and crosswalk, and record the documents under `test-validation-strategy/<reference>/`. First applied to Conexxus PSPC v4.1 (Appendix K-27 Table 034). Element 77 stays governed by Appendix F. Assigned product names containing "Reserved" or "Proprietary" are not reservations. |

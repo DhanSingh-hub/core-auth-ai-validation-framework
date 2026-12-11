@@ -374,9 +374,9 @@ class InCommMarketBasketTrainingTest(unittest.TestCase):
     def test_atl105_references_resolve_in_both_releases(self):
         refs = json.loads(self.outputs["atl105-incomm-cross-references.json"])["references"]
         self.assertEqual({r["id"]: {v: p["pdfPage"] for v, p in r["releases"].items()} for r in refs}, {
-            "INCOMM-MBD-ATL105-R01": {"2026-3": 305, "2026-4": 308},
-            "INCOMM-MBD-ATL105-R02": {"2026-3": 306, "2026-4": 309},
-            "INCOMM-MBD-ATL105-R03": {"2026-3": 586, "2026-4": 592},
+            "INCOMM-MBD-ATL105-R01": {"2026-3": 305, "2026-5": 308},
+            "INCOMM-MBD-ATL105-R02": {"2026-3": 306, "2026-5": 309},
+            "INCOMM-MBD-ATL105-R03": {"2026-3": 586, "2026-5": 592},
         })
         config = copy.deepcopy(self.config)
         config["atl105References"][0]["quotes"][0] = "Consists of one (1) DV dataset followed by up to 99 PI"

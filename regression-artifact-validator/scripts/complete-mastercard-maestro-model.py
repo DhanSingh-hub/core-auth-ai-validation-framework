@@ -22,7 +22,7 @@ V1 = base.DEFAULT_OUTPUT
 def expanded_document():
     document = copy.deepcopy(base.gates.load(base.MODEL))
     added = base.gates.load(ADDITIONAL)
-    if (added["schemaVersion"] != 1 or added["specificationVersion"] != "2026-4"
+    if (added["schemaVersion"] != 1 or added["specificationVersion"] != "2026-5"
             or added["status"] != "DRAFT_REVIEW_REQUIRED"):
         raise ValueError("Additional rules must preserve draft release scope")
     document["rules"].extend(added["rules"])
@@ -258,7 +258,7 @@ def run(delivery, evidence, output, check=False):
               "sourceUnits": len(source_units), "scopeRows": len(scopes), "aiRuleReviewRows": len(retained_ai),
               "crosswalkRows": len(crosswalk), "rowsWithCandidates": sum(row["candidateCount"] > 0 for row in crosswalk),
               "wireFixtures": len(wires), "physicalTd": len(physical)}
-    summary = {"artifact": "MASTERCARD_MAESTRO_MODEL_V2", "specificationVersion": "2026-4",
+    summary = {"artifact": "MASTERCARD_MAESTRO_MODEL_V2", "specificationVersion": "2026-5",
                "counts": counts, "confirmedRequirementCoveragePercent": None, "approvedDenominator": None,
                "semanticAssessmentStatus": "NOT_ASSESSED", "readiness": "BLOCKED",
                "legacyReleaseDispositions": dict(Counter(row["releaseEquivalence"] for row in release_rows)),

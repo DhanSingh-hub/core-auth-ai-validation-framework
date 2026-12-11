@@ -2,7 +2,7 @@
 
 **For:** AI Dev team – please validate each defect and record your response in the register (§3).
 **Date:** 2026-11-03
-**Specification:** BUYPASS Platform ATL105 Message Format Specifications, **Release 2026-4** (October 09, 2026). All page numbers below are **PDF page numbers** in the 2026-4 PDF.
+**Specification:** BUYPASS Platform ATL105 Message Format Specifications, **Release 2026-5** (November 06, 2026). All page numbers below are **PDF page numbers** in the 2026-5 PDF.
 **AI delivery reviewed:** `31-10\mastercard_fleet` (`test_cases\test_cases.jsonl`, `test_data\TD-TC-*.json`)
 
 ---
@@ -11,7 +11,7 @@
 
 | Review | Test cases | Test data files | Method |
 |---|---|---|---|
-| MasterCard Fleet EMV Contact Purchase (BR1_TS1) | TC-002172 – TC-002176 (5) | 9 (5 EMV requests, 4 follow-on Financial Transaction Requests) | Automated field-by-field validation (`TestDataSpecFieldValidationRunner` extended with Segment 101 Fleet checks + trained Appendix R/T/I/J oracles), every defect re-verified manually against the 2026-4 PDF |
+| MasterCard Fleet EMV Contact Purchase (BR1_TS1) | TC-002172 – TC-002176 (5) | 9 (5 EMV requests, 4 follow-on Financial Transaction Requests) | Automated field-by-field validation (`TestDataSpecFieldValidationRunner` extended with Segment 101 Fleet checks + trained Appendix R/T/I/J oracles), every defect re-verified manually against the 2026-5 PDF |
 | Package and traceability (O31-01) | Same 5 TCs | Trace rows in `reports/traceability_matrix_full.json` | Path and `file_exists` check against the delivered folder |
 
 Message and transaction types covered: EMV Financial Transaction Request (purchase `0`), Financial Transaction Request (purchase reversal `8`, time-out reversal `Z`); card type `080` (MasterCard fleet); entry mode chip contact `05`.
@@ -75,7 +75,7 @@ Each defect lists **where**, **generated vs expected**, **the ATL105 rule** and 
 
 ### FL-01 – Fleet Data Segment (Segment 101) length is `035` – **REVIEW (not a confirmed defect): `021` / `030` / `035` to be confirmed by SME (R-07)**
 
-> **Reclassified to REVIEW (2026-11-03).** After re-checking the 2026-4 spec, the correct Segment 101 length cannot be proven from ATL105 alone:
+> **Reclassified to REVIEW (2026-11-03).** After re-checking the 2026-5 spec, the correct Segment 101 length cannot be proven from ATL105 alone:
 > - **p.226** (12.2, Fleet segment note): *"All fields are separated by Field Separators. When a field is not populated, still send the Field Separator."* supports keeping every slot (`035`).
 > - **p.223** (12.1): *"Any trailing fields within the data segment that are not needed should not be transmitted."* supports `021`, but it is written in the Segment 100 section and uses "should", not "must". It is the only trailing-field rule in the whole spec.
 > - **p.227** (12.2, fields 14–18): Fleet Tag 1–5 *"Sent only in Auth Completion message"* supports leaving the 5 Fleet Tag slots out (`030`).
@@ -279,9 +279,9 @@ and states its length as **`049`**. Counting it the same way as above gives exac
 
 ## 5. Review items (data may be acceptable – confirmation needed)
 
-| ID | Item | Applies to | Reference (2026-4 PDF page) | Action / owner |
+| ID | Item | Applies to | Reference (2026-5 PDF page) | Action / owner |
 |---|---|---|---|---|
-| R-01 | Table 005 cited as **p.548**; that was its page in 2026-3. In 2026-4 the layout is App. I p.555 and the codes are App. J p.638–639. | All 5 TCs | App. I p.555; App. J p.638–639 | AI team: update citations |
+| R-01 | Table 005 cited as **p.548**; that was its page in 2026-3. In 2026-5 the layout is App. I p.555 and the codes are App. J p.638–639. | All 5 TCs | App. I p.555; App. J p.638–639 | AI team: update citations |
 | R-02 | Terminal Identifier `JX72948216050257001` is a placeholder (`MERCHANT_PLACEHOLDER`); State Code `72` = **Yukon, Canada** | All 5 TCs | E102 p.417; App. D p.517 | Client/BUYPASS: supply the real terminal ID |
 | R-03 | Test case status `ready` while the Terminal Identifier and fleet card are placeholders | All 5 TCs | E102 p.417 | AI team: do not mark `ready` until real values are supplied |
 | R-04 | Account Number is a synthetic Luhn-valid number in the MasterCard fleet range (TC flags `SYNTHETIC_FLEET_CARD`, `AWAITING_CLIENT_VALUE: card type 080 needs a client card profile`) | All 5 TCs | E2 p.364; App. E p.522 | Client: supply the fleet test card |
@@ -328,7 +328,7 @@ and states its length as **`049`**. Counting it the same way as above gives exac
 | 3 | Segment 101: count separators only up to the last populated field; never emit or count Fleet Tags outside an Auth Completion message. **Apply only after SME confirms R-07.** | R-07 (former FL-01) |
 | 4 | Calculate segment lengths with the exact separator rules of each segment (Seg 102: FS after type/length, `\` after quantity/price, FS/`\` after amount). | FL-02 |
 | 5 | Recompute Segment 130 and message totals after fixing E188/E118. | FL-03, FL-04 |
-| 6 | Cite 2026-4 page numbers and verbatim quotes. | R-01, R-09 |
+| 6 | Cite 2026-5 page numbers and verbatim quotes. | R-01, R-09 |
 | 7 | Build traceability from the final delivered paths, one entry per request leg; compute `file_exists` against the package. | O31-01 |
 
 ---

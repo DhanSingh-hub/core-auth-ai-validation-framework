@@ -2,7 +2,7 @@
 
 **For:** AI Dev team – please validate each defect and record your response in the register (§3).
 **Date:** 2026-11-02
-**Specification:** BUYPASS Platform ATL105 Message Format Specifications, **Release 2026-4** (October 09, 2026). All page numbers below are **PDF page numbers** in the 2026-4 PDF. Each rule was also verified unchanged against 2026-3.
+**Specification:** BUYPASS Platform ATL105 Message Format Specifications, **Release 2026-5** (November 06, 2026). All page numbers below are **PDF page numbers** in the 2026-5 PDF. Each rule was also verified unchanged against 2026-3.
 **AI delivery reviewed:** `31-10-out\mastercard_credit` (`test_cases\test_cases.jsonl`, `test_data\TD-TC-*.json`)
 
 ---
@@ -332,9 +332,9 @@ The package review reported five Medium-priority findings; they are detailed in 
 
 ## 5. Review items (data may be acceptable – confirmation needed)
 
-| ID | Item | Applies to | Reference (2026-4 PDF page) | Action / owner |
+| ID | Item | Applies to | Reference (2026-5 PDF page) | Action / owner |
 |---|---|---|---|---|
-| R-01 | Table 005 cited as **p.548**; that was its page in 2026-3. In 2026-4 the layout is App. I p.555 and the codes are App. J p.638–639. | All TCs (EMV and magstripe) | App. I p.555; App. J p.638–639 | AI team: update citations |
+| R-01 | Table 005 cited as **p.548**; that was its page in 2026-3. In 2026-5 the layout is App. I p.555 and the codes are App. J p.638–639. | All TCs (EMV and magstripe) | App. I p.555; App. J p.638–639 | AI team: update citations |
 | R-02 | Terminal Identifier `JX72948216050257001` is a placeholder (`MERCHANT_PLACEHOLDER`); State Code `72` = **Yukon, Canada** | All TCs | E102 p.417; App. D p.517 | Client/BUYPASS: supply the real terminal ID |
 | R-03 | Test cases marked `ready` while the Terminal Identifier is still a placeholder | All `ready` TCs | E102 p.417 | AI team: do not mark `ready` until the real ID is supplied |
 | R-04 | Quote "03 MasterCard - Authorizer Type: Credit" is rebuilt, not verbatim | All TCs | App. C p.511 (`03 / MasterCard® / Credit`) | AI team: quote the table row |
@@ -387,7 +387,7 @@ The package review reported five Medium-priority findings; they are detailed in 
 | 6 | Calculate segment lengths with the exact separator rules of each segment (Seg 102: FS after type/length, `\` after quantity/price, FS/`\` after amount). | D-08 |
 | 7 | Totals: send Card Type categories only when data occurs (count ≥ 00001). | D-10 |
 | 8 | Keep Table 005 position 3 and Table 031 consistent for a terminal; use a separate terminal ID for different terminal capabilities. | M-02 |
-| 9 | Cite 2026-4 page numbers and verbatim quotes. | R-01, R-04, R-06, R-08 |
+| 9 | Cite 2026-5 page numbers and verbatim quotes. | R-01, R-04, R-06, R-08 |
 | 10 | Build traceability from the final delivered paths, one entry per request leg; compute `file_exists` against the package. | O31-01 |
 | 11 | Ship one authoritative build per program with a manifest (build ID, counts, hashes) and documentation generated from that build. | O31-03 |
 

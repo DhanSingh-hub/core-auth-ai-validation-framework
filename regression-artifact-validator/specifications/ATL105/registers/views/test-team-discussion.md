@@ -222,7 +222,7 @@ Segment 109, Segment 100, Segment 116 and Segment 118 validators use legacy `Mes
 - **Owner:** Test Team
 - **Raised:** 2026-10-28 by Test Solution training assistant
 
-ATL105 2026-4 Section 3.3 (lines 2813-2815, PDF p.49; identical in 2026-3) sends Internet support to the Secure Transport section of the First Data web site, whose URL is stale. The user supplied 13 files on 2026-10-28: the generic Unix Source Code API Guide 4.6.3 and XML Interface Reference Guide 3.3, and the Datawire Secure Transport package for Rapid Connect. The sources are First Data/Fiserv confidential and this repository is public.
+ATL105 2026-5 Section 3.3 (lines 2813-2815, PDF p.49; identical in 2026-3) sends Internet support to the Secure Transport section of the First Data web site, whose URL is stale. The user supplied 13 files on 2026-10-28: the generic Unix Source Code API Guide 4.6.3 and XML Interface Reference Guide 3.3, and the Datawire Secure Transport package for Rapid Connect. The sources are First Data/Fiserv confidential and this repository is public.
 
 **Evidence:**
 

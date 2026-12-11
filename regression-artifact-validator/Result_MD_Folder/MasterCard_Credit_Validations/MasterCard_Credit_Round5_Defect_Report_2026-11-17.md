@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | For | AI Dev team. Please record your response against each ID. |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications **Release 2026-4** (October 09, 2026). Page numbers are PDF pages. "PIPS" = BUYPASS Petroleum Industry Processing Specifications 2025-1. |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications **Release 2026-5** (November 06, 2026). Page numbers are PDF pages. "PIPS" = BUYPASS Petroleum Industry Processing Specifications 2025-1. |
 | Delivery reviewed | `C:\Users\F5QGZOJ\Downloads\mastercard_credit_output_1611\mastercard_credit_new`. Build `buypass-atl105-mastercard-credit-generated-923e8c2eac`, run `20261116T152226421085Z`, built 2026-11-16 15:22 UTC ("plan v12", state `CANDIDATE`). Sub-package builds: `…-a88b54e39e` (data element) and `…-70fc786d3e` (terminal & host operations). |
 | Baseline | Round 4: [MasterCard_Credit_Round4_Validation_2026-11-16.md](./MasterCard_Credit_Round4_Validation_2026-11-16.md). That round reviewed v10 build `cdf683cfd7`, which this delivery also ships as `archive/v10_2026-11-13`. |
 | Method | (1) All 3,205 TCs and 3,479 TD files in the three packages were parsed and checked by script. The checks are the Round-4 rule set plus new checks for the fuel-machine, acceptance-context and MCC features. (2) Every TD was mapped to its v10 predecessor through `id_migration.csv` and diffed field by field. (3) The Java `TestDataSpecFieldValidationRunner` was run on a 40-TC sample. (4) Every pattern reported here was checked by hand in the raw JSON and against the spec text. |

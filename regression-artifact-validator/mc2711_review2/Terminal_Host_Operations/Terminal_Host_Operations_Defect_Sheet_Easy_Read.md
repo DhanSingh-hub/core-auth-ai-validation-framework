@@ -11,7 +11,7 @@ Run `mastercard_Credit_27_11_24`, terminal and host operations part, 213 test ca
 3. Open the [compendium](../../ATL105_Reference_Compendium.pdf) at the page given and read the rule.
 4. If the example is right, the other test cases listed under it have the same defect.
 
-Page numbers: the **Check it by hand** lines give pages of the 2026-3 PDF. The validator reads the 2026-4 release, so page numbers inside its own texts (Actual, Expected, What is the issue) are pages of the 2026-4 PDF and are marked '2026-4 PDF p.N'; the printed page in the footer is usually the same in both.
+Page numbers: the **Check it by hand** lines give pages of the 2026-3 PDF. The validator reads the 2026-5 release, so page numbers inside its own texts (Actual, Expected, What is the issue) are pages of the 2026-5 PDF and are marked '2026-5 PDF p.N'; the printed page in the footer is usually the same in both.
 
 <details><summary>Words used in this sheet (click to open)</summary>
 

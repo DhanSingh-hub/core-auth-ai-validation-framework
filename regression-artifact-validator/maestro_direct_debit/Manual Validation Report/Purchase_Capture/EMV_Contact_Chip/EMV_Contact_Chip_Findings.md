@@ -5,7 +5,7 @@
 | Product / program | BUYPASS ATL105 – Maestro Direct Debit – Purchase/Capture |
 | Scenario | BR1_TS1 Purchase/Capture – EMV Contact Chip (scenario status: valid) |
 | Entry mode | EMV Contact Chip (Table 005 PAN entry mode `05` = chip read) |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-4** (October 09, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf` |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications **2026-5** (November 06, 2026) – `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf` |
 | Test data under review | `maestro_direct_debit/test_data` |
 | Test case catalog | `maestro_direct_debit/test_cases/test_cases.jsonl` (lines 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29) |
 | Validator | `scripts/validate-td-against-atl105-spec.py` (field-by-field ATL105 rules; every quoted spec text re-verified on its page), run by `scripts/build-entry-mode-validation-report.py` |
@@ -15,7 +15,7 @@
 
 Per-test-case evidence: the `TC-xxxxxx_ATL105_Field_Validation.md` reports in this folder (index in §8). All scenarios: [../../README.md](../../README.md).
 
-Page numbers are PDF pages of the 2026-4 edition (printed page in brackets where given). The model report used the older 2026-3 edition, so its page numbers differ (see the README).
+Page numbers are PDF pages of the 2026-5 edition (printed page in brackets where given). The model report used the older 2026-3 edition, so its page numbers differ (see the README).
 
 ---
 
@@ -38,7 +38,7 @@ Every field of every test data file was checked against the ATL105 layouts and e
 | Expected response codes | Expected Response Code of each step fits the step; open ('?') codes are listed | Element 83 p.404 |
 | TC-declared checks | Every `rule_checks` and `link_defs` entry of the test case executed against the test data | TC catalog |
 | Generation fidelity | Every test data value compared with the test case request value | TC catalog |
-| Spec citations | Every `spec_basis` quote and cited page of the test case checked against the 2026-4 text | TC catalog |
+| Spec citations | Every `spec_basis` quote and cited page of the test case checked against the 2026-5 text | TC catalog |
 | Device-only test cases | TC-003187 and TC-003188: no host message, so no test data; the ATL105 text each quotes is checked on its page and its device procedure is listed in its report | TC catalog |
 
 Verdicts: **PASS** conforms to ATL105 · **FAIL** violates ATL105 or the test case's own objective · **BLOCKED** holds instruction text that must be replaced by a run-time value before sending · **REVIEW** not decidable from the spec or the test data alone (placeholder, BUYPASS-assigned or run-time value, spec gap, citation) · **INFO** note for the message builder.
@@ -791,7 +791,7 @@ Aggregated over all 60 test data files of this scenario.
 | Q-02 | Packed-BCD 2-byte prefix (`0145`) inside Element 190 counted in Element 189 (`147`) | Matches the Appendix R example (*"01\06 EMV/Chip Data length (BCD packed)"*, p.697) and Element 190 (*"All fields after the table length are in binary format."*), but the field boundary is not stated explicitly. | all EMV requests | Appendix R, PDF p.697 (printed R-1); Element 190, PDF p.478 (printed 13-138); Element 189, PDF p.477 (printed 13-137) | Producer adapter declaration / SME |
 | Q-03 | The CA Public Key File Checksum is a sample value | The format is right (25 digits), but the value must be the checksum received in the device's last CA Public Key File Load; the test case marks it as a configured test-data value. | TC-003165, TC-003166, TC-003167, TC-003168, TC-003169, TC-003170, TC-003171, TC-003172, TC-003173, TC-003174, TC-003175, TC-003176, TC-003177, TC-003178, TC-003179, TC-003180, TC-003181, TC-003182, TC-003183, TC-003184, TC-003185, TC-003186, TC-003189, TC-003190, TC-003191, TC-003192, TC-003193 | Element 187, PDF p.477 (printed 13-137) | Host CA Public Key file |
 | Q-04 | Cryptogram, ATC, unpredictable number, TVR and IAD are generated placeholders | ATL105 requires the exact values from the card-to-terminal interface; generated values cannot be authenticated by the issuer. | TC-003165, TC-003166, TC-003167, TC-003168, TC-003169, TC-003170, TC-003171, TC-003172, TC-003173, TC-003174, TC-003175, TC-003176, TC-003177, TC-003178, TC-003179, TC-003180, TC-003181, TC-003182, TC-003183, TC-003184, TC-003185, TC-003186, TC-003189, TC-003190, TC-003191, TC-003192, TC-003193 | Element 190, PDF p.478 (printed 13-138) | Card simulator / HSM |
-| Q-05 | Outdated page cited for the POS Entry Mode table (Table 005) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-4, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. | TC-003165, TC-003166, TC-003167, TC-003168, TC-003169, TC-003170, TC-003171, TC-003172, TC-003173, TC-003174, TC-003175, TC-003176, TC-003177, TC-003178, TC-003179, TC-003180, TC-003181, TC-003182, TC-003183, TC-003184, TC-003185, TC-003186, TC-003189, TC-003190, TC-003191, TC-003192, TC-003193 | Appendix I, PDF p.555 (printed I-6) | Test case generator (citation) |
+| Q-05 | Outdated page cited for the POS Entry Mode table (Table 005) | The test case cites p.548 for the POS Entry Mode table (Table 005). In ATL105 2026-5, PDF p.548 (printed Appendix H-2) does not contain it; it is on PDF p.555 (printed Appendix I-6). p.548 is where it was in the older 2026-3 edition. | TC-003165, TC-003166, TC-003167, TC-003168, TC-003169, TC-003170, TC-003171, TC-003172, TC-003173, TC-003174, TC-003175, TC-003176, TC-003177, TC-003178, TC-003179, TC-003180, TC-003181, TC-003182, TC-003183, TC-003184, TC-003185, TC-003186, TC-003189, TC-003190, TC-003191, TC-003192, TC-003193 | Appendix I, PDF p.555 (printed I-6) | Test case generator (citation) |
 | Q-06 | The quote cited for p.512 is not word-for-word in ATL105 | The test case quotes "40 Maestro Direct - Authorizer Type: Debit" for p.512. Not word-for-word: all its words are on the cited page, but not in this form. | TC-003165, TC-003166, TC-003167, TC-003168, TC-003169, TC-003170, TC-003171, TC-003172, TC-003173, TC-003174, TC-003175, TC-003176, TC-003177, TC-003178, TC-003179, TC-003180, TC-003181, TC-003182, TC-003183, TC-003184, TC-003185, TC-003186, TC-003187, TC-003188, TC-003189, TC-003190, TC-003191, TC-003192, TC-003193 | – | Test case generator (citation) |
 | Q-07 | The Terminal Identifier is a placeholder | The test case flags the merchant as a placeholder (MERCHANT_PLACEHOLDER), so 'JX72948216050257001' was generated, not assigned by BUYPASS. Its State Code (positions 3-4) '72' = Yukon (YT), Canada. | TC-003165, TC-003166, TC-003167, TC-003168, TC-003169, TC-003170, TC-003171, TC-003172, TC-003173, TC-003174, TC-003175, TC-003176, TC-003177, TC-003178, TC-003179, TC-003180, TC-003181, TC-003182, TC-003183, TC-003184, TC-003185, TC-003186, TC-003189, TC-003190, TC-003191, TC-003192, TC-003193 | Element 102, PDF p.417 (printed 13-77); Appendix D, PDF p.517 (printed D-4) | Client merchant list / BUYPASS |
 | Q-08 | The device version fields of the Totals Request are generated values | ATL105 requires the device's hardware, software and firmware versions on a Totals Request. The test case generated random values, so they do not identify a certified device. | TC-003171, TC-003172, TC-003173, TC-003174, TC-003175, TC-003176, TC-003184, TC-003185 | Element 43, PDF p.386 (printed 13-46); Element 96, PDF p.414 (printed 13-74); Element 39, PDF p.384 (printed 13-44) | Client (versions of the certified device) |
@@ -837,7 +837,7 @@ Aggregated over all 60 test data files of this scenario.
 12. **Elements 16, 15, 42 Card Type Total Count, Card Type Total Amount, Grand Total:** Compute the device totals from the steps before the Totals Request (Section 9.2): approved Purchase/Capture or Completion +1 / +amount; approved Reversal −1 / −amount; Merchandise Return +1 / −amount; Authorization Only into the AO bucket, which the grand total leaves out. A purchase that never got a response and was reversed is not in the totals. A card bucket whose net count is zero is not sent. (D-21).
 13. **Expected responses:** replace the open `?` Response Codes with the code each step must return (Q-09).
 14. **Avoid reusing identical generated values** across different test cases (D-02).
-15. **Citations:** cite the 2026-4 pages and the section that matches the transaction (Q-05, Q-06, Q-11). The data values are not affected.
+15. **Citations:** cite the 2026-5 pages and the section that matches the transaction (Q-05, Q-06, Q-11). The data values are not affected.
 16. **Terminal:** replace the placeholder Terminal Identifier with the BUYPASS-assigned one before execution (Q-07).
 
 ---

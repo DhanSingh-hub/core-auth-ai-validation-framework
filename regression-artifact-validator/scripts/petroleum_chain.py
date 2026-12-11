@@ -51,7 +51,7 @@ def build_matrix(chain: dict, context: dict, sources: dict, atl105_evidence) -> 
     codes = [t["code"] for t in matrix["transactions"]]
     require(len(set(codes)) == len(codes), "Duplicate transaction type codes")
     rule = [atl105_evidence(sources, e) for e in matrix["promptCodeRule"]]
-    require({e["version"] for e in rule} == {"2026-3", "2026-4"}, "Prompt Code rule needs both ATL105 releases")
+    require({e["version"] for e in rule} == {"2026-3", "2026-5"}, "Prompt Code rule needs both ATL105 releases")
     reconciliation = {r["id"]: r for r in context["reconciliation"]}
     card_quotes = {e["quote"] for r in ("MCF-R01", "MCF-R02") for e in reconciliation[r]["atl105"]}
     for role, code in matrix["cardTypes"].items():
@@ -59,7 +59,7 @@ def build_matrix(chain: dict, context: dict, sources: dict, atl105_evidence) -> 
     transactions = []
     for t in matrix["transactions"]:
         evidence = [atl105_evidence(sources, e) for e in t["atl105"]]
-        require({e["version"] for e in evidence} == {"2026-3", "2026-4"}, f"Transaction {t['code']} needs both releases")
+        require({e["version"] for e in evidence} == {"2026-3", "2026-5"}, f"Transaction {t['code']} needs both releases")
         require(any(e["quote"].startswith(t["code"] + " ") for e in evidence), f"Transaction code {t['code']} is not quoted")
         require(t["role"] in matrix["entryModesByRole"], f"Unknown role {t['role']}")
         if t["role"] == "REVIEW":

@@ -1,6 +1,6 @@
 # Business coverage assessment
 
-Scope: SEG100-COMPANION-BOUNDED-PILOT-2026-4
+Scope: SEG100-COMPANION-BOUNDED-PILOT-2026-5
 
 Reviewed denominator established: False.
 Counts remain candidate-scope observations when the denominator gate is not established.

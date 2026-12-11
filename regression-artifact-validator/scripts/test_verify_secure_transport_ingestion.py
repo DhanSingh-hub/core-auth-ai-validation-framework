@@ -124,7 +124,7 @@ class TrainingRecordConsistencyTest(MutationAssertions):
 
     def test_moved_atl105_anchor_is_detected(self):
         atl105 = dict(self.atl105)
-        atl105["2026-4"] = "inserted line\n" * 5 + atl105["2026-4"]
+        atl105["2026-5"] = "inserted line\n" * 5 + atl105["2026-5"]
         self.assertFailsOn(self.check(atl105=atl105), "Section 3.3")
 
     def test_missing_training_status_entry_is_detected(self):

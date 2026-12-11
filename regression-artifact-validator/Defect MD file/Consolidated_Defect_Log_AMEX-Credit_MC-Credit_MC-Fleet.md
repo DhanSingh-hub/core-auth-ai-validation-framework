@@ -3,10 +3,10 @@
 | Item | Value |
 |---|---|
 | For | AI Dev team – please validate each defect and record your response in the register (§2) |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications **Release 2026-4** (October 09, 2026). Page numbers are **PDF pages** of the 2026-4 PDF. The AMEX source log cited 2026-3; every rule used here is unchanged in 2026-4. |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications **Release 2026-5** (November 06, 2026). Page numbers are **PDF pages** of the 2026-5 PDF. The AMEX source log cited 2026-3; every rule used here is unchanged in 2026-5. |
 | AI delivery | `Downloads\31-10-out` – `american_express_credit`, `mastercard_credit`, `mastercard_fleet` (`test_cases\test_cases.jsonl`, `test_data\TD-TC-*.json`, `reports\traceability_matrix_full.json`) |
 | Consolidated from | **S1** [AMEX_Credit_Defect_Log.md](./AMEX_CREDIT_Validations/AMEX_Credit_Defect_Log.md) – AMEX Credit, all 416 TCs / 790 TD files<br>**S2** [ATL105_MC_Credit_Consolidated_Defects.md](./ATL105_MC_Credit_Consolidated_Defects.md) – MC Credit, 104 EMV + 5 magstripe TCs + package review (2026-11-02)<br>**S3** `MasterCard_Credit_Consolidated_Defect_Report - Copy.md` – MC Credit, sample of 118 TCs / 185 TD files across all 36 scenarios (2026-11-03)<br>**S4** `ATL105_MC_Fleet_TC-002172-002176_Consolidated_Defects.md` – MC Fleet, TC-002172 – TC-002176 (2026-11-03) |
-| Verification | **2026-11-03.** Every defect rule of S1–S4 was re-run against the **full** delivery of all three programs (not only the sample each report used), and every disputed rule was re-read in the 2026-4 spec text. Expiry checks use run month `2611`. |
+| Verification | **2026-11-03.** Every defect rule of S1–S4 was re-run against the **full** delivery of all three programs (not only the sample each report used), and every disputed rule was re-read in the 2026-5 spec text. Expiry checks use run month `2611`. |
 | Result | **18 confirmed field-level defects** + **2 package defects**, **2 items moved to review** (§5), all source counts reproduced. 10 defects occur in more programs or files than the source reports stated (§6). |
 
 Test case IDs in the tables are written without the `TC-` prefix; `a–b` means every test case from `a` to `b`.
@@ -477,7 +477,7 @@ Counts below are the keyed (`01`) and Credential-on-File (`10`) follow-ons; AMEX
 
 ### Other review items (merged from S2 R-01 – R-21, S3 Q-01 – Q-26, S4 R-01 – R-17)
 
-| ID | Item | Programs | Reference (2026-4) | Source IDs | Owner |
+| ID | Item | Programs | Reference (2026-5) | Source IDs | Owner |
 |---|---|---|---|---|---|
 | RV-03 | Exact E192 value / E118 framing for Table 001 (`EMVYES` alone = `006`, or framed with Table ID + Table Length) – affects the CD-02 fix | All | App. T p.701 | S2 R-14 · S3 Q-01 · S4 R-13 | BUYPASS / SME |
 | RV-04 | Packed-BCD 2-byte prefix (`0145`) inside E190 counted in E189 (`147`); matches App. R but the boundary is not stated | All | E189/E190 p.477–478; App. R p.697 | S2 R-15 · S4 R-14 | SME |
@@ -559,7 +559,7 @@ Counts below are the keyed (`01`) and Credential-on-File (`10`) follow-ons; AMEX
 | 8 | Totals: send card-type categories only when count ≥ `00001`. | CD-11 |
 | 9 | Data must prove the test objective (expired card, online/offline PIN CVM); if client input is missing, mark the TC **blocked**. | CD-12, CD-13, CD-14 |
 | 10 | Traceability from final delivered paths, one entry per request leg; one authoritative build per program with a manifest. | CD-19, CD-20 |
-| 11 | Cite 2026-4 pages with verbatim quotes. | RV-09 |
+| 11 | Cite 2026-5 pages with verbatim quotes. | RV-09 |
 
 ### How the verification was run
 

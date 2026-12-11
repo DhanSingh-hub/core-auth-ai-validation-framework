@@ -9,7 +9,7 @@ Data element validation part of the run set `run_set_24_11_mastercard`. The shee
 | Item | Value |
 |---|---|
 | Run | [data_element_validation](../../run_set_24_11_mastercard/data_element_validation/) - MasterCard Credit run of 24 Nov 2026, build `mastercard-credit-generated-22a9bc2f26` (only this run was used; its files were checked against the run's own MANIFEST.json - see the appendix) |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026) - the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf` |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026) - the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf` |
 | Test cases | [TC-000990](#tc-000990), [TC-001046](#tc-001046), [TC-001125](#tc-001125), [TC-000984](#tc-000984), [TC-001210](#tc-001210), [TC-000976](#tc-000976), [TC-000981](#tc-000981), [TC-001006](#tc-001006), [TC-001012](#tc-001012), [TC-001602](#tc-001602), [TC-000980](#tc-000980), [TC-001069](#tc-001069), [TC-001136](#tc-001136), [TC-001703](#tc-001703), [TC-001227](#tc-001227), [TC-001228](#tc-001228) |
 | AI result | FAIL 13 · BLOCKED 2 · REVIEW 1 |
 | Readiness | 11 `needs_client_input`, 2 `ready`, 1 `blocked_verification`, 1 `blocked_no_test_data`, 1 `requires_review` |
@@ -2937,7 +2937,7 @@ The risk is misleading test results and coverage, not a demonstrated host defect
 
 ## ATL105 v2026-5 compendium grounding
 
-The validator quotes the ATL105 specification text of release 2026-4 (above). Every defect kind of this sheet is also linked to the rules of the BUYPASS ATL105 v2026-5 Reference Compendium (847 rules, recorded in `knowledge_base/atl105_knowledge.db`). **Basis** = the compendium rule states the requirement the defect checks; **related** = rules to read with the finding; **outside the compendium** = the requirement is in a chapter the compendium does not cover, so the 2026-4 text quoted above is the only basis. Each rule id below was checked against the knowledge base when this sheet was written.
+The validator quotes the ATL105 specification text of release 2026-5 (above). Every defect kind of this sheet is also linked to the rules of the BUYPASS ATL105 v2026-5 Reference Compendium (847 rules, recorded in `knowledge_base/atl105_knowledge.db`). **Basis** = the compendium rule states the requirement the defect checks; **related** = rules to read with the finding; **outside the compendium** = the requirement is in a chapter the compendium does not cover, so the 2026-5 text quoted above is the only basis. Each rule id below was checked against the knowledge base when this sheet was written.
 
 | Defect id | Defect | Test cases in the run | Compendium basis (v2026-5) | Related rules | Outside the compendium |
 |---|---|---:|---|---|---|

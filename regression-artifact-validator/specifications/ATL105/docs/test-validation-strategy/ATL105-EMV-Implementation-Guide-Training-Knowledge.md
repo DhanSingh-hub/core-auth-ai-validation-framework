@@ -1,7 +1,7 @@
 # ATL105 EMV Companion Reference: Training Knowledge
 
 **Training subject:** Fiserv *EMV and Chip Implementation Guide*, Generic Edition, Version 2025.RG20 (12 August 2025)<br>
-**Required by:** BUYPASS Platform ATL105 Message Format Specifications 2026-4, Section 10.14 (EMV Processing Requirements)<br>
+**Required by:** BUYPASS Platform ATL105 Message Format Specifications 2026-5, Section 10.14 (EMV Processing Requirements)<br>
 **Ingested:** 2026-10-27 by the Core Auth Test Validation Team<br>
 **Verified:** 2026-10-28 against the source PDF (revision 1.1; repeatable check in [§19](#19-how-to-reuse-this-memory), step 8)<br>
 **Applies to:** ATL105 §10.14, Segments 130/131/132, Appendices R/S/T, and Elements 30, 83, 187-194 in EMV contexts<br>
@@ -48,7 +48,7 @@ When ATL105 was first trained, three places in the specification or knowledge ba
 
 | ATL105 / KB location | What it said | Previous effect |
 | --- | --- | --- |
-| ATL105 2026-4 §10.14 (p.10-80, PDF p.159; also 2026-3 p.10-79) | "Refer to First Data EMV Implementation Guide, available on the Direct Platform Specifications Portal. The EMV Implementation Guide must be used in conjunction with the ATL105 Message Format Specifications." | The EMV processing rules in §10.14 could be trained only from ATL105's own summary text. |
+| ATL105 2026-5 §10.14 (p.10-80, PDF p.159; also 2026-3 p.10-79) | "Refer to First Data EMV Implementation Guide, available on the Direct Platform Specifications Portal. The EMV Implementation Guide must be used in conjunction with the ATL105 Message Format Specifications." | The EMV processing rules in §10.14 could be trained only from ATL105's own summary text. |
 | ATL105 Appendix R (p.R-1, PDF p.697) | "The below table does not contain complete list of tags. For complete list of EMV tags, please contact your BUYPASS representative." | No tag catalog existed for Element 190 ([Appendix R module](../specs/kb/appendix-r/README.md), Deferred Work 3). |
 | KB [chapter-coverage-gap-register](../specs/kb/chapter-coverage-gap-register.md), Appendix R `BR-SEG100-APPR-CROSS-FIELD`, `SEG130-SME-003` | "General EMV amount/currency-to-Segment 100 formulas are not stated by the extracted Segment 130 / Appendix R / 189 / 190 source." | The chip-to-Segment 100 cross-field check stayed `REVIEW_REQUIRED` by design. |
 
@@ -65,7 +65,7 @@ The "First Data EMV Implementation Guide" named by ATL105 is now published as th
 | Classification | Sensitivity label "Fiserv Public"; page footer "Fiserv - Proprietary"; the copyright notice restricts disclosure. Do not commit the PDF or its full-text extraction to this public repository. This record cites section and page anchors and keeps quotations short. |
 | Front ends covered | Nashville, Cardnet, North, **BuyPass** and Omaha, called generically the "front end host" (§2.1, PDF p.24) |
 | Extraction | `pypdf` text with `--- PAGE N ---` markers (10,773 lines), used for this training only and not committed |
-| Bound ATL105 release | [BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf](../specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf), SHA-256 `568C04D3081CAC6C5CC545ADEE9C6F8F3A34334E788FDF5EE0260FFEF57C77AF`, text in [extracted_text_new.txt](../specs/extracted_text_new.txt) |
+| Bound ATL105 release | [BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf](../specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf), SHA-256 `660db85a28b4de4cc7fff9288a1e1d45ba7d26967bd436c5d713252535ccd43f`, text in [extracted_text_new.txt](../specs/extracted_text_new.txt) |
 
 **Extraction limits** (confirmed by the 2026-10-28 verification; see [§19](#19-how-to-reuse-this-memory)):
 
@@ -90,7 +90,7 @@ Ingest guide content as a separately hash-pinned **companion overlay**. This fol
 
 ```json
 { "specification": "FISERV-EMV-IG", "version": "2025.RG20", "section": "5.9", "requirement": "RQ 4600", "pdfPage": 72,
-  "relatedAtl105": { "specification": "ATL105", "version": "2026-4", "section": "10.14.2.4" } }
+  "relatedAtl105": { "specification": "ATL105", "version": "2026-5", "section": "10.14.2.4" } }
 ```
 
 Never write a guide anchor into an ATL105 `sourceAnchor` field. AI-to-Test matching stays keyed on ATL105 anchors. The guide anchor is supporting evidence only.
@@ -475,7 +475,7 @@ The ATL105 Element 83 column is a **candidate** mapping (Q-EMV-10). Table 7 uses
 
 ### 12.1 ATL105 Appendix S compared with guide Tables 14 and 15
 
-| Field | ATL105 Appendix S (2026-4, PDF pp.698-699) | Guide Tables 14/15 (PDF pp.94-95) | Test Solution decision |
+| Field | ATL105 Appendix S (2026-5, PDF pp.698-699) | Guide Tables 14/15 (PDF pp.94-95) | Test Solution decision |
 | --- | --- | --- | --- |
 | Header File Name | AN, max 8, fixed `CA_KEYS` | A/N 7, `CA_KEYS` | `CA_KEYS` exactly (unchanged) |
 | Header File Version | N 4 (for example `0100`) | Numeric 4, `0100` | Unchanged |
@@ -849,6 +849,6 @@ Nothing in this list has been implemented. Under the handbook's [Automatic Updat
 
 | Version | Date | Change |
 | --- | --- | --- |
-| 1.0 | 2026-10-27 | First ingestion of the EMV and Chip Implementation Guide v2025.RG20 against ATL105 2026-4 §10.14. Includes: source binding; precedence and evidence rules; 17 gap dispositions; Table 25/26 tag catalog; 14 tag, 11 cross-field, 17 lifecycle, 10 AID, 7 fallback, 6 response and 8 CAPK rules; RQ traceability index; 53 scenarios; conflict register; 11 SME queries; 11 backlog items. |
+| 1.0 | 2026-10-27 | First ingestion of the EMV and Chip Implementation Guide v2025.RG20 against ATL105 2026-5 §10.14. Includes: source binding; precedence and evidence rules; 17 gap dispositions; Table 25/26 tag catalog; 14 tag, 11 cross-field, 17 lifecycle, 10 AID, 7 fallback, 6 response and 8 CAPK rules; RQ traceability index; 53 scenarios; conflict register; 11 SME queries; 11 backlog items. |
 | 1.1 | 2026-10-28 | Independent ingestion verification against the PDF (SHA-256 unchanged). Confirmed: all 92 body RQs covered; every RQ index and inline page citation correct; Tables 7, 10, 14/15, 25 (39 rows) and 28 and the EBT list match the source. Fixed: eight quotations that paraphrased the source now use exact wording or are no longer quoted (§2, §4, §6, §12, §17.3); abbreviated non-brand AIDs written in full (§9.1) and listed in the new §9.4. Added: §9.5, the Fuelman TAC and 9F6E values transcribed from image-only pp.176-177; extraction limits for p.30 (broken Discover image) and p.180; the Discover announcement in §17.3; 19 scenarios EMV-TS-054 to EMV-TS-072, so every non-INFO rule has a scenario (§14.6); and the repeatable verification step (§19). Executable training (oracle, `referenceTraining` entry) is still pending (B-11). |
 

@@ -4,7 +4,7 @@
 |---|---|
 | Purpose | Reviewer log: every defect instance found by the EMV field-level validation, with raw evidence and the exact ATL105 text, so each entry can be checked manually against the spec |
 | Generated | 2026-11-03 14:35 |
-| Specification | BUYPASS ATL105 Message Format Specifications **2026-4** (PDF page numbers; `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf`) |
+| Specification | BUYPASS ATL105 Message Format Specifications **2026-5** (PDF page numbers; `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf`) |
 | Test data | `C:\Users\F5QGZOJ\Downloads\31-10-out\mastercard_credit\test_data` |
 | Test cases | `test_cases/test_cases.jsonl` (EMV_CONTACT + EMV_CONTACTLESS: 112; 104 with test data; 8 device-only T11 have no message) |
 | Source of instances | `Result_MD_Folder/EMV_Full_Validation/TC-*_ATL105_Field_Validation.md` (FAIL rows). Values and line numbers below are re-read directly from the TD files. |
@@ -47,7 +47,7 @@ Line numbers refer to the TD JSON file as delivered. Chip-tag values are decoded
 
 **ATL105 / rule reference** (open the PDF at this page):
 
-| Section / element | PDF page (2026-4) | Text |
+| Section / element | PDF page (2026-5) | Text |
 |---|---|---|
 | Element 188 EMV Card Sequence Number | p.477 | Character Type: AN  Maximum Length: 3 bytes. Representation: Fixed length of three bytes, right-aligned and padded with zeroes. Space-filled if EMV Tag 5F34 is not provided by the EMV chip card … Valid Codes/Values: 000—099 … Spaces: Three spaces if EMV Tag 5F34 is not provided |
 | 12.20 EMV Request Data Segment, Field 4 | p.270 | 188 EMV Card Sequence Number, Max. Len. 3, C |
@@ -198,7 +198,7 @@ Line numbers refer to the TD JSON file as delivered. Chip-tag values are decoded
 
 **ATL105 / rule reference** (open the PDF at this page):
 
-| Section / element | PDF page (2026-4) | Text |
+| Section / element | PDF page (2026-5) | Text |
 |---|---|---|
 | Element 191 EMV Additional Information Indicator | p.479 | Valid Codes/Values: 001 EMV table data |
 | Element 192 EMV Additional Information Length | p.480 | Fixed length of 3 digits … Valid Codes/Values: 001–985 |
@@ -352,7 +352,7 @@ Line numbers refer to the TD JSON file as delivered. Chip-tag values are decoded
 
 **ATL105 / rule reference** (open the PDF at this page):
 
-| Section / element | PDF page (2026-4) | Text |
+| Section / element | PDF page (2026-5) | Text |
 |---|---|---|
 | 10.14 EMV – expiration date | p.160 | The device does not perform expiration date validation in an EMV card transaction. |
 | Element 12 Card Discretionary Block Data | p.372 | Note: For all authorizations, merchants must send a value even for expired cards. |
@@ -379,7 +379,7 @@ Line numbers refer to the TD JSON file as delivered. Chip-tag values are decoded
 
 **ATL105 / rule reference** (open the PDF at this page):
 
-| Section / element | PDF page (2026-4) | Text |
+| Section / element | PDF page (2026-5) | Text |
 |---|---|---|
 | 10.14.3 EMV PIN | p.162 | Online PIN: This is applicable for credit or debit transactions, in which the PIN is electronically sent to and validated by the card issuer. |
 | 10.14.3 EMV PIN | p.162 | MasterCard has mandated that Point-of-Sale devices that support EMV PIN must support both online PIN and offline PIN processing … must have the capability to submit a PIN in the authorization request message |
@@ -411,7 +411,7 @@ Line numbers refer to the TD JSON file as delivered. Chip-tag values are decoded
 
 **ATL105 / rule reference** (open the PDF at this page):
 
-| Section / element | PDF page (2026-4) | Text |
+| Section / element | PDF page (2026-5) | Text |
 |---|---|---|
 | Element 190 EMV Chip Data | p.478 | All data elements must contain the exact values that were present on the card to terminal interface. |
 | EMV Book 3, Annex C3 (outside ATL105) | - | CVM code 01 = Plaintext PIN verified offline; 04 = Enciphered PIN verified offline; 03/05 = … and signature; 1E = Signature |
@@ -438,7 +438,7 @@ Line numbers refer to the TD JSON file as delivered. Chip-tag values are decoded
 
 **ATL105 / rule reference** (open the PDF at this page):
 
-| Section / element | PDF page (2026-4) | Text |
+| Section / element | PDF page (2026-5) | Text |
 |---|---|---|
 | 10.1.2.1 Partial Approval Transaction | p.84 | Approved Amount (Element No. 6) contains the approved partial amount, and the POS device must prompt for payment of the remaining balance due on the sale. |
 | KB rule SEG130-R-009 (test solution) | - | EMV chip values such as authorized amount … shall agree with the Segment 100 transaction context |
@@ -468,7 +468,7 @@ Line numbers refer to the TD JSON file as delivered. Chip-tag values are decoded
 
 **ATL105 / rule reference** (open the PDF at this page):
 
-| Section / element | PDF page (2026-4) | Text |
+| Section / element | PDF page (2026-5) | Text |
 |---|---|---|
 | Element 13 Card Label | p.372 | Character Type: AN Maximum Length: 4 bytes. Representation: Fixed length of four alphanumeric characters; left-aligned and space-filled |
 | 12.6 Totals Data Segment, Field 15 | p.235–237 | 15 13 Card Label 4 R Identifies the card type. |
@@ -511,7 +511,7 @@ Line numbers refer to the TD JSON file as delivered. Chip-tag values are decoded
 
 **ATL105 / rule reference** (open the PDF at this page):
 
-| Section / element | PDF page (2026-4) | Text |
+| Section / element | PDF page (2026-5) | Text |
 |---|---|---|
 | Element 58 Nonfuel Amount | p.393 | Note: A maximum length of 8 bytes is allowed for American Express cards only. A maximum length of 7 bytes is allowed for all other card types. |
 | 12.1 Standard Message Data Segment, Field 2 | p.223 | Segment Length – Identifies the data segment's length, including Segment Type's length and Field Separators. |
@@ -548,7 +548,7 @@ Line numbers refer to the TD JSON file as delivered. Chip-tag values are decoded
 
 **ATL105 / rule reference** (open the PDF at this page):
 
-| Section / element | PDF page (2026-4) | Text |
+| Section / element | PDF page (2026-5) | Text |
 |---|---|---|
 | 12.3 Product Code Data Segment | p.229 | A Field Separator always follows Segment Type and Segment Length. A Field Separator follows Product Amount when Product Amount is the very last element in the segment … A Product Data Field Delimiter always follows Quantity and Unit Price. |
 | Appendix B POS Purchase Example | p.505 | 102 ▲ 049 ▲ S 02 001 G 34170 \ 31199 \ 500 \ 411 U 010 \ 2179 \ 1790 ▲  (the same counting gives 49) |
@@ -577,7 +577,7 @@ Line numbers refer to the TD JSON file as delivered. Chip-tag values are decoded
 
 **ATL105 / rule reference** (open the PDF at this page):
 
-| Section / element | PDF page (2026-4) | Text |
+| Section / element | PDF page (2026-5) | Text |
 |---|---|---|
 | KB rule SEG130-R-009 (test solution) | - | EMV chip values such as authorized amount, transaction type … shall agree with the Segment 100 transaction context |
 | EMV Book 3 (outside ATL105) | - | 9F02 Amount Authorized includes cashback; 9F03 Amount Other = cashback; 9C = 09 purchase with cashback |
@@ -604,7 +604,7 @@ Line numbers refer to the TD JSON file as delivered. Chip-tag values are decoded
 
 **ATL105 / rule reference** (open the PDF at this page):
 
-| Section / element | PDF page (2026-4) | Text |
+| Section / element | PDF page (2026-5) | Text |
 |---|---|---|
 | Element 16 Card Type Total Count | p.375 | Fixed length of five digits … Valid Codes/Values: 00001–99999 |
 | 12.6 Totals Data Segment – Category Total Data Section | p.237 | Field Nos. 15–17 are sent up to a maximum of 18 times … only when data occurs for a card type. |
@@ -630,7 +630,7 @@ Line numbers refer to the TD JSON file as delivered. Chip-tag values are decoded
 
 **ATL105 / rule reference** (open the PDF at this page):
 
-| Section / element | PDF page (2026-4) | Text |
+| Section / element | PDF page (2026-5) | Text |
 |---|---|---|
 | Element 86 Sequence Number | p.409 | Processing Rules: Each transaction has a unique Sequence Number. It is included on all transaction types, and originates at the device. |
 | 2.3.1 Sequence Number | p.40 | Each time any financial transaction request is forwarded to BUYPASS, the financial transaction should be assigned a new Sequence Number |

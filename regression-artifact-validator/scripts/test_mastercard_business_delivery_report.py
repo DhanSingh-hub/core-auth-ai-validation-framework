@@ -43,7 +43,7 @@ class DeliveryReportTest(unittest.TestCase):
                 path.write_text(json.dumps(value), encoding="utf-8")
 
             write("requirements_scenarios/business_requirements.json", {
-                "meta": {"spec_version": "2026-4"},
+                "meta": {"spec_version": "2026-5"},
                 "business_requirements": [{"id": "BR-1", "scenario_ids": ["TS-1", "TS-2"]}]})
             write("requirements_scenarios/business_scenarios.json", {
                 "scenarios": [{"id": "TS-1"}, {"id": "TS-2"}]})

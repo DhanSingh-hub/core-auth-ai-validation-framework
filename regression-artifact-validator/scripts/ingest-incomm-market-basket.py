@@ -2,7 +2,7 @@
 
 Imports every page and nested bookmark, derives chapter page spans from the outline,
 verifies curated lessons, dataset field rows and usage-matrix rows against page-local
-text, locates the ATL105 2026-3/2026-4 references, and exposes a draft Market Basket
+text, locates the ATL105 2026-3/2026-5 references, and exposes a draft Market Basket
 Data validator. Nothing is promoted beyond DRAFT_REVIEW_REQUIRED.
 """
 
@@ -24,7 +24,7 @@ INPUT = KB / "training-input.json"
 PLAN = KB / "training-plan.json"
 BR_INPUT = KB / "business-requirements-input.json"
 PDF = SPECS / "BUYPASS_Platform_InComm_Market_Basket_Data_Format_2023-1.pdf"
-ATL105_TEXT = {"2026-3": SPECS / "extracted_text.txt", "2026-4": SPECS / "extracted_text_new.txt"}
+ATL105_TEXT = {"2026-3": SPECS / "extracted_text.txt", "2026-5": SPECS / "extracted_text_new.txt"}
 OUTPUT_NAMES = ("pages.json", "source-index.json", "chapters.json", "training-lessons.json",
                 "dataset-catalog.json", "atl105-incomm-cross-references.json", "business-requirements.json",
                 "training-report.md", "ingestion-manifest.json")
@@ -667,7 +667,7 @@ def phase_progress(plan: dict, manifest_counts: dict, brs: list[dict]) -> list[d
     statuses = {
         0: ("DRAFTED_PENDING_SME_SIGNOFF", f"{manifest_counts['pages']} pages, {manifest_counts['bookmarks']} bookmarks; scope question Q01 open"),
         1: ("DRAFTED_PENDING_SME_REVIEW", f"{manifest_counts['chapters']} chapters, {manifest_counts['lessons']} page-quoted lessons"),
-        2: ("DRAFTED_PENDING_SME_REVIEW", f"{manifest_counts['atl105']} ATL105 references located in 2026-3 and 2026-4; {manifest_counts['questions']} open questions"),
+        2: ("DRAFTED_PENDING_SME_REVIEW", f"{manifest_counts['atl105']} ATL105 references located in 2026-3 and 2026-5; {manifest_counts['questions']} open questions"),
         3: ("DRAFTED_PENDING_SME_REVIEW", f"{manifest_counts['fields']} dataset fields and {manifest_counts['usageRows']} usage rows re-matched to page text"),
         4: ("DRAFTED_PENDING_SME_REVIEW", "Usage columns mapped to direction x 310/910/920/200; duplicated PU columns flagged (Q03)"),
         5: ("DRAFTED_PENDING_SME_REVIEW", f"{len(brs)} draft BRs ({blocked} blocked pending SME)"),
@@ -726,9 +726,9 @@ def report(source: dict, chapters: list[dict], lessons: list[dict], catalog: dic
                 out.append(f"| {row['bit']} | {row['name']} | " + " | ".join(row["values"]) + " |")
         for q in questions_by_chapter.get(c["id"], []):
             out.append(f"- ❓ **{q['id']}** ({q['status']}): {q['question']}" + (f" _QE decision: {q['qeDecision']}_" if q.get("qeDecision") else ""))
-    out += ["", "## ATL105 cross-references", "", "| ID | ATL105 location | 2026-3 page | 2026-4 page | Rule |", "|---|---|---|---|---|"]
+    out += ["", "## ATL105 cross-references", "", "| ID | ATL105 location | 2026-3 page | 2026-5 page | Rule |", "|---|---|---|---|---|"]
     for ref in crossrefs["references"]:
-        out.append(f"| {ref['id']} | {ref['location']} | {ref['releases']['2026-3']['pdfPage']} | {ref['releases']['2026-4']['pdfPage']} | {ref['rule']} |")
+        out.append(f"| {ref['id']} | {ref['location']} | {ref['releases']['2026-3']['pdfPage']} | {ref['releases']['2026-5']['pdfPage']} | {ref['rule']} |")
     out += ["", "## Business requirements (draft)", "",
             "Each BR cites lessons, catalog rows or ATL105 references verified above. `DRAFT_BLOCKED_PENDING_SME` means the BR "
             "depends on an unresolved question. Enforcement states how the draft validator checks it.", "",
@@ -798,7 +798,7 @@ def build() -> dict[str, str]:
                                     "usage": "CHAPTER_SPANS_FROM_BOOKMARKS_HEADINGS_VERIFIED", "chapters": chapters}),
         "training-lessons.json": json_text({"schemaVersion": 1, "source": source, **gates,
                                             "authority": "SUPPLEMENTAL_SOURCE_DRAFT_NOT_EXECUTABLE_ORACLE",
-                                            "atl105Compatibility": {"trainedBaseline": "2026-3", "availableRelease": "2026-4",
+                                            "atl105Compatibility": {"trainedBaseline": "2026-3", "availableRelease": "2026-5",
                                                                     "crossVersionReconciliation": "REFERENCES_LOCATED_IN_BOTH"},
                                             "lessons": lessons, "openQuestions": config["openQuestions"]}),
         "dataset-catalog.json": json_text({"schemaVersion": 1, "source": source, **gates, **catalog}),

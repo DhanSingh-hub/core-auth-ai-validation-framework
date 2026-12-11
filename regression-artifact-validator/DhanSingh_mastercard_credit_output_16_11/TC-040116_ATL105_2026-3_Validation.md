@@ -40,7 +40,7 @@ An approval of this request would only prove that a plain EMV Authorization Only
 <a id="s3"></a>
 ## 3. Every field of the test data, checked against ATL105 2026-3
 
-File: [TD-TC-040116.json](mastercard_credit_new_16_11/test_data/TD-TC-040116.json) (root `EMV Financial Transaction Request`). *Test case* = the value and the generator's method recorded for the field in the test case (the page it cites is a **2026-4** page number - see [section 8](#s8)).
+File: [TD-TC-040116.json](mastercard_credit_new_16_11/test_data/TD-TC-040116.json) (root `EMV Financial Transaction Request`). *Test case* = the value and the generator's method recorded for the field in the test case (the page it cites is a **2026-5** page number - see [section 8](#s8)).
 
 | # | Segment | Field | Element | Name | Value in the test data | Test case: value / how generated | Result | Why (the check made) | ATL105 2026-3 reference |
 |---|---|---|---|---|---|---|---|---|---|
@@ -181,15 +181,15 @@ Wire form: `102▲029▲O01400U01\21500\1500▲` and `143▲020▲01400IGST71▲
 | Marked 'ready' although the terminal is a placeholder (C-03) | `status` = ready | **Test case issue to correct** | The test case status is 'ready', but its Terminal Identifier is still a placeholder. Fix: Keep the test case out of 'ready' until the real Terminal Identifier is supplied. | [Element 102, p.410 (13-77)](#r3-el102) |
 | Expected Response Code | `tx_legs[0].expect.response_code` = `2` | Correct code for an approved Authorization Only | Element 83: 2 = Approved - Authorization only. Valid only once the request really carries GST | [Element 83, p.397 (13-64)](#r3-el83-2) |
 
-**ATL105 text the test case quotes (`spec_basis`).** The test case was generated from release 2026-4, so its page numbers are 2026-4 pages; the table shows where each text is in both releases.
+**ATL105 text the test case quotes (`spec_basis`).** The test case was generated from release 2026-5, so its page numbers are 2026-5 pages; the table shows where each text is in both releases.
 
-| # | Cited page | Source | Quote | In 2026-4 | In 2026-3 | Result |
+| # | Cited page | Source | Quote | In 2026-5 | In 2026-3 | Result |
 |---|---|---|---|---|---|---|
 | 0 | p.156 | `SRC-FISERV-EMV-GUIDE-PDF-001` | 1 Not valid for contactless ATM transactions Table 53 Card Transaction Qualifiers (Tag 9F6C) - Byte 2 b8 b7 b6 b5 b4 b3 b2 b1 Meaning | - | - | Not ATL105 - from another document, not checked against ATL105 |
-| 1 | p.511 | ATL105 | 03 MasterCard Credit | p.511 (Appendix C-1) | [p.504](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=504) (Appendix C-1) | Correct (2026-4 page) |
-| 2 | p.83 | ATL105 | The following point-of-sale transactions are supported for credit card processing: ... Authorization Only | p.83 (10-4) | [p.81](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=81) (10-4) | Correct (2026-4 page) |
-| 3 | p.161 | ATL105 | The following credit cards are supported for EMV processing: ... MasterCard | p.160 (10-81) | [p.157](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=157) (10-80) | **Wrong page** - the text is on p.160 in 2026-4 |
-| 4 | p.83 | ATL105 | The following point-of-sale transactions are supported for credit card processing: ... Authorization Only | p.83 (10-4) | [p.81](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=81) (10-4) | Correct (2026-4 page) |
+| 1 | p.511 | ATL105 | 03 MasterCard Credit | p.511 (Appendix C-1) | [p.504](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=504) (Appendix C-1) | Correct (2026-5 page) |
+| 2 | p.83 | ATL105 | The following point-of-sale transactions are supported for credit card processing: ... Authorization Only | p.83 (10-4) | [p.81](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=81) (10-4) | Correct (2026-5 page) |
+| 3 | p.161 | ATL105 | The following credit cards are supported for EMV processing: ... MasterCard | p.160 (10-81) | [p.157](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=157) (10-80) | **Wrong page** - the text is on p.160 in 2026-5 |
+| 4 | p.83 | ATL105 | The following point-of-sale transactions are supported for credit card processing: ... Authorization Only | p.83 (10-4) | [p.81](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=81) (10-4) | Correct (2026-5 page) |
 
 **The test case's own `rule_checks`, evaluated on the test data:**
 
@@ -297,34 +297,34 @@ Same file; every changed or added line ends with a `//` comment. Values in `<...
 <a id="s8"></a>
 ## 8. Traceability - test case page citations against 2026-3
 
-The generator recorded a source page for each field. Those numbers are **2026-4** pages; this table shows where the same rule is in 2026-3.
+The generator recorded a source page for each field. Those numbers are **2026-5** pages; this table shows where the same rule is in 2026-3.
 
-| Field (test case) | Cited page (2026-4) | Same rule in 2026-3 | Text |
+| Field (test case) | Cited page (2026-5) | Same rule in 2026-3 | Text |
 |---|---|---|---|
-| 100 Segment Type | p.223 | [Section 12.1, p.220 (12-6)](#r3-s12-1-type) (2026-4: p.223) | "Fixed value: 100" |
-| 100 Segment Length | p.223 | [Section 12.1, p.220 (12-6)](#r3-s12-1-len) (2026-4: p.223) | "Identifies the data segment's length, including Segment Type's length and Field Separators." |
-| 100 Information Byte | p.223 | [Element 44, p.379 (13-46)](#r3-el44) (2026-4: p.386) | "0 Single-message transmission" |
-| 100 Terminal Identifier | p.223 | [Element 102, p.410 (13-77)](#r3-el102) (2026-4: p.417) | "The Terminal Identifier must be assigned by and set up at BUYPASS." |
-| 100 Prompt Code | p.223 | [Element 78, p.393 (13-60)](#r3-el78) (2026-4: p.400) | "this is a 4-character Prompt Code that identifies the transaction's Transaction Type (one character) and Card Type (thre" |
-| 100 Account Number | p.224 | [Element 2, p.357 (13-24)](#r3-el2) (2026-4: p.364) | "a variable length (up to 24 alphanumeric bytes) Account Number" |
-| 100 Nonfuel Amount | p.224 | [Element 58, p.386 (13-53)](#r3-el58) (2026-4: p.393) | "A maximum length of 7 bytes is allowed for all other card types." |
-| 100 Sequence Number | p.224 | [Element 86, p.402 (13-69)](#r3-el86-fmt) (2026-4: p.409) | "Valid Codes/Values: 000001–999999" |
-| 100 Partial Approval Indicator | p.225 | [Element 121, p.433 (13-100)](#r3-el121) (2026-4: p.440) | "This value indicates that the Merchant supports credit/debit/fleet Partial Approval transactions." |
-| 111 Segment Type | p.246 | [Section 12.10, p.243 (12-29)](#r3-s12-10-type) (2026-4: p.246) | "Fixed value: 111" |
-| 111 Segment Length | p.246 | [Section 12.10, p.243 (12-29)](#r3-s12-10-fs) (2026-4: p.246) | "A Field Separator follows the final Variable Information Section." |
-| 111 Variable Information Indicator | p.555 | [Element 111, p.415 (13-82)](#r3-el111) (2026-4: p.422) | "Fixed length of 3 alphanumeric characters" |
-| 111 Variable Information Length | p.555 | [Section 12.10, p.243 (12-29)](#r3-s12-10-len) (2026-4: p.246) | "Identifies the length of Variable Information (Element No. 113)." |
-| 111 Variable Information (Table 005) | p.555 | [Appendix I, p.548 (App. I-6)](#r3-appi-005) (2026-4: p.555) | "Point-of-Service Entry Mode Information" |
-| 111 Variable Information Indicator | p.569 | [Element 111, p.415 (13-82)](#r3-el111) (2026-4: p.422) | "Fixed length of 3 alphanumeric characters" |
-| 130 Segment Type | p.270 | [Section 12.20, p.267 (12-53)](#r3-s12-20-type) (2026-4: p.270) | "Fixed value: 130" |
-| 130 Segment Length | p.270 | [Section 12.20, p.267 (12-53)](#r3-s12-20-len) (2026-4: p.270) | "Identifies the data segment's length, including Segment Type's length and Field Separators." |
-| 130 CA Public Key File Checksum | p.270 | [Element 187, p.469 (13-136)](#r3-el187) (2026-4: p.476) | "Fixed length of 25 bytes" |
-| 130 EMV Card Sequence Number | p.270 | [Element 188, p.470 (13-137)](#r3-el188) (2026-4: p.477) | "Fixed length of three bytes, right-aligned and padded with zeroes" |
-| 130 EMV Chip Data Length | p.270 | [Element 189, p.470 (13-137)](#r3-el189) (2026-4: p.477) | "Identifies the length of the following field, EMV Chip Data, in an EMV transaction request and response." |
-| 130 EMV Chip Data | p.271 | [Element 190, p.471 (13-138)](#r3-el190-tlv) (2026-4: p.478) | "EMV data elements include a series of TLV (Tag/Length/Value) combinations which are required for processing EMV transact" |
-| 130 EMV Additional Information Indicator | p.271 | [Element 191, p.472 (13-139)](#r3-el191) (2026-4: p.479) | "001 EMV table data" |
-| 130 EMV Additional Information Length | p.271 | [Element 192, p.473 (13-140)](#r3-el192) (2026-4: p.480) | "Valid Codes/Values: 001–985" |
-| 130 EMV Additional Information | p.271 | [Element 118, p.432 (13-99)](#r3-el118-emv) (2026-4: p.439) | "When EMV Additional Information Indicator has a value of 001, EMV table data is included here." |
+| 100 Segment Type | p.223 | [Section 12.1, p.220 (12-6)](#r3-s12-1-type) (2026-5: p.223) | "Fixed value: 100" |
+| 100 Segment Length | p.223 | [Section 12.1, p.220 (12-6)](#r3-s12-1-len) (2026-5: p.223) | "Identifies the data segment's length, including Segment Type's length and Field Separators." |
+| 100 Information Byte | p.223 | [Element 44, p.379 (13-46)](#r3-el44) (2026-5: p.386) | "0 Single-message transmission" |
+| 100 Terminal Identifier | p.223 | [Element 102, p.410 (13-77)](#r3-el102) (2026-5: p.417) | "The Terminal Identifier must be assigned by and set up at BUYPASS." |
+| 100 Prompt Code | p.223 | [Element 78, p.393 (13-60)](#r3-el78) (2026-5: p.400) | "this is a 4-character Prompt Code that identifies the transaction's Transaction Type (one character) and Card Type (thre" |
+| 100 Account Number | p.224 | [Element 2, p.357 (13-24)](#r3-el2) (2026-5: p.364) | "a variable length (up to 24 alphanumeric bytes) Account Number" |
+| 100 Nonfuel Amount | p.224 | [Element 58, p.386 (13-53)](#r3-el58) (2026-5: p.393) | "A maximum length of 7 bytes is allowed for all other card types." |
+| 100 Sequence Number | p.224 | [Element 86, p.402 (13-69)](#r3-el86-fmt) (2026-5: p.409) | "Valid Codes/Values: 000001–999999" |
+| 100 Partial Approval Indicator | p.225 | [Element 121, p.433 (13-100)](#r3-el121) (2026-5: p.440) | "This value indicates that the Merchant supports credit/debit/fleet Partial Approval transactions." |
+| 111 Segment Type | p.246 | [Section 12.10, p.243 (12-29)](#r3-s12-10-type) (2026-5: p.246) | "Fixed value: 111" |
+| 111 Segment Length | p.246 | [Section 12.10, p.243 (12-29)](#r3-s12-10-fs) (2026-5: p.246) | "A Field Separator follows the final Variable Information Section." |
+| 111 Variable Information Indicator | p.555 | [Element 111, p.415 (13-82)](#r3-el111) (2026-5: p.422) | "Fixed length of 3 alphanumeric characters" |
+| 111 Variable Information Length | p.555 | [Section 12.10, p.243 (12-29)](#r3-s12-10-len) (2026-5: p.246) | "Identifies the length of Variable Information (Element No. 113)." |
+| 111 Variable Information (Table 005) | p.555 | [Appendix I, p.548 (App. I-6)](#r3-appi-005) (2026-5: p.555) | "Point-of-Service Entry Mode Information" |
+| 111 Variable Information Indicator | p.569 | [Element 111, p.415 (13-82)](#r3-el111) (2026-5: p.422) | "Fixed length of 3 alphanumeric characters" |
+| 130 Segment Type | p.270 | [Section 12.20, p.267 (12-53)](#r3-s12-20-type) (2026-5: p.270) | "Fixed value: 130" |
+| 130 Segment Length | p.270 | [Section 12.20, p.267 (12-53)](#r3-s12-20-len) (2026-5: p.270) | "Identifies the data segment's length, including Segment Type's length and Field Separators." |
+| 130 CA Public Key File Checksum | p.270 | [Element 187, p.469 (13-136)](#r3-el187) (2026-5: p.476) | "Fixed length of 25 bytes" |
+| 130 EMV Card Sequence Number | p.270 | [Element 188, p.470 (13-137)](#r3-el188) (2026-5: p.477) | "Fixed length of three bytes, right-aligned and padded with zeroes" |
+| 130 EMV Chip Data Length | p.270 | [Element 189, p.470 (13-137)](#r3-el189) (2026-5: p.477) | "Identifies the length of the following field, EMV Chip Data, in an EMV transaction request and response." |
+| 130 EMV Chip Data | p.271 | [Element 190, p.471 (13-138)](#r3-el190-tlv) (2026-5: p.478) | "EMV data elements include a series of TLV (Tag/Length/Value) combinations which are required for processing EMV transact" |
+| 130 EMV Additional Information Indicator | p.271 | [Element 191, p.472 (13-139)](#r3-el191) (2026-5: p.479) | "001 EMV table data" |
+| 130 EMV Additional Information Length | p.271 | [Element 192, p.473 (13-140)](#r3-el192) (2026-5: p.480) | "Valid Codes/Values: 001–985" |
+| 130 EMV Additional Information | p.271 | [Element 118, p.432 (13-99)](#r3-el118-emv) (2026-5: p.439) | "When EMV Additional Information Indicator has a value of 001, EMV table data is included here." |
 
 <a id="s9"></a>
 ## 9. ATL105 2026-3 text used in this report
@@ -332,488 +332,488 @@ The generator recorded a source page for each field. Those numbers are **2026-4*
 Each text was searched on the stated page of the 2026-3 text file and of the 2026-3 PDF itself.
 
 <a id="r3-s11-1-ds1"></a>
-**Section 11.1 Financial Transactions (Data Section No. 1)** - [PDF p.164](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=164) (printed 11-4) · 2026-4: p.167 · [text line 7567](../specifications/ATL105/docs/specs/extracted_text.txt#L7567) · found in the 2026-3 PDF on this page
+**Section 11.1 Financial Transactions (Data Section No. 1)** - [PDF p.164](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=164) (printed 11-4) · 2026-5: p.167 · [text line 7567](../specifications/ATL105/docs/specs/extracted_text.txt#L7567) · found in the 2026-3 PDF on this page
 
 > All Financial Transaction Requests contain Element Nos. 55 and 63.
 
 <a id="r3-s11-1-143"></a>
-**Section 11.1 Financial Transactions (Data Section No. 3)** - [PDF p.165](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=165) (printed 11-5) · 2026-4: p.168 · [text line 7676](../specifications/ATL105/docs/specs/extracted_text.txt#L7676) · found in the 2026-3 PDF on this page
+**Section 11.1 Financial Transactions (Data Section No. 3)** - [PDF p.165](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=165) (printed 11-5) · 2026-5: p.168 · [text line 7676](../specifications/ATL105/docs/specs/extracted_text.txt#L7676) · found in the 2026-3 PDF on this page
 
 > 143 Tax by Product Data Segment 399 C Contains tax data for each product included in segment 102. This segment has limited applicability and should only be included if instructed by your account manager.
 
 <a id="r3-s11-8-emv"></a>
-**Section 11.8.1 EMV Financial Transaction Request** - [PDF p.202](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=202) (printed 11-42) · 2026-4: p.205 · [text line 9983](../specifications/ATL105/docs/specs/extracted_text.txt#L9983) · found in the 2026-3 PDF on this page
+**Section 11.8.1 EMV Financial Transaction Request** - [PDF p.202](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=202) (printed 11-42) · 2026-5: p.205 · [text line 9983](../specifications/ATL105/docs/specs/extracted_text.txt#L9983) · found in the 2026-3 PDF on this page
 
 > The following table illustrates the layout of an EMV Financial Transaction Request:
 
 <a id="r3-s12-1-fs"></a>
-**Section 12.1 Standard Message Data Segment** - [PDF p.220](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=220) (printed 12-6) · 2026-4: p.223 · [text line 11220](../specifications/ATL105/docs/specs/extracted_text.txt#L11220) · found in the 2026-3 PDF on this page
+**Section 12.1 Standard Message Data Segment** - [PDF p.220](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=220) (printed 12-6) · 2026-5: p.223 · [text line 11220](../specifications/ATL105/docs/specs/extracted_text.txt#L11220) · found in the 2026-3 PDF on this page
 
 > When a field is not populated, still send the Field Separator.
 
 <a id="r3-s12-1-len"></a>
-**Section 12.1 Standard Message Data Segment** - [PDF p.220](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=220) (printed 12-6) · 2026-4: p.223 · [text line 11244](../specifications/ATL105/docs/specs/extracted_text.txt#L11244) · found in the 2026-3 PDF on this page
+**Section 12.1 Standard Message Data Segment** - [PDF p.220](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=220) (printed 12-6) · 2026-5: p.223 · [text line 11244](../specifications/ATL105/docs/specs/extracted_text.txt#L11244) · found in the 2026-3 PDF on this page
 
 > Identifies the data segment's length, including Segment Type's length and Field Separators.
 
 <a id="r3-s12-1-type"></a>
-**Section 12.1 Standard Message Data Segment** - [PDF p.220](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=220) (printed 12-6) · 2026-4: p.223 · [text line 11240](../specifications/ATL105/docs/specs/extracted_text.txt#L11240) · found in the 2026-3 PDF on this page
+**Section 12.1 Standard Message Data Segment** - [PDF p.220](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=220) (printed 12-6) · 2026-5: p.223 · [text line 11240](../specifications/ATL105/docs/specs/extracted_text.txt#L11240) · found in the 2026-3 PDF on this page
 
 > Fixed value: 100
 
 <a id="r3-s12-3-delim"></a>
-**Section 12.3 Product Code Data Segment** - [PDF p.226](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=226) (printed 12-12) · 2026-4: p.229 · [text line 11599](../specifications/ATL105/docs/specs/extracted_text.txt#L11599) · found in the 2026-3 PDF on this page
+**Section 12.3 Product Code Data Segment** - [PDF p.226](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=226) (printed 12-12) · 2026-5: p.229 · [text line 11599](../specifications/ATL105/docs/specs/extracted_text.txt#L11599) · found in the 2026-3 PDF on this page
 
 > A Product Data Field Delimiter always follows Quantity and Unit Price.
 
 <a id="r3-s12-3-fs"></a>
-**Section 12.3 Product Code Data Segment** - [PDF p.226](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=226) (printed 12-12) · 2026-4: p.229 · [text line 11596](../specifications/ATL105/docs/specs/extracted_text.txt#L11596) · found in the 2026-3 PDF on this page
+**Section 12.3 Product Code Data Segment** - [PDF p.226](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=226) (printed 12-12) · 2026-5: p.229 · [text line 11596](../specifications/ATL105/docs/specs/extracted_text.txt#L11596) · found in the 2026-3 PDF on this page
 
 > A Field Separator always follows Segment Type and Segment Length.
 
 <a id="r3-s12-3-last"></a>
-**Section 12.3 Product Code Data Segment** - [PDF p.226](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=226) (printed 12-12) · 2026-4: p.229 · [text line 11597](../specifications/ATL105/docs/specs/extracted_text.txt#L11597) · found in the 2026-3 PDF on this page
+**Section 12.3 Product Code Data Segment** - [PDF p.226](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=226) (printed 12-12) · 2026-5: p.229 · [text line 11597](../specifications/ATL105/docs/specs/extracted_text.txt#L11597) · found in the 2026-3 PDF on this page
 
 > A Field Separator follows Product Amount when Product Amount is the very last element in the segment.
 
 <a id="r3-s12-3-rules"></a>
-**Section 12.3 Product Code Data Segment** - [PDF p.226](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=226) (printed 12-12) · 2026-4: p.229 · [text line 11566](../specifications/ATL105/docs/specs/extracted_text.txt#L11566) · found in the 2026-3 PDF on this page
+**Section 12.3 Product Code Data Segment** - [PDF p.226](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=226) (printed 12-12) · 2026-5: p.229 · [text line 11566](../specifications/ATL105/docs/specs/extracted_text.txt#L11566) · found in the 2026-3 PDF on this page
 
 > When a Financial Transaction request includes the Product Code Data Segment, the products within this segment must meet the following requirements:
 
 <a id="r3-s12-3-taxprod"></a>
-**Section 12.3 Product Code Data Segment** - [PDF p.226](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=226) (printed 12-12) · 2026-4: p.229 · [text line 11576](../specifications/ATL105/docs/specs/extracted_text.txt#L11576) · found in the 2026-3 PDF on this page
+**Section 12.3 Product Code Data Segment** - [PDF p.226](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=226) (printed 12-12) · 2026-5: p.229 · [text line 11576](../specifications/ATL105/docs/specs/extracted_text.txt#L11576) · found in the 2026-3 PDF on this page
 
 > When tax product codes are included in the segment, the total dollar amount of tax products is also reported in Element No. 99 (Tax Amount)
 
 <a id="r3-s12-3-total3"></a>
-**Section 12.3 Product Code Data Segment** - [PDF p.226](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=226) (printed 12-12) · 2026-4: p.229 · [text line 11572](../specifications/ATL105/docs/specs/extracted_text.txt#L11572) · found in the 2026-3 PDF on this page
+**Section 12.3 Product Code Data Segment** - [PDF p.226](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=226) (printed 12-12) · 2026-5: p.229 · [text line 11572](../specifications/ATL105/docs/specs/extracted_text.txt#L11572) · found in the 2026-3 PDF on this page
 
 > The total of product amounts in the segment must equal the total of the amounts [Element No. 41 (Fuel Purchase Amount), Element No. 58 (Nonfuel Amount), Element No. 99 (Tax Amount) and Element No. 17 (Cash Amount)] in the Standard Message Data Segment
 
 <a id="r3-s12-3-qty"></a>
-**Section 12.3 Product Code Data Segment - Field 7 Quantity** - [PDF p.227](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=227) (printed 12-13) · 2026-4: p.230 · [text line 11669](../specifications/ATL105/docs/specs/extracted_text.txt#L11669) · found in the 2026-3 PDF on this page
+**Section 12.3 Product Code Data Segment - Field 7 Quantity** - [PDF p.227](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=227) (printed 12-13) · 2026-5: p.230 · [text line 11669](../specifications/ATL105/docs/specs/extracted_text.txt#L11669) · found in the 2026-3 PDF on this page
 
 > Quantity value must contain a digit for every position of assumed decimal places.
 
 <a id="r3-s12-3-type"></a>
-**Section 12.3 Product Code Data Segment - Field 1 Segment Type** - [PDF p.227](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=227) (printed 12-13) · 2026-4: p.230 · [text line 11633](../specifications/ATL105/docs/specs/extracted_text.txt#L11633) · found in the 2026-3 PDF on this page
+**Section 12.3 Product Code Data Segment - Field 1 Segment Type** - [PDF p.227](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=227) (printed 12-13) · 2026-5: p.230 · [text line 11633](../specifications/ATL105/docs/specs/extracted_text.txt#L11633) · found in the 2026-3 PDF on this page
 
 > Fixed value: 102
 
 <a id="r3-s12-10-fs"></a>
-**Section 12.10 Variable Information Data Segment** - [PDF p.243](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=243) (printed 12-29) · 2026-4: p.246 · [text line 12577](../specifications/ATL105/docs/specs/extracted_text.txt#L12577) · found in the 2026-3 PDF on this page
+**Section 12.10 Variable Information Data Segment** - [PDF p.243](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=243) (printed 12-29) · 2026-5: p.246 · [text line 12577](../specifications/ATL105/docs/specs/extracted_text.txt#L12577) · found in the 2026-3 PDF on this page
 
 > A Field Separator follows the final Variable Information Section.
 
 <a id="r3-s12-10-len"></a>
-**Section 12.10 Variable Information Data Segment** - [PDF p.243](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=243) (printed 12-29) · 2026-4: p.246 · [text line 12615](../specifications/ATL105/docs/specs/extracted_text.txt#L12615) · found in the 2026-3 PDF on this page
+**Section 12.10 Variable Information Data Segment** - [PDF p.243](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=243) (printed 12-29) · 2026-5: p.246 · [text line 12615](../specifications/ATL105/docs/specs/extracted_text.txt#L12615) · found in the 2026-3 PDF on this page
 
 > Identifies the length of Variable Information (Element No. 113).
 
 <a id="r3-s12-10-type"></a>
-**Section 12.10 Variable Information Data Segment** - [PDF p.243](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=243) (printed 12-29) · 2026-4: p.246 · [text line 12596](../specifications/ATL105/docs/specs/extracted_text.txt#L12596) · found in the 2026-3 PDF on this page
+**Section 12.10 Variable Information Data Segment** - [PDF p.243](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=243) (printed 12-29) · 2026-5: p.246 · [text line 12596](../specifications/ATL105/docs/specs/extracted_text.txt#L12596) · found in the 2026-3 PDF on this page
 
 > Fixed value: 111
 
 <a id="r3-s12-20-always"></a>
-**Section 12.20 EMV Request Data Segment** - [PDF p.267](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=267) (printed 12-53) · 2026-4: p.270 · [text line 14012](../specifications/ATL105/docs/specs/extracted_text.txt#L14012) · found in the 2026-3 PDF on this page
+**Section 12.20 EMV Request Data Segment** - [PDF p.267](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=267) (printed 12-53) · 2026-5: p.270 · [text line 14012](../specifications/ATL105/docs/specs/extracted_text.txt#L14012) · found in the 2026-3 PDF on this page
 
 > It always appears in Data Section No. 3 of an EMV Financial Transaction Request.
 
 <a id="r3-s12-20-fs"></a>
-**Section 12.20 EMV Request Data Segment** - [PDF p.267](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=267) (printed 12-53) · 2026-4: p.270 · [text line 14021](../specifications/ATL105/docs/specs/extracted_text.txt#L14021) · found in the 2026-3 PDF on this page
+**Section 12.20 EMV Request Data Segment** - [PDF p.267](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=267) (printed 12-53) · 2026-5: p.270 · [text line 14021](../specifications/ATL105/docs/specs/extracted_text.txt#L14021) · found in the 2026-3 PDF on this page
 
 > A Field Separator follows the final EMV Additional Information Section.
 
 <a id="r3-s12-20-len"></a>
-**Section 12.20 EMV Request Data Segment** - [PDF p.267](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=267) (printed 12-53) · 2026-4: p.270 · [text line 14042](../specifications/ATL105/docs/specs/extracted_text.txt#L14042) · found in the 2026-3 PDF on this page
+**Section 12.20 EMV Request Data Segment** - [PDF p.267](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=267) (printed 12-53) · 2026-5: p.270 · [text line 14042](../specifications/ATL105/docs/specs/extracted_text.txt#L14042) · found in the 2026-3 PDF on this page
 
 > Identifies the data segment's length, including Segment Type's length and Field Separators.
 
 <a id="r3-s12-20-type"></a>
-**Section 12.20 EMV Request Data Segment** - [PDF p.267](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=267) (printed 12-53) · 2026-4: p.270 · [text line 14040](../specifications/ATL105/docs/specs/extracted_text.txt#L14040) · found in the 2026-3 PDF on this page
+**Section 12.20 EMV Request Data Segment** - [PDF p.267](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=267) (printed 12-53) · 2026-5: p.270 · [text line 14040](../specifications/ATL105/docs/specs/extracted_text.txt#L14040) · found in the 2026-3 PDF on this page
 
 > Fixed value: 130
 
 <a id="r3-s12-30-102"></a>
-**Section 12.30 Tax by Product Data Segment** - [PDF p.282](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=282) (printed 12-68) · 2026-4: p.285 · [text line 14937](../specifications/ATL105/docs/specs/extracted_text.txt#L14937) · found in the 2026-3 PDF on this page
+**Section 12.30 Tax by Product Data Segment** - [PDF p.282](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=282) (printed 12-68) · 2026-5: p.285 · [text line 14937](../specifications/ATL105/docs/specs/extracted_text.txt#L14937) · found in the 2026-3 PDF on this page
 
 > A Product Code Data Segment (Data Segment No. 102) must be present in the transaction.
 
 <a id="r3-s12-30-can"></a>
-**Section 12.30 Tax by Product Data Segment** - [PDF p.282](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=282) (printed 12-68) · 2026-4: p.285 · [text line 14948](../specifications/ATL105/docs/specs/extracted_text.txt#L14948) · found in the 2026-3 PDF on this page
+**Section 12.30 Tax by Product Data Segment** - [PDF p.282](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=282) (printed 12-68) · 2026-5: p.285 · [text line 14948](../specifications/ATL105/docs/specs/extracted_text.txt#L14948) · found in the 2026-3 PDF on this page
 
 > For Canadian transactions, the valid values for Tax Type are GST (Goods and Services Tax), HST (Harmonized Sales Tax), and PST (Provincial State Tax).
 
 <a id="r3-s12-30-format"></a>
-**Section 12.30 Tax by Product Data Segment** - [PDF p.282](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=282) (printed 12-68) · 2026-4: p.285 · [text line 14946](../specifications/ATL105/docs/specs/extracted_text.txt#L14946) · found in the 2026-3 PDF on this page
+**Section 12.30 Tax by Product Data Segment** - [PDF p.282](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=282) (printed 12-68) · 2026-5: p.285 · [text line 14946](../specifications/ATL105/docs/specs/extracted_text.txt#L14946) · found in the 2026-3 PDF on this page
 
 > The only validation that will be done for this segment is whether the format is correct. No judgement will be made of the values contained.
 
 <a id="r3-s12-30-len"></a>
-**Section 12.30 Tax by Product Data Segment - Field 2 Segment Length** - [PDF p.282](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=282) (printed 12-68) · 2026-4: p.285 · [text line 14985](../specifications/ATL105/docs/specs/extracted_text.txt#L14985) · found in the 2026-3 PDF on this page
+**Section 12.30 Tax by Product Data Segment - Field 2 Segment Length** - [PDF p.282](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=282) (printed 12-68) · 2026-5: p.285 · [text line 14985](../specifications/ATL105/docs/specs/extracted_text.txt#L14985) · found in the 2026-3 PDF on this page
 
 > Identifies the data segment’s length, including Segment Type’s length and Field Separators.
 
 <a id="r3-s12-30-order"></a>
-**Section 12.30 Tax by Product Data Segment** - [PDF p.282](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=282) (printed 12-68) · 2026-4: p.285 · [text line 14938](../specifications/ATL105/docs/specs/extracted_text.txt#L14938) · found in the 2026-3 PDF on this page
+**Section 12.30 Tax by Product Data Segment** - [PDF p.282](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=282) (printed 12-68) · 2026-5: p.285 · [text line 14938](../specifications/ATL105/docs/specs/extracted_text.txt#L14938) · found in the 2026-3 PDF on this page
 
 > Each entry in the Product Code Data Segment (Data Segment No. 102) should have an entry in this segment too and the entries should be in the same order in both the segments.
 
 <a id="r3-s12-30-rules"></a>
-**Section 12.30 Tax by Product Data Segment** - [PDF p.282](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=282) (printed 12-68) · 2026-4: p.285 · [text line 14935](../specifications/ATL105/docs/specs/extracted_text.txt#L14935) · found in the 2026-3 PDF on this page
+**Section 12.30 Tax by Product Data Segment** - [PDF p.282](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=282) (printed 12-68) · 2026-5: p.285 · [text line 14935](../specifications/ATL105/docs/specs/extracted_text.txt#L14935) · found in the 2026-3 PDF on this page
 
 > When a Financial Transaction request includes the Tax by Product Segment, the following rules should be followed:
 
 <a id="r3-s12-30-type"></a>
-**Section 12.30 Tax by Product Data Segment - Field 1 Segment Type** - [PDF p.282](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=282) (printed 12-68) · 2026-4: p.285 · [text line 14980](../specifications/ATL105/docs/specs/extracted_text.txt#L14980) · found in the 2026-3 PDF on this page
+**Section 12.30 Tax by Product Data Segment - Field 1 Segment Type** - [PDF p.282](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=282) (printed 12-68) · 2026-5: p.285 · [text line 14980](../specifications/ATL105/docs/specs/extracted_text.txt#L14980) · found in the 2026-3 PDF on this page
 
 > Fixed value: 143
 
 <a id="r3-s12-30-f3"></a>
-**Section 12.30 Tax by Product Data Segment - Field 3 Number of Products** - [PDF p.283](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=283) (printed 12-69) · 2026-4: p.286 · [text line 15016](../specifications/ATL105/docs/specs/extracted_text.txt#L15016) · found in the 2026-3 PDF on this page
+**Section 12.30 Tax by Product Data Segment - Field 3 Number of Products** - [PDF p.283](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=283) (printed 12-69) · 2026-5: p.286 · [text line 15016](../specifications/ATL105/docs/specs/extracted_text.txt#L15016) · found in the 2026-3 PDF on this page
 
 > Identifies the count of products reported for this transaction. Should match the number of products from the Product Code Data Segment.
 
 <a id="r3-s12-30-f4"></a>
-**Section 12.30 Tax by Product Data Segment - Field 4 Product Code** - [PDF p.283](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=283) (printed 12-69) · 2026-4: p.286 · [text line 15026](../specifications/ATL105/docs/specs/extracted_text.txt#L15026) · found in the 2026-3 PDF on this page
+**Section 12.30 Tax by Product Data Segment - Field 4 Product Code** - [PDF p.283](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=283) (printed 12-69) · 2026-5: p.286 · [text line 15026](../specifications/ATL105/docs/specs/extracted_text.txt#L15026) · found in the 2026-3 PDF on this page
 
 > Identifies the product code from the same entry in the Product Code Data Segment.
 
 <a id="r3-s12-30-f5"></a>
-**Section 12.30 Tax by Product Data Segment - Field 5 Inclusive/Exclusive for Tax 1** - [PDF p.283](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=283) (printed 12-69) · 2026-4: p.286 · [text line 15032](../specifications/ATL105/docs/specs/extracted_text.txt#L15032) · found in the 2026-3 PDF on this page
+**Section 12.30 Tax by Product Data Segment - Field 5 Inclusive/Exclusive for Tax 1** - [PDF p.283](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=283) (printed 12-69) · 2026-5: p.286 · [text line 15032](../specifications/ATL105/docs/specs/extracted_text.txt#L15032) · found in the 2026-3 PDF on this page
 
 > Identifies whether this tax is inclusive (“I”) or exclusive (“E”) to the product amount in the Product Code Data Segment.
 
 <a id="r3-s12-30-f6"></a>
-**Section 12.30 Tax by Product Data Segment - Field 6 Tax Type 1** - [PDF p.283](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=283) (printed 12-69) · 2026-4: p.286 · [text line 15041](../specifications/ATL105/docs/specs/extracted_text.txt#L15041) · found in the 2026-3 PDF on this page
+**Section 12.30 Tax by Product Data Segment - Field 6 Tax Type 1** - [PDF p.283](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=283) (printed 12-69) · 2026-5: p.286 · [text line 15041](../specifications/ATL105/docs/specs/extracted_text.txt#L15041) · found in the 2026-3 PDF on this page
 
 > Identifies the tax type for this tax item. If the Inclusive/Exclusive flag is “N”, this field is omitted.
 
 <a id="r3-s12-30-f7"></a>
-**Section 12.30 Tax by Product Data Segment - Field 7 Tax Amount 1** - [PDF p.283](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=283) (printed 12-69) · 2026-4: p.286 · [text line 15050](../specifications/ATL105/docs/specs/extracted_text.txt#L15050) · found in the 2026-3 PDF on this page
+**Section 12.30 Tax by Product Data Segment - Field 7 Tax Amount 1** - [PDF p.283](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=283) (printed 12-69) · 2026-5: p.286 · [text line 15050](../specifications/ATL105/docs/specs/extracted_text.txt#L15050) · found in the 2026-3 PDF on this page
 
 > Identifies the first tax amount for this product. Decimal places are assumed by the currency of the transaction.
 
 <a id="r3-s12-30-ex1"></a>
-**Section 12.30 Tax by Product Data Segment - example** - [PDF p.284](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=284) (printed 12-70) · 2026-4: p.287 · [text line 15143](../specifications/ATL105/docs/specs/extracted_text.txt#L15143) · found in the 2026-3 PDF on this page
+**Section 12.30 Tax by Product Data Segment - example** - [PDF p.284](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=284) (printed 12-70) · 2026-5: p.287 · [text line 15143](../specifications/ATL105/docs/specs/extracted_text.txt#L15143) · found in the 2026-3 PDF on this page
 
 > The product “020” had an inclusive GST of 2.00 and no other tax. Therefore the tax amount is followed by a FS.
 
 <a id="r3-el2"></a>
-**Element 2 Account Number (Chapter 13)** - [PDF p.357](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=357) (printed 13-24) · 2026-4: p.364 · [text line 19430](../specifications/ATL105/docs/specs/extracted_text.txt#L19430) · found in the 2026-3 PDF on this page
+**Element 2 Account Number (Chapter 13)** - [PDF p.357](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=357) (printed 13-24) · 2026-5: p.364 · [text line 19430](../specifications/ATL105/docs/specs/extracted_text.txt#L19430) · found in the 2026-3 PDF on this page
 
 > a variable length (up to 24 alphanumeric bytes) Account Number
 
 <a id="r3-el5-pre"></a>
-**Element 5 Approval Number (Chapter 13)** - [PDF p.361](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=361) (printed 13-28) · 2026-4: p.368 · [text line 19621](../specifications/ATL105/docs/specs/extracted_text.txt#L19621) · found in the 2026-3 PDF on this page
+**Element 5 Approval Number (Chapter 13)** - [PDF p.361](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=361) (printed 13-28) · 2026-5: p.368 · [text line 19621](../specifications/ATL105/docs/specs/extracted_text.txt#L19621) · found in the 2026-3 PDF on this page
 
 > If it is included in a Purchase Request, then the Purchase Request is considered preauthorized, and BUYPASS does not go out for authorization.
 
 <a id="r3-el12-max"></a>
-**Element 12 Card Discretionary Block Data (Chapter 13)** - [PDF p.364](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=364) (printed 13-31) · 2026-4: p.371 · [text line 19758](../specifications/ATL105/docs/specs/extracted_text.txt#L19758) · found in the 2026-3 PDF on this page
+**Element 12 Card Discretionary Block Data (Chapter 13)** - [PDF p.364](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=364) (printed 13-31) · 2026-5: p.371 · [text line 19758](../specifications/ATL105/docs/specs/extracted_text.txt#L19758) · found in the 2026-3 PDF on this page
 
 > Account Number and Card Discretionary Block Data combined do not exceed 76 characters for Track 1 or 37 characters for Track 2.
 
 <a id="r3-el12-track2"></a>
-**Element 12 Card Discretionary Block Data (Chapter 13)** - [PDF p.364](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=364) (printed 13-31) · 2026-4: p.371 · [text line 19760](../specifications/ATL105/docs/specs/extracted_text.txt#L19760) · found in the 2026-3 PDF on this page
+**Element 12 Card Discretionary Block Data (Chapter 13)** - [PDF p.364](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=364) (printed 13-31) · 2026-5: p.371 · [text line 19760](../specifications/ATL105/docs/specs/extracted_text.txt#L19760) · found in the 2026-3 PDF on this page
 
 > Account Number is considered the data before the = character, and Card Discretionary Block Data is considered the data after the = character.
 
 <a id="r3-el17"></a>
-**Element 17 Cash Amount (Chapter 13)** - [PDF p.368](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=368) (printed 13-35) · 2026-4: p.375 · [text line 19946](../specifications/ATL105/docs/specs/extracted_text.txt#L19946) · found in the 2026-3 PDF on this page
+**Element 17 Cash Amount (Chapter 13)** - [PDF p.368](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=368) (printed 13-35) · 2026-5: p.375 · [text line 19946](../specifications/ATL105/docs/specs/extracted_text.txt#L19946) · found in the 2026-3 PDF on this page
 
 > Identifies the cash back amount of a transaction.
 
 <a id="r3-el44"></a>
-**Element 44 Information Byte (Chapter 13)** - [PDF p.379](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=379) (printed 13-46) · 2026-4: p.386 · [text line 20438](../specifications/ATL105/docs/specs/extracted_text.txt#L20438) · found in the 2026-3 PDF on this page
+**Element 44 Information Byte (Chapter 13)** - [PDF p.379](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=379) (printed 13-46) · 2026-5: p.386 · [text line 20438](../specifications/ATL105/docs/specs/extracted_text.txt#L20438) · found in the 2026-3 PDF on this page
 
 > 0 Single-message transmission
 
 <a id="r3-el55"></a>
-**Element 55 Message Format Version Identifier (Chapter 13)** - [PDF p.384](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=384) (printed 13-51) · 2026-4: p.391 · [text line 20626](../specifications/ATL105/docs/specs/extracted_text.txt#L20626) · found in the 2026-3 PDF on this page
+**Element 55 Message Format Version Identifier (Chapter 13)** - [PDF p.384](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=384) (printed 13-51) · 2026-5: p.391 · [text line 20626](../specifications/ATL105/docs/specs/extracted_text.txt#L20626) · found in the 2026-3 PDF on this page
 
 > Fixed length of six alphanumeric characters
 
 <a id="r3-el58"></a>
-**Element 58 Nonfuel Amount (Chapter 13)** - [PDF p.386](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=386) (printed 13-53) · 2026-4: p.393 · [text line 20717](../specifications/ATL105/docs/specs/extracted_text.txt#L20717) · found in the 2026-3 PDF on this page
+**Element 58 Nonfuel Amount (Chapter 13)** - [PDF p.386](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=386) (printed 13-53) · 2026-5: p.393 · [text line 20717](../specifications/ATL105/docs/specs/extracted_text.txt#L20717) · found in the 2026-3 PDF on this page
 
 > A maximum length of 7 bytes is allowed for all other card types.
 
 <a id="r3-el58-def"></a>
-**Element 58 Nonfuel Amount (Chapter 13)** - [PDF p.386](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=386) (printed 13-53) · 2026-4: p.393 · [text line 20719](../specifications/ATL105/docs/specs/extracted_text.txt#L20719) · found in the 2026-3 PDF on this page
+**Element 58 Nonfuel Amount (Chapter 13)** - [PDF p.386](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=386) (printed 13-53) · 2026-5: p.393 · [text line 20719](../specifications/ATL105/docs/specs/extracted_text.txt#L20719) · found in the 2026-3 PDF on this page
 
 > Identifies the transaction’s dollar amount that is not a fuel, tax, or cash amount.
 
 <a id="r3-el62"></a>
-**Element 62 Number of Products (Chapter 13)** - [PDF p.387](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=387) (printed 13-54) · 2026-4: p.394 · [text line 20789](../specifications/ATL105/docs/specs/extracted_text.txt#L20789) · found in the 2026-3 PDF on this page
+**Element 62 Number of Products (Chapter 13)** - [PDF p.387](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=387) (printed 13-54) · 2026-5: p.394 · [text line 20789](../specifications/ATL105/docs/specs/extracted_text.txt#L20789) · found in the 2026-3 PDF on this page
 
 > Always precede single digits (1–9) with a zero (01–09).
 
 <a id="r3-el63"></a>
-**Element 63 Number of Segments (Chapter 13)** - [PDF p.388](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=388) (printed 13-55) · 2026-4: p.395 · [text line 20808](../specifications/ATL105/docs/specs/extracted_text.txt#L20808) · found in the 2026-3 PDF on this page
+**Element 63 Number of Segments (Chapter 13)** - [PDF p.388](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=388) (printed 13-55) · 2026-5: p.395 · [text line 20808](../specifications/ATL105/docs/specs/extracted_text.txt#L20808) · found in the 2026-3 PDF on this page
 
 > Variable length of up to two digits
 
 <a id="r3-el76"></a>
-**Element 76 Product Amount (Chapter 13)** - [PDF p.392](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=392) (printed 13-59) · 2026-4: p.399 · [text line 20971](../specifications/ATL105/docs/specs/extracted_text.txt#L20971) · found in the 2026-3 PDF on this page
+**Element 76 Product Amount (Chapter 13)** - [PDF p.392](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=392) (printed 13-59) · 2026-5: p.399 · [text line 20971](../specifications/ATL105/docs/specs/extracted_text.txt#L20971) · found in the 2026-3 PDF on this page
 
 > Representation: Variable length of up to 12 digits with two assumed decimal places
 
 <a id="r3-el77"></a>
-**Element 77 Product Code (Chapter 13)** - [PDF p.393](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=393) (printed 13-60) · 2026-4: p.400 · [text line 21019](../specifications/ATL105/docs/specs/extracted_text.txt#L21019) · found in the 2026-3 PDF on this page
+**Element 77 Product Code (Chapter 13)** - [PDF p.393](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=393) (printed 13-60) · 2026-5: p.400 · [text line 21019](../specifications/ATL105/docs/specs/extracted_text.txt#L21019) · found in the 2026-3 PDF on this page
 
 > Representation: Fixed length of three digits
 
 <a id="r3-el78"></a>
-**Element 78 Prompt Code (Chapter 13)** - [PDF p.393](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=393) (printed 13-60) · 2026-4: p.400 · [text line 21055](../specifications/ATL105/docs/specs/extracted_text.txt#L21055) · found in the 2026-3 PDF on this page
+**Element 78 Prompt Code (Chapter 13)** - [PDF p.393](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=393) (printed 13-60) · 2026-5: p.400 · [text line 21055](../specifications/ATL105/docs/specs/extracted_text.txt#L21055) · found in the 2026-3 PDF on this page
 
 > this is a 4-character Prompt Code that identifies the transaction's Transaction Type (one character) and Card Type (three characters).
 
 <a id="r3-el81"></a>
-**Element 81 Quantity (Chapter 13)** - [PDF p.395](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=395) (printed 13-62) · 2026-4: p.402 · [text line 21142](../specifications/ATL105/docs/specs/extracted_text.txt#L21142) · found in the 2026-3 PDF on this page
+**Element 81 Quantity (Chapter 13)** - [PDF p.395](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=395) (printed 13-62) · 2026-5: p.402 · [text line 21142](../specifications/ATL105/docs/specs/extracted_text.txt#L21142) · found in the 2026-3 PDF on this page
 
 > Processing Rules: The leading number indicates the number of assumed decimal places. There is a maximum number of three assumed decimal places.
 
 <a id="r3-el83-2"></a>
-**Element 83 Response Code (Chapter 13)** - [PDF p.397](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=397) (printed 13-64) · 2026-4: p.404 · [text line 21225](../specifications/ATL105/docs/specs/extracted_text.txt#L21225) · found in the 2026-3 PDF on this page
+**Element 83 Response Code (Chapter 13)** - [PDF p.397](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=397) (printed 13-64) · 2026-5: p.404 · [text line 21225](../specifications/ATL105/docs/specs/extracted_text.txt#L21225) · found in the 2026-3 PDF on this page
 
 > 2 Approved—Authorization only
 
 <a id="r3-el84"></a>
-**Element 84 Segment Length (Chapter 13)** - [PDF p.399](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=399) (printed 13-66) · 2026-4: p.406 · [text line 21325](../specifications/ATL105/docs/specs/extracted_text.txt#L21325) · found in the 2026-3 PDF on this page
+**Element 84 Segment Length (Chapter 13)** - [PDF p.399](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=399) (printed 13-66) · 2026-5: p.406 · [text line 21325](../specifications/ATL105/docs/specs/extracted_text.txt#L21325) · found in the 2026-3 PDF on this page
 
 > This figure is calculated using the lengths of all data elements in the segment plus all Field Separators/Product Data Field Delimiters related to those elements.
 
 <a id="r3-el86-fmt"></a>
-**Element 86 Sequence Number (Chapter 13)** - [PDF p.402](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=402) (printed 13-69) · 2026-4: p.409 · [text line 21485](../specifications/ATL105/docs/specs/extracted_text.txt#L21485) · found in the 2026-3 PDF on this page
+**Element 86 Sequence Number (Chapter 13)** - [PDF p.402](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=402) (printed 13-69) · 2026-5: p.409 · [text line 21485](../specifications/ATL105/docs/specs/extracted_text.txt#L21485) · found in the 2026-3 PDF on this page
 
 > Valid Codes/Values: 000001–999999
 
 <a id="r3-el87-val"></a>
-**Element 87 Service Level (Chapter 13)** - [PDF p.403](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=403) (printed 13-70) · 2026-4: p.410 · [text line 21515](../specifications/ATL105/docs/specs/extracted_text.txt#L21515) · found in the 2026-3 PDF on this page
+**Element 87 Service Level (Chapter 13)** - [PDF p.403](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=403) (printed 13-70) · 2026-5: p.410 · [text line 21515](../specifications/ATL105/docs/specs/extracted_text.txt#L21515) · found in the 2026-3 PDF on this page
 
 > F Full serve S Self-serve N Mini-serve X Maxi-serve H High-Speed Dispense O Other/Fuel not present.
 
 <a id="r3-el102"></a>
-**Element 102 Terminal Identifier (Chapter 13)** - [PDF p.410](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=410) (printed 13-77) · 2026-4: p.417 · [text line 21797](../specifications/ATL105/docs/specs/extracted_text.txt#L21797) · found in the 2026-3 PDF on this page
+**Element 102 Terminal Identifier (Chapter 13)** - [PDF p.410](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=410) (printed 13-77) · 2026-5: p.417 · [text line 21797](../specifications/ATL105/docs/specs/extracted_text.txt#L21797) · found in the 2026-3 PDF on this page
 
 > The Terminal Identifier must be assigned by and set up at BUYPASS.
 
 <a id="r3-el102-state"></a>
-**Element 102 Terminal Identifier (Chapter 13)** - [PDF p.410](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=410) (printed 13-77) · 2026-4: p.417 · [text line 21818](../specifications/ATL105/docs/specs/extracted_text.txt#L21818) · found in the 2026-3 PDF on this page
+**Element 102 Terminal Identifier (Chapter 13)** - [PDF p.410](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=410) (printed 13-77) · 2026-5: p.417 · [text line 21818](../specifications/ATL105/docs/specs/extracted_text.txt#L21818) · found in the 2026-3 PDF on this page
 
 > State Code (Pos. Nos. 3–4) Any valid 2-character State Code (ANSI® Code).
 
 <a id="r3-el106"></a>
-**Element 106 Unit of Measure (Chapter 13)** - [PDF p.413](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=413) (printed 13-80) · 2026-4: p.420 · [text line 21935](../specifications/ATL105/docs/specs/extracted_text.txt#L21935) · found in the 2026-3 PDF on this page
+**Element 106 Unit of Measure (Chapter 13)** - [PDF p.413](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=413) (printed 13-80) · 2026-5: p.420 · [text line 21935](../specifications/ATL105/docs/specs/extracted_text.txt#L21935) · found in the 2026-3 PDF on this page
 
 > Valid Codes/Values: Value Description C Case/Carton G Gallon H Hours I Imperial Gallons K Kilogram L Liter
 
 <a id="r3-el107"></a>
-**Element 107 Unit Price (Chapter 13)** - [PDF p.414](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=414) (printed 13-81) · 2026-4: p.421 · [text line 21973](../specifications/ATL105/docs/specs/extracted_text.txt#L21973) · found in the 2026-3 PDF on this page
+**Element 107 Unit Price (Chapter 13)** - [PDF p.414](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=414) (printed 13-81) · 2026-5: p.421 · [text line 21973](../specifications/ATL105/docs/specs/extracted_text.txt#L21973) · found in the 2026-3 PDF on this page
 
 > Processing Rules: The leading number indicates the number of assumed decimal places. There is a maximum number of three assumed decimal places.
 
 <a id="r3-el111"></a>
-**Element 111 Variable Information Indicator (Chapter 13)** - [PDF p.415](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=415) (printed 13-82) · 2026-4: p.422 · [text line 22028](../specifications/ATL105/docs/specs/extracted_text.txt#L22028) · found in the 2026-3 PDF on this page
+**Element 111 Variable Information Indicator (Chapter 13)** - [PDF p.415](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=415) (printed 13-82) · 2026-5: p.422 · [text line 22028](../specifications/ATL105/docs/specs/extracted_text.txt#L22028) · found in the 2026-3 PDF on this page
 
 > Fixed length of 3 alphanumeric characters
 
 <a id="r3-el118-emv"></a>
-**Element 118 EMV Additional Information (Chapter 13)** - [PDF p.432](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=432) (printed 13-99) · 2026-4: p.439 · [text line 22783](../specifications/ATL105/docs/specs/extracted_text.txt#L22783) · found in the 2026-3 PDF on this page
+**Element 118 EMV Additional Information (Chapter 13)** - [PDF p.432](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=432) (printed 13-99) · 2026-5: p.439 · [text line 22783](../specifications/ATL105/docs/specs/extracted_text.txt#L22783) · found in the 2026-3 PDF on this page
 
 > When EMV Additional Information Indicator has a value of 001, EMV table data is included here.
 
 <a id="r3-el121"></a>
-**Element 121 Partial Approval Indicator (Chapter 13)** - [PDF p.433](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=433) (printed 13-100) · 2026-4: p.440 · [text line 22836](../specifications/ATL105/docs/specs/extracted_text.txt#L22836) · found in the 2026-3 PDF on this page
+**Element 121 Partial Approval Indicator (Chapter 13)** - [PDF p.433](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=433) (printed 13-100) · 2026-5: p.440 · [text line 22836](../specifications/ATL105/docs/specs/extracted_text.txt#L22836) · found in the 2026-3 PDF on this page
 
 > This value indicates that the Merchant supports credit/debit/fleet Partial Approval transactions.
 
 <a id="r3-el187"></a>
-**Element 187 CA Public Key File Checksum (Chapter 13)** - [PDF p.469](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=469) (printed 13-136) · 2026-4: p.476 · [text line 24306](../specifications/ATL105/docs/specs/extracted_text.txt#L24306) · found in the 2026-3 PDF on this page
+**Element 187 CA Public Key File Checksum (Chapter 13)** - [PDF p.469](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=469) (printed 13-136) · 2026-5: p.476 · [text line 24306](../specifications/ATL105/docs/specs/extracted_text.txt#L24306) · found in the 2026-3 PDF on this page
 
 > Fixed length of 25 bytes
 
 <a id="r3-el187-req"></a>
-**Element 187 CA Public Key File Checksum (Chapter 13)** - [PDF p.469](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=469) (printed 13-136) · 2026-4: p.476 · [text line 24308](../specifications/ATL105/docs/specs/extracted_text.txt#L24308) · found in the 2026-3 PDF on this page
+**Element 187 CA Public Key File Checksum (Chapter 13)** - [PDF p.469](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=469) (printed 13-136) · 2026-5: p.476 · [text line 24308](../specifications/ATL105/docs/specs/extracted_text.txt#L24308) · found in the 2026-3 PDF on this page
 
 > Required in the EMV Financial Transaction Request.
 
 <a id="r3-el187-use"></a>
-**Element 187 CA Public Key File Checksum (Chapter 13)** - [PDF p.470](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=470) (printed 13-137) · 2026-4: p.477 · [text line 24319](../specifications/ATL105/docs/specs/extracted_text.txt#L24319) · found in the 2026-3 PDF on this page
+**Element 187 CA Public Key File Checksum (Chapter 13)** - [PDF p.470](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=470) (printed 13-137) · 2026-5: p.477 · [text line 24319](../specifications/ATL105/docs/specs/extracted_text.txt#L24319) · found in the 2026-3 PDF on this page
 
 > Once received, the checksum must be used for all subsequent EMV transaction requests from this device.
 
 <a id="r3-el188"></a>
-**Element 188 EMV Card Sequence Number (Chapter 13)** - [PDF p.470](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=470) (printed 13-137) · 2026-4: p.477 · [text line 24330](../specifications/ATL105/docs/specs/extracted_text.txt#L24330) · found in the 2026-3 PDF on this page
+**Element 188 EMV Card Sequence Number (Chapter 13)** - [PDF p.470](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=470) (printed 13-137) · 2026-5: p.477 · [text line 24330](../specifications/ATL105/docs/specs/extracted_text.txt#L24330) · found in the 2026-3 PDF on this page
 
 > Fixed length of three bytes, right-aligned and padded with zeroes
 
 <a id="r3-el188-val"></a>
-**Element 188 EMV Card Sequence Number (Chapter 13)** - [PDF p.470](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=470) (printed 13-137) · 2026-4: p.477 · [text line 24339](../specifications/ATL105/docs/specs/extracted_text.txt#L24339) · found in the 2026-3 PDF on this page
+**Element 188 EMV Card Sequence Number (Chapter 13)** - [PDF p.470](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=470) (printed 13-137) · 2026-5: p.477 · [text line 24339](../specifications/ATL105/docs/specs/extracted_text.txt#L24339) · found in the 2026-3 PDF on this page
 
 > Valid Codes/Values: 000—099 EMV Card Sequence Number is supplied by the EMV chip card
 
 <a id="r3-el189"></a>
-**Element 189 EMV Chip Data Length (Chapter 13)** - [PDF p.470](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=470) (printed 13-137) · 2026-4: p.477 · [text line 24348](../specifications/ATL105/docs/specs/extracted_text.txt#L24348) · found in the 2026-3 PDF on this page
+**Element 189 EMV Chip Data Length (Chapter 13)** - [PDF p.470](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=470) (printed 13-137) · 2026-5: p.477 · [text line 24348](../specifications/ATL105/docs/specs/extracted_text.txt#L24348) · found in the 2026-3 PDF on this page
 
 > Identifies the length of the following field, EMV Chip Data, in an EMV transaction request and response.
 
 <a id="r3-el190-aid"></a>
-**Element 190 EMV Chip Data (Chapter 13)** - [PDF p.471](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=471) (printed 13-138) · 2026-4: p.478 · [text line 24381](../specifications/ATL105/docs/specs/extracted_text.txt#L24381) · found in the 2026-3 PDF on this page
+**Element 190 EMV Chip Data (Chapter 13)** - [PDF p.471](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=471) (printed 13-138) · 2026-5: p.478 · [text line 24381](../specifications/ATL105/docs/specs/extracted_text.txt#L24381) · found in the 2026-3 PDF on this page
 
 > the Application ID (AID) TLV (tag 9F06) or Dedicated File Name (tag 84) must be included in Data Element No. 190 (EMV Chip Data).
 
 <a id="r3-el190-bin"></a>
-**Element 190 EMV Chip Data (Chapter 13)** - [PDF p.471](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=471) (printed 13-138) · 2026-4: p.478 · [text line 24370](../specifications/ATL105/docs/specs/extracted_text.txt#L24370) · found in the 2026-3 PDF on this page
+**Element 190 EMV Chip Data (Chapter 13)** - [PDF p.471](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=471) (printed 13-138) · 2026-5: p.478 · [text line 24370](../specifications/ATL105/docs/specs/extracted_text.txt#L24370) · found in the 2026-3 PDF on this page
 
 > All fields after the table length are in binary format.
 
 <a id="r3-el190-exact"></a>
-**Element 190 EMV Chip Data (Chapter 13)** - [PDF p.471](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=471) (printed 13-138) · 2026-4: p.478 · [text line 24375](../specifications/ATL105/docs/specs/extracted_text.txt#L24375) · found in the 2026-3 PDF on this page
+**Element 190 EMV Chip Data (Chapter 13)** - [PDF p.471](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=471) (printed 13-138) · 2026-5: p.478 · [text line 24375](../specifications/ATL105/docs/specs/extracted_text.txt#L24375) · found in the 2026-3 PDF on this page
 
 > All data elements must contain the exact values that were present on the card to terminal interface.
 
 <a id="r3-el190-no5a57"></a>
-**Element 190 EMV Chip Data (Chapter 13)** - [PDF p.471](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=471) (printed 13-138) · 2026-4: p.478 · [text line 24383](../specifications/ATL105/docs/specs/extracted_text.txt#L24383) · found in the 2026-3 PDF on this page
+**Element 190 EMV Chip Data (Chapter 13)** - [PDF p.471](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=471) (printed 13-138) · 2026-5: p.478 · [text line 24383](../specifications/ATL105/docs/specs/extracted_text.txt#L24383) · found in the 2026-3 PDF on this page
 
 > Tag ‘5A’ (PAN) and Tag ‘57’ (Track 2 equivalent data) must not be included in Data Element 190 — EMV Chip Data.
 
 <a id="r3-el190-tlv"></a>
-**Element 190 EMV Chip Data (Chapter 13)** - [PDF p.471](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=471) (printed 13-138) · 2026-4: p.478 · [text line 24373](../specifications/ATL105/docs/specs/extracted_text.txt#L24373) · found in the 2026-3 PDF on this page
+**Element 190 EMV Chip Data (Chapter 13)** - [PDF p.471](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=471) (printed 13-138) · 2026-5: p.478 · [text line 24373](../specifications/ATL105/docs/specs/extracted_text.txt#L24373) · found in the 2026-3 PDF on this page
 
 > EMV data elements include a series of TLV (Tag/Length/Value) combinations which are required for processing EMV transactions.
 
 <a id="r3-el191"></a>
-**Element 191 EMV Additional Information Indicator (Chapter 13)** - [PDF p.472](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=472) (printed 13-139) · 2026-4: p.479 · [text line 24433](../specifications/ATL105/docs/specs/extracted_text.txt#L24433) · found in the 2026-3 PDF on this page
+**Element 191 EMV Additional Information Indicator (Chapter 13)** - [PDF p.472](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=472) (printed 13-139) · 2026-5: p.479 · [text line 24433](../specifications/ATL105/docs/specs/extracted_text.txt#L24433) · found in the 2026-3 PDF on this page
 
 > 001 EMV table data
 
 <a id="r3-el192"></a>
-**Element 192 EMV Additional Information Length (Chapter 13)** - [PDF p.473](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=473) (printed 13-140) · 2026-4: p.480 · [text line 24454](../specifications/ATL105/docs/specs/extracted_text.txt#L24454) · found in the 2026-3 PDF on this page
+**Element 192 EMV Additional Information Length (Chapter 13)** - [PDF p.473](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=473) (printed 13-140) · 2026-5: p.480 · [text line 24454](../specifications/ATL105/docs/specs/extracted_text.txt#L24454) · found in the 2026-3 PDF on this page
 
 > Valid Codes/Values: 001–985
 
 <a id="r3-appd-72"></a>
-**Appendix D. Valid State Codes** - [PDF p.510](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=510) (printed Appendix D-4) · 2026-4: p.517 · [text line 26217](../specifications/ATL105/docs/specs/extracted_text.txt#L26217) · found in the 2026-3 PDF on this page
+**Appendix D. Valid State Codes** - [PDF p.510](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=510) (printed Appendix D-4) · 2026-5: p.517 · [text line 26217](../specifications/ATL105/docs/specs/extracted_text.txt#L26217) · found in the 2026-3 PDF on this page
 
 > Yukon YT 72
 
 <a id="r3-appe-020"></a>
-**Appendix E. Valid Card Type Codes** - [PDF p.514](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=514) (printed Appendix E-4) · 2026-4: p.521 · [text line 26396](../specifications/ATL105/docs/specs/extracted_text.txt#L26396) · found in the 2026-3 PDF on this page
+**Appendix E. Valid Card Type Codes** - [PDF p.514](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=514) (printed Appendix E-4) · 2026-5: p.521 · [text line 26396](../specifications/ATL105/docs/specs/extracted_text.txt#L26396) · found in the 2026-3 PDF on this page
 
 > 020 Credit Credit
 
 <a id="r3-appf-400"></a>
-**Appendix F. Payment Systems Product Codes - Merchandise Codes** - [PDF p.528](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=528) (printed Appendix F-13) · 2026-4: p.535 · [text line 26908](../specifications/ATL105/docs/specs/extracted_text.txt#L26908) · found in the 2026-3 PDF on this page
+**Appendix F. Payment Systems Product Codes - Merchandise Codes** - [PDF p.528](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=528) (printed Appendix F-13) · 2026-5: p.535 · [text line 26908](../specifications/ATL105/docs/specs/extracted_text.txt#L26908) · found in the 2026-3 PDF on this page
 
 > 400 General merchandise
 
 <a id="r3-appg-3"></a>
-**Appendix G. Valid Transaction Type Codes** - [PDF p.538](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=538) (printed Appendix G-1) · 2026-4: p.545 · [text line 27281](../specifications/ATL105/docs/specs/extracted_text.txt#L27281) · found in the 2026-3 PDF on this page
+**Appendix G. Valid Transaction Type Codes** - [PDF p.538](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=538) (printed Appendix G-1) · 2026-5: p.545 · [text line 27281](../specifications/ATL105/docs/specs/extracted_text.txt#L27281) · found in the 2026-3 PDF on this page
 
 > 3 POS Authorization Only Point-of-sale authorization only (no draft capture)
 
 <a id="r3-appi-005"></a>
-**Appendix I. Variable Information Data Layouts - Point-of-Service Entry Mode Information (Table 005)** - [PDF p.548](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=548) (printed Appendix I-6) · 2026-4: p.555 · [text line 27670](../specifications/ATL105/docs/specs/extracted_text.txt#L27670) · found in the 2026-3 PDF on this page
+**Appendix I. Variable Information Data Layouts - Point-of-Service Entry Mode Information (Table 005)** - [PDF p.548](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=548) (printed Appendix I-6) · 2026-5: p.555 · [text line 27670](../specifications/ATL105/docs/specs/extracted_text.txt#L27670) · found in the 2026-3 PDF on this page
 
 > Point-of-Service Entry Mode Information
 
 <a id="r3-appi-006"></a>
-**Appendix I. Variable Information Data Layouts - Currency Code Information (Table 006)** - [PDF p.548](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=548) (printed Appendix I-6) · 2026-4: p.555 · [text line 27688](../specifications/ATL105/docs/specs/extracted_text.txt#L27688) · found in the 2026-3 PDF on this page
+**Appendix I. Variable Information Data Layouts - Currency Code Information (Table 006)** - [PDF p.548](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=548) (printed Appendix I-6) · 2026-5: p.555 · [text line 27688](../specifications/ATL105/docs/specs/extracted_text.txt#L27688) · found in the 2026-3 PDF on this page
 
 > Identifies the currency of the country in which the transaction originated. [Default value: 840 (United States)]
 
 <a id="r3-appi-030"></a>
-**Appendix I. Variable Information Data Layouts - POS Condition Code (Table 030)** - [PDF p.561](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=561) (printed Appendix I-19) · 2026-4: p.568 · [text line 28220](../specifications/ATL105/docs/specs/extracted_text.txt#L28220) · found in the 2026-3 PDF on this page
+**Appendix I. Variable Information Data Layouts - POS Condition Code (Table 030)** - [PDF p.561](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=561) (printed Appendix I-19) · 2026-5: p.568 · [text line 28220](../specifications/ATL105/docs/specs/extracted_text.txt#L28220) · found in the 2026-3 PDF on this page
 
 > Required for all EMV transactions, all internet based transactions (Ex: Mobile Commerce, ecommerce and In App), and all Credential on File transactions.
 
 <a id="r3-appi-031"></a>
-**Appendix I. Variable Information Data Layouts - Point-of-Service Terminal Capability Codes (Table 031)** - [PDF p.562](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=562) (printed Appendix I-20) · 2026-4: p.569 · [text line 28259](../specifications/ATL105/docs/specs/extracted_text.txt#L28259) · found in the 2026-3 PDF on this page
+**Appendix I. Variable Information Data Layouts - Point-of-Service Terminal Capability Codes (Table 031)** - [PDF p.562](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=562) (printed Appendix I-20) · 2026-5: p.569 · [text line 28259](../specifications/ATL105/docs/specs/extracted_text.txt#L28259) · found in the 2026-3 PDF on this page
 
 > Terminal Capability values must be populated for all transactions
 
 <a id="r3-appi-031-12"></a>
-**Appendix I. Variable Information Data Layouts - Point-of-Service Terminal Capability Codes (Table 031)** - [PDF p.562](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=562) (printed Appendix I-20) · 2026-4: p.569 · [text line 28275](../specifications/ATL105/docs/specs/extracted_text.txt#L28275) · found in the 2026-3 PDF on this page
+**Appendix I. Variable Information Data Layouts - Point-of-Service Terminal Capability Codes (Table 031)** - [PDF p.562](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=562) (printed Appendix I-20) · 2026-5: p.569 · [text line 28275](../specifications/ATL105/docs/specs/extracted_text.txt#L28275) · found in the 2026-3 PDF on this page
 
 > 12 = Hybrid Integrated Circuit Card Reader (Contact Chip & Contactless Chip) Capabilities
 
 <a id="r3-appj-05"></a>
-**Appendix J. Valid Point-of-Service Entry Mode Codes** - [PDF p.631](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=631) (printed Appendix J-1) · 2026-4: p.638 · [text line 32504](../specifications/ATL105/docs/specs/extracted_text.txt#L32504) · found in the 2026-3 PDF on this page
+**Appendix J. Valid Point-of-Service Entry Mode Codes** - [PDF p.631](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=631) (printed Appendix J-1) · 2026-5: p.638 · [text line 32504](../specifications/ATL105/docs/specs/extracted_text.txt#L32504) · found in the 2026-3 PDF on this page
 
 > 05 Integrated circuit card (ICC) read – CVV data reliable (used for EMV chip read)
 
 <a id="r3-appj-pin1"></a>
-**Appendix J. Valid Point-of-Service Entry Mode Codes** - [PDF p.632](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=632) (printed Appendix J-2) · 2026-4: p.639 · [text line 32547](../specifications/ATL105/docs/specs/extracted_text.txt#L32547) · found in the 2026-3 PDF on this page
+**Appendix J. Valid Point-of-Service Entry Mode Codes** - [PDF p.632](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=632) (printed Appendix J-2) · 2026-5: p.639 · [text line 32547](../specifications/ATL105/docs/specs/extracted_text.txt#L32547) · found in the 2026-3 PDF on this page
 
 > 1 PIN entry capability (including both EMV Contact and Contactless)
 
 <a id="r3-appq"></a>
-**Appendix Q. Valid National Point-of-Service Condition Codes** - [PDF p.683](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=683) (printed Appendix Q-1) · 2026-4: p.690 · [text line 35158](../specifications/ATL105/docs/specs/extracted_text.txt#L35158) · found in the 2026-3 PDF on this page
+**Appendix Q. Valid National Point-of-Service Condition Codes** - [PDF p.683](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=683) (printed Appendix Q-1) · 2026-5: p.690 · [text line 35158](../specifications/ATL105/docs/specs/extracted_text.txt#L35158) · found in the 2026-3 PDF on this page
 
 > This appendix lists valid entries for Variable Information (Element No. 113), Table ID 030 The National Point-of-Service Condition Codes data element contains the following elements: • Terminal Class (Position Nos. 1–3) • Presentation Type (Position Nos. 4–7) • Security Condition (Position No. 8) • Terminal Type (Position Nos. 9–10)
 
 <a id="r3-appq-class"></a>
-**Appendix Q. Valid National Point-of-Service Condition Codes** - [PDF p.684](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=684) (printed Appendix Q-2) · 2026-4: p.691 · [text line 35189](../specifications/ATL105/docs/specs/extracted_text.txt#L35189) · found in the 2026-3 PDF on this page
+**Appendix Q. Valid National Point-of-Service Condition Codes** - [PDF p.684](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=684) (printed Appendix Q-2) · 2026-5: p.691 · [text line 35189](../specifications/ATL105/docs/specs/extracted_text.txt#L35189) · found in the 2026-3 PDF on this page
 
 > Position No. 1 Value Description 0 Attended 1 Unattended 2–7 Reserved for national use 8–9 Reserved for private use Position No. 2 Value Description 0 Customer-operated 1 Card acceptor-operated 2 Administrative 3–7 Reserved for national use 8–9 Reserved for private use Position No. 3 Value Description 0 On premise 1 Off premise
 
 <a id="r3-appq-type"></a>
-**Appendix Q. Valid National Point-of-Service Condition Codes** - [PDF p.685](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=685) (printed Appendix Q-3) · 2026-4: p.692 · [text line 35225](../specifications/ATL105/docs/specs/extracted_text.txt#L35225) · found in the 2026-3 PDF on this page
+**Appendix Q. Valid National Point-of-Service Condition Codes** - [PDF p.685](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=685) (printed Appendix Q-3) · 2026-5: p.692 · [text line 35225](../specifications/ATL105/docs/specs/extracted_text.txt#L35225) · found in the 2026-3 PDF on this page
 
 > Value Description 00 Administrative terminal 01 Point-of-service terminal 02 ATM 03 Home terminal 04 ECR 05 Dial terminal 06 Traveler's check machine 07 Fuel machine
 
 <a id="r3-appq-010-04"></a>
-**Appendix Q. Valid National Point-of-Service Condition Codes** - [PDF p.686](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=686) (printed Appendix Q-4) · 2026-4: p.693 · [text line 35279](../specifications/ATL105/docs/specs/extracted_text.txt#L35279) · found in the 2026-3 PDF on this page
+**Appendix Q. Valid National Point-of-Service Condition Codes** - [PDF p.686](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=686) (printed Appendix Q-4) · 2026-5: p.693 · [text line 35279](../specifications/ATL105/docs/specs/extracted_text.txt#L35279) · found in the 2026-3 PDF on this page
 
 > 010 04 Attended on premise Card acceptor-operated ECR
 
 <a id="r3-appq-pres"></a>
-**Appendix Q. Valid National Point-of-Service Condition Codes** - [PDF p.689](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=689) (printed Appendix Q-7) · 2026-4: p.696 · [text line 35376](../specifications/ATL105/docs/specs/extracted_text.txt#L35376) · found in the 2026-3 PDF on this page
+**Appendix Q. Valid National Point-of-Service Condition Codes** - [PDF p.689](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=689) (printed Appendix Q-7) · 2026-5: p.696 · [text line 35376](../specifications/ATL105/docs/specs/extracted_text.txt#L35376) · found in the 2026-3 PDF on this page
 
 > Position Nos. 4–7 Presentation Type Description 0000 Customer and card present 0100 Customer present; card not present 1000 Customer not present; card present 1100 Customer not present; card not present 2100 Mail and/or telephone order 8800 Preauthorized purchase
 
 <a id="r3-appq-sec"></a>
-**Appendix Q. Valid National Point-of-Service Condition Codes** - [PDF p.689](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=689) (printed Appendix Q-7) · 2026-4: p.696 · [text line 35387](../specifications/ATL105/docs/specs/extracted_text.txt#L35387) · found in the 2026-3 PDF on this page
+**Appendix Q. Valid National Point-of-Service Condition Codes** - [PDF p.689](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=689) (printed Appendix Q-7) · 2026-5: p.696 · [text line 35387](../specifications/ATL105/docs/specs/extracted_text.txt#L35387) · found in the 2026-3 PDF on this page
 
 > Security Condition Value Description 0 No security concern 1 Suspected fraud 2 Identification verified 3 Electronic commerce transaction with digital signature
 
 <a id="r3-appr-9c"></a>
-**Appendix R. EMV Chip Data Example** - [PDF p.690](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=690) (printed Appendix R-1) · 2026-4: p.697 · [text line 35426](../specifications/ATL105/docs/specs/extracted_text.txt#L35426) · found in the 2026-3 PDF on this page
+**Appendix R. EMV Chip Data Example** - [PDF p.690](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=690) (printed Appendix R-1) · 2026-5: p.697 · [text line 35426](../specifications/ATL105/docs/specs/extracted_text.txt#L35426) · found in the 2026-3 PDF on this page
 
 > 9C\01\00\ Transaction type
 
 <a id="r3-appr-9f02"></a>
-**Appendix R. EMV Chip Data Example** - [PDF p.690](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=690) (printed Appendix R-1) · 2026-4: p.697 · [text line 35419](../specifications/ATL105/docs/specs/extracted_text.txt#L35419) · found in the 2026-3 PDF on this page
+**Appendix R. EMV Chip Data Example** - [PDF p.690](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=690) (printed Appendix R-1) · 2026-5: p.697 · [text line 35419](../specifications/ATL105/docs/specs/extracted_text.txt#L35419) · found in the 2026-3 PDF on this page
 
 > 9F\02\06\00\00\00\00\09\00\ Amount, authorized (numeric)
 
 <a id="r3-appr-pkt"></a>
-**Appendix R. EMV Chip Data Example** - [PDF p.690](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=690) (printed Appendix R-1) · 2026-4: p.697 · [text line 35416](../specifications/ATL105/docs/specs/extracted_text.txt#L35416) · found in the 2026-3 PDF on this page
+**Appendix R. EMV Chip Data Example** - [PDF p.690](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=690) (printed Appendix R-1) · 2026-5: p.697 · [text line 35416](../specifications/ATL105/docs/specs/extracted_text.txt#L35416) · found in the 2026-3 PDF on this page
 
 > 01\06 EMV/Chip Data length (BCD packed)
 
 <a id="r3-appt-1"></a>
-**Appendix T. EMV Additional Information Data Layouts - EMV Table Data** - [PDF p.694](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=694) (printed Appendix T-1) · 2026-4: p.701 · [text line 35581](../specifications/ATL105/docs/specs/extracted_text.txt#L35581) · found in the 2026-3 PDF on this page
+**Appendix T. EMV Additional Information Data Layouts - EMV Table Data** - [PDF p.694](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=694) (printed Appendix T-1) · 2026-5: p.701 · [text line 35581](../specifications/ATL105/docs/specs/extracted_text.txt#L35581) · found in the 2026-3 PDF on this page
 
 > EMVYES This code indicates that the device is able to receive EMV Table Data.
 
 <a id="r3-appt-1-len"></a>
-**Appendix T. EMV Additional Information Data Layouts - EMV Table Data** - [PDF p.694](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=694) (printed Appendix T-1) · 2026-4: p.701 · [text line 35572](../specifications/ATL105/docs/specs/extracted_text.txt#L35572) · found in the 2026-3 PDF on this page
+**Appendix T. EMV Additional Information Data Layouts - EMV Table Data** - [PDF p.694](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=694) (printed Appendix T-1) · 2026-5: p.701 · [text line 35572](../specifications/ATL105/docs/specs/extracted_text.txt#L35572) · found in the 2026-3 PDF on this page
 
 > Maximum Length n6 Len.: 6
 
 <a id="r3-appt-1-not"></a>
-**Appendix T. EMV Additional Information Data Layouts - EMV Table Data** - [PDF p.694](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=694) (printed Appendix T-1) · 2026-4: p.701 · [text line 35585](../specifications/ATL105/docs/specs/extracted_text.txt#L35585) · found in the 2026-3 PDF on this page
+**Appendix T. EMV Additional Information Data Layouts - EMV Table Data** - [PDF p.694](../specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-3.pdf#page=694) (printed Appendix T-1) · 2026-5: p.701 · [text line 35585](../specifications/ATL105/docs/specs/extracted_text.txt#L35585) · found in the 2026-3 PDF on this page
 
 > EMVNOT This code indicates that the device is unable to receive EMV Table Data.
 
-## 10. 2026-3 compared with 2026-4 for this test case
+## 10. 2026-3 compared with 2026-5 for this test case
 
-- 96 of the 96 ATL105 texts used here are word for word the same in 2026-3 and 2026-4; only the page numbers differ (2026-3 pages are earlier, e.g. Section 12.30 Tax by Product is p.282-284 in 2026-3 and p.285-287 in 2026-4).
+- 96 of the 96 ATL105 texts used here are word for word the same in 2026-3 and 2026-5; only the page numbers differ (2026-3 pages are earlier, e.g. Section 12.30 Tax by Product is p.282-284 in 2026-3 and p.285-287 in 2026-5).
 - So the result is the same under both releases: the fields sent are correct, Tax Type 1 = GST is missing, and the placeholders must be replaced.
 - Produced with `scripts/validate-run-and-build-manual-validation.py` (the validator) plus the 2026-3 page lookup, on mastercard_credit_new_16_11.
 

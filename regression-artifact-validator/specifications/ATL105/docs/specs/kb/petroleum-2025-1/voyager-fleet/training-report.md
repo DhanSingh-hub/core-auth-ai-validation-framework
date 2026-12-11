@@ -10,7 +10,7 @@ Status: `DRAFT_REVIEW_REQUIRED`. Draft source-grounded training: 35 BRs, 53 TS, 
 |---|---|---|---|---|---|
 | 0 | Scope and pilot selection | - | P0.1 Select the context and record its chapters, physical PDF pages and printed page labels.<br>P0.2 List the supported transactions and entry modes exactly as the source states them.<br>P0.3 Record exclusions, including look-alike programs and generic card processing that must not inherit fleet rules.<br>P0.4 Obtain SME sign-off on the scope record. | `DRAFTED_PENDING_SME_SIGNOFF` | 72-92 pages, 6 transactions, 3 entry modes, 4 exclusions |
 | 1 | Source inventory | SOURCE_INVENTORY | P1.1 Classify every scoped section as overview, rule, table, card layout, example, cross-reference or note.<br>P1.2 Anchor each item to a page-local quote, page ID and page text hash.<br>P1.3 Prove that every PDF bookmark inside the scope is covered by at least one item.<br>P1.4 List cross-references to ATL105 and to document-local Petroleum appendices. | `DRAFTED_PENDING_SME_REVIEW` | 60 items; bookmark coverage 41/41 |
-| 2 | Version reconciliation | - | P2.1 Compare every inventoried rule with ATL105 2026-3 and 2026-4 using quoted, page-local evidence.<br>P2.2 Assign a disposition: aligned, Petroleum narrows ATL105, Petroleum-only, interpretation required, distinct program or potential conflict.<br>P2.3 Verify claimed absences by searching both ATL105 releases at build time.<br>P2.4 Raise an owned question for every non-aligned item and obtain SME dispositions. | `DRAFTED_PENDING_SME_REVIEW` | 26 items; INTERPRETATION_REQUIRED 26 |
+| 2 | Version reconciliation | - | P2.1 Compare every inventoried rule with ATL105 2026-3 and 2026-5 using quoted, page-local evidence.<br>P2.2 Assign a disposition: aligned, Petroleum narrows ATL105, Petroleum-only, interpretation required, distinct program or potential conflict.<br>P2.3 Verify claimed absences by searching both ATL105 releases at build time.<br>P2.4 Raise an owned question for every non-aligned item and obtain SME dispositions. | `DRAFTED_PENDING_SME_REVIEW` | 26 items; INTERPRETATION_REQUIRED 26 |
 | 3 | Table and card-layout extraction | SEGMENT_KNOWLEDGE_MODEL | P3.1 Convert track layouts into structured fields whose row text is verified on the source page.<br>P3.2 Extract BIN ranges and enumerations; check that every page repeating them agrees.<br>P3.3 Check source examples against the layouts, BIN ranges and check-digit rule.<br>P3.4 Keep Petroleum appendix identities document-local and send anomalies to source review. | `DRAFTED_PENDING_SME_REVIEW` | 2 track layouts, 5 BIN ranges, 2 examples (2 review-required) |
 | 4 | Context matrix | CONTEXT_MATRIX | P4.1 Map supported transactions to ATL105 transaction types and full Prompt Codes.<br>P4.2 Combine transactions with entry modes, prompt requirements and AFP or receipt flows.<br>P4.3 Mark every combination supported, unsupported or review-required with evidence. | `DRAFTED_PENDING_SME_REVIEW` | 6 transactions x 4 entry modes: 4 supported, 16 review-required, 4 not applicable |
 | 5 | Independent BR derivation | INDEPENDENT_BR_DERIVATION | P5.1 Write atomic BRs from reconciled rules without using AI producer output.<br>P5.2 Attach source anchors, context applicability and ATL105 dependencies to every BR.<br>P5.3 Reject duplicate, blended or unanchored BRs. | `DRAFTED_PENDING_SME_REVIEW` | 35 draft BRs; 35 carry review items |
@@ -20,9 +20,9 @@ Status: `DRAFT_REVIEW_REQUIRED`. Draft source-grounded training: 35 BRs, 53 TS, 
 | 9 | AI artifact intake | INDEPENDENT_AI_ARTIFACT_INTAKE | P9.1 Obtain an AI-produced Petroleum BR/TS/TC/TD package.<br>P9.2 Compare it with the independent package for coverage, correctness, traceability and test data.<br>P9.3 Triage and track every difference. | `BLOCKED_NO_AI_PACKAGE` | No AI-produced Petroleum package has been supplied |
 | 10 | Execution and certification | CONVERTER_AND_EXECUTION_READINESS | P10.1 Execute ready test data on the host or simulator.<br>P10.2 Record actual outcomes against independent oracles.<br>P10.3 Record SME or TBA approval before promoting the context. | `BLOCKED_PENDING_EXECUTION_AND_SME_APPROVAL` | No execution environment or SME approval |
 
-## Reconciliation with ATL105 2026-3 and 2026-4
+## Reconciliation with ATL105 2026-3 and 2026-5
 
-| ID | Topic | Disposition | Petroleum pages | ATL105 pages (2026-3 / 2026-4) | Review |
+| ID | Topic | Disposition | Petroleum pages | ATL105 pages (2026-3 / 2026-5) | Review |
 |---|---|---|---|---|---|
 | VYR-R01 | Supported transaction mappings | `INTERPRETATION_REQUIRED` | 72 | - / - | yes |
 | VYR-R02 | Voyager enablement and card type | `INTERPRETATION_REQUIRED` | 73 | - / - | yes |
@@ -87,7 +87,7 @@ Voyager EMV rules and source references (Appendices I–L) are catalogued as cha
 | ATL105 release | Appendix | Rows | Shared | Petroleum-only | ATL105-only | Wording differences |
 |---|---|---|---|---|---|---|
 | 2026-3 | F (p516-537) | 378 | 377 | - | 541-549 | 25 |
-| 2026-4 | F (p523-544) | 378 | 377 | - | 541-549 | 25 |
+| 2026-5 | F (p523-544) | 378 | 377 | - | 541-549 | 25 |
 
 ## Phase 4: context matrix
 

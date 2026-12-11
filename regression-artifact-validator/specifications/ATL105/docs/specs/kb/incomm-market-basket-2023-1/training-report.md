@@ -9,7 +9,7 @@ Every lesson quote, dataset field row and usage-matrix row below is verified aga
 |---|---|---|---|
 | 0 | Scope and identity | `DRAFTED_PENDING_SME_SIGNOFF` | 16 pages, 14 bookmarks; scope question Q01 open |
 | 1 | Chapter inventory | `DRAFTED_PENDING_SME_REVIEW` | 14 chapters, 35 page-quoted lessons |
-| 2 | ATL105 reconciliation | `DRAFTED_PENDING_SME_REVIEW` | 3 ATL105 references located in 2026-3 and 2026-4; 14 open questions |
+| 2 | ATL105 reconciliation | `DRAFTED_PENDING_SME_REVIEW` | 3 ATL105 references located in 2026-3 and 2026-5; 14 open questions |
 | 3 | Dataset catalog extraction | `DRAFTED_PENDING_SME_REVIEW` | 42 dataset fields and 34 usage rows re-matched to page text |
 | 4 | Transaction-type context matrix | `DRAFTED_PENDING_SME_REVIEW` | Usage columns mapped to direction x 310/910/920/200; duplicated PU columns flagged (Q03) |
 | 5 | Independent BR derivation | `DRAFTED_PENDING_SME_REVIEW` | 36 draft BRs (8 blocked pending SME) |
@@ -289,7 +289,7 @@ Offer counters (non-real-time only): Offer ID, Times, Amount (pennies) and Type.
 
 ## ATL105 cross-references
 
-| ID | ATL105 location | 2026-3 page | 2026-4 page | Rule |
+| ID | ATL105 location | 2026-3 page | 2026-5 page | Rule |
 |---|---|---|---|---|
 | INCOMM-MBD-ATL105-R01 | Segment 151 Incomm OTC Market Basket Data (Request), field 3 Market Basket Data | 305 | 308 | Request Market Basket Data is one DV dataset followed by up to 10 PI datasets, maximum 2300, and points to this document. |
 | INCOMM-MBD-ATL105-R02 | Segment 152 Incomm OTC Market Basket Data (Response), field 3 Market Basket Data | 306 | 309 | Response Market Basket Data is one DV dataset, up to 10 PI datasets and up to 10 PU datasets, maximum 2300, and points to this document. |

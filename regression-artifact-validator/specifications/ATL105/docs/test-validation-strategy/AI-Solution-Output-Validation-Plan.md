@@ -2,7 +2,7 @@
 
 **Platform:** Core Auth Regression Test Solution  
 **Current specification pack:** ATL105 2026-3  
-**Release overlay:** ATL105 2026-4 Appendix AF is modeled separately as review-required; it does not imply full 2026-4 support.  
+**Release overlay:** ATL105 2026-5 Appendix AF is modeled separately as review-required; it does not imply full 2026-5 support.  
 **Primary source inspected:** `core-auth-test-generation-platform/src/pipeline`  
 **Purpose:** Define how Test Validation independently validates the AI Solution generation workflow and every outcome artifact
 
@@ -32,7 +32,7 @@ application framing and nonpromotion. The completion register explicitly retains
 whole-spec semantic classification/overlap and full conditional-segment oracles as
 repository work, separately from external delivery/approval/host blockers.
 
-[Non-Mastercard 2026-4 draft model](../../test-output/test-solution-independent-review/nonmaster-model-v1/REPORT.md)
+[Non-Mastercard 2026-5 draft model](../../test-output/test-solution-independent-review/nonmaster-model-v1/REPORT.md)
 adds 30 independently source-authored BRs with 66 conditional network-context TS
 and 132 logical control/mutant TC/TD for Amex, Visa, Discover, Diners, JCB,
 Interlink and STAR Signature Debit. Discover AF mandatory Table 82 and closed-IA
@@ -49,10 +49,10 @@ exact 7/14-day boundaries, candidate identity/missing-file retention and stale o
 Program-specific chains, semantic completeness/adjudication, approvals, full wire,
 runtime crypto and host-response evidence remain pending. Coverage remains null.
 
-[Mastercard/Maestro 2026-4 draft model](../../test-output/test-solution-independent-review/mc-maestro-model-v1/REPORT.md)
+[Mastercard/Maestro 2026-5 draft model](../../test-output/test-solution-independent-review/mc-maestro-model-v1/REPORT.md)
 adds 26 source-pinned draft atomic obligations, 42 explicit context rows and 84
 logical control/mutant TC/TD pairs. Every literal quote resolves on its declared
-2026-4 page; old-release clause presence is reported separately from semantic
+2026-5 page; old-release clause presence is reported separately from semantic
 equivalence. The 1,343 legacy BRs and existing Petroleum Mastercard Fleet draft
 are retained in separate review inventories; neither is silently relabelled,
 discarded or added to the overlay denominator. General credit rules do not
@@ -95,7 +95,7 @@ inventory before publication. Report umbrella BR linkage, scenario-wide supporti
 lineage, explicit TC `kb_rule_ids` predicate lineage with all declared TD JSON, and
 response-check declarations separately. These are structural inventories, not semantic
 coverage. Predicate lineage does not mean the predicate was executed or is applicable.
-The 2026-4 delivery has no established release-qualified independent denominator or
+The 2026-5 delivery has no established release-qualified independent denominator or
 semantic crosswalk in this assessment: confirmed coverage and its denominator remain
 JSON `null` / `NOT_ASSESSED`. Do not substitute the historical 2026-3 Purchase
 168/189 training result. JSON segment-object count agreement is not serialized
@@ -130,7 +130,7 @@ An isolated request/response sample without a frozen delivery inventory and expl
 
 **Standard:** This plan is implemented under the [Common LLM Segment Training Strategy](../specs/kb/COMMON-LLM-SEGMENT-TRAINING-STRATEGY.md). The common strategy is mandatory for every Test Team contributor, agent, and automation. Improvements require evidence, Test Team review, documentation, and regression tests before they become standard.
 
-**2026-4 Appendix AF overlay:** `AppendixAFIncrementalAuthorizationValidator` and the AF test model cover source-quoted logical predicates for IA network applicability, four transaction roles, the Appendix I fixed Table 82 layout, terminal-number series guidance, Original Auth predecessor, approval-code carry-forward, and completion closure. `IA_REVERSAL` is distinct from the legacy partial-approval reversal rule. Per-terminal open-purchase uniqueness uses an explicit Appendix AF `transactionId` observation and a complete synthetic state list; it does not substitute Table 82's Terminal Transaction Number. A source-hash-bound application-payload candidate is available at `appendix-af-physical-wire-candidate-v1.json`: it contains a 110-byte synthetic Financial Transaction Request (Segment 100/111 lengths 081/019) and a 101-byte synthetic Financial Transaction Response layout. Chapter 13.2 source confirms Element 111 value `082` is Incremental Auth Data. The separate AF Transaction ID-to-Table 82 N4 mapping remains `REVIEW_REQUIRED`. The response is layout-only, not a captured host response or expected-outcome oracle; TCP/IP/TPDU framing is excluded. The 21 logical cases and payload pair do not establish host behavior, independent real open-state evidence, or certification of the full 2026-4 release. Discover missing Table 82 is a source-defined failure; missing Table 82 for Visa/Mastercard/American Express remains recommendation-only.
+**2026-5 Appendix AF overlay:** `AppendixAFIncrementalAuthorizationValidator` and the AF test model cover source-quoted logical predicates for IA network applicability, four transaction roles, the Appendix I fixed Table 82 layout, terminal-number series guidance, Original Auth predecessor, approval-code carry-forward, and completion closure. `IA_REVERSAL` is distinct from the legacy partial-approval reversal rule. Per-terminal open-purchase uniqueness uses an explicit Appendix AF `transactionId` observation and a complete synthetic state list; it does not substitute Table 82's Terminal Transaction Number. A source-hash-bound application-payload candidate is available at `appendix-af-physical-wire-candidate-v1.json`: it contains a 110-byte synthetic Financial Transaction Request (Segment 100/111 lengths 081/019) and a 101-byte synthetic Financial Transaction Response layout. Chapter 13.2 source confirms Element 111 value `082` is Incremental Auth Data. The separate AF Transaction ID-to-Table 82 N4 mapping remains `REVIEW_REQUIRED`. The response is layout-only, not a captured host response or expected-outcome oracle; TCP/IP/TPDU framing is excluded. The 21 logical cases and payload pair do not establish host behavior, independent real open-state evidence, or certification of the full 2026-5 release. Discover missing Table 82 is a source-defined failure; missing Table 82 for Visa/Mastercard/American Express remains recommendation-only.
 
 **Proposed coverage policy — pending Fiserv Leadership approval:** Any coverage metric produced by the AI Solution is treated as a claim under test. The Test Validation solution proposes to calculate its own rule, traceability, scenario, test-case, test-data, semantic-execution, and parameter-combination coverage.
 

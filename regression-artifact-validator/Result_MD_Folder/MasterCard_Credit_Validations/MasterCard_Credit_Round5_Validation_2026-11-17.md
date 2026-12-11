@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Purpose | Defects found by the test team when validating the delivered MasterCard Credit test cases (TC) and test data (TD). For each defect: the ATL105 rule, what the TC/TD contains, what ATL105 requires, the scope and how it was detected. |
-| Source of truth | BUYPASS Platform ATL105 Message Format Specifications **Release 2026-4** (October 09, 2026). Page numbers are PDF pages. |
+| Source of truth | BUYPASS Platform ATL105 Message Format Specifications **Release 2026-5** (November 06, 2026). Page numbers are PDF pages. |
 | Validated | 3,205 TCs and their 3,479 TD files from `mastercard_credit_output_1611`: <ul><li>MasterCard Credit network: 2,129 TCs / 2,422 TD.</li><li>Data Element Validation: 1,029 / 1,015.</li><li>Terminal & Host Operations: 47 / 42.</li></ul> |
 | Framework | `regression-artifact-validator`: <ul><li>Java `TestDataSpecFieldValidationRunner` – field-by-field, with the App. G/E/I/J/Q/R/T oracles.</li><li>Scripted catalog checks in [Round5_Evidence/scripts](./Round5_Evidence/scripts/).</li><li>Every finding is a row in [MC_Credit_Round5_Findings.csv](./Round5_Evidence/MC_Credit_Round5_Findings.csv) under the `check_id` named below.</li></ul> |
 | Earlier rounds | IDs from earlier rounds (CD-xx, R4-xx) are given in the "Earlier ID" column so earlier responses can be traced. See [Round 4](./MasterCard_Credit_Round4_Validation_2026-11-16.md). |

@@ -1,4 +1,4 @@
-# Conexxus PSPC Training Record — ATL105 2026-4 External Reference
+# Conexxus PSPC Training Record — ATL105 2026-5 External Reference
 
 > Complete record of how the Test Solution was trained on the Conexxus Payment System Product Codes (PSPC):
 > the documents ATL105 referred to but did not include during the original ATL105 training. Use this record to
@@ -12,7 +12,7 @@
 
 ## 1. Why this training was needed
 
-The Test Solution was trained on BUYPASS ATL105 Message Format Specifications 2026-4 (`docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4.pdf`, extracted to `docs/specs/extracted_text_new.txt`). In Appendix K-27, ATL105 says:
+The Test Solution was trained on BUYPASS ATL105 Message Format Specifications 2026-5 (`docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5.pdf`, extracted to `docs/specs/extracted_text_new.txt`). In Appendix K-27, ATL105 says:
 
 > "For a full list of values supported in this field, please refer to the Conexxus PSPC reference document."
 
@@ -27,18 +27,18 @@ That document was not available, so the Table ID 034 value list could not be tra
 
 Both are Conexxus publications. Conexxus is the ASC X9 Registration Authority for the X9.104 Part 2 product codes. Each PDF was extracted with `pypdf` into page-marked text (`--- PAGE N ---`) so that every trained row can cite its page and line.
 
-## 3. Where ATL105 2026-4 needs PSPC
+## 3. Where ATL105 2026-5 needs PSPC
 
-| ATL105 2026-4 anchor | Lines in `extracted_text_new.txt` | What ATL105 says | What was missing | How it is now filled |
+| ATL105 2026-5 anchor | Lines in `extracted_text_new.txt` | What ATL105 says | What was missing | How it is now filled |
 |---|---|---|---|---|
-| Appendix K-27, Table ID 034 note | 36323-36324 | Full value list: see the Conexxus PSPC document | The whole value list | Codes `000`-`999` classified in both PSPC versions |
-| Appendix K-26, Table ID 034 Host-based Purchase Restriction | 36291-36310 | Table ID n3 `034`; Table Data `ans32` (1-32 bytes); only when the request opted in with Method `2`/`3` and the network returned a value; Visa Fleet EMV 2.0 and MC Enhanced Fleet EMV only | Meaning of the codes carried | Structure, opt-in and program gates + PSPC value semantics |
-| Appendix I-46, Table 049 Sub Table 18 Purchase Restriction Method | 31849-31882 | `0` none, `1` chip, `2` host, `3` both; mandatory for MC Enhanced Fleet (MCF/MGF); if absent BUYPASS defaults to no restrictions | — | Opt-in gate for Table 034 |
-| Appendix I-47 availability notice | 31895-31898 | MC Enhanced not in First Data production before June 2026 | — | Reported as a notice |
-| Section 13.2 Element 118 | 24752-24754 | Element 116 = `034` carries Host-based Purchase Restriction | — | Selector linked to Table 034 BRs |
-| Appendix F-1 "Valid Payment Systems Product Codes" | 28593-28612 | Appendix F codes are the valid Element 77 entries | How Appendix F relates to the industry list | Per-code crosswalk with both PSPC versions; Appendix F stays authoritative |
+| Appendix K-27, Table ID 034 note | 36328-36329 | Full value list: see the Conexxus PSPC document | The whole value list | Codes `000`-`999` classified in both PSPC versions |
+| Appendix K-26, Table ID 034 Host-based Purchase Restriction | 36296-36315 | Table ID n3 `034`; Table Data `ans32` (1-32 bytes); only when the request opted in with Method `2`/`3` and the network returned a value; Visa Fleet EMV 2.0 and MC Enhanced Fleet EMV only | Meaning of the codes carried | Structure, opt-in and program gates + PSPC value semantics |
+| Appendix I-46, Table 049 Sub Table 18 Purchase Restriction Method | 31854-31887 | `0` none, `1` chip, `2` host, `3` both; mandatory for MC Enhanced Fleet (MCF/MGF); if absent BUYPASS defaults to no restrictions | — | Opt-in gate for Table 034 |
+| Appendix I-47 availability notice | 31900-31903 | MC Enhanced not in First Data production before March 2027 | — | Reported as a notice |
+| Section 13.2 Element 118 | 24757-24759 | Element 116 = `034` carries Host-based Purchase Restriction | — | Selector linked to Table 034 BRs |
+| Appendix F-1 "Valid Payment Systems Product Codes" | 28598-28617 | Appendix F codes are the valid Element 77 entries | How Appendix F relates to the industry list | Per-code crosswalk with both PSPC versions; Appendix F stays authoritative |
 
-ATL105 does **not** say which PSPC version applies. Appendix F (Element 77) is identical in 2026-3 and 2026-4 (521 normalized lines), so the existing Appendix F oracle remains valid.
+ATL105 does **not** say which PSPC version applies. Appendix F (Element 77) is identical in 2026-3 and 2026-5 (521 normalized lines), so the existing Appendix F oracle remains valid.
 
 ## 4. Training steps executed
 
@@ -48,7 +48,7 @@ ATL105 does **not** say which PSPC version applies. Appendix F (Element 77) is i
 |---|---|---|
 | 1 | Identified the document and hashed it | Conexxus PSPC v4.1, 18 pages |
 | 2 | Searched both ATL105 versions for `PSPC`, `Conexxus`, `PCATS`, `Payment System Product`, `Purchase Restriction` | 6 dependencies anchored (section 3) |
-| 3 | Diffed Appendix F, Table 034 and Sub Table 18 between 2026-3 and 2026-4 | No content change; only the line numbers moved |
+| 3 | Diffed Appendix F, Table 034 and Sub Table 18 between 2026-3 and 2026-5 | No content change; only the line numbers moved |
 | 4 | Stored the PDF and the page-marked text under `docs/specs/` | 728 lines |
 | 5 | Prototyped the parser in Python, then implemented it in Java with fail-fast guards | 413 rows; every code `000`-`999` exactly once |
 | 6 | Classified assignment states | `ASSIGNED`, `DEPRECATED`, `RESERVED_CONEXXUS`, `RESERVED_PROPRIETARY`, `RESERVED_PREAUTHORIZATION`, `UNUSED` |

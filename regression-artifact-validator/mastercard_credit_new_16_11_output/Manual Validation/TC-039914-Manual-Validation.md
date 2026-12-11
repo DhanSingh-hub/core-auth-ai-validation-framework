@@ -2,7 +2,7 @@
 
 **BUYPASS ATL105 MasterCard Credit MERCHANT 01 (POS PLACEHOLDER) Manual / Keyed Purchase/Capture, then Purchase Reversal with Terminal Identifier dif… → declined (to confirm)**
 
-A step-by-step path to check this test case and its test data by hand against ATL105 and to confirm or reject what the AI validation reported. The ATL105 text needed for every check is copied into [section 11](#s11) (each line was found on the stated page), so the specification does not have to be opened. The same release is the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-4 (1).pdf` (byte-identical to the validator's copy).
+A step-by-step path to check this test case and its test data by hand against ATL105 and to confirm or reject what the AI validation reported. The ATL105 text needed for every check is copied into [section 11](#s11) (each line was found on the stated page), so the specification does not have to be opened. The same release is the attached `BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 (1).pdf` (byte-identical to the validator's copy).
 
 | Item | Value |
 |---|---|
@@ -14,7 +14,7 @@ A step-by-step path to check this test case and its test data by hand against AT
 | Type / polarity | `single_rule_broken` Single rule broken / Negative |
 | Template | `G-NR-5add405bcb` |
 | Status in the test case | `ready` |
-| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026) |
+| Specification | BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026) |
 
 **How to read this guide**
 
@@ -576,7 +576,7 @@ Your conclusion: ☐ Agree ☐ Disagree - note: ____________
 
 ## 11. ATL105 text used in this guide
 
-Copied from the BUYPASS Platform ATL105 Message Format Specifications, release 2026-4 (October 09, 2026). Each line below was found on the stated PDF page when this guide was generated.
+Copied from the BUYPASS Platform ATL105 Message Format Specifications, release 2026-5 (November 06, 2026). Each line below was found on the stated PDF page when this guide was generated.
 
 <a id="x-s2-3-1"></a>
 

@@ -1,4 +1,4 @@
-# Run Set 24-11-2026: Defect Sheet (Mastercard Credit, ATL105 2026-4)
+# Run Set 24-11-2026: Defect Sheet (Mastercard Credit, ATL105 2026-5)
 
 <table>
 <thead>
@@ -40,7 +40,7 @@ Specification
 </td>
 <td align="left" valign="top">
 
-BUYPASS Platform ATL105 Message Format Specifications **2026-4**
+BUYPASS Platform ATL105 Message Format Specifications **2026-5**
 
 </td>
 </tr>
@@ -864,7 +864,7 @@ No defect: all checks passed (all 1,522 files present, no orphans, legs = steps,
 </td>
 <td align="left" valign="top">
 
-**The framework's field validator (`TestDataSpecFieldValidationRunner`) wrongly marked correct test data as FAIL.**<br><br>The validator flagged a FAIL on all 973 TCs. Checked against the 2026-4 spec, **1,913 of its 2,165 FAIL findings (88%)** are wrong:<br>• **Segment 130 required everywhere:** it demands chip data even on swiped, keyed, stored-card and fallback transactions. Segment 130 belongs only to the EMV request (§11.8.1, §12.20).<br>• **Expiry always YYMM:** Element 12 (p.13-32) says a keyed card's expiry is **MMYY**.<br>• **Appendix T misread:** it reads `EMVYES` as if the Table ID were inside it. App. T-1 puts Table ID `001` and Length `006` in separate fields, so `EMVYES` is correct.<br>• **Chip service code on swipes:** `101` is valid for a magstripe card; this is not an ATL105 rule.<br>• **Entry mode on follow-ons:** App. J footnote 1 says follow-ons of an original sent as `90` must use **`02`**. The validator wants `90`.<br>• **Split tender 9F02:** checks a chip tag on legs that have no chip data.<br>• **Card Label `AO`:** valid per E13; the validator only accepts `CC`.<br>• **Product total:** side effect of row 4's bad Unit Price.<br>• **Track 1 (`^`) data:** the validator only understands Track 2.<br>Also, it still cites spec **2026-3**, while this run is **2026-4**.<br><br>**Action (framework owners):** fix these rules before the next run. **Don't raise them as test-data defects.**
+**The framework's field validator (`TestDataSpecFieldValidationRunner`) wrongly marked correct test data as FAIL.**<br><br>The validator flagged a FAIL on all 973 TCs. Checked against the 2026-5 spec, **1,913 of its 2,165 FAIL findings (88%)** are wrong:<br>• **Segment 130 required everywhere:** it demands chip data even on swiped, keyed, stored-card and fallback transactions. Segment 130 belongs only to the EMV request (§11.8.1, §12.20).<br>• **Expiry always YYMM:** Element 12 (p.13-32) says a keyed card's expiry is **MMYY**.<br>• **Appendix T misread:** it reads `EMVYES` as if the Table ID were inside it. App. T-1 puts Table ID `001` and Length `006` in separate fields, so `EMVYES` is correct.<br>• **Chip service code on swipes:** `101` is valid for a magstripe card; this is not an ATL105 rule.<br>• **Entry mode on follow-ons:** App. J footnote 1 says follow-ons of an original sent as `90` must use **`02`**. The validator wants `90`.<br>• **Split tender 9F02:** checks a chip tag on legs that have no chip data.<br>• **Card Label `AO`:** valid per E13; the validator only accepts `CC`.<br>• **Product total:** side effect of row 4's bad Unit Price.<br>• **Track 1 (`^`) data:** the validator only understands Track 2.<br>Also, it still cites spec **2026-3**, while this run is **2026-5**.<br><br>**Action (framework owners):** fix these rules before the next run. **Don't raise them as test-data defects.**
 
 </td>
 <td align="left" valign="top">

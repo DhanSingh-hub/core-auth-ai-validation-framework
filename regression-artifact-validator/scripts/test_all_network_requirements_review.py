@@ -201,7 +201,7 @@ class AllNetworkRequirementsReviewTest(unittest.TestCase):
 
     def test_no_automatic_baseline_or_overlay_promotion(self):
         for field, value in (("status", "APPROVED"), ("baselineChanged", True),
-                             ("specificationVersion", "2026-4")):
+                             ("specificationVersion", "2026-5")):
             document = copy.deepcopy(self.document)
             document[field] = value
             with self.assertRaises(ValueError):
@@ -409,7 +409,7 @@ class AllNetworkRequirementsReviewTest(unittest.TestCase):
             {"cardPresence": "NOT_PRESENT", "entryMode": "CONTACTLESS"},
             {"cardPresence": "PRESENT", "channel": "ECOMMERCE"},
             {"entryMode": "CONTACTLESS", "channel": "ECOMMERCE"},
-            {"specification": "Gen2"}, {"version": "2026-4"},
+            {"specification": "Gen2"}, {"version": "2026-5"},
         ):
             with self.assertRaises(ValueError):
                 review.validate_business_context({**original, **changes})
