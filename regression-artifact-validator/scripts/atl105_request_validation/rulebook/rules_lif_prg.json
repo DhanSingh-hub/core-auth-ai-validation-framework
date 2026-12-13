@@ -1,0 +1,2038 @@
+{
+  "slice": "lif_prg",
+  "spec": {
+    "title": "BUYPASS Platform ATL105 Message Format Specifications",
+    "version": "2026-5",
+    "pdf_sha256": "660DB85A28B4DE4CC7FFF9288A1E1D45BA7D26967BD436C5D713252535CCD43F"
+  },
+  "authored_by": "agent:lif_prg",
+  "rules": [
+    {
+      "rule_id": "REQ-LIF-001",
+      "family": "LIF",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [
+        "invalid_state_transition"
+      ],
+      "check": {
+        "type": "followup_sequence_equals_original",
+        "params": {},
+        "semantics": "Rebuild the flow from each step's Prompt Code Transaction Type (8/C reversal, Z TOR, S cancellation, U void of return; 0/4/6 after an Authorization Only with role completion or follow_on = completion). Original = declared link_defs from_step (resolved through follow-ups) else nearest earlier new transaction or completion. Finding when follow-up SequenceNumber != original SequenceNumber."
+      },
+      "quotes": [
+        {
+          "text": "In the case of a preauthorized transaction, the Sequence Number in the Purchase/Capture is the same Sequence Number as in the transaction’s Authorization Only request.",
+          "pdf_page": 409,
+          "printed_page": "13-69",
+          "section": "13.2 Element 86 Sequence Number"
+        },
+        {
+          "text": "In the case of a purchase reversal/void or time-out reversal transaction, the Sequence Number must be the same as in the original transaction request.",
+          "pdf_page": 409,
+          "printed_page": "13-69",
+          "section": "13.2 Element 86 Sequence Number"
+        },
+        {
+          "text": "Sequence Number must persist in all the subsequent transactions that are associated with the initial authorization request.",
+          "pdf_page": 409,
+          "printed_page": "13-69",
+          "section": "13.2 Element 86 Sequence Number"
+        }
+      ],
+      "texts": {
+        "headline": "Follow-up does not reuse the original transaction's Sequence Number",
+        "rule": "A completion, purchase reversal or void, mail/phone reversal, time-out reversal, Authorization Only Reversal or void of merchandise return must carry the same Sequence Number as the original request it completes or reverses.",
+        "why": "ATL105 2026-5 says the Sequence Number identifies a transaction for its whole life: a preauthorized completion reuses the Authorization Only number, and reversals, voids, time-out reversals and Authorization Only Reversals use the number of the original request.",
+        "effect": "The host cannot match the follow-up to its original, so it is processed as unmatched and the lifecycle the test case describes is not exercised.",
+        "fix": "Set the follow-up step's Sequence Number to the value sent in the original request of the same test case."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "0 findings; pilot flows checked in scratch analysis (all follow-ups consistent)."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-002",
+      "family": "LIF",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request",
+          "Totals Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [
+        "invalid_state_transition"
+      ],
+      "check": {
+        "type": "new_request_sequence_unique",
+        "params": {},
+        "semantics": "For each step classified as a new transaction (including Totals Requests), finding when its SequenceNumber equals the SequenceNumber of any earlier step."
+      },
+      "quotes": [
+        {
+          "text": "Each transaction has a unique Sequence Number.",
+          "pdf_page": 409,
+          "printed_page": "13-69",
+          "section": "13.2 Element 86 Sequence Number"
+        },
+        {
+          "text": "Each time any financial transaction request is forwarded to BUYPASS, the financial transaction should be assigned a new Sequence Number by the customer’s host/controller/POS system.",
+          "pdf_page": 40,
+          "printed_page": "2-5",
+          "section": "2.3.1 Time-out by Customer's Host/Controller/POS System"
+        }
+      ],
+      "texts": {
+        "headline": "New transaction reuses a Sequence Number already used in the test case",
+        "rule": "Every new request of a test case (purchase, authorization, return, inquiry, split-tender payment, totals request or a new purchase after a time-out reversal) must use a Sequence Number not used by any earlier step.",
+        "why": "ATL105 2026-5 says each transaction has a unique Sequence Number and that every new financial transaction request should be assigned a new Sequence Number.",
+        "effect": "The host may treat the new request as a duplicate or as a follow-up of the earlier one, so the step does not test what it claims.",
+        "fix": "Give the new request its own Sequence Number, different from all earlier steps; reuse a number only on follow-ups."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 1000,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "0 findings; pilot flows checked in scratch analysis (all follow-ups consistent)."
+      },
+      "open_questions": [
+        "Quarantined 2026-12-13: the only pilot hits are Visa estimated/incremental authorization flows, where Appendix AE (PDF p.729) requires the incremental request to contain the same Sequence Number as the estimated or initial request. Re-enable only with an exemption for those flows."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "quarantined",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-003",
+      "family": "LIF",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "runtime_link",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [
+        "invalid_state_transition"
+      ],
+      "check": {
+        "type": "followup_approval_number_present",
+        "params": {},
+        "semantics": "Finding when a completion, reversal (8/C) or cancellation (S) step has an empty or absent ApprovalNumber (presence only; the value is a runtime link)."
+      },
+      "quotes": [
+        {
+          "text": "Required on reversals for matching information to the original purchase.",
+          "pdf_page": 368,
+          "printed_page": "13-28",
+          "section": "13.2 Element 5 Approval Number"
+        },
+        {
+          "text": "Element No. 5 (Approval Number)—present in the original transaction—must be present and identical in the Authorization Only Reversal transaction.",
+          "pdf_page": 85,
+          "printed_page": "10-6",
+          "section": "10.1.2.2 Authorization Only Reversal Transaction"
+        }
+      ],
+      "texts": {
+        "headline": "Follow-up that must reference the original approval has no Approval Number",
+        "rule": "Purchase reversals and voids, mail/phone reversals, Authorization Only Reversals (cancellations) and preauthorized completions must carry the Approval Number of the original transaction.",
+        "why": "ATL105 2026-5 makes the Approval Number required on reversals for matching to the original, requires it present and identical in an Authorization Only Reversal, and treats a Purchase Request carrying it as preauthorized.",
+        "effect": "The host cannot match the reversal to the original approval, and a completion goes out for a new authorization instead of capturing the preauthorized one.",
+        "fix": "Populate the Approval Number with the value returned in the original transaction's response (a runtime value) on the follow-up step."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "0 findings; pilot flows checked in scratch analysis (all follow-ups consistent)."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-004",
+      "family": "LIF",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "new_purchase_without_approval_number",
+        "params": {},
+        "semantics": "Finding when a step with Prompt Code Transaction Type 0, 4 or 6 that is classified as a new transaction (not a completion) has a non-empty ApprovalNumber."
+      },
+      "quotes": [
+        {
+          "text": "If it is included in a Purchase Request, then the Purchase Request is considered preauthorized, and BUYPASS does not go out for authorization.",
+          "pdf_page": 368,
+          "printed_page": "13-28",
+          "section": "13.2 Element 5 Approval Number"
+        }
+      ],
+      "texts": {
+        "headline": "New purchase request carries an Approval Number, so it is not authorized online",
+        "rule": "A Purchase/Capture, customer-activated Purchase/Capture or Mail/Phone Purchase that starts a new transaction must not carry an Approval Number; only a preauthorized completion carries one.",
+        "why": "ATL105 2026-5 states that if an Approval Number is included in a Purchase Request, the request is considered preauthorized and BUYPASS does not go out for authorization.",
+        "effect": "The host treats the purchase as already approved and skips issuer authorization, so the approval, decline or partial approval the test expects cannot occur.",
+        "fix": "Leave the Approval Number empty on new purchase requests; send it only on completions and reversals that reference an earlier approval."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001415.json",
+          "json_pointer": "/EMV Financial Transaction Request/Standard Message Data Segment/ApprovalNumber",
+          "actual": "0CI2N6",
+          "expected": "no Approval Number (empty) on a purchase that must be authorized online",
+          "computation": "new purchase at step 1 (0 (POS Purchase/Capture)) carries an Approval Number and would be treated as preauthorized"
+        },
+        {
+          "file": "test_data/TD-TC-001416.json",
+          "json_pointer": "/EMV Financial Transaction Request/Standard Message Data Segment/ApprovalNumber",
+          "actual": "0CI2N6",
+          "expected": "no Approval Number (empty) on a purchase that must be authorized online",
+          "computation": "new purchase at step 1 (0 (POS Purchase/Capture)) carries an Approval Number and would be treated as preauthorized"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 314,
+        "tcs": 312,
+        "suppressed": 0,
+        "notes": "All findings are new purchase steps (0/4/6) whose Approval Number is a synthesized stand-in; reviewed TC-001415, TC-001440 step 1, TC-001443 step 1: true defects (Element 5)."
+      },
+      "open_questions": [
+        "Duplicate of REQ-PRS-002 (same check, same 2026-5 quote, same findings); kept out of the report so the defect is counted once."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "quarantined",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-005",
+      "family": "LIF",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [
+        "invalid_state_transition"
+      ],
+      "check": {
+        "type": "tor_terminal_equals_original",
+        "params": {},
+        "semantics": "Finding when a TOR (Z) step's TerminalIdentifier differs from its original's TerminalIdentifier (relation between two values of the same test case)."
+      },
+      "quotes": [
+        {
+          "text": "A TOR must be sent from the same device as the original financial transaction request that resulted in the TOR.",
+          "pdf_page": 40,
+          "printed_page": "2-5",
+          "section": "2.3.1 Time-out by Customer's Host/Controller/POS System"
+        }
+      ],
+      "texts": {
+        "headline": "Time-out reversal is not sent from the original transaction's device",
+        "rule": "A time-out reversal must carry the same Terminal Identifier as the financial transaction request it reverses.",
+        "why": "ATL105 2026-5 states that a TOR must be sent from the same device as the original financial transaction request that resulted in the TOR; the Terminal Identifier identifies that device.",
+        "effect": "The reversal comes from another device, so the host cannot match it to the timed-out transaction.",
+        "fix": "Use the original step's Terminal Identifier on the time-out reversal step."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "0 findings; pilot flows checked in scratch analysis (all follow-ups consistent)."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-006",
+      "family": "LIF",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "CREDIT"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "runtime_link",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "followup_card_data_expiry_only",
+        "params": {},
+        "semantics": "Finding when a follow-up step's CardDiscretionaryBlockData is not exactly 4 digits (corrected = first 4 digits when longer). Length/structure check, so stand-in values are judged."
+      },
+      "quotes": [
+        {
+          "text": "All follow-up transactions should use truncated Track 2 or truncated Track 2 facsimile.",
+          "pdf_page": 81,
+          "printed_page": "10-2",
+          "section": "10.1.1.2 Track Support"
+        },
+        {
+          "text": "The host message should only contain the Account Number, followed by an account delimiter (=), followed by the 4 digit Expiration Date (Storage format – YYMM). No other Card Discretionary Data field follows the 4-digit Expiration Date.",
+          "pdf_page": 94,
+          "printed_page": "10-15..10-16",
+          "section": "10.1.8.2 Track Support Requirements"
+        },
+        {
+          "text": "This scenario applies only to the following credit transactions: ◊ Credit Completions ◊ Credit POS Purchase Reversals ◊ Credit Time Out Reversals ◊ Credit POS Cancellations ◊ Credit Cancellations",
+          "pdf_page": 95,
+          "printed_page": "10-16",
+          "section": "10.1.8.2 Track Support Requirements"
+        }
+      ],
+      "texts": {
+        "headline": "Follow-up sends full card discretionary data instead of only the expiration date",
+        "rule": "On credit follow-ups (completions, reversals and voids, time-out reversals, cancellations, voids of merchandise return) Card Discretionary Block Data must hold only the 4-digit expiration date, with no other discretionary data.",
+        "why": "ATL105 2026-5 says all follow-up transactions should use truncated Track 2, and that credit completions, purchase reversals, time-out reversals and cancellations contain only the Account Number and the 4-digit expiration date.",
+        "effect": "The follow-up carries stored full track data, which the credit regulatory requirements forbid.",
+        "fix": "Send only the card's 4-digit expiration date (YYMM) in Card Discretionary Block Data on the follow-up step."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001440.step2.reversal.json",
+          "json_pointer": "/Financial Transaction Request/Standard Message Data Segment/CardDiscretionaryBlockData",
+          "actual": "300520109074674",
+          "expected": "only the 4-digit expiration date (YYMM), no other discretionary data",
+          "computation": "reversal/void at step 2 (8 (Purchase reversal)); 15 character(s) sent"
+        },
+        {
+          "file": "test_data/TD-TC-001441.step2.timeout-reversal.json",
+          "json_pointer": "/Financial Transaction Request/Standard Message Data Segment/CardDiscretionaryBlockData",
+          "actual": "310120199835469",
+          "expected": "only the 4-digit expiration date (YYMM), no other discretionary data",
+          "computation": "time-out reversal at step 2 (Z (Time-out Reversal)); 15 character(s) sent"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 188,
+        "tcs": 153,
+        "suppressed": 0,
+        "notes": "Track-2 follow-ups carry the full 15-digit discretionary data; reviewed TC-001440 s2, TC-001441 s2, TC-001813 s2/s3: true defects (10.1.8.2)."
+      },
+      "open_questions": [
+        "Overlaps REQ-FLD-008. REQ-FLD-008 is limited to exactly the credit transactions listed on PDF p.95 (completions, POS purchase reversals, time-out reversals, POS cancellations, cancellations); this broader follow-up reading is held back until you decide whether other follow-ups are covered."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "quarantined",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-007",
+      "family": "LIF",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "CREDIT"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "runtime_link",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "followup_expiry_yymm",
+        "params": {
+          "kinds": [
+            "completion",
+            "reversal",
+            "tor",
+            "cancellation"
+          ],
+          "reversal_transaction_types": [
+            "8"
+          ]
+        },
+        "semantics": "For completion, reversal (Transaction Type 8), TOR and cancellation steps whose CardDiscretionaryBlockData is 4 digits: finding when positions 3-4 are not 01-12 (corrected = swapped pairs when positions 1-2 are a month)."
+      },
+      "quotes": [
+        {
+          "text": "The host message should only contain the Account Number, followed by an account delimiter (=), followed by the 4 digit Expiration Date (Storage format – YYMM). No other Card Discretionary Data field follows the 4-digit Expiration Date.",
+          "pdf_page": 94,
+          "printed_page": "10-15..10-16",
+          "section": "10.1.8.2 Track Support Requirements"
+        },
+        {
+          "text": "For a card whose number has been manually entered, the expiration date is in MMYY format, and the other required data depends upon the application.",
+          "pdf_page": 372,
+          "printed_page": "13-32",
+          "section": "13.2 Element 12 Card Discretionary Block Data"
+        }
+      ],
+      "texts": {
+        "headline": "Follow-up expiration date is not in YYMM storage format",
+        "rule": "On credit completions, purchase reversals and voids, time-out reversals and cancellations the 4-digit expiration date in Card Discretionary Block Data must be in YYMM order (year, then month 01-12).",
+        "why": "ATL105 2026-5 specifies the follow-up card data as the Account Number followed by the 4-digit Expiration Date in storage format YYMM; a manually keyed original uses MMYY.",
+        "effect": "The follow-up carries an expiration date whose month part is not a valid month.",
+        "fix": "Send the expiration date as YYMM on the follow-up; for a keyed original entered as MMYY, swap the two digit pairs."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001634.step2.reversal.json",
+          "json_pointer": "/Financial Transaction Request/Standard Message Data Segment/CardDiscretionaryBlockData",
+          "actual": "0931",
+          "expected": "expiration date in YYMM storage format (positions 3-4 = month 01-12)",
+          "computation": "reversal/void at step 2 (8 (Purchase reversal)); positions 3-4 = 31 is not a month"
+        },
+        {
+          "file": "test_data/TD-TC-001635.step2.timeout-reversal.json",
+          "json_pointer": "/Financial Transaction Request/Standard Message Data Segment/CardDiscretionaryBlockData",
+          "actual": "0728",
+          "expected": "expiration date in YYMM storage format (positions 3-4 = month 01-12)",
+          "computation": "time-out reversal at step 2 (Z (Time-out Reversal)); positions 3-4 = 28 is not a month"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 95,
+        "tcs": 78,
+        "suppressed": 0,
+        "notes": "Follow-ups of keyed/COF/fallback originals copy MMYY (e.g. 0931); reviewed TC-001634 s2, TC-001635 s2, TC-001640 s2-4."
+      },
+      "open_questions": [
+        "Follow-ups of keyed originals: Element 12 keeps MMYY for manual entry, section 10.1.8.2 requires YYMM on follow-ups; confirm the conversion is expected."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-008",
+      "family": "LIF",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "CREDIT",
+          "DEBIT"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "followup_pan_entry_mode",
+        "params": {
+          "strict_90_to_02_kinds": [
+            "completion",
+            "reversal"
+          ],
+          "lenient_90_or_02_kinds": [
+            "tor",
+            "cancellation"
+          ]
+        },
+        "semantics": "Compare table 005 positions 1-2 of a follow-up with those of its root original: root 90 -> completion/reversal must be 02, TOR/cancellation 90 or 02; otherwise equal to the root's mode."
+      },
+      "quotes": [
+        {
+          "text": "Note: The POS Entry Mode values listed below must persist throughout the lifecycle of the transactions, except as noted below the Valid PAN Entry Mode Codes table.",
+          "pdf_page": 638,
+          "printed_page": "J-1",
+          "section": "Appendix J Valid Point-of-Service Entry Mode Codes"
+        },
+        {
+          "text": "These transactions will use the same PAN Entry Mode code as their corresponding original Purchase or Authorization transaction, with one exception: They will use a PAN Entry Mode code 02 when referencing an original Purchase or Authorization transaction in which a PAN Entry Mode code 90 was used.",
+          "pdf_page": 638,
+          "printed_page": "J-1",
+          "section": "Appendix J Valid Point-of-Service Entry Mode Codes"
+        }
+      ],
+      "texts": {
+        "headline": "Follow-up POS entry mode does not persist from the original transaction",
+        "rule": "The PAN entry mode (Variable Information table 005, positions 1-2) of a follow-up must equal that of its original; voids, reversals and completions of an original sent with 90 must use 02.",
+        "why": "ATL105 2026-5 Appendix J says POS entry mode values must persist throughout the lifecycle, and that voids and completions, which pass only account number and expiration date, use 02 when the original used 90.",
+        "effect": "The follow-up claims a card-read method that does not match the original or the data actually sent.",
+        "fix": "Copy the original's PAN entry mode into the follow-up's table 005, using 02 instead of 90 for voids, reversals and completions."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001526.step2.reversal.json",
+          "json_pointer": "/Financial Transaction Request/Variable Information Data Segment/VariableInformationSection/0/VariableInformation",
+          "actual": "901",
+          "expected": "PAN entry mode 02 in positions 1-2",
+          "computation": "reversal/void at step 2 (8 (Purchase reversal)); original step 1 used 90"
+        },
+        {
+          "file": "test_data/TD-TC-001528.step2.void.json",
+          "json_pointer": "/Financial Transaction Request/Variable Information Data Segment/VariableInformationSection/0/VariableInformation",
+          "actual": "901",
+          "expected": "PAN entry mode 02 in positions 1-2",
+          "computation": "reversal/void at step 2 (8 (Purchase reversal)); original step 1 used 90"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 15,
+        "tcs": 14,
+        "suppressed": 0,
+        "notes": "Completions/reversals/voids of 90 originals keep 90 instead of 02; reviewed TC-001526 s2, TC-001528 s2 (Appendix J fn 1)."
+      },
+      "open_questions": [
+        "Appendix J names only Voids and Completions for the 90->02 exception; time-out reversals and cancellations of a 90 original currently accept 90 or 02."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-009",
+      "family": "LIF",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [
+        "invalid_state_transition"
+      ],
+      "check": {
+        "type": "reversal_amount_equals_original",
+        "params": {},
+        "semantics": "For reversal (8/C) and TOR steps whose leg does not declare requires_prior_outcome = partial: finding per differing amount field when Fuel+Nonfuel+Tax+Cash differs from the original's total."
+      },
+      "quotes": [
+        {
+          "text": "BUYPASS supports reversal of a partially approved original authorization and NOT a partial reversal of an original transaction.",
+          "pdf_page": 84,
+          "printed_page": "10-5",
+          "section": "10.1.2.1 Partial Approval Transaction"
+        },
+        {
+          "text": "The amount in a Reversal (Void) request must be the amount approved in the original transaction response when a transaction has been partially approved.",
+          "pdf_page": 84,
+          "printed_page": "10-5",
+          "section": "10.1.2.1 Partial Approval Transaction"
+        }
+      ],
+      "texts": {
+        "headline": "Reversal or time-out reversal amount differs from the original requested amount",
+        "rule": "A purchase reversal, void or mail/phone reversal of a fully approved transaction, and a time-out reversal, must carry the amounts of the original request; partial reversals are not supported.",
+        "why": "ATL105 2026-5 states BUYPASS supports reversal of a partially approved original authorization and NOT a partial reversal of an original transaction; after a partial approval the reversal uses the approved amount.",
+        "effect": "The host receives a partial or excess reversal that it does not support.",
+        "fix": "Set the reversal amounts to those of the original request (after a partial approval, to the approved amount from the response)."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "0 findings; pilot flows checked in scratch analysis (all follow-ups consistent)."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-010",
+      "family": "LIF",
+      "category": "TEST_DESIGN",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "runtime_link",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "tor_after_partial_amount",
+        "params": {},
+        "semantics": "For TOR steps whose leg declares requires_prior_outcome = partial: finding when the amounts differ from the original request."
+      },
+      "quotes": [
+        {
+          "text": "The amount in a TOR request must be the amount requested in the original transaction response when a transaction has been partially approved.",
+          "pdf_page": 84,
+          "printed_page": "10-5",
+          "section": "10.1.2.1 Partial Approval Transaction"
+        },
+        {
+          "text": "The amount in a TOR request must be the amount approved in the original transaction response when a transaction has been partially approved.",
+          "pdf_page": 98,
+          "printed_page": "10-19",
+          "section": "10.2.2.1 Partial Approval Transaction (debit)"
+        }
+      ],
+      "texts": {
+        "headline": "Time-out reversal after a partial approval uses the approved amount",
+        "rule": "After a partially approved original, the time-out reversal amount must be the amount requested in the original transaction (credit section reading).",
+        "why": "ATL105 2026-5 section 10.1.2.1 says the amount in a TOR request must be the amount requested in the original transaction response when a transaction has been partially approved.",
+        "effect": "The time-out reversal reverses a different amount than the credit section prescribes.",
+        "fix": "Once the reading is confirmed, carry the original request amount on the time-out reversal instead of the response's approved amount."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 0,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "quarantined - not run; analysis: 8 TOR-after-partial steps would fire under the credit 'requested' reading"
+      },
+      "open_questions": [
+        "2026-5 conflict: credit 10.1.2.1 says TOR amount = amount 'requested', while 10.1.6.4.4 (FSA) and 10.2.2.1 (debit) say 'approved'. Pilot: 8 TOR steps use the approved amount (would fire under the credit reading, 0 under the other)."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "quarantined",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-011",
+      "family": "LIF",
+      "category": "TEST_DESIGN",
+      "severity": "High",
+      "scope": "tc",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ]
+      },
+      "negative_classes_exempt": [
+        "invalid_state_transition",
+        "business_rule"
+      ],
+      "check": {
+        "type": "tor_original_type_and_order",
+        "params": {
+          "tor_original_transaction_types": [
+            "0",
+            "4",
+            "6"
+          ]
+        },
+        "semantics": "For every TOR: finding when its original's Transaction Type is not 0/4/6, or when a new request or Totals Request sits between the original and the TOR (earlier TOR retries excepted)."
+      },
+      "quotes": [
+        {
+          "text": "A TOR is generated when any of the following transactions is unsuccessful: • POS Purchase/Capture transaction • CAT Purchase/Capture transaction • Mail/Phone Purchase transaction",
+          "pdf_page": 39,
+          "printed_page": "2-4",
+          "section": "2.3 Unsuccessful Financial Transactions"
+        },
+        {
+          "text": "A TOR can only be sent for financial transactions. To remove the hold on an authorization only transaction, the device must send a cancellation transaction instead of a TOR.",
+          "pdf_page": 47,
+          "printed_page": "2-12",
+          "section": "2.3.4 Summary of TOR Processing Rules"
+        }
+      ],
+      "texts": {
+        "headline": "Time-out reversal reverses a transaction type that does not allow one",
+        "rule": "A time-out reversal may only follow a Purchase/Capture, customer-activated Purchase/Capture or Mail/Phone Purchase (including a preauthorized completion), and is sent before any new request from the device.",
+        "why": "ATL105 2026-5 says a TOR is generated for unsuccessful POS or CAT Purchase/Capture and Mail/Phone Purchase transactions, that an Authorization Only is cancelled instead, and that a queued TOR goes ahead of the next financial transaction.",
+        "effect": "The flow describes a reversal the host does not support or receives out of order.",
+        "fix": "Reverse authorizations with a Cancellation (S) and place each time-out reversal directly after the transaction it reverses."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 606,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "0 findings; pilot flows checked in scratch analysis (all follow-ups consistent)."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-012",
+      "family": "LIF",
+      "category": "TEST_DESIGN",
+      "severity": "Medium",
+      "scope": "tc",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ]
+      },
+      "negative_classes_exempt": [
+        "invalid_state_transition"
+      ],
+      "check": {
+        "type": "tor_attempt_limit",
+        "params": {
+          "max_attempts": 3
+        },
+        "semantics": "Count TOR steps per original; finding at attempt max_attempts + 1."
+      },
+      "quotes": [
+        {
+          "text": "A TOR should never be attempted more than 3 times.",
+          "pdf_page": 47,
+          "printed_page": "2-12",
+          "section": "2.3.4 Summary of TOR Processing Rules"
+        }
+      ],
+      "texts": {
+        "headline": "Time-out reversal attempted more than three times",
+        "rule": "A test case must not send more than three time-out reversal attempts for the same original transaction.",
+        "why": "ATL105 2026-5 summarizes the TOR rules: a TOR should never be attempted more than 3 times.",
+        "effect": "The flow exercises retry behaviour outside the documented limit.",
+        "fix": "Limit the time-out reversal retries for one original transaction to three attempts."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 606,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "0 findings; pilot flows checked in scratch analysis (all follow-ups consistent)."
+      },
+      "open_questions": [
+        "Section 2.3.1 also says 'three attempts on each available connection route'; the rule uses the 2.3.4 limit of 3 per test case."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-013",
+      "family": "LIF",
+      "category": "TEST_DESIGN",
+      "severity": "High",
+      "scope": "tc",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ]
+      },
+      "negative_classes_exempt": [
+        "invalid_state_transition",
+        "business_rule"
+      ],
+      "check": {
+        "type": "followup_original_type",
+        "params": {},
+        "semantics": "For cancellation/completion/void-of-return/reversal steps: finding when the original's Transaction Type is not in the allowed set (S, completion: 3/5/B; U: 7; 8: 0/4/6; C: 0/4/6 within a 6/B flow)."
+      },
+      "quotes": [
+        {
+          "text": "Cancels a stored value card, credit Authorization Only transaction, and debit Authorization Only transaction.",
+          "pdf_page": 546,
+          "printed_page": "G-2",
+          "section": "Appendix G Valid Transaction Type Codes"
+        },
+        {
+          "text": "The Authorization Only Reversal transaction enables a merchant to reverse the following credit card transactions within required timeframes: POS Authorization Only [Transaction Type code “3”]); POS Mail/Phone Authorization Only [Transaction Type code “B”]); and CAT Authorization Only [Transaction Type code “5”]).",
+          "pdf_page": 409,
+          "printed_page": "13-69",
+          "section": "13.2 Element 86 Sequence Number"
+        },
+        {
+          "text": "In the case of a preauthorized transaction, the Sequence Number in the Purchase/Capture is the same Sequence Number as in the transaction’s Authorization Only request.",
+          "pdf_page": 409,
+          "printed_page": "13-69",
+          "section": "13.2 Element 86 Sequence Number"
+        }
+      ],
+      "texts": {
+        "headline": "Follow-up references an original transaction of the wrong type",
+        "rule": "A Cancellation (S) and a preauthorized completion must follow an Authorization Only (3, 5 or B); a purchase reversal or void (8) a purchase or completion; a mail/phone reversal (C) a mail/phone purchase; a void of merchandise return (U) a merchandise return.",
+        "why": "ATL105 2026-5 Appendix G and the Authorization Only Reversal rules define which original each follow-up type cancels, reverses or completes.",
+        "effect": "The host cannot apply the follow-up to the original, so the flow is not a valid lifecycle.",
+        "fix": "Use the follow-up transaction type that matches the original (S for authorizations, 8 for purchases, C for mail/phone purchases, U for returns)."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 606,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "0 findings; pilot flows checked in scratch analysis (all follow-ups consistent)."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-014",
+      "family": "LIF",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [
+        "invalid_state_transition",
+        "business_rule"
+      ],
+      "check": {
+        "type": "prompt_transaction_type_matches_leg",
+        "params": {},
+        "semantics": "Finding when the TD Prompt Code TransactionType differs from tx_legs[].code or is outside the role's allowed set (role_transaction_types defaults in the check)."
+      },
+      "quotes": [
+        {
+          "text": "In the case of a financial transaction, position no. 1 is the Transaction Type (For a list of valid entries, please see Appendix G. Valid Transaction Type Codes.); and position nos. 2–4 are the Card Type (For a list of valid entries, please see Appendix E. Valid Card Type Codes.).",
+          "pdf_page": 401,
+          "printed_page": "13-61",
+          "section": "13.2 Element 78 Prompt Code"
+        },
+        {
+          "text": "Z Time-out Reversal Time-out reversal",
+          "pdf_page": 546,
+          "printed_page": "G-2",
+          "section": "Appendix G Valid Transaction Type Codes"
+        }
+      ],
+      "texts": {
+        "headline": "Prompt Code Transaction Type does not match the step's role",
+        "rule": "The Transaction Type in each step's Prompt Code must equal the step's declared leg code and be a valid Appendix G code for its lifecycle role (for example Z for a time-out reversal, S for a cancellation).",
+        "why": "ATL105 2026-5 says position 1 of a financial Prompt Code is the Transaction Type from Appendix G, which assigns one code to each transaction type.",
+        "effect": "The host processes the step as a different transaction type than the flow intends.",
+        "fix": "Set the Prompt Code Transaction Type to the Appendix G code of the step's role."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "0 findings; pilot flows checked in scratch analysis (all follow-ups consistent)."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-015",
+      "family": "LIF",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "local_date_time_only_on_capture_and_tor",
+        "params": {
+          "allowed_transaction_types": [
+            "0",
+            "4",
+            "Z"
+          ],
+          "completion_transaction_types": [
+            "0",
+            "4",
+            "6"
+          ],
+          "debit_programs": [
+            "DEBIT"
+          ],
+          "original_purchase_capture_allowed": true
+        },
+        "semantics": "Finding when LocalDateandLocalTime is populated and the Transaction Type is not 0, 4 or Z (6 also allowed on a completion; S allowed for DEBIT programs)."
+      },
+      "quotes": [
+        {
+          "text": "The local date and local time is only sent in a POS and CAT Capture transaction. Merchant should also send terminal local date and time for Debit Cancellation and Time out Reversal transactions.",
+          "pdf_page": 388,
+          "printed_page": "13-48",
+          "section": "13.2 Element 49 Local Date and Local Time"
+        },
+        {
+          "text": "Identifies the local date (MMDDYY) and local time (HHMM) of a preauthorized transaction.",
+          "pdf_page": 388,
+          "printed_page": "13-48",
+          "section": "13.2 Element 49 Local Date and Local Time"
+        }
+      ],
+      "texts": {
+        "headline": "Local Date and Local Time sent on a transaction that does not carry it",
+        "rule": "Local Date and Local Time is sent only on POS and customer-activated Capture transactions and on time-out reversals (and debit cancellations); it must be empty on authorizations, returns, reversals, cancellations, inquiries and similar requests.",
+        "why": "ATL105 2026-5 Element 49 says the local date and local time is only sent in a POS and CAT Capture transaction, and that merchants should also send it for Debit Cancellation and Time-out Reversal transactions.",
+        "effect": "The request carries a preauthorization date and time that does not apply to its transaction type.",
+        "fix": "Leave Local Date and Local Time empty on this step."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001440.step2.reversal.json",
+          "json_pointer": "/Financial Transaction Request/Standard Message Data Segment/LocalDateandLocalTime",
+          "actual": "0615251430",
+          "expected": "empty: Local Date and Local Time is sent only in POS/CAT Capture transactions and time-out reversals",
+          "computation": "reversal/void at step 2 (8 (Purchase reversal))"
+        },
+        {
+          "file": "test_data/TD-TC-001442.step2.void.json",
+          "json_pointer": "/Financial Transaction Request/Standard Message Data Segment/LocalDateandLocalTime",
+          "actual": "0615251430",
+          "expected": "empty: Local Date and Local Time is sent only in POS/CAT Capture transactions and time-out reversals",
+          "computation": "reversal/void at step 2 (8 (Purchase reversal))"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 436,
+        "tcs": 325,
+        "suppressed": 1,
+        "notes": "LDT 0615251430 sent on auth-only, return, reversal, cancellation, inquiry steps; reviewed TC-001440 s2, TC-001442 s2, TC-001813 s2; 1 suppressed negative target."
+      },
+      "open_questions": [
+        "Is a new (not preauthorized) Purchase/Capture 0/4 a 'POS and CAT Capture transaction'? Currently allowed; Appendix B's POS purchase example leaves the field empty. Flagging them would add the new purchase steps of the pilot."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-016",
+      "family": "LIF",
+      "category": "TEST_DATA",
+      "severity": "Low",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "tor_local_date_time_present",
+        "params": {},
+        "semantics": "Finding when a TOR (Z) step has an empty or absent LocalDateandLocalTime."
+      },
+      "quotes": [
+        {
+          "text": "The local date and local time is only sent in a POS and CAT Capture transaction. Merchant should also send terminal local date and time for Debit Cancellation and Time out Reversal transactions.",
+          "pdf_page": 388,
+          "printed_page": "13-48",
+          "section": "13.2 Element 49 Local Date and Local Time"
+        }
+      ],
+      "texts": {
+        "headline": "Time-out reversal does not carry the terminal local date and time",
+        "rule": "A time-out reversal should carry the terminal Local Date and Local Time.",
+        "why": "ATL105 2026-5 Element 49 says merchants should also send terminal local date and time for Time-out Reversal transactions.",
+        "effect": "The host cannot pass the reversal's local date and time to the card association.",
+        "fix": "Populate Local Date and Local Time (MMDDYYHHMM) on the time-out reversal step."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "0 findings; pilot flows checked in scratch analysis (all follow-ups consistent)."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-017",
+      "family": "LIF",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [
+        "invalid_state_transition"
+      ],
+      "check": {
+        "type": "retry_same_credentials",
+        "params": {},
+        "semantics": "A retry = later follow-up with the same kind, Transaction Type and original as an earlier one; finding when AccountNumber or CardDiscretionaryBlockData differs from the first attempt."
+      },
+      "quotes": [
+        {
+          "text": "In the event of a ‘Retry’ of a ‘Follow-on’ transaction (Reversals, Completions, Cancellations, Void of Merchandise Return, and Timeout reversals) by the merchant, the merchant should use the same credentials for the retry as were used in the initial attempt.",
+          "pdf_page": 365,
+          "printed_page": "13-25",
+          "section": "13.2 Element 2 Account Number"
+        }
+      ],
+      "texts": {
+        "headline": "Retried follow-up uses different card credentials than the first attempt",
+        "rule": "When a follow-up (reversal, completion, cancellation, void of return or time-out reversal) is retried, the retry must carry the same Account Number and Card Discretionary Block Data as the first attempt.",
+        "why": "ATL105 2026-5 says that in the event of a retry of a follow-on transaction, the merchant should use the same credentials for the retry as were used in the initial attempt.",
+        "effect": "The retry no longer matches the first attempt, so the host may treat it as a different request.",
+        "fix": "Copy the Account Number and Card Discretionary Block Data of the first attempt into every retry step."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "0 findings; pilot flows checked in scratch analysis (all follow-ups consistent)."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-LIF-018",
+      "family": "LIF",
+      "category": "TEST_DESIGN",
+      "severity": "High",
+      "scope": "tc",
+      "applies_to": {
+        "programs": [
+          "CREDIT"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ]
+      },
+      "negative_classes_exempt": [
+        "invalid_state_transition"
+      ],
+      "check": {
+        "type": "partial_approval_original_supported",
+        "params": {
+          "partial_approval_transaction_types": [
+            "0",
+            "3",
+            "5"
+          ]
+        },
+        "semantics": "For legs declaring requires_prior_outcome = partial: finding when the original's Transaction Type is not 0/3/5 or its PartialApprovalIndicator is not 1."
+      },
+      "quotes": [
+        {
+          "text": "Partial Approval transactions are supported for: • POS Purchase • POS Authorization Only • CAT Authorization Only",
+          "pdf_page": 84,
+          "printed_page": "10-5",
+          "section": "10.1.2.1 Partial Approval Transaction"
+        },
+        {
+          "text": "Note: This information is returned when a Partial Approval Indicator value of 1 is sent in Partial Approval Indicator (Element No. 121).",
+          "pdf_page": 84,
+          "printed_page": "10-5",
+          "section": "10.1.2.1 Partial Approval Transaction"
+        }
+      ],
+      "texts": {
+        "headline": "Partial-approval flow built on a transaction that does not support partial approval",
+        "rule": "A follow-up that depends on a partial approval needs an original POS Purchase, POS Authorization Only or CAT Authorization Only sent with Partial Approval Indicator 1.",
+        "why": "ATL105 2026-5 lists Partial Approval as supported only for POS Purchase, POS Authorization Only and CAT Authorization Only, returned when Partial Approval Indicator 1 is sent.",
+        "effect": "The original cannot be partially approved, so the step relying on the partial approval cannot be exercised.",
+        "fix": "Base partial-approval flows on a POS Purchase, POS Authorization Only or CAT Authorization Only original with Partial Approval Indicator 1."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 606,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "0 findings; pilot flows checked in scratch analysis (all follow-ups consistent)."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRG-001",
+      "family": "PRG",
+      "category": "TEST_DESIGN",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "CREDIT"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "prompt_card_type_matches_program",
+        "params": {
+          "program_card_types": {
+            "CREDIT": [
+              "020"
+            ]
+          }
+        },
+        "semantics": "Finding when PromptCode CardType is not in program_card_types[BR program]."
+      },
+      "quotes": [
+        {
+          "text": "The following table contains Card Type codes sent by the device to the host as part of the 4-character Prompt Code used in financial transaction processing:",
+          "pdf_page": 521,
+          "printed_page": "E-4",
+          "section": "Appendix E Valid Card Type Codes"
+        },
+        {
+          "text": "020 Credit Credit",
+          "pdf_page": 521,
+          "printed_page": "E-4",
+          "section": "Appendix E Valid Card Type Codes"
+        }
+      ],
+      "texts": {
+        "headline": "Prompt Code Card Type does not match the card program",
+        "rule": "Every financial request of a credit card test case must send Card Type 020 (Credit) in positions 2-4 of the Prompt Code.",
+        "why": "ATL105 2026-5 says positions 2-4 of a financial Prompt Code are the Card Type from Appendix E, whose financial Prompt Code table lists 020 as Credit.",
+        "effect": "The host routes the request as a different card program than the business requirement under test.",
+        "fix": "Set the Prompt Code Card Type to the Appendix E code of the program (020 for credit)."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 1,
+        "notes": "0 findings; pilot flows checked in scratch analysis (all follow-ups consistent)."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRG-002",
+      "family": "PRG",
+      "category": "TEST_DESIGN",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "CREDIT"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [
+        "invalid_state_transition",
+        "business_rule"
+      ],
+      "check": {
+        "type": "transaction_type_supported_for_program",
+        "params": {
+          "supported_transaction_types": [
+            "0",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "B",
+            "C",
+            "E",
+            "S",
+            "U",
+            "Z"
+          ]
+        },
+        "semantics": "Finding when the Prompt Code TransactionType is not in supported_transaction_types."
+      },
+      "quotes": [
+        {
+          "text": "The following point-of-sale transactions are supported for credit card processing: • Purchase/Capture • Purchase Reversal • Authorization Only • Merchandise Return • Time-out Reversal • Mail/Phone Purchase • Mail/Phone Authorization Only • Mail/Phone Reversal • Void of Merchandise Return • Balance Inquiry • Partial Approval • Authorization Only Reversal",
+          "pdf_page": 83,
+          "printed_page": "10-4",
+          "section": "10.1.2 Supported Transaction Types"
+        },
+        {
+          "text": "A Account Verification Account verification",
+          "pdf_page": 546,
+          "printed_page": "G-2",
+          "section": "Appendix G Valid Transaction Type Codes"
+        }
+      ],
+      "texts": {
+        "headline": "Transaction type not supported for credit card processing",
+        "rule": "Each financial step of a credit card test case must use a Transaction Type that section 10.1.2 lists as supported for credit (0, 3, 4, 5, 6, 7, 8, B, C, E, S, U, Z).",
+        "why": "ATL105 2026-5 section 10.1.2 lists the point-of-sale and customer-activated transactions supported for credit card processing; other Appendix G types, such as Account Verification, are not listed for credit.",
+        "effect": "The host does not support the request for a credit card, so the test cannot exercise its intent.",
+        "fix": "Use a supported credit transaction type, or move the scenario to a program that supports it."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001569.json",
+          "json_pointer": "/Financial Transaction Request/Standard Message Data Segment/PromptCode/TransactionType",
+          "actual": "A (Account Verification)",
+          "expected": "a transaction type supported for credit card processing (0, 3, 4, 5, 6, 7, 8, B, C, E, S, U, Z)",
+          "computation": "step 1"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 1,
+        "tcs": 1,
+        "suppressed": 0,
+        "notes": "Single Account Verification (A) TC; A is not in the 10.1.2 credit list."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRG-003",
+      "family": "PRG",
+      "category": "TEST_DESIGN",
+      "severity": "High",
+      "scope": "tc",
+      "applies_to": {
+        "programs": [
+          "CREDIT"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ]
+      },
+      "negative_classes_exempt": [
+        "invalid_state_transition",
+        "business_rule"
+      ],
+      "check": {
+        "type": "customer_activated_flow_types",
+        "params": {
+          "customer_activated_transaction_types": [
+            "4",
+            "5",
+            "Z",
+            "S"
+          ],
+          "customer_activated_originals": [
+            "4",
+            "5"
+          ]
+        },
+        "semantics": "For steps whose root original has Transaction Type 4 or 5: finding when the step's Transaction Type is not 4, 5, Z or S."
+      },
+      "quotes": [
+        {
+          "text": "Note: The following customer-activated transactions are supported for credit card processing: • Purchase/Capture • Authorization Only • Time-out Reversal • Partial Approval • Authorization Only Reversal",
+          "pdf_page": 83,
+          "printed_page": "10-4",
+          "section": "10.1.2 Supported Transaction Types"
+        }
+      ],
+      "texts": {
+        "headline": "Customer-activated flow uses a transaction type not supported for CAT credit",
+        "rule": "In a credit flow started by a customer-activated transaction (4 or 5), every step must be a customer-activated Purchase/Capture, Authorization Only, Time-out Reversal or Authorization Only Reversal.",
+        "why": "ATL105 2026-5 lists only Purchase/Capture, Authorization Only, Time-out Reversal, Partial Approval and Authorization Only Reversal as customer-activated transactions supported for credit.",
+        "effect": "The flow asks the host for a customer-activated transaction it does not support for credit.",
+        "fix": "Use only supported customer-activated transaction types in the flow, or model the scenario on a POS device."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 606,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "0 findings; pilot flows checked in scratch analysis (all follow-ups consistent)."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRG-004",
+      "family": "PRG",
+      "category": "TEST_DESIGN",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [
+        "invalid_state_transition",
+        "business_rule"
+      ],
+      "check": {
+        "type": "emv_request_transaction_type",
+        "params": {
+          "emv_transaction_types": [
+            "0",
+            "3",
+            "4",
+            "5",
+            "7",
+            "8",
+            "E",
+            "S",
+            "Z"
+          ]
+        },
+        "semantics": "Finding when an EMV Financial Transaction Request carries a Transaction Type outside emv_transaction_types (4/5 accepted)."
+      },
+      "quotes": [
+        {
+          "text": "The following point-of-sale transactions are supported for EMV card processing: • Purchase • Purchase/Capture • Authorization Only • Merchandise Return • Purchase Reversal • Balance Inquiry • Cancellation • Time-out Reversal (TOR)",
+          "pdf_page": 161,
+          "printed_page": "10-82",
+          "section": "10.14.2.4 Supported Transaction Types"
+        }
+      ],
+      "texts": {
+        "headline": "EMV request sent for a transaction type not supported for EMV",
+        "rule": "An EMV Financial Transaction Request may carry only transaction types supported for EMV: Purchase/Capture, Authorization Only, Merchandise Return, Purchase Reversal, Balance Inquiry, Cancellation and Time-out Reversal.",
+        "why": "ATL105 2026-5 section 10.14.2.4 lists the transactions supported for EMV card processing; mail/phone transactions, void of merchandise return and account verification are not listed.",
+        "effect": "The host does not support the EMV request for that transaction type.",
+        "fix": "Send the step as a Financial Transaction Request without EMV data, or use a transaction type supported for EMV."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 191,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "0 findings; pilot flows checked in scratch analysis (all follow-ups consistent)."
+      },
+      "open_questions": [
+        "Section 10.14.2.4 lists point-of-sale transactions only; customer-activated 4/5 on EMV requests are currently accepted."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRG-005",
+      "family": "PRG",
+      "category": "TEST_DESIGN",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "CREDIT"
+        ],
+        "networks": [
+          "VISA",
+          "MASTERCARD"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "no_cash_back_on_credit",
+        "params": {},
+        "semantics": "Finding when CashAmount is all digits and greater than zero."
+      },
+      "quotes": [
+        {
+          "text": "Identifies the cash back amount of a transaction.",
+          "pdf_page": 375,
+          "printed_page": "13-35",
+          "section": "13.2 Element 17 Cash Amount"
+        },
+        {
+          "text": "First Data does not support cashback for Visa or MasterCard credit / Signature Debit transactions.",
+          "pdf_page": 160,
+          "printed_page": "10-81",
+          "section": "10.14.1 Process Overview"
+        }
+      ],
+      "texts": {
+        "headline": "Cash back amount sent on a Visa or MasterCard credit transaction",
+        "rule": "Visa and MasterCard credit requests must not carry a Cash Amount (cash back).",
+        "why": "ATL105 2026-5 defines Cash Amount as the cash back amount of a transaction and states that First Data does not support cashback for Visa or MasterCard credit / Signature Debit transactions.",
+        "effect": "The request asks for cash back that is not supported for the card program, so it is not processed as the credit transaction under test.",
+        "fix": "Leave Cash Amount empty on Visa and MasterCard credit requests."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001415.json",
+          "json_pointer": "/EMV Financial Transaction Request/Standard Message Data Segment/CashAmount",
+          "actual": "1",
+          "expected": "no Cash Amount (empty): cash back is not supported for this card program",
+          "computation": "new transaction at step 1 (0 (POS Purchase/Capture))"
+        },
+        {
+          "file": "test_data/TD-TC-001416.json",
+          "json_pointer": "/EMV Financial Transaction Request/Standard Message Data Segment/CashAmount",
+          "actual": "1",
+          "expected": "no Cash Amount (empty): cash back is not supported for this card program",
+          "computation": "new transaction at step 1 (0 (POS Purchase/Capture))"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 908,
+        "tcs": 592,
+        "suppressed": 0,
+        "notes": "Cash Amount '1' (qe_example_value) on every financial step; reviewed TC-001415, TC-001440 s1/s2."
+      },
+      "open_questions": [
+        "Duplicate of REQ-PRS-004 (cash back on Visa/MasterCard credit, same quotes, same findings); kept out of the report so the defect is counted once."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "quarantined",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRG-006",
+      "family": "PRG",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "amount_length_for_card_type",
+        "params": {
+          "max_digits": 7,
+          "eight_digit_networks": [
+            "AMEX"
+          ]
+        },
+        "semantics": "Unless the BR network is in eight_digit_networks: finding when FuelPurchaseAmount or NonfuelAmount has more than max_digits characters."
+      },
+      "quotes": [
+        {
+          "text": "Note: A maximum length of 8 bytes is allowed for American Express cards only. A maximum length of 7 bytes is allowed for all other card types.",
+          "pdf_page": 393,
+          "printed_page": "13-53",
+          "section": "13.2 Element 58 Nonfuel Amount"
+        },
+        {
+          "text": "Note: A maximum length of 8 bytes is allowed for American Express cards only. A maximum length of 7 bytes is allowed for all other card types.",
+          "pdf_page": 385,
+          "printed_page": "13-45",
+          "section": "13.2 Element 41 Fuel Purchase Amount"
+        }
+      ],
+      "texts": {
+        "headline": "Fuel or nonfuel amount longer than 7 digits for a non-Amex card",
+        "rule": "Fuel Purchase Amount and Nonfuel Amount may have at most 7 digits for every card type other than American Express.",
+        "why": "ATL105 2026-5 says a maximum length of 8 bytes is allowed for American Express cards only and 7 bytes for all other card types.",
+        "effect": "The amount exceeds the length the host accepts for the card type.",
+        "fix": "Use an amount of at most 7 digits, without extra leading zeros, for non-American Express cards."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "0 findings; pilot flows checked in scratch analysis (all follow-ups consistent)."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:lif_prg",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "slice": "core_fields",
+  "spec": {"title": "BUYPASS Platform ATL105 Message Format Specifications", "version": "2026-5",
+           "pdf_sha256": "660DB85A28B4DE4CC7FFF9288A1E1D45BA7D26967BD436C5D713252535CCD43F"},
+  "authored_by": "assistant:main-session",
+  "rules": [
+    {
+      "rule_id": "REQ-MSG-001", "family": "MSG", "category": "TEST_DATA", "severity": "High", "scope": "td",
+      "applies_to": {"programs": ["*"], "networks": ["*"], "message_types": ["*"], "step_roles": ["*"], "segments_present": ["*"]},
+      "negative_classes_exempt": ["deliberate_violation_missing_segment"],
+      "check": {"type": "number_of_segments", "params": {},
+                "semantics": "Number of Segments (header) must be 1-2 digits and numerically equal to the number of data segments in the message."},
+      "quotes": [
+        {"text": "Identifies the number of BUYPASS-defined data segments included in the Financial Transaction Request, Totals Request, Loyalty Card Transaction Request, and Electronic Mail Request.", "pdf_page": 395, "printed_page": "13-55", "section": "13.2 Element 63 Number of Segments"},
+        {"text": "Representation: Variable length of up to two digits", "pdf_page": 395, "printed_page": "13-55", "section": "13.2 Element 63 Number of Segments"}
+      ],
+      "texts": {
+        "headline": "Number of Segments does not match the segments in the message",
+        "rule": "Number of Segments must give, in up to two digits, the number of data segments the request actually contains.",
+        "why": "2026-5 defines Number of Segments as the number of BUYPASS-defined data segments included in the request.",
+        "effect": "The host reads the wrong number of segments, so the request is parsed incorrectly or rejected.",
+        "fix": "Set Number of Segments to the count of data segments sent in the request."
+      },
+      "provenance": {"kb_rule_id": null, "authored_by": "assistant:main-session", "approved_by": null, "approved_at": null},
+      "status": "proposed", "version": 1
+    },
+    {
+      "rule_id": "REQ-FLD-001", "family": "FLD", "category": "TEST_DATA", "severity": "High", "scope": "td",
+      "applies_to": {"programs": ["*"], "networks": ["*"], "message_types": ["*"], "step_roles": ["*"], "segments_present": ["*"],
+                     "value_kinds": ["literal", "stand_in", "carried", "derived", "undeclared"]},
+      "negative_classes_exempt": [],
+      "check": {"type": "sequence_number_format", "params": {},
+                "semantics": "Every SequenceNumber field of every segment must be exactly six digits (0-9)."},
+      "quotes": [
+        {"text": "Representation: Fixed length of six digits", "pdf_page": 409, "printed_page": "13-69", "section": "13.2 Element 86 Sequence Number"},
+        {"text": "Each transaction has a unique Sequence Number.", "pdf_page": 409, "printed_page": "13-69", "section": "13.2 Element 86 Sequence Number"}
+      ],
+      "texts": {
+        "headline": "Sequence Number is not six digits",
+        "rule": "Sequence Number must be a fixed-length six-digit number.",
+        "why": "2026-5 defines Sequence Number (Element 86) as numeric with a fixed length of six digits.",
+        "effect": "The request is rejected or cannot be matched to its follow-on transactions.",
+        "fix": "Send the Sequence Number as exactly six digits, zero-padded on the left."
+      },
+      "provenance": {"kb_rule_id": null, "authored_by": "assistant:main-session", "approved_by": null, "approved_at": null},
+      "status": "proposed", "version": 1
+    },
+    {
+      "rule_id": "REQ-FLD-002", "family": "FLD", "category": "TEST_DATA", "severity": "High", "scope": "td",
+      "applies_to": {"programs": ["*"], "networks": ["*"], "message_types": ["Financial Transaction Request", "EMV Financial Transaction Request"],
+                     "step_roles": ["*"], "segments_present": ["100"], "value_kinds": ["literal", "stand_in", "carried", "derived", "undeclared"]},
+      "negative_classes_exempt": [],
+      "check": {"type": "prompt_code_format", "params": {},
+                "semantics": "Segment 100 Prompt Code of a financial request: Transaction Type exactly 1 alphanumeric character and Card Type exactly 3 alphanumeric characters (4 characters in total)."},
+      "quotes": [
+        {"text": "this is a 4-character Prompt Code that identifies the transaction's Transaction Type (one character) and Card Type (three characters).", "pdf_page": 400, "printed_page": "13-60", "section": "13.2 Element 78 Prompt Code"},
+        {"text": "Representation: Fixed length of three alphanumeric characters", "pdf_page": 374, "printed_page": "13-34", "section": "13.2 Element 14 Card Type"}
+      ],
+      "texts": {
+        "headline": "Prompt Code is not a 1-character Transaction Type plus a 3-character Card Type",
+        "rule": "In a financial request the Prompt Code must be four characters: one Transaction Type character followed by the three-character Card Type.",
+        "why": "2026-5 defines the financial Prompt Code (Element 78) as Transaction Type (one character) plus Card Type (three characters), and Card Type (Element 14) as fixed length of three alphanumeric characters.",
+        "effect": "The host cannot identify the transaction type or card type, so the request is rejected or routed wrongly.",
+        "fix": "Send Transaction Type as one Appendix G code character and Card Type as the three-character Appendix E code."
+      },
+      "provenance": {"kb_rule_id": null, "authored_by": "assistant:main-session", "approved_by": null, "approved_at": null},
+      "status": "proposed", "version": 1
+    }
+  ]
+}

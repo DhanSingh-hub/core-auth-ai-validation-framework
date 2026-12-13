@@ -1,0 +1,463 @@
+{
+ "slice": "dsn_cit_brs",
+ "spec": {
+  "title": "BUYPASS Platform ATL105 Message Format Specifications",
+  "version": "2026-5",
+  "pdf_sha256": "660DB85A28B4DE4CC7FFF9288A1E1D45BA7D26967BD436C5D713252535CCD43F"
+ },
+ "authored_by": "agent:dsn_cit_brs",
+ "rules": [
+  {
+   "rule_id": "REQ-DSN-001",
+   "family": "DSN",
+   "category": "TEST_DESIGN",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "leg_code_vs_prompt_code",
+    "params": {},
+    "semantics": "For each step: if the leg declares a transaction type code, the Transaction Type inside the sent Prompt Code (segment 100/105) must equal it; if the leg declares only a prompt_code (totals), the sent Prompt Code string must equal it. Steps without a leg or with a non-object Prompt Code are skipped."
+   },
+   "quotes": [
+    {
+     "text": "this is a 4-character Prompt Code that identifies the transaction's Transaction Type (one character) and Card Type (three characters).",
+     "pdf_page": 400,
+     "printed_page": "13-60",
+     "section": "13.2 Element 78 Prompt Code"
+    }
+   ],
+   "texts": {
+    "headline": "Sent Transaction Type differs from the step's declared transaction type",
+    "rule": "The Transaction Type code inside the Prompt Code sent by a step must be the transaction type code the test case declares for that step.",
+    "why": "2026-5 defines the Prompt Code as the Transaction Type (one character) plus the Card Type; the Transaction Type decides which transaction the host processes.",
+    "effect": "The request exercises a different transaction from the one the test case claims to test.",
+    "fix": "Align the step's declared transaction type code and the Prompt Code Transaction Type in the test data file."
+   },
+   "worked_examples": [],
+   "pilot_result": {
+    "evaluated": 1000,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 mismatches; exploration confirmed leg code == sent Transaction Type on all steps"
+   },
+   "open_questions": [],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:dsn_cit_brs",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-DSN-002",
+   "family": "DSN",
+   "category": "TEST_DESIGN",
+   "severity": "Low",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "leg_message_vs_td",
+    "params": {
+     "message_names": [
+      "Financial Transaction Request",
+      "EMV Financial Transaction Request",
+      "Totals Request"
+     ],
+     "financial_messages": [
+      "Financial Transaction Request",
+      "EMV Financial Transaction Request"
+     ],
+     "label_codes": {
+      "Purchase/Capture": [
+       "0",
+       "4"
+      ],
+      "Purchase Reversal": [
+       "8"
+      ],
+      "Time-out Reversal": [
+       "Z"
+      ],
+      "Mail/Phone Reversal": [
+       "C"
+      ],
+      "Mail/Phone Purchase": [
+       "6"
+      ],
+      "Mail/Phone Authorization Only": [
+       "B"
+      ],
+      "Authorization Only": [
+       "3",
+       "5"
+      ],
+      "Merchandise Return": [
+       "7"
+      ],
+      "Void of a Merchandise Return": [
+       "U"
+      ],
+      "Cancellation": [
+       "S"
+      ],
+      "Balance Inquiry": [
+       "E"
+      ],
+      "Account Verification": [
+       "A"
+      ]
+     },
+     "code_names": {
+      "0": "POS Purchase/Capture",
+      "3": "POS Authorization Only",
+      "4": "Customer-activated Purchase/Capture",
+      "5": "Customer-activated Authorization Only",
+      "6": "Mail/Phone Purchase",
+      "7": "Merchandise return",
+      "8": "Purchase reversal",
+      "A": "Account Verification",
+      "B": "Mail/Phone Authorization Only",
+      "C": "Mail/Phone Reversal",
+      "E": "Balance Inquiry",
+      "S": "Cancellation",
+      "U": "Void of a Merchandise Return",
+      "Z": "Time-out Reversal"
+     }
+    },
+    "semantics": "If the leg message is a request message name it must equal the test data message name. If it is an Appendix G transaction type name, the sent message must be a financial request and the sent Transaction Type must be one of the codes that carry that name in Appendix G."
+   },
+   "quotes": [
+    {
+     "text": "The Transaction Type code (one character) identifies the type of transaction being processed.",
+     "pdf_page": 545,
+     "printed_page": "G-1",
+     "section": "Appendix G Valid Transaction Type Codes"
+    }
+   ],
+   "texts": {
+    "headline": "Step message label does not match the transaction actually sent",
+    "rule": "A step's declared message (request name or Appendix G transaction type name) must match the message and Transaction Type code sent for that step.",
+    "why": "2026-5 Appendix G gives each Transaction Type code one name; a step labelled with another code's name misdescribes the request.",
+    "effect": "Readers and reports describe the step as a different transaction from the one sent.",
+    "fix": "Rename the step's message to the request name or the Appendix G name of the Transaction Type code actually sent."
+   },
+   "worked_examples": [],
+   "pilot_result": {
+    "evaluated": 1000,
+    "findings": 22,
+    "tcs": 22,
+    "suppressed": 0,
+    "notes": "U steps labelled 'Purchase Reversal' (16) and code-6 completions labelled 'Purchase/Capture' (6); hand-checked TC-001938/TC-001941/TC-001964"
+   },
+   "open_questions": [],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:dsn_cit_brs",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-DSN-003",
+   "family": "DSN",
+   "category": "TEST_DESIGN",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "111"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "leg_entry_code_vs_table_005",
+    "params": {},
+    "semantics": "For each step whose leg declares an entry_code and whose test data carries Table 005 in segment 111: the first len(entry_code) characters of Table 005 data must equal the entry_code. Absence of Table 005 is left to the Variable Information rules."
+   },
+   "quotes": [
+    {
+     "text": "A valid 3-digit Point-of-Service Entry Mode code has the following components:",
+     "pdf_page": 638,
+     "printed_page": "J-1",
+     "section": "Appendix J"
+    },
+    {
+     "text": "The POS Entry Mode field must be populated for all transactions",
+     "pdf_page": 555,
+     "printed_page": "I-6",
+     "section": "Appendix I Table 005"
+    }
+   ],
+   "texts": {
+    "headline": "Sent POS Entry Mode differs from the step's declared entry mode",
+    "rule": "The PAN entry mode carried in Table 005 positions 1-2 must be the entry mode the test case declares for the step.",
+    "why": "2026-5 carries the Point-of-Service Entry Mode in Table 005; positions 1-2 are the PAN Entry Mode code that tells the host how the card was read.",
+    "effect": "The request exercises a different card-entry path from the one the test case claims.",
+    "fix": "Align the step's declared entry code with Table 005 positions 1-2 in the test data file."
+   },
+   "worked_examples": [],
+   "pilot_result": {
+    "evaluated": 916,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 mismatches; Table 005 positions 1-2 equal leg entry_code on all steps"
+   },
+   "open_questions": [],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:dsn_cit_brs",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-DSN-004",
+   "family": "DSN",
+   "category": "TEST_DESIGN",
+   "severity": "Low",
+   "scope": "tc",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "polarity_consistency",
+    "params": {},
+    "semantics": "polarity Negative <=> negative_class set; when is_negative is a boolean it must equal (polarity == Negative)."
+   },
+   "quotes": [
+    {
+     "text": "Cancels a stored value card, credit Authorization Only transaction, and debit Authorization Only transaction.",
+     "pdf_page": 546,
+     "printed_page": "G-2",
+     "section": "Appendix G code S"
+    }
+   ],
+   "texts": {
+    "headline": "Test case negative flags contradict each other",
+    "rule": "A test case's polarity, negative class and is_negative flag must describe the same test intent.",
+    "why": "The flags decide whether the request is meant to be valid under 2026-5; contradictory flags leave the intent undefined.",
+    "effect": "Tools and readers can treat a negative test as positive or the reverse.",
+    "fix": "Set is_negative, polarity and negative_class consistently."
+   },
+   "worked_examples": [],
+   "pilot_result": {
+    "evaluated": 0,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "not run (quarantined); exploration showed 25 flow TCs with polarity Negative and is_negative false"
+   },
+   "open_questions": [
+    "No 2026-5 text governs test-case polarity flags; approve as an internal-consistency rule or drop it."
+   ],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:dsn_cit_brs",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "quarantined",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-DSN-005",
+   "family": "DSN",
+   "category": "TEST_DESIGN",
+   "severity": "High",
+   "scope": "tc",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "negative_target_really_violated",
+    "params": {},
+    "semantics": "For each request element with method deliberate_violation_*: _length -> sent value length > 2026-5 Maximum Length of the element (Chapter 13 header; non-TransArmor request length where several are given); _empty -> field present and \"\"; _charset -> value contains a character outside the 2026-5 Character Type (N digits, A letters/space, AN letters/digits/space, ANS printable); _missing_mandatory -> field absent or \"\"; _missing_segment -> segment absent. Findings carry no segment/element so the negative-target guard does not hide them."
+   },
+   "quotes": [
+    {
+     "text": "Maximum data length in bytes",
+     "pdf_page": 361,
+     "printed_page": "13-21",
+     "section": "13.2 element information legend"
+    },
+    {
+     "text": "When a field is not populated, still send the Field Separator.",
+     "pdf_page": 223,
+     "printed_page": "12-6",
+     "section": "12.1 Standard Message Data Segment"
+    }
+   ],
+   "texts": {
+    "headline": "Negative test does not actually break the constraint it targets",
+    "rule": "The value a negative test sends for its declared target must really break the declared 2026-5 constraint (length, empty, character type, missing field or missing segment).",
+    "why": "2026-5 Chapter 13 fixes each element's character type and maximum length; a negative test only tests that limit if the sent value is outside it.",
+    "effect": "The negative test sends a valid request and cannot prove the host rejects the targeted violation.",
+    "fix": "Change the target value in the test data so it breaks the declared 2026-5 limit, or correct the declared violation."
+   },
+   "worked_examples": [],
+   "pilot_result": {
+    "evaluated": 606,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "9 deliberate-violation TCs hand-checked (TD-TC-002112..002120): all targets really violated"
+   },
+   "open_questions": [],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:dsn_cit_brs",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-CIT-001",
+   "family": "CIT",
+   "category": "TEST_DESIGN",
+   "severity": "Low",
+   "scope": "tc",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "tc_quotes_verbatim",
+    "params": {},
+    "semantics": "Quotes in spec_basis[], citation_notes[] (source_id null or ATL105) and fact_tickets[] (all rule_ids ATL105) are split on ellipses; every fragment must verify (exact/nosup/loose) on the cited PDF page, allowing continuation to the next page or a start on the previous page. Failing quotes found elsewhere -> wrong-page; not found anywhere -> not-in-2026-5 unless the item declares verbatim=false. layout_summary items are skipped. pattern = failure type + quote hash."
+   },
+   "quotes": [
+    {
+     "text": "This chapter describes each data element in the messages described in chapter 11",
+     "pdf_page": 341,
+     "printed_page": "13-1",
+     "section": "13. Data Element Descriptions"
+    }
+   ],
+   "texts": {
+    "headline": "ATL105 quote not found on the cited 2026-5 page",
+    "rule": "A quote a test case attributes to ATL105 must appear verbatim on the cited 2026-5 page.",
+    "why": "Traceability requires every quoted requirement to be the exact 2026-5 text at the cited page.",
+    "effect": "Reviewers cannot confirm the requirement behind the test; a wrong page or reworded text may hide a changed requirement.",
+    "fix": "Replace the quote with the exact 2026-5 text or correct the cited page."
+   },
+   "worked_examples": [],
+   "pilot_result": {
+    "evaluated": 606,
+    "findings": 618,
+    "tcs": 606,
+    "suppressed": 0,
+    "notes": "606 fact-ticket quote p.225 not in 2026-5; 10 TOR quote cited p.38 is on p.40/45; 2 garbled table quote p.594"
+   },
+   "open_questions": [],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:dsn_cit_brs",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  }
+ ]
+}

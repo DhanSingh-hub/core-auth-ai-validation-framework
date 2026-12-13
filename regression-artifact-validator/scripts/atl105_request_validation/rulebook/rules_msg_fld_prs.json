@@ -1,0 +1,604 @@
+{
+  "slice": "msg_fld_prs",
+  "spec": {
+    "title": "BUYPASS Platform ATL105 Message Format Specifications",
+    "version": "2026-5",
+    "pdf_sha256": "660DB85A28B4DE4CC7FFF9288A1E1D45BA7D26967BD436C5D713252535CCD43F"
+  },
+  "authored_by": "agent:msg_fld_prs",
+  "rules": [
+    {
+      "rule_id": "REQ-MSG-007",
+      "family": "MSG",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "100"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "segment_length_formula_100",
+        "params": {},
+        "semantics": "Expected = sum over the transmitted Segment 100 fields in Field No. order of (length of the field value + 1 Field Separator). Segment Type and Segment Length (3 digits) are counted; a field present but not populated counts its Field Separator only; trailing unpopulated fields are not transmitted and not counted; the Prompt Code object counts Transaction Type + Card Type. Finding when the Segment Length value differs from the expected value (rendered as 3 digits)."
+      },
+      "quotes": [
+        {
+          "text": "This figure is calculated using the lengths of all data elements in the segment plus all Field Separators/Product Data Field Delimiters related to those elements.",
+          "pdf_page": 406,
+          "printed_page": "13-66",
+          "section": "13.2 Element 84 Segment Length"
+        },
+        {
+          "text": "Identifies the data segment's length, including Segment Type's length and Field Separators.",
+          "pdf_page": 223,
+          "printed_page": "12-6",
+          "section": "12.1 Standard Message Data Segment"
+        },
+        {
+          "text": "only three fields should be transmitted with the third field followed by a Field Separator. The following table illustrates the layout of the Standard Message Data Segment: Note: All fields are separated by a Field Separator. When a field is not populated, still send the Field Separator.",
+          "pdf_page": 223,
+          "printed_page": "12-6",
+          "section": "12.1 Standard Message Data Segment"
+        }
+      ],
+      "texts": {
+        "headline": "Standard Message Data Segment length does not match its fields and separators",
+        "rule": "The Segment Length of Segment 100 must equal the length of every transmitted field, including Segment Type and Segment Length, plus one Field Separator after each field; empty fields still count their separator.",
+        "why": "2026-5 defines Segment Length as the length of all data elements plus all Field Separators, including the Segment Type length, and requires a separator even for fields that are not populated.",
+        "effect": "The host reads the segment boundary from this value; a wrong length makes the message structurally invalid and the request may be rejected or misparsed.",
+        "fix": "Recompute Segment Length from the fields as sent: add each field's length plus one separator per field, including Segment Type, Segment Length and empty fields, and write it as three digits."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001415.json",
+          "json_pointer": "/EMV Financial Transaction Request/Standard Message Data Segment/SegmentLength",
+          "actual": "121",
+          "expected": "139",
+          "computation": "17 fields: data 3+3+1+13+4+16+15+36+1+1+4+1+1+6+6+10+1=122, plus 17 Field Separators = 139; the file value equals data-only minus 1"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 908,
+        "tcs": 592,
+        "suppressed": 0,
+        "notes": "908/916 Segment-100 lengths equal field data minus 1 (no separators); 8 negative-TC files already match. Hand-checked TD-TC-001415/001416 (121 vs 139)."
+      },
+      "open_questions": [
+        "Counting convention (match rate over all 916 Segment-100 files): A) all transmitted fields incl. Segment Type/Length, +1 separator each, empty middle fields count 1, trailing empty fields dropped = 8/916 (0.9%) [implemented]; A without dropping trailing empties = 8/916; A minus last separator = 0/916; A without Segment Type = 0/916; A without Segment Type and Length = 0/916; separators only after populated fields = 0/916; data lengths only = 0/916; data lengths minus 1 (equivalently Prompt Code counted as 3 characters, no separators) = 908/916 (99.1%); data + separators between fields only = 0/916.",
+        "Supporting evidence: in the same pilot files Segment 111 lengths match convention A in 896/916, and Appendix B worked examples for Segments 102 (049) and 111 (054) match A exactly. The Appendix B Segment 100 example (078) equals A only up to the Sequence Number field although its message shows three more fields (82 under A), and the Appendix AA TransArmor examples (424/126) are marked illustrative and match no simple formula. Please confirm A."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:msg_fld_prs",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRS-002",
+      "family": "PRS",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "100"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "derived",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "approval_number_on_original_purchase",
+        "params": {},
+        "semantics": "Prompt Code Transaction Type is a purchase type (0, 4 or 6) and the step is not a capture/completion (role does not contain 'complet'/'capture' and the Approval Number is not linked from a prior response or step). Finding when Approval Number is populated."
+      },
+      "quotes": [
+        {
+          "text": "If it is included in a Purchase Request, then the Purchase Request is considered preauthorized, and BUYPASS does not go out for authorization.",
+          "pdf_page": 368,
+          "printed_page": "13-28",
+          "section": "13.2 Element 5 Approval Number"
+        },
+        {
+          "text": "0 POS Purchase/Capture Point-of-sale purchase/preauthorized completion",
+          "pdf_page": 545,
+          "printed_page": "G-1",
+          "section": "Appendix G Valid Transaction Type Codes"
+        }
+      ],
+      "texts": {
+        "headline": "Approval Number sent on an original purchase request",
+        "rule": "An original purchase request (not a completion of a prior authorization) must not carry an Approval Number.",
+        "why": "2026-5 states that a Purchase Request that includes an Approval Number is considered preauthorized and BUYPASS does not go out for authorization.",
+        "effect": "The host treats the purchase as an already-approved completion, so the issuer authorization the test intends to exercise never happens.",
+        "fix": "Leave Approval Number empty (keep its Field Separator) on original purchase requests; populate it only on completions and reversals that reference a prior approval."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001785.json",
+          "json_pointer": "/Financial Transaction Request/Standard Message Data Segment/ApprovalNumber",
+          "actual": "SZTC94",
+          "expected": "(empty)",
+          "computation": "step 1 Mail/Phone Purchase (Transaction Type 6), original request"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 314,
+        "tcs": 312,
+        "suppressed": 0,
+        "notes": "Original Purchase/Capture, CAT purchase and Mail/Phone purchase steps carry a synthesized Approval Number; completions excluded. Hand-checked TD-TC-001415, TD-TC-001785 step 1 and step 3 (purchase retried after time-out reversal)."
+      },
+      "open_questions": [
+        "Approval Number on original Authorization Only, Return, Balance Inquiry and Account Verification requests is also populated in the pilot, but 2026-5 states no consequence for those types, so they are not flagged."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:msg_fld_prs",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRS-003",
+      "family": "PRS",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "100"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "carried",
+          "derived",
+          "runtime_link",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "local_datetime_only_on_capture",
+        "params": {},
+        "semantics": "Finding when Local Date and Local Time is populated and the step is none of: a capture/completion (role contains 'complet'/'capture', or purchase type with Approval Number linked from a prior response/step), a Time-out Reversal (Transaction Type Z), or a debit Cancellation (Transaction Type S with debit card type 011/012/013)."
+      },
+      "quotes": [
+        {
+          "text": "The local date and local time is only sent in a POS and CAT Capture transaction.",
+          "pdf_page": 388,
+          "printed_page": "13-48",
+          "section": "13.2 Element 49 Local Date and Local Time"
+        },
+        {
+          "text": "Merchant should also send terminal local date and time for Debit Cancellation and Time out Reversal transactions.",
+          "pdf_page": 388,
+          "printed_page": "13-48",
+          "section": "13.2 Element 49 Local Date and Local Time"
+        },
+        {
+          "text": "Identifies the local date and local time of the preauthorized transaction.",
+          "pdf_page": 225,
+          "printed_page": "12-8",
+          "section": "12.1 Standard Message Data Segment"
+        }
+      ],
+      "texts": {
+        "headline": "Local Date and Local Time sent on a transaction that is not a capture",
+        "rule": "Local Date and Local Time is sent only on POS and customer-activated capture (completion) transactions, debit cancellations and time-out reversals; other requests must leave it empty.",
+        "why": "2026-5 says the local date and time of the preauthorized transaction is only sent in a POS and CAT Capture transaction, and should also be sent for debit cancellations and time-out reversals.",
+        "effect": "Original purchases, authorizations, returns, reversals and cancellations carry a preauthorization timestamp that does not exist, so the request does not match the transaction it claims to be.",
+        "fix": "Leave Local Date and Local Time empty (keep its Field Separator) unless the step is a capture of a prior authorization, a debit cancellation or a time-out reversal."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001415.json",
+          "json_pointer": "/EMV Financial Transaction Request/Standard Message Data Segment/LocalDateandLocalTime",
+          "actual": "0615251430",
+          "expected": "(empty)",
+          "computation": "original EMV purchase (Transaction Type 0, role purchase)"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 736,
+        "tcs": 592,
+        "suppressed": 1,
+        "notes": "All non-capture, non-TOR steps carry 0615251430; 1 deliberate length-violation target suppressed. Hand-checked TD-TC-001415/001416."
+      },
+      "open_questions": [
+        "Mail/Phone completions (Transaction Type 6 used as completion) are treated as captures and not flagged; confirm whether 'POS and CAT Capture' excludes them.",
+        "Broader reading of Element 49 than REQ-LIF-015: it also flags new purchase requests (type 0/4) that are not completions of a preauthorized transaction (~300 more steps). REQ-LIF-015 runs the unambiguous part (auth-only, returns, balance inquiries, credit cancellations, purchase reversals). Decide whether a new POS/CAT purchase counts as a 'POS and CAT Capture transaction' (PDF p.388)."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:msg_fld_prs",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "quarantined",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRS-004",
+      "family": "PRS",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "MASTERCARD",
+          "VISA"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "100"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "carried",
+          "derived",
+          "runtime_link",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "cash_back_on_visa_mc_credit",
+        "params": {},
+        "semantics": "BR network is VISA or MASTERCARD and the Prompt Code Card Type is 020 (Credit). Finding when Cash Amount is populated."
+      },
+      "quotes": [
+        {
+          "text": "First Data does not support cashback for Visa or MasterCard credit / Signature Debit transactions.",
+          "pdf_page": 160,
+          "printed_page": "10-81",
+          "section": "10.14.1 Process Overview"
+        },
+        {
+          "text": "Identifies the cash back amount of a transaction.",
+          "pdf_page": 375,
+          "printed_page": "13-35",
+          "section": "13.2 Element 17 Cash Amount"
+        }
+      ],
+      "texts": {
+        "headline": "Cash back amount sent on a Visa or MasterCard credit transaction",
+        "rule": "Visa and MasterCard credit (card type 020) requests must not carry a Cash Amount, because cash back is not supported for these transactions.",
+        "why": "2026-5 defines Cash Amount as the cash back amount and states that cash back is not supported for Visa or MasterCard credit and signature debit transactions.",
+        "effect": "The request asks for an unsupported cash-back credit transaction and its total differs from the intended amount, so the intended credit transaction cannot be exercised as designed.",
+        "fix": "Leave Cash Amount empty (keep its Field Separator) on Visa and MasterCard credit requests."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001415.json",
+          "json_pointer": "/EMV Financial Transaction Request/Standard Message Data Segment/CashAmount",
+          "actual": "1",
+          "expected": "(empty)",
+          "computation": "card type 020, BR network MASTERCARD"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 908,
+        "tcs": 592,
+        "suppressed": 0,
+        "notes": "Cash Amount=1 on every MasterCard credit (card type 020) request. Hand-checked TD-TC-001415/001416."
+      },
+      "open_questions": [
+        "The sentence sits in the EMV / Common AID overview (10.14.1) but is worded without conditions; it is applied to all entry modes."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:msg_fld_prs",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-FLD-008",
+      "family": "FLD",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "CREDIT"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "100"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "carried",
+          "derived",
+          "runtime_link",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "cdbd_truncated_on_credit_follow_up",
+        "params": {},
+        "semantics": "Card Type 020/080 (credit) and the step is a completion/capture, Purchase Reversal (8), Time-out Reversal (Z) or Cancellation (S). Finding when Card Discretionary Block Data is populated and is not exactly 4 digits."
+      },
+      "quotes": [
+        {
+          "text": "The host message should only contain the Account Number, followed by an account delimiter (=), followed by the 4 digit Expiration Date (Storage format - YYMM). No other Card Discretionary Data field follows the 4-digit Expiration Date.",
+          "pdf_page": 94,
+          "printed_page": "10-15..10-16",
+          "section": "10.1.8.2 Track Support Requirements"
+        },
+        {
+          "text": "This scenario applies only to the following credit transactions: ◊ Credit Completions ◊ Credit POS Purchase Reversals ◊ Credit Time Out Reversals ◊ Credit POS Cancellations ◊ Credit Cancellations",
+          "pdf_page": 95,
+          "printed_page": "10-16",
+          "section": "10.1.8.2 Track Support Requirements"
+        },
+        {
+          "text": "All follow-up transactions should use truncated Track 2 or truncated Track 2 facsimile.",
+          "pdf_page": 81,
+          "printed_page": "10-2",
+          "section": "10.1.1.2 Track Support"
+        }
+      ],
+      "texts": {
+        "headline": "Full card discretionary data sent on a credit follow-up transaction",
+        "rule": "Credit completions, purchase reversals, time-out reversals and cancellations must carry only the 4-digit expiration date in Card Discretionary Block Data, with no other discretionary data.",
+        "why": "2026-5 credit track support requirements say these follow-up transactions contain only the account number and the 4-digit expiration date, and that follow-ups use truncated Track 2.",
+        "effect": "The follow-up resends full card-read data that must not be stored or replayed, so the request does not represent a compliant follow-up.",
+        "fix": "Send only the 4-digit expiration date in Card Discretionary Block Data on credit completions, purchase reversals, time-out reversals and cancellations."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001440.step2.reversal.json",
+          "json_pointer": "/Financial Transaction Request/Standard Message Data Segment/CardDiscretionaryBlockData",
+          "actual": "300520109074674",
+          "expected": "4-digit expiration date",
+          "computation": "credit Purchase Reversal (8) carries 15 characters of track discretionary data"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 178,
+        "tcs": 143,
+        "suppressed": 0,
+        "notes": "15-digit track discretionary data on credit completions, reversals, TORs and cancellations. Hand-checked TD-TC-001440 step 2 (reversal) and TD-TC-001441 step 2 (TOR)."
+      },
+      "open_questions": [
+        "Only the 4-digit length is enforced; the stated storage format is YYMM while keyed originals use MMYY, so the digit order on keyed follow-ups is not checked."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:msg_fld_prs",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRS-005",
+      "family": "PRS",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "100"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "fuel_amount_on_non_fuel",
+        "params": {},
+        "semantics": "Fuel Purchase Amount populated while the TC merchant is not a fuel merchant and no fuel product code is in Segment 102."
+      },
+      "quotes": [
+        {
+          "text": "Identifies the total dollar amount of all fuel sold for this transaction.",
+          "pdf_page": 385,
+          "printed_page": "13-45",
+          "section": "13.2 Element 41 Fuel Purchase Amount"
+        },
+        {
+          "text": "Included on any transactions with fuel sales.",
+          "pdf_page": 385,
+          "printed_page": "13-45",
+          "section": "13.2 Element 41 Fuel Purchase Amount"
+        }
+      ],
+      "texts": {
+        "headline": "Fuel purchase amount sent on a non-fuel transaction",
+        "rule": "Fuel Purchase Amount identifies fuel sold and is included on transactions with fuel sales; a non-fuel transaction should leave it empty.",
+        "why": "2026-5 defines the element as the total dollar amount of all fuel sold and includes it on transactions with fuel sales.",
+        "effect": "The request claims a fuel sale that the test context does not have and inflates the transaction total.",
+        "fix": "Leave Fuel Purchase Amount empty on non-fuel transactions."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 0,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "not run"
+      },
+      "open_questions": [
+        "Quarantined: not yet run on pilot examples; relies on the TC merchant fuel capability to identify non-fuel transactions."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:msg_fld_prs",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "quarantined",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-MSG-006",
+      "family": "MSG",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "segment_length_digit_count",
+        "params": {},
+        "semantics": "Segment Length has 4 digits for segments 103, 114, 115, 118, 120, 130, 131 and 3 digits for every other segment."
+      },
+      "quotes": [
+        {
+          "text": "Segment Length has a length of four digits in the following seven instances only",
+          "pdf_page": 406,
+          "printed_page": "13-66",
+          "section": "13.2 Element 84 Segment Length"
+        },
+        {
+          "text": "It cannot have a length of 4 digits when sending any other segment.",
+          "pdf_page": 406,
+          "printed_page": "13-66",
+          "section": "13.2 Element 84 Segment Length"
+        }
+      ],
+      "texts": {
+        "headline": "Segment Length has the wrong number of digits",
+        "rule": "Segment Length uses four digits only for the seven listed segments and three digits for all other segments.",
+        "why": "2026-5 Element 84 limits four-digit Segment Length to seven named segments and forbids it for any other segment.",
+        "effect": "The host misreads the segment length field and the segment boundary.",
+        "fix": "Write Segment Length with four digits for the seven listed segments and three digits otherwise."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 0,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "not run"
+      },
+      "open_questions": [
+        "Quarantined: check not implemented in time; profile shows no deviation in the pilot."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:msg_fld_prs",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "quarantined",
+      "version": 1
+    }
+  ]
+}

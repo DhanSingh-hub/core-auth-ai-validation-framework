@@ -1,0 +1,1646 @@
+{
+ "slice": "emv",
+ "spec": {
+  "title": "BUYPASS Platform ATL105 Message Format Specifications",
+  "version": "2026-5",
+  "pdf_sha256": "660DB85A28B4DE4CC7FFF9288A1E1D45BA7D26967BD436C5D713252535CCD43F"
+ },
+ "authored_by": "agent:emv",
+ "rules": [
+  {
+   "rule_id": "REQ-EMV-001",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "130"
+    ],
+    "value_kinds": [
+     "literal",
+     "derived",
+     "carried",
+     "undeclared"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "segment130_length_value",
+    "params": {
+     "field_separators": 7,
+     "segment_length_width": 4,
+     "chip_data_unit": "bytes (hex characters / 2)"
+    },
+    "semantics": "Segment Length = 3 (Segment Type) + 4 (Segment Length) + len(CA Public Key File Checksum) + len(EMV Card Sequence Number) + len(EMV Chip Data Length) + bytes(EMV Chip Data) + sum over EMV Additional Information repetitions of [len(Indicator) + len(Length) + len(Information)] + 7 Field Separators. Absent fields count 0 (their separators are still sent). EMV Chip Data is counted in bytes = number of hex characters / 2; the rule is skipped when EMV Chip Data is not an even-length hex string (REQ-EMV-004) or Segment Length is not numeric (REQ-EMV-002). Finding when int(Segment Length) != computed value; corrected = computed value as 4 digits. Pattern names the alternative the actual value matches (chip data counted as hex characters, final separator not counted, separators not counted) or the delta."
+   },
+   "quotes": [
+    {
+     "text": "This figure is calculated using the lengths of all data elements in the segment plus all Field Separators/Product Data Field Delimiters related to those elements.",
+     "pdf_page": 406,
+     "printed_page": "13-66",
+     "section": "13.2 Element 84 Segment Length"
+    },
+    {
+     "text": "Note: There is a Field Separator between Field Nos.1 and 2, Field Nos. 2 and 3, Field Nos. 3 and 4, Field Nos. 4 and 5, Field Nos. 5 and 6 and between Field No. 6 and EMV Additional Information Section. Even when a field is not populated, you still need to send the Field Separator. Field Separators are not present between the elements in EMV Additional Information Section. Field Separators are not present between repetitions of EMV Additional Information Section. A Field Separator follows the final EMV Additional Information Section.",
+     "pdf_page": 270,
+     "printed_page": "12-53",
+     "section": "12.20 EMV Request Data Segment"
+    },
+    {
+     "text": "Character Type: ANSB Maximum Length: 999 bytes Representation: Variable length of 999 characters, preceded by three digit length indicator All fields after the table length are in binary format.",
+     "pdf_page": 478,
+     "printed_page": "13-138",
+     "section": "13.2 Element 190 EMV Chip Data"
+    }
+   ],
+   "texts": {
+    "headline": "Segment 130 Segment Length must equal the segment's computed length",
+    "rule": "The EMV Request Data Segment length equals Segment Type (3) + Segment Length (4) + the lengths of fields 3-6 with EMV Chip Data counted in bytes + every EMV Additional Information repetition + 7 Field Separators.",
+    "why": "2026-5 computes Segment Length from the lengths of all elements in the segment plus their Field Separators. Segment 130 has a separator after each of fields 1-6 and one after the final EMV Additional Information Section, and EMV Chip Data is binary.",
+    "effect": "A wrong Segment Length makes the host mis-frame Segment 130 and anything after it, so the EMV request is rejected as malformed instead of exercising the intended scenario.",
+    "fix": "Recompute Segment Length from the values actually present, counting EMV Chip Data as hex characters divided by two, add 7 separators, and write the result as four digits."
+   },
+   "worked_examples": [
+    {
+     "file": "test_data/TD-TC-001415.json",
+     "json_pointer": "/EMV Financial Transaction Request/EMV Request Data Segment/SegmentLength",
+     "actual": "0204",
+     "expected": "0204",
+     "computation": "3 + 4 + 25 + 3 + 3 + 147 (294 hex characters / 2) + 3 + 3 + 6 + 7 FS = 204 (consistent)"
+    }
+   ],
+   "pilot_result": {
+    "evaluated": 190,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 findings: all 190 Segment-130 files match formula F1 (chip data in bytes + 7 FS), e.g. 0204 recomputed by hand on 5 files."
+   },
+   "open_questions": [
+    "Counting convention (pilot match rate over all 190 Segment-130 files): F1 EMV Chip Data in bytes + 7 FS (adopted) 190/190; F2 bytes + 6 FS (final separator after the EMV Additional Information Section not counted) 0/190; F3 hex characters + 7 FS 0/190; F4 hex characters + 6 FS 0/190; F5 bytes, no FS 0/190; F6 declared EMV Chip Data Length (294) + 7 FS 0/190; F7 F1 without the Segment Length element itself 0/190. F1 also reproduces the 2026-5 maximum: 3+4+25+3+3+999 + 6 FS + 2,000 (section incl. its final FS) = 3043. Please confirm F1."
+   ],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-002",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "130"
+    ],
+    "value_kinds": [
+     "literal",
+     "derived",
+     "carried",
+     "undeclared"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "segment130_length_format",
+    "params": {
+     "segment_length_width": 4,
+     "max_segment_length": 3043
+    },
+    "semantics": "Segment 130 Segment Length must be present, exactly 4 numeric digits, and between 0001 and 3043. Patterns: absent, empty, non-numeric, zero, out-of-range>3043, width-N (corrected = value zero-padded to 4)."
+   },
+   "quotes": [
+    {
+     "text": "Segment Length has a length of four digits in the following seven instances only: • EBT Data Segment (No. 103) • SKU Data Segment (No. 114) • Print Data Segment (No. 115) • Proprietary Data Load Segment (No. 118) • Print Data 2 Segment (No. 120) • EMV Request Data Segment (No.130)",
+     "pdf_page": 406,
+     "printed_page": "13-66",
+     "section": "13.2 Element 84 Segment Length"
+    },
+    {
+     "text": "It has a maximum length of 3043 alphanumeric characters (001–3043/a-z/A–Z).",
+     "pdf_page": 270,
+     "printed_page": "12-53",
+     "section": "12.20 EMV Request Data Segment"
+    },
+    {
+     "text": "001-3043 EMV Request Data Segment (No.130)",
+     "pdf_page": 407,
+     "printed_page": "13-67",
+     "section": "13.2 Element 84 Segment Length"
+    }
+   ],
+   "texts": {
+    "headline": "Segment 130 Segment Length must be four digits, at most 3043",
+    "rule": "In the EMV Request Data Segment, Segment Length is exactly four numeric digits and its value does not exceed 3043.",
+    "why": "2026-5 names the EMV Request Data Segment (No. 130) among the seven segments whose Segment Length has four digits, and limits the segment to 3043 characters.",
+    "effect": "A three-digit, non-numeric or oversized Segment Length breaks the framing the host expects for Segment 130.",
+    "fix": "Write Segment Length as four digits with leading zeros (for example 0204) and keep the segment within 3043 characters."
+   },
+   "worked_examples": [
+    {
+     "file": "test_data/TD-TC-001415.json",
+     "json_pointer": "/EMV Financial Transaction Request/EMV Request Data Segment/SegmentLength",
+     "actual": "0204",
+     "expected": "4 digits, 0001-3043",
+     "computation": "'0204' has 4 digits and 204 <= 3043 (consistent)"
+    }
+   ],
+   "pilot_result": {
+    "evaluated": 190,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 findings: all 190 values are 4 digits (0204) <= 3043."
+   },
+   "open_questions": [
+    "The 11.8.1 Data Section No. 3 table (p.206) prints a maximum of 9999 for Segment 130, while 12.20 (p.270) and Element 84 (p.407) give 3043. The rule uses 3043 (two sources plus the field arithmetic); no pilot file comes near either limit (all 0204)."
+   ],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-003",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "130"
+    ],
+    "value_kinds": [
+     "literal",
+     "derived",
+     "carried",
+     "undeclared"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "emv_chip_data_length_bytes",
+    "params": {
+     "max_chip_bytes": 999
+    },
+    "semantics": "When EMV Chip Data is a non-empty even-length hex string of at most 999 bytes, EMV Chip Data Length must equal f'{len(hex) // 2:03d}' (bytes of the whole field, including its 2-byte table length). Skipped when EMV Chip Data is a declared negative target. Patterns: counts-hex-characters (value = hex length), excludes-table-length (value = bytes - 2), format, mismatch, absent. corrected = expected."
+   },
+   "quotes": [
+    {
+     "text": "Identifies the length of the following field, EMV Chip Data, in an EMV transaction request and response.",
+     "pdf_page": 477,
+     "printed_page": "13-137",
+     "section": "13.2 Element 189 EMV Chip Data Length"
+    },
+    {
+     "text": "Number: 189 Name: EMV Chip Data Length Character Type: N Maximum Length: 3 bytes Representation: Fixed length of three digits",
+     "pdf_page": 477,
+     "printed_page": "13-137",
+     "section": "13.2 Element 189 EMV Chip Data Length"
+    },
+    {
+     "text": "Character Type: ANSB Maximum Length: 999 bytes Representation: Variable length of 999 characters, preceded by three digit length indicator All fields after the table length are in binary format.",
+     "pdf_page": 478,
+     "printed_page": "13-138",
+     "section": "13.2 Element 190 EMV Chip Data"
+    }
+   ],
+   "texts": {
+    "headline": "EMV Chip Data Length must equal the byte length of EMV Chip Data",
+    "rule": "EMV Chip Data Length is three digits and equals the number of bytes in EMV Chip Data, including its 2-byte table length. In the JSON hex rendering that is the number of hex characters divided by two.",
+    "why": "2026-5 defines EMV Chip Data Length as the length of the following field, EMV Chip Data, which holds at most 999 bytes and is binary after its table length; each byte appears as two hex characters in the JSON.",
+    "effect": "The host reads as many bytes as the length announces. A length counting hex characters makes it read past the chip data into the next fields, so the EMV request cannot be parsed.",
+    "fix": "Set EMV Chip Data Length to the byte count of EMV Chip Data (hex characters divided by two) as three digits."
+   },
+   "worked_examples": [
+    {
+     "file": "test_data/TD-TC-001415.json",
+     "json_pointer": "/EMV Financial Transaction Request/EMV Request Data Segment/EMVChipDataLength",
+     "actual": "294",
+     "expected": "147",
+     "computation": "EMVChipData has 294 hex characters = 147 bytes (table length 0145 + 145 bytes of TLV data); the same file's Segment Length 0204 already counts these 147 bytes"
+    }
+   ],
+   "pilot_result": {
+    "evaluated": 190,
+    "findings": 190,
+    "tcs": 184,
+    "suppressed": 0,
+    "notes": "All 190 Segment-130 files carry EMVChipDataLength 294 = hex characters; EMV Chip Data is 147 bytes (BCD table length 0145 + 145 bytes TLV), and the same files' Segment Length 0204 counts 147 bytes. Hand-checked TD-TC-001415, -001437, -001452, -001444 step 2, -001486 step 2: true defects. 22 findings are on negative TCs whose declared targets are other fields (not suppressible). The TC element flag itself declares 'bytes of EMV Chip Data (2-byte length prefix + TLV data)' but carries 294."
+   },
+   "open_questions": [
+    "Unit of EMV Chip Data Length (pilot match rate over 190 files): A bytes of the whole field incl. the 2-byte table length = hex/2 (adopted) 0/190; B bytes of the TLV data only = table length value 0/190; C hex characters of the JSON rendering 190/190. Reading C contradicts Element 190 (binary, max 999 bytes, 000-999) and the same files' Segment Length (which matches only when the chip data counts 147 bytes), so every pilot file is internally inconsistent under any reading. Please confirm reading A."
+   ],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-004",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "130"
+    ],
+    "value_kinds": [
+     "literal",
+     "stand_in",
+     "derived",
+     "carried",
+     "undeclared"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "emv_chip_data_present_binary",
+    "params": {
+     "max_chip_bytes": 999
+    },
+    "semantics": "EMV Chip Data must be present and non-empty, must be an even-length string of hex digits (the JSON rendering of the binary field) and must not exceed 999 bytes (hex length / 2). Patterns: absent, empty, odd-length, not-hex, over-999-bytes."
+   },
+   "quotes": [
+    {
+     "text": "Processing Rules: Required in all EMV transactions. EMV data elements include a series of TLV (Tag/Length/Value) combinations which are required for processing EMV transactions.",
+     "pdf_page": 478,
+     "printed_page": "13-138",
+     "section": "13.2 Element 190 EMV Chip Data"
+    },
+    {
+     "text": "Character Type: ANSB Maximum Length: 999 bytes Representation: Variable length of 999 characters, preceded by three digit length indicator All fields after the table length are in binary format.",
+     "pdf_page": 478,
+     "printed_page": "13-138",
+     "section": "13.2 Element 190 EMV Chip Data"
+    },
+    {
+     "text": "6 190 EMV Chip Data 999 R Identifies the EMV chip data.",
+     "pdf_page": 271,
+     "printed_page": "12-54",
+     "section": "12.20 EMV Request Data Segment"
+    }
+   ],
+   "texts": {
+    "headline": "EMV Chip Data must be present binary data of at most 999 bytes",
+    "rule": "EMV Chip Data is populated in Segment 130 and is a hex rendering of binary data (two hex characters per byte) of at most 999 bytes.",
+    "why": "2026-5 marks EMV Chip Data as required in all EMV transactions, gives it a maximum of 999 bytes and states that all fields after the table length are in binary format.",
+    "effect": "Without decodable chip data the host has no EMV data to process, so the EMV request cannot exercise chip processing.",
+    "fix": "Populate EMV Chip Data with hex-encoded binary chip data (table length plus TLV items) of at most 999 bytes."
+   },
+   "worked_examples": [
+    {
+     "file": "test_data/TD-TC-001415.json",
+     "json_pointer": "/EMV Financial Transaction Request/EMV Request Data Segment/EMVChipData",
+     "actual": "01455F2A0208405F34...9F530152 (294 hex characters)",
+     "expected": "even-length hex, <= 999 bytes",
+     "computation": "294 hex characters = 147 bytes (consistent)"
+    }
+   ],
+   "pilot_result": {
+    "evaluated": 190,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 findings: all chip data even-length hex, 147 bytes."
+   },
+   "open_questions": [],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-005",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "130"
+    ],
+    "value_kinds": [
+     "literal",
+     "stand_in",
+     "derived",
+     "carried",
+     "undeclared"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "emv_chip_data_table_length",
+    "params": {},
+    "semantics": "For hex-rendered EMV Chip Data: the first 2 bytes are the table length in packed BCD (4 decimal digits) and int(prefix) must equal the number of bytes that follow it (total bytes - 2). Patterns: too-short, table-length-not-bcd, table-length-equals-total (prefix counts itself), table-length-mismatch. corrected = chip data with the prefix replaced by the correct 4-digit BCD value."
+   },
+   "quotes": [
+    {
+     "text": "Length N3 Example: 0nnn Tag/length/value data ANSB …999 EMV chip tag fields included as applicable",
+     "pdf_page": 697,
+     "printed_page": "R-1",
+     "section": "Appendix R EMV Chip Data Example"
+    },
+    {
+     "text": "01\\06 EMV/Chip Data length (BCD packed)",
+     "pdf_page": 697,
+     "printed_page": "R-1",
+     "section": "Appendix R EMV Chip Data Example"
+    },
+    {
+     "text": "All fields after the table length are in binary format.",
+     "pdf_page": 478,
+     "printed_page": "13-138",
+     "section": "13.2 Element 190 EMV Chip Data"
+    }
+   ],
+   "texts": {
+    "headline": "EMV Chip Data must start with a correct BCD table length",
+    "rule": "The first two bytes of EMV Chip Data are the table length in packed BCD (for example 0145) and equal the number of bytes of Tag/Length/Value data that follow them.",
+    "why": "2026-5 describes the chip data as a BCD-packed length (example 0nnn) followed by the Tag/Length/Value data, and states that all fields after the table length are binary.",
+    "effect": "A wrong or non-BCD table length makes the host take the wrong amount of TLV data, so the chip data is rejected or misread.",
+    "fix": "Set the first two bytes to the packed-BCD count of the TLV bytes that follow (hex characters after the first four, divided by two)."
+   },
+   "worked_examples": [
+    {
+     "file": "test_data/TD-TC-001415.json",
+     "json_pointer": "/EMV Financial Transaction Request/EMV Request Data Segment/EMVChipData",
+     "actual": "0145... (147 bytes)",
+     "expected": "table length 0145",
+     "computation": "147 bytes - 2 = 145 bytes of TLV data; prefix 0145 (consistent)"
+    }
+   ],
+   "pilot_result": {
+    "evaluated": 190,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 findings: prefix 0145 = 145 following bytes in 190/190."
+   },
+   "open_questions": [
+    "2026-5 does not say in words whether the table length counts itself. Pilot match rate: counts only the bytes after it (adopted; Appendix R lists Length before the Tag/length/value data) 190/190; counts the whole field 0/190. The Appendix R example itself is not consistent (prefix 0106, listed TLVs total 116 bytes).",
+    "The framework helper jsonio.emv_tags assumes the adopted reading (prefix = bytes after it) but accepts tags longer than 2 bytes and has no 255-byte value cap; this family uses its own Element 190 parser instead."
+   ],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-006",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "130"
+    ],
+    "value_kinds": [
+     "literal",
+     "stand_in",
+     "derived",
+     "carried",
+     "undeclared"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "emv_chip_data_tlv_structure",
+    "params": {
+     "max_value_bytes": 255
+    },
+    "semantics": "Parse the bytes after the 2-byte table length as TLV items per Element 190: tag = 1 byte, or 2 bytes when the low five bits of the first byte are all 1; length = 1 byte when bit 8 is 0, else bits 1-7 give the number of following length bytes (must be >= 1 and present); the value must fit inside the field; the last item must end exactly at the end of the field. Each value must be <= 255 bytes. Patterns: tag-truncated, length-missing, length-invalid, value-truncated, value-over-255."
+   },
+   "quotes": [
+    {
+     "text": "Each sub element or Tag can be either one or two bytes long.",
+     "pdf_page": 478,
+     "printed_page": "13-138",
+     "section": "13.2 Element 190 EMV Chip Data"
+    },
+    {
+     "text": "If the first bit of the first byte is a 1, the remaining bits (next seven) are a binary representation of the number of following bytes of the length field. If the first bit is 0, the remaining bits indicate the actual length of the data that follows.",
+     "pdf_page": 478,
+     "printed_page": "13-138",
+     "section": "13.2 Element 190 EMV Chip Data"
+    },
+    {
+     "text": "The data of each Tag/Length/Value combination is up to 255 bytes long, depending on the length of the field specified by the preceding length portion of the sub element.",
+     "pdf_page": 479,
+     "printed_page": "13-139",
+     "section": "13.2 Element 190 EMV Chip Data"
+    }
+   ],
+   "texts": {
+    "headline": "EMV Chip Data must be well-formed Tag/Length/Value data",
+    "rule": "After the table length, EMV Chip Data is a sequence of complete TLV items: a 1- or 2-byte tag, a short- or long-form length and a value of at most 255 bytes, with the last item ending exactly at the end of the field.",
+    "why": "2026-5 specifies 1- or 2-byte tags, defines the short and long length forms, and limits the data of each Tag/Length/Value combination to 255 bytes.",
+    "effect": "Truncated or over-long TLV items cannot be decoded by the host, so the EMV data is rejected or misread.",
+    "fix": "Rebuild the TLV sequence so every tag, length and value is complete and no value exceeds 255 bytes, then update the table length and both length fields."
+   },
+   "worked_examples": [
+    {
+     "file": "test_data/TD-TC-001415.json",
+     "json_pointer": "/EMV Financial Transaction Request/EMV Request Data Segment/EMVChipData",
+     "actual": "0145 5F2A 02 0840 5F34 01 01 82 02 5800 ...",
+     "expected": "complete TLV items",
+     "computation": "22 TLV items parse to the exact end of the 147-byte field (consistent)"
+    }
+   ],
+   "pilot_result": {
+    "evaluated": 190,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 findings: 22 TLV items parse to the exact end in 190/190."
+   },
+   "open_questions": [],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-007",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "130"
+    ],
+    "value_kinds": [
+     "literal",
+     "stand_in",
+     "derived",
+     "carried",
+     "undeclared"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "emv_chip_data_forbidden_tags",
+    "params": {
+     "forbidden_tags": [
+      "5A",
+      "57"
+     ]
+    },
+    "semantics": "Parse EMV Chip Data (REQ-EMV-006 parser, items read before any structural error). Finding when any item has tag 5A or 57. corrected = chip data without those items and with a recomputed table length (when the parse is complete)."
+   },
+   "quotes": [
+    {
+     "text": "Note: Tag '5A' (PAN) and Tag '57' (Track 2 equivalent data) must not be included in Data Element 190 - EMV Chip Data.",
+     "pdf_page": 478,
+     "printed_page": "13-138",
+     "section": "13.2 Element 190 EMV Chip Data"
+    }
+   ],
+   "texts": {
+    "headline": "EMV Chip Data must not contain tag 5A (PAN) or tag 57",
+    "rule": "The TLV items in EMV Chip Data do not include tag 5A (Application PAN) or tag 57 (Track 2 equivalent data).",
+    "why": "2026-5 states that Tag 5A (PAN) and Tag 57 (Track 2 equivalent data) must not be included in Data Element 190, EMV Chip Data.",
+    "effect": "The request carries card data in a field where 2026-5 forbids it, so it is not a compliant EMV request.",
+    "fix": "Remove the 5A and 57 TLV items from EMV Chip Data and update the table length, EMV Chip Data Length and Segment Length."
+   },
+   "worked_examples": [
+    {
+     "file": "test_data/TD-TC-001415.json",
+     "json_pointer": "/EMV Financial Transaction Request/EMV Request Data Segment/EMVChipData",
+     "actual": "tags 5F2A,5F34,82,84,95,9A,9C,9F02,...",
+     "expected": "no tag 5A / 57",
+     "computation": "neither 5A nor 57 present (consistent)"
+    }
+   ],
+   "pilot_result": {
+    "evaluated": 190,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 findings: no 5A/57 tags."
+   },
+   "open_questions": [],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-008",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "130"
+    ],
+    "value_kinds": [
+     "literal",
+     "stand_in",
+     "derived",
+     "carried",
+     "undeclared"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "emv_chip_data_application_id",
+    "params": {
+     "any_of_tags": [
+      "9F06",
+      "84"
+     ]
+    },
+    "semantics": "Only when the TLV parse of EMV Chip Data is complete: finding when neither tag 9F06 nor tag 84 is present."
+   },
+   "quotes": [
+    {
+     "text": "Note: For the EMV transaction to be processed properly, the Application ID (AID) TLV (tag 9F06) or Dedicated File Name (tag 84) must be included in Data Element No. 190 (EMV Chip Data).",
+     "pdf_page": 478,
+     "printed_page": "13-138",
+     "section": "13.2 Element 190 EMV Chip Data"
+    }
+   ],
+   "texts": {
+    "headline": "EMV Chip Data must include tag 9F06 (AID) or tag 84",
+    "rule": "The TLV items in EMV Chip Data include the Application Identifier (tag 9F06) or the Dedicated File Name (tag 84).",
+    "why": "2026-5 states that, for the EMV transaction to be processed properly, the AID TLV (tag 9F06) or the Dedicated File Name (tag 84) must be included in EMV Chip Data.",
+    "effect": "Without an application identifier the host cannot process the EMV transaction properly, so the intended chip flow is not exercised.",
+    "fix": "Add a 9F06 or 84 TLV item for the card application to EMV Chip Data and update the lengths."
+   },
+   "worked_examples": [
+    {
+     "file": "test_data/TD-TC-001415.json",
+     "json_pointer": "/EMV Financial Transaction Request/EMV Request Data Segment/EMVChipData",
+     "actual": "84 07 A0000000041010 ... 9F06 07 A0000000041010",
+     "expected": "tag 9F06 or 84",
+     "computation": "both 84 and 9F06 present (consistent)"
+    }
+   ],
+   "pilot_result": {
+    "evaluated": 190,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 findings: 84 and 9F06 present in 190/190."
+   },
+   "open_questions": [],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-009",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "130"
+    ],
+    "value_kinds": [
+     "literal",
+     "stand_in",
+     "derived",
+     "carried",
+     "undeclared"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "emv_card_sequence_format",
+    "params": {},
+    "semantics": "When EMV Card Sequence Number is populated and not three spaces it must be exactly 3 digits with value 000-099. Patterns: width-N (corrected = zero-padded), out-of-range, charset. Empty or absent values are judged by REQ-EMV-010."
+   },
+   "quotes": [
+    {
+     "text": "Representation: Fixed length of three bytes, right-aligned and padded with zeroes Space-filled if EMV Tag 5F34 is not provided by the EMV chip card",
+     "pdf_page": 477,
+     "printed_page": "13-137",
+     "section": "13.2 Element 188 EMV Card Sequence Number"
+    },
+    {
+     "text": "Valid Codes/Values: 000—099 EMV Card Sequence Number is supplied by the EMV chip card Spaces Three spaces if EMV Tag 5F34 is not provided by the EMV chip card",
+     "pdf_page": 477,
+     "printed_page": "13-137",
+     "section": "13.2 Element 188 EMV Card Sequence Number"
+    }
+   ],
+   "texts": {
+    "headline": "EMV Card Sequence Number must be 000-099 or three spaces",
+    "rule": "When populated, EMV Card Sequence Number is exactly three characters: digits 000 to 099, or three spaces.",
+    "why": "2026-5 defines EMV Card Sequence Number as a fixed three-byte field, right-aligned and zero-padded, with valid values 000-099, or three spaces when the card does not provide tag 5F34.",
+    "effect": "A value outside this format is not a valid card sequence number and can be rejected or misread by the host.",
+    "fix": "Write the card sequence number as three digits with leading zeros (for example 001), or three spaces when the card provides no tag 5F34."
+   },
+   "worked_examples": [
+    {
+     "file": "test_data/TD-TC-001415.json",
+     "json_pointer": "/EMV Financial Transaction Request/EMV Request Data Segment/EMVCardSequenceNumber",
+     "actual": "001",
+     "expected": "000-099 or three spaces",
+     "computation": "'001' (consistent)"
+    }
+   ],
+   "pilot_result": {
+    "evaluated": 190,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 findings: all '001'."
+   },
+   "open_questions": [],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-010",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "130"
+    ],
+    "value_kinds": [
+     "literal",
+     "stand_in",
+     "derived",
+     "carried",
+     "undeclared"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "emv_card_sequence_vs_5f34",
+    "params": {},
+    "semantics": "Only when the TLV parse of EMV Chip Data is complete and EMV Chip Data is not a declared negative target: if tag 5F34 is present and its value is decimal 00-99, EMV Card Sequence Number must equal f'{int(value):03d}'; if tag 5F34 is absent it must be three spaces. A repeated tag uses its last value. Patterns: differs-from-5F34, not-space-filled-without-5F34, empty, absent. corrected = expected."
+   },
+   "quotes": [
+    {
+     "text": "Identifies the card sequence number supplied by the EMV chip card.",
+     "pdf_page": 477,
+     "printed_page": "13-137",
+     "section": "13.2 Element 188 EMV Card Sequence Number"
+    },
+    {
+     "text": "For transactions containing ICC Data, the Card Sequence Number is required when the card product includes the Card Sequence Number in the EMV data.",
+     "pdf_page": 477,
+     "printed_page": "13-137",
+     "section": "13.2 Element 188 EMV Card Sequence Number"
+    },
+    {
+     "text": "Note: If EMV Tag 5F34 is not provided by the card, send three spaces",
+     "pdf_page": 477,
+     "printed_page": "13-137",
+     "section": "13.2 Element 188 EMV Card Sequence Number"
+    }
+   ],
+   "texts": {
+    "headline": "EMV Card Sequence Number must match tag 5F34, or be three spaces",
+    "rule": "If EMV Chip Data contains tag 5F34, EMV Card Sequence Number equals its value as three digits; if tag 5F34 is absent, EMV Card Sequence Number is three spaces.",
+    "why": "2026-5 says the field carries the card sequence number supplied by the EMV chip card, is required when the card includes it in the EMV data, and is sent as three spaces when tag 5F34 is not provided.",
+    "effect": "A card sequence number that disagrees with the chip data describes a different card, so the request is internally inconsistent.",
+    "fix": "Copy the tag 5F34 value into EMV Card Sequence Number as three digits, or send three spaces when the chip data has no tag 5F34."
+   },
+   "worked_examples": [
+    {
+     "file": "test_data/TD-TC-001415.json",
+     "json_pointer": "/EMV Financial Transaction Request/EMV Request Data Segment/EMVCardSequenceNumber",
+     "actual": "001",
+     "expected": "001",
+     "computation": "tag 5F34 = 01 -> '001' (consistent)"
+    }
+   ],
+   "pilot_result": {
+    "evaluated": 190,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 findings: 5F34=01 and EMVCardSequenceNumber 001 in 190/190."
+   },
+   "open_questions": [],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-011",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "130"
+    ],
+    "value_kinds": [
+     "literal",
+     "stand_in",
+     "derived",
+     "carried",
+     "undeclared"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "emv_additional_information_values",
+    "params": {
+     "request_indicators": [
+      "001"
+     ],
+     "emv_table_data_values": [
+      "EMVYES",
+      "EMVNOT"
+     ]
+    },
+    "semantics": "Segment 130 must carry at least one EMV Additional Information repetition (flat Indicator/Length/Information fields, or a list of such objects). Each Indicator must be 001; with Indicator 001 the Information must be EMVYES or EMVNOT. Patterns: section-absent, indicator-absent, indicator-empty, indicator-not-allowed, table-data-not-allowed, empty, absent. Stand-in values (e.g. format_synthesis when the DEV has no EMV profile) are judged too: the listed codes are the element's format."
+   },
+   "quotes": [
+    {
+     "text": "7 191 EMV Additional Information Indicator 3 R Identifies the type of EMV additional information being transmitted.",
+     "pdf_page": 271,
+     "printed_page": "12-54",
+     "section": "12.20 EMV Request Data Segment"
+    },
+    {
+     "text": "Valid Codes/Values: Code Description 001 EMV table data",
+     "pdf_page": 479,
+     "printed_page": "13-139",
+     "section": "13.2 Element 191 EMV Additional Information Indicator"
+    },
+    {
+     "text": "EMVYES This code indicates that the device is able to receive EMV Table Data. It is only sent in an EMV Transaction request. EMVNOT This code indicates that the device is unable to receive EMV Table Data. It is only sent in an EMV Transaction request.",
+     "pdf_page": 701,
+     "printed_page": "T-1",
+     "section": "Appendix T EMV Additional Information Data Layouts"
+    }
+   ],
+   "texts": {
+    "headline": "EMV Additional Information must use indicator 001 with EMVYES or EMVNOT",
+    "rule": "Segment 130 carries the EMV Additional Information Section; each repetition has Indicator 001 (EMV table data) and then Information EMVYES or EMVNOT.",
+    "why": "2026-5 marks the indicator, length and information fields as required, lists 001 (EMV table data) as the indicator value, and lists EMVYES and EMVNOT as the EMV table data values sent in a request.",
+    "effect": "A missing section, an unknown indicator or an unknown table value cannot be interpreted by the host, so the device's EMV table-data capability is not exercised.",
+    "fix": "Send Indicator 001 with EMVYES (device can receive EMV table data) or EMVNOT (it cannot)."
+   },
+   "worked_examples": [
+    {
+     "file": "test_data/TD-TC-001415.json",
+     "json_pointer": "/EMV Financial Transaction Request/EMV Request Data Segment/EMVAdditionalInformation",
+     "actual": "EMVYES",
+     "expected": "EMVYES or EMVNOT",
+     "computation": "Indicator 001, Information EMVYES (consistent)"
+    }
+   ],
+   "pilot_result": {
+    "evaluated": 190,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 findings: 001/EMVYES in 190/190."
+   },
+   "open_questions": [
+    "2026-5 marks fields 7-9 as R and gives no rule for omitting the whole section, so an absent section is reported (pattern section-absent; 0 pilot cases). Appendix T also defines Table ID 002 (CARC) but describes it as returned in the response; it is therefore not accepted in requests."
+   ],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-012",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "130"
+    ],
+    "value_kinds": [
+     "literal",
+     "derived",
+     "carried",
+     "undeclared"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "emv_additional_information_length",
+    "params": {
+     "max_length": 985
+    },
+    "semantics": "For each EMV Additional Information repetition with 1-985 characters of Information (and Information not a declared negative target): Length must equal f'{len(Information):03d}'. Patterns: mismatch, format, empty, absent. corrected = expected."
+   },
+   "quotes": [
+    {
+     "text": "Purpose: Identifies the length of EMV Additional Information.",
+     "pdf_page": 480,
+     "printed_page": "13-140",
+     "section": "13.2 Element 192 EMV Additional Information Length"
+    },
+    {
+     "text": "Valid Codes/Values: 001–985",
+     "pdf_page": 480,
+     "printed_page": "13-140",
+     "section": "13.2 Element 192 EMV Additional Information Length"
+    },
+    {
+     "text": "Field Separators are not present between the elements in EMV Additional Information Section.",
+     "pdf_page": 270,
+     "printed_page": "12-53",
+     "section": "12.20 EMV Request Data Segment"
+    }
+   ],
+   "texts": {
+    "headline": "EMV Additional Information Length must equal the information's length",
+    "rule": "EMV Additional Information Length is three digits (001-985) and equals the number of characters of the EMV Additional Information in the same repetition.",
+    "why": "2026-5 defines EMV Additional Information Length as the length of EMV Additional Information, valid 001-985, and sends the section's elements without Field Separators, so the length delimits the information.",
+    "effect": "A wrong length makes the host take too few or too many characters as EMV Additional Information and corrupts the end of Segment 130.",
+    "fix": "Set the length to the character count of EMV Additional Information as three digits (006 for EMVYES or EMVNOT)."
+   },
+   "worked_examples": [
+    {
+     "file": "test_data/TD-TC-001415.json",
+     "json_pointer": "/EMV Financial Transaction Request/EMV Request Data Segment/EMVAdditionalInformationLength",
+     "actual": "006",
+     "expected": "006",
+     "computation": "len('EMVYES') = 6 -> '006' (consistent)"
+    }
+   ],
+   "pilot_result": {
+    "evaluated": 190,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 findings: 006 for EMVYES in 190/190."
+   },
+   "open_questions": [],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-013",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "130"
+    ],
+    "value_kinds": [
+     "literal",
+     "stand_in",
+     "derived",
+     "carried",
+     "undeclared"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "capk_checksum_format",
+    "params": {
+     "length": 25
+    },
+    "semantics": "When CA Public Key File Checksum is populated it must be exactly 25 numeric digits. Empty or absent values are not judged here (see REQ-EMV-014). Patterns: non-numeric, length-N."
+   },
+   "quotes": [
+    {
+     "text": "Character Type: N Maximum Length: 25 bytes Representation: Fixed length of 25 bytes",
+     "pdf_page": 476,
+     "printed_page": "13-136",
+     "section": "13.2 Element 187 CA Public Key File Checksum"
+    }
+   ],
+   "texts": {
+    "headline": "CA Public Key File Checksum must be 25 numeric digits when sent",
+    "rule": "When populated, CA Public Key File Checksum is exactly 25 numeric digits.",
+    "why": "2026-5 defines CA Public Key File Checksum as a numeric element with a fixed length of 25 bytes.",
+    "effect": "A checksum of the wrong length or with non-numeric characters breaks the field format and cannot match the checksum held by the host.",
+    "fix": "Send the checksum as exactly 25 digits, or leave the field unpopulated."
+   },
+   "worked_examples": [
+    {
+     "file": "test_data/TD-TC-001415.json",
+     "json_pointer": "/EMV Financial Transaction Request/EMV Request Data Segment/CAPublicKeyFileChecksum",
+     "actual": "2012091700000100000102171",
+     "expected": "25 numeric digits",
+     "computation": "25 digits (consistent)"
+    }
+   ],
+   "pilot_result": {
+    "evaluated": 190,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 findings: 25 digits in 190/190."
+   },
+   "open_questions": [],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-014",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "EMV Financial Transaction Request"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "130"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "capk_checksum_presence",
+    "params": {},
+    "semantics": "CA Public Key File Checksum must be populated (non-empty) in every Segment 130."
+   },
+   "quotes": [
+    {
+     "text": "Processing Rules: Required in the EMV Financial Transaction Request.",
+     "pdf_page": 476,
+     "printed_page": "13-136",
+     "section": "13.2 Element 187 CA Public Key File Checksum"
+    },
+    {
+     "text": "3 187 CA Public Key File Checksum 25 O Identifies the checksum received in the last CA Public Key download and currently in use at the host and device.",
+     "pdf_page": 270,
+     "printed_page": "12-53",
+     "section": "12.20 EMV Request Data Segment"
+    }
+   ],
+   "texts": {
+    "headline": "CA Public Key File Checksum must be populated in every EMV request",
+    "rule": "Every EMV Financial Transaction Request populates CA Public Key File Checksum in Segment 130.",
+    "why": "2026-5 Element 187 says the checksum is required in the EMV Financial Transaction Request; the Segment 130 layout lists the field as optional.",
+    "effect": "Without the checksum the host cannot tell whether the device holds the current CA Public Key File.",
+    "fix": "Populate CA Public Key File Checksum with the 25-digit checksum currently in use at the device."
+   },
+   "worked_examples": [
+    {
+     "file": "test_data/TD-TC-001415.json",
+     "json_pointer": "/EMV Financial Transaction Request/EMV Request Data Segment/CAPublicKeyFileChecksum",
+     "actual": "2012091700000100000102171",
+     "expected": "populated",
+     "computation": "populated (consistent)"
+    }
+   ],
+   "pilot_result": {
+    "evaluated": 0,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "Quarantined (not run); a dry count shows 190/190 files populate the checksum."
+   },
+   "open_questions": [
+    "Quarantined: Element 187 (p.476) says 'Required in the EMV Financial Transaction Request' while the 12.20 layout (p.270) marks field 3 as O (optional). Which one governs? If Element 187 governs, approve this rule; the pilot would show 0 findings (190/190 files populate the checksum)."
+   ],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "quarantined",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-015",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "EMV Financial Transaction Request"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "emv_request_requires_segment_130",
+    "params": {
+     "exempt_step_keywords": [
+      "reversal",
+      "void",
+      "cancel"
+     ]
+    },
+    "semantics": "For every EMV Financial Transaction Request without a Segment 130 (by Segment Type 130 or segment name): finding unless the step role or TC leg message contains reversal, void or cancel. Declared missing-segment negatives are suppressed centrally."
+   },
+   "quotes": [
+    {
+     "text": "Contains the EMV data required for all EMV card transactions. This segment is the only segment required for all EMV financial transactions.",
+     "pdf_page": 206,
+     "printed_page": "11-43",
+     "section": "11.8.1 EMV Financial Transaction Request"
+    },
+    {
+     "text": "It always appears in Data Section No. 3 of an EMV Financial Transaction Request.",
+     "pdf_page": 270,
+     "printed_page": "12-53",
+     "section": "12.20 EMV Request Data Segment"
+    },
+    {
+     "text": "EMV data is not required on Reversal transactions.",
+     "pdf_page": 161,
+     "printed_page": "10-82",
+     "section": "10.14.2.4 Supported Transaction Types"
+    }
+   ],
+   "texts": {
+    "headline": "EMV Financial Transaction Request must contain Segment 130",
+    "rule": "Every EMV Financial Transaction Request contains the EMV Request Data Segment (No. 130), except on reversal-type steps, where EMV data is not required.",
+    "why": "2026-5 marks Segment 130 as required, the only segment required for all EMV financial transactions, says it always appears in Data Section No. 3 of the EMV request, and exempts only reversals from EMV data.",
+    "effect": "Without Segment 130 the message is not a valid EMV request and cannot exercise any chip scenario.",
+    "fix": "Add the EMV Request Data Segment with the chip data, or send the step as a Financial Transaction Request when no EMV data applies."
+   },
+   "worked_examples": [
+    {
+     "file": "test_data/TD-TC-002115.json",
+     "json_pointer": "/EMV Financial Transaction Request",
+     "actual": "segments 100, 111",
+     "expected": "segments include 130",
+     "computation": "deliberate missing-segment negative: suppressed centrally (negative_target_segment)"
+    }
+   ],
+   "pilot_result": {
+    "evaluated": 191,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 1,
+    "notes": "Only EMV request without Segment 130 is the declared missing-segment negative (suppressed: negative_target_segment)."
+   },
+   "open_questions": [],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-016",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "Financial Transaction Request"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "segment_130_only_in_emv_request",
+    "params": {},
+    "semantics": "Finding when a Financial Transaction Request (non-EMV) contains a Segment 130."
+   },
+   "quotes": [
+    {
+     "text": "All Financial Transaction Requests contain none, one, or more of the following data segments in Field Nos. 4–9.",
+     "pdf_page": 168,
+     "printed_page": "11-5",
+     "section": "11.1.1 Financial Transaction Request"
+    },
+    {
+     "text": "It always appears in Data Section No. 3 of an EMV Financial Transaction Request.",
+     "pdf_page": 270,
+     "printed_page": "12-53",
+     "section": "12.20 EMV Request Data Segment"
+    }
+   ],
+   "texts": {
+    "headline": "Segment 130 must not be sent in a Financial Transaction Request",
+    "rule": "A (non-EMV) Financial Transaction Request does not contain the EMV Request Data Segment (No. 130).",
+    "why": "2026-5 lists the segments a Financial Transaction Request may carry in Data Section No. 3 and Segment 130 is not among them; Segment 130 appears in Data Section No. 3 of an EMV Financial Transaction Request.",
+    "effect": "The host does not expect EMV data in this message type, so the request is malformed or its chip data is ignored.",
+    "fix": "Send the step as an EMV Financial Transaction Request, or remove Segment 130 and update Number of Segments."
+   },
+   "worked_examples": [],
+   "pilot_result": {
+    "evaluated": 725,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 findings: no Financial Transaction Request carries Segment 130."
+   },
+   "open_questions": [],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-017",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "Financial Transaction Request"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [
+    "business_rule"
+   ],
+   "check": {
+    "type": "chip_entry_requires_segment_130",
+    "params": {
+     "chip_read_entry_modes": [
+      "05",
+      "07"
+     ]
+    },
+    "semantics": "For a Financial Transaction Request without Segment 130 on an initial step (TC leg follow_on is not true and the role is not completion, cancellation, reversal, timeout_reversal, void, void_return or moto_reversal, and no role/leg message contains reversal, void or cancel): read the PAN Entry Mode from positions 1-2 of Variable Information table 005 (or, when that table is absent, the TC leg entry_code). Finding when it is 05 or 07."
+   },
+   "quotes": [
+    {
+     "text": "05 Integrated circuit card (ICC) read – CVV data reliable (used for EMV chip read) 07 Contactless chip read (used for contactless chip)",
+     "pdf_page": 638,
+     "printed_page": "J-1",
+     "section": "Appendix J Valid Point-of-Service Entry Mode Codes"
+    },
+    {
+     "text": "Processing Rules: Required in all EMV transactions. EMV data elements include a series of TLV (Tag/Length/Value) combinations which are required for processing EMV transactions.",
+     "pdf_page": 478,
+     "printed_page": "13-138",
+     "section": "13.2 Element 190 EMV Chip Data"
+    },
+    {
+     "text": "Contains the EMV data required for all EMV card transactions. This segment is the only segment required for all EMV financial transactions.",
+     "pdf_page": 206,
+     "printed_page": "11-43",
+     "section": "11.8.1 EMV Financial Transaction Request"
+    }
+   ],
+   "texts": {
+    "headline": "Initial chip-read request must be an EMV request with Segment 130",
+    "rule": "An initial (not follow-up) request whose POS Entry Mode starts with 05 (ICC read) or 07 (contactless chip read) is sent as an EMV Financial Transaction Request carrying Segment 130.",
+    "why": "2026-5 defines entry modes 05 and 07 as chip reads, makes EMV chip data required in all EMV transactions, and carries that data in Segment 130, required for all EMV card transactions.",
+    "effect": "A chip-read request without chip data cannot exercise EMV processing; the host sees a chip entry mode with no EMV data.",
+    "fix": "Send the step as an EMV Financial Transaction Request with Segment 130, or set the POS Entry Mode to how the card was actually read."
+   },
+   "worked_examples": [],
+   "pilot_result": {
+    "evaluated": 725,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 2,
+    "notes": "82 follow-up FTR steps with entry mode 05/07 are exempt; 2 hits are business_rule negatives deliberately sending 05/07 on keyed mail/phone requests (suppressed: negative_class_exempt)."
+   },
+   "open_questions": [
+    "2026-5 does not literally say 'POS Entry Mode 05/07 requires the EMV Financial Transaction Request'; the rule combines Appendix J ('used for EMV chip read'), Element 190 ('Required in all EMV transactions') and 11.8.1. Follow-up steps are exempt because Appendix J footnote 1 lets Voids and Completions reuse the original entry mode while passing only account number and expiration date, and 10.14.2.4 waives EMV data on reversals. Pilot: 82 follow-up FTR steps with entry mode 05/07 are exempt; the only initial hits are 2 business_rule negatives that deliberately send 05/07 on a keyed mail/phone request (exempted)."
+   ],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-018",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "130"
+    ]
+   },
+   "negative_classes_exempt": [
+    "business_rule"
+   ],
+   "check": {
+    "type": "segment_130_not_with_non_chip_entry",
+    "params": {
+     "non_chip_entry_modes": [
+      "79",
+      "80",
+      "90"
+     ]
+    },
+    "semantics": "For any request that contains Segment 130: read the PAN Entry Mode (Variable Information table 005 positions 1-2, else TC leg entry_code). Finding when it is 79 or 80 (chip fallback) or 90 (magnetic stripe read)."
+   },
+   "quotes": [
+    {
+     "text": "If a chip card is presented at a chip capable terminal and a chip transaction cannot be performed, then the merchant may process the chip card as a magnetic stripe read (swipe). The resultant transaction is referred to as a fallback transaction and must be properly identified as such in the authorization message.",
+     "pdf_page": 162,
+     "printed_page": "10-83",
+     "section": "10.14.4 EMV Fallback Transaction Processing"
+    },
+    {
+     "text": "The card is NOT a chip card or The device is not chip capable and The card is swiped Send as a MSR Entry Mode of '90'or spec equivalent Regular MSR swipe transaction",
+     "pdf_page": 162,
+     "printed_page": "10-83",
+     "section": "10.14.4 EMV Fallback Transaction Processing"
+    },
+    {
+     "text": "79 Contact and Contactless chip fallback to manual 80 Chip card capable – unaltered track data read (used for contact EMV fall back to swiped)",
+     "pdf_page": 638,
+     "printed_page": "J-1",
+     "section": "Appendix J Valid Point-of-Service Entry Mode Codes"
+    }
+   ],
+   "texts": {
+    "headline": "Segment 130 must not be sent with a fallback or swipe entry mode",
+    "rule": "A request whose POS Entry Mode starts with 79 or 80 (chip fallback) or 90 (magnetic stripe read) does not carry the EMV Request Data Segment.",
+    "why": "2026-5 defines fallback as processing a chip card by magnetic stripe or manual entry because a chip transaction cannot be performed, and uses entry mode 90 when the card or device is not chip capable; no chip data exists in either case.",
+    "effect": "The request claims both a chip read and a non-chip read, so neither the fallback nor the EMV scenario is exercised correctly.",
+    "fix": "For a fallback or swipe test remove Segment 130 and send a Financial Transaction Request; for a chip test use a chip-read POS Entry Mode."
+   },
+   "worked_examples": [],
+   "pilot_result": {
+    "evaluated": 190,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 findings: all Segment-130 files use entry mode 05/07 (one negative uses 00)."
+   },
+   "open_questions": [
+    "79 (fallback to manual) is included because Appendix J calls it a chip fallback; 10.14.4 itself only describes the swipe fallback (80) and the regular swipe (90). Pilot: all 82 fallback steps use 79 on Financial Transaction Requests without Segment 130, so the rule raises 0 findings."
+   ],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  },
+  {
+   "rule_id": "REQ-EMV-019",
+   "family": "EMV",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "segments_present": [
+     "130"
+    ],
+    "value_kinds": [
+     "literal",
+     "stand_in",
+     "derived",
+     "carried",
+     "undeclared"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "emv_chip_data_duplicate_tags",
+    "params": {},
+    "semantics": "Parse EMV Chip Data (items read before any structural error); finding for each tag that occurs more than once."
+   },
+   "quotes": [
+    {
+     "text": "If the same data element appears several times on the card to terminal interface, this field must contain the last value that was present on the card to terminal interface during the transaction.",
+     "pdf_page": 478,
+     "printed_page": "13-138",
+     "section": "13.2 Element 190 EMV Chip Data"
+    }
+   ],
+   "texts": {
+    "headline": "EMV Chip Data must carry each data element once",
+    "rule": "No tag occurs more than once in EMV Chip Data; a data element seen several times carries only its last value.",
+    "why": "2026-5 requires EMV Chip Data to contain the last value of a data element that appeared several times on the card to terminal interface, so each element is sent once.",
+    "effect": "Repeated tags leave the host to guess which value applies, so the chip data is ambiguous.",
+    "fix": "Keep only the last occurrence of each repeated tag and update the table length and both length fields."
+   },
+   "worked_examples": [
+    {
+     "file": "test_data/TD-TC-001415.json",
+     "json_pointer": "/EMV Financial Transaction Request/EMV Request Data Segment/EMVChipData",
+     "actual": "22 distinct tags",
+     "expected": "each tag once",
+     "computation": "no repeated tag (consistent)"
+    }
+   ],
+   "pilot_result": {
+    "evaluated": 190,
+    "findings": 0,
+    "tcs": 0,
+    "suppressed": 0,
+    "notes": "0 findings: 22 distinct tags in 190/190."
+   },
+   "open_questions": [],
+   "provenance": {
+    "kb_rule_id": null,
+    "authored_by": "agent:emv",
+    "approved_by": null,
+    "approved_at": null
+   },
+   "status": "proposed",
+   "version": 1
+  }
+ ]
+}

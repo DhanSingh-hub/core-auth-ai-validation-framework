@@ -45,6 +45,85 @@
 			"command": "$env:JAVA_HOME='C:\\Program Files\\Java\\jdk-26.0.2.1'; $env:PATH='C:\\Users\\F7OKAGW\\.tools\\maven\\apache-maven-3.9.9\\bin;'+$env:JAVA_HOME+'\\bin;'+$env:PATH; Set-Location 'regression-artifact-validator'; cmd /c 'mvn.cmd -q exec:java -Dexec.mainClass=com.coreauth.validator.canonical.Segment101ConsolidatedReport -Dexec.classpathScope=test'",
 			"isBackground": false,
 			"group": "build"
+		},
+		{
+			"label": "ATL105 request validation: full run of a delivery",
+			"detail": "Standard full run (ATL105_Full_Run_Validation_Prompt.md, step 3): rules on 100% of every BR, review decisions, per-BR / consolidated / complete defect reports (MD + HTML), cross-check",
+			"type": "process",
+			"command": "C:\\Program Files\\Python314\\python.exe",
+			"args": ["${workspaceFolder}/regression-artifact-validator/scripts/run-atl105-request-validation.py", "all", "--all", "--delivery", "${input:atl105Delivery}", "--workers", "4"],
+			"options": { "cwd": "${workspaceFolder}/regression-artifact-validator", "env": { "PYTHONIOENCODING": "utf-8" } },
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "ATL105 request validation: pilot (one BR)",
+			"detail": "One BR of the delivery: rules, review decisions, defect sheet and cross-check",
+			"type": "process",
+			"command": "C:\\Program Files\\Python314\\python.exe",
+			"args": ["${workspaceFolder}/regression-artifact-validator/scripts/run-atl105-request-validation.py", "all", "--br", "${input:atl105Br}", "--delivery", "${input:atl105Delivery}"],
+			"options": { "cwd": "${workspaceFolder}/regression-artifact-validator", "env": { "PYTHONIOENCODING": "utf-8" } },
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "ATL105 request validation: refresh a run",
+			"detail": "After review_decisions.json changed: re-render every defect report and re-run the cross-check (no rule re-run)",
+			"type": "process",
+			"command": "C:\\Program Files\\Python314\\python.exe",
+			"args": ["${workspaceFolder}/regression-artifact-validator/scripts/run-atl105-request-validation.py", "refresh", "--all", "--delivery", "${input:atl105Delivery}", "--output-root", "${input:atl105Output}", "--workers", "4"],
+			"options": { "cwd": "${workspaceFolder}/regression-artifact-validator", "env": { "PYTHONIOENCODING": "utf-8" } },
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "ATL105 request validation: seal a run",
+			"detail": "Mark a finished run as delivered (0 pending patterns, every cross-check PASS); it is never written again",
+			"type": "process",
+			"command": "C:\\Program Files\\Python314\\python.exe",
+			"args": ["${workspaceFolder}/regression-artifact-validator/scripts/run-atl105-request-validation.py", "seal", "--output-root", "${input:atl105Output}"],
+			"options": { "cwd": "${workspaceFolder}/regression-artifact-validator", "env": { "PYTHONIOENCODING": "utf-8" } },
+			"problemMatcher": []
+		},
+		{
+			"label": "ATL105 request validation: self-test",
+			"detail": "Unit tests of every rule family plus the seeded-mutant detection test (target >= 95% per family)",
+			"type": "process",
+			"command": "C:\\Program Files\\Python314\\python.exe",
+			"args": ["${workspaceFolder}/regression-artifact-validator/scripts/run-atl105-request-validation.py", "selftest", "--br", "mastercard_credit"],
+			"options": { "cwd": "${workspaceFolder}/regression-artifact-validator", "env": { "PYTHONIOENCODING": "utf-8" } },
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "ATL105 request validation: verify rule-book quotes",
+			"detail": "Verify every rule-book quote verbatim on its ATL105 2026-5 PDF page",
+			"type": "process",
+			"command": "C:\\Program Files\\Python314\\python.exe",
+			"args": ["${workspaceFolder}/regression-artifact-validator/scripts/run-atl105-request-validation.py", "verify-quotes"],
+			"options": { "cwd": "${workspaceFolder}/regression-artifact-validator", "env": { "PYTHONIOENCODING": "utf-8" } },
+			"problemMatcher": [],
+			"group": "test"
+		}
+	],
+	"inputs": [
+		{
+			"id": "atl105Delivery",
+			"type": "promptString",
+			"description": "ATL105 delivery folder to validate (full path; one sub-folder per BR)",
+			"default": "${workspaceFolder}/regression-artifact-validator/Full-run-11_Dec"
+		},
+		{
+			"id": "atl105Output",
+			"type": "promptString",
+			"description": "Output folder of the run (test-output\\<delivery>_<YYYY-MM-DD>[_runN], printed at the end of the full run)",
+			"default": "${workspaceFolder}/regression-artifact-validator/test-output/"
+		},
+		{
+			"id": "atl105Br",
+			"type": "promptString",
+			"description": "BR folder name for the pilot",
+			"default": "mastercard_credit"
 		}
 	]
 }

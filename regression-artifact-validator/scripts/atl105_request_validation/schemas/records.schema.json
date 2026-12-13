@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "atl105-request-validation/records.schema.json",
+  "title": "ATL105 2026-5 request-level validation records",
+  "description": "Record formats written and read by the atl105_request_validation package. The engine checks rule fields structurally with the standard library (rulebook.validate_rule); this schema documents every record for reviewers and for Stage B tooling.",
+  "$defs": {
+    "quote": {
+      "type": "object",
+      "required": ["text", "pdf_page"],
+      "properties": {
+        "text": {"type": "string", "minLength": 10, "description": "Verbatim ATL105 2026-5 text (>= 3 words)"},
+        "pdf_page": {"type": "integer", "minimum": 1, "maximum": 730},
+        "printed_page": {"type": "string"},
+        "section": {"type": "string"}
+      }
+    },
+    "rule_file": {
+      "type": "object",
+      "required": ["slice", "spec", "rules"],
+      "properties": {
+        "slice": {"type": "string"},
+        "spec": {"type": "object", "required": ["version", "pdf_sha256"],
+                 "properties": {"version": {"const": "2026-5"}, "pdf_sha256": {"const": "660DB85A28B4DE4CC7FFF9288A1E1D45BA7D26967BD436C5D713252535CCD43F"}}},
+        "authored_by": {"type": "string"},
+        "rules": {"type": "array", "items": {"$ref": "#/$defs/rule"}}
+      }
+    },
+    "rule": {
+      "type": "object",
+      "required": ["rule_id", "family", "category", "severity", "scope", "check", "quotes", "texts", "status"],
+      "properties": {
+        "rule_id": {"type": "string", "pattern": "^REQ-(MSG|FLD|PRS|VI|EMV|PRD|TOT|LIF|PRG|DSN|CIT|BRS)-[0-9]{3}$"},
+        "family": {"enum": ["MSG", "FLD", "PRS", "VI", "EMV", "PRD", "TOT", "LIF", "PRG", "DSN", "CIT", "BRS"]},
+        "category": {"enum": ["TEST_DATA", "TEST_DESIGN", "BR_SCENARIO"]},
+        "severity": {"enum": ["High", "Medium", "Low"]},
+        "scope": {"enum": ["td", "tc", "scenario", "br", "tc_set"]},
+        "applies_to": {"type": "object", "properties": {
+          "programs": {"type": "array", "items": {"type": "string"}},
+          "networks": {"type": "array", "items": {"type": "string"}},
+          "message_types": {"type": "array", "items": {"type": "string"}},
+          "step_roles": {"type": "array", "items": {"type": "string"}},
+          "segments_present": {"type": "array", "items": {"type": "string"}},
+          "value_kinds": {"type": "array", "items": {"enum": ["*", "literal", "stand_in", "runtime_link", "carried", "derived", "negative_target", "omitted", "undeclared"]}}}},
+        "negative_classes_exempt": {"type": "array", "items": {"type": "string"}},
+        "check": {"type": "object", "required": ["type"], "properties": {"type": {"type": "string"}, "params": {"type": "object"}, "semantics": {"type": "string"}}},
+        "quotes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/quote"}},
+        "texts": {"type": "object", "required": ["headline", "rule", "why", "effect", "fix"],
+                  "properties": {"headline": {"type": "string"}, "rule": {"type": "string"}, "why": {"type": "string"}, "effect": {"type": "string"}, "fix": {"type": "string"}}},
+        "worked_examples": {"type": "array", "items": {"type": "object"}},
+        "pilot_result": {"type": "object"},
+        "open_questions": {"type": "array", "items": {"type": "string"}},
+        "provenance": {"type": "object", "properties": {"kb_rule_id": {"type": ["string", "null"]}, "authored_by": {"type": "string"},
+                                                         "approved_by": {"type": ["string", "null"]}, "approved_at": {"type": ["string", "null"]}}},
+        "status": {"enum": ["proposed", "active", "quarantined", "retired"], "description": "proposed and active run; quarantined and retired do not"},
+        "version": {"type": "integer"}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "description": "One line of data/findings.jsonl (all L1 findings), data/findings_reported.jsonl (after L2), data/suppressed.jsonl (intent guard) or data/rejected.jsonl (L2 REJECTED).",
+      "required": ["instance_id", "rule_id", "br", "json_pointer", "actual", "expected", "entity_kind"],
+      "properties": {
+        "instance_id": {"type": "string", "description": "sha1(br|tc_id or entity|step|file|json_pointer|rule_id)[:16] - stable across runs"},
+        "cluster_id": {"type": "string", "description": "K- + sha1(br|rule|pattern|segment|element|role family)[:10]"},
+        "rule_id": {"type": "string"}, "br": {"type": "string"},
+        "tc_id": {"type": ["string", "null"]}, "tc_display_id": {"type": ["string", "null"]},
+        "step": {"type": ["integer", "null"]}, "role": {"type": ["string", "null"]},
+        "file": {"type": ["string", "null"], "description": "delivery-relative path, e.g. test_data/TD-TC-000001.json"},
+        "json_pointer": {"type": "string", "description": "RFC 6901 pointer into the file"},
+        "actual": {"type": "string"}, "expected": {"type": "string"}, "corrected": {"type": ["string", "null"]},
+        "segment": {"type": ["string", "null"]}, "element": {"type": ["string", "null"]},
+        "item_index": {"type": ["integer", "null"]}, "sub_field": {"type": ["string", "null"]},
+        "value_kind": {"type": ["string", "null"]}, "polarity": {"type": ["string", "null"]},
+        "note": {"type": ["string", "null"]}, "pattern": {"type": ["string", "null"]},
+        "entity": {"type": ["string", "null"]}, "entity_kind": {"enum": ["td", "tc", "scenario", "br"]},
+        "suppressed": {"type": ["string", "null"], "description": "negative_target_element | negative_target_segment | negative_class_exempt:<class> | value_kind:<kind>"}
+      }
+    },
+    "cluster": {
+      "type": "object",
+      "required": ["cluster_id", "br", "rule_id", "instances", "example_instance_ids"],
+      "properties": {
+        "cluster_id": {"type": "string"}, "br": {"type": "string"}, "rule_id": {"type": "string"}, "pattern": {"type": "string"},
+        "segment": {"type": "string"}, "element": {"type": "string"}, "role_family": {"enum": ["original", "follow-up", "scenario", "br"]},
+        "instances": {"type": "integer"}, "tcs": {"type": "integer"}, "files": {"type": "integer"}, "homogeneous": {"type": "boolean"},
+        "example_instance_ids": {"type": "array", "items": {"type": "string"}, "maxItems": 3},
+        "l2_verdict": {"enum": [null, "CONFIRMED", "REJECTED"]}, "l2_reason": {"type": ["string", "null"]},
+        "l2_reviewer": {"type": ["string", "null"]}, "l2_quote_verified": {"type": ["boolean", "null"]},
+        "l2_examples_reread_ok": {"type": "boolean"}
+      }
+    },
+    "class": {
+      "type": "object",
+      "required": ["class_id", "br", "family_id", "members", "representative", "proof", "signature"],
+      "properties": {
+        "class_id": {"type": "string", "description": "C- + sha1(canonical request signature)[:10]"},
+        "br": {"type": "string"}, "family_id": {"type": "string"},
+        "members": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "representative": {"type": "string"}, "second_member": {"type": ["string", "null"]},
+        "proof": {"type": "object", "required": ["proven", "identical_apart_from", "violations"],
+                  "properties": {"proven": {"type": "boolean"}, "members": {"type": "integer"},
+                                 "identical_apart_from": {"type": "array", "items": {"type": "string"}},
+                                 "violations": {"type": "array", "items": {"type": "string"}}}},
+        "signature": {"type": "object"},
+        "l3_verdict": {"enum": [null, "NO_FURTHER_DEFECT", "CANDIDATES_RAISED"]},
+        "l3_reviewer": {"type": ["string", "null"]}, "l3_candidates": {"type": "array"}
+      }
+    },
+    "l2_verdict_file": {
+      "type": "object",
+      "description": "ai-review/l2-verdicts/*.json written by an AI cluster reviewer (prompt C2)",
+      "required": ["reviewer", "verdicts"],
+      "properties": {
+        "reviewer": {"type": "string"}, "reviewed_at": {"type": "string"},
+        "verdicts": {"type": "array", "items": {"type": "object", "required": ["cluster_id", "verdict", "reason"],
+          "properties": {"cluster_id": {"type": "string"}, "verdict": {"enum": ["CONFIRMED", "REJECTED"]}, "reason": {"type": "string"},
+                         "quote": {"$ref": "#/$defs/quote"},
+                         "examples_checked": {"type": "array", "items": {"type": "object", "required": ["instance_id"],
+                           "properties": {"instance_id": {"type": "string"}, "value_reread": {"type": ["string", "null"]}, "agrees": {"type": "boolean"}}}}}}}
+      }
+    },
+    "l3_verdict_file": {
+      "type": "object",
+      "description": "ai-review/l3-verdicts/*.json written by an AI class reviewer (prompt C6); candidates are never reported directly",
+      "required": ["reviewer", "verdicts"],
+      "properties": {
+        "reviewer": {"type": "string"}, "reviewed_at": {"type": "string"},
+        "verdicts": {"type": "array", "items": {"type": "object", "required": ["class_id", "verdict"],
+          "properties": {"class_id": {"type": "string"}, "verdict": {"enum": ["NO_FURTHER_DEFECT", "CANDIDATES_RAISED"]},
+                         "candidates": {"type": "array", "items": {"type": "object",
+                           "required": ["tc_id", "file", "json_pointer", "actual", "expected", "quote", "category", "proposed_rule"],
+                           "properties": {"tc_id": {"type": "string"}, "step": {"type": "integer"}, "file": {"type": "string"},
+                                          "json_pointer": {"type": "string"}, "actual": {"type": "string"}, "expected": {"type": "string"},
+                                          "quote": {"$ref": "#/$defs/quote"}, "category": {"enum": ["TEST_DATA", "TEST_DESIGN", "BR_SCENARIO"]},
+                                          "proposed_rule": {"type": "string"}}}}}}}
+      }
+    },
+    "l4_findings_file": {
+      "type": "object",
+      "description": "ai-review/l4-findings/*.json written by an exploratory AI reviewer (prompt C3); candidates only",
+      "required": ["reviewer", "candidates"],
+      "properties": {"reviewer": {"type": "string"}, "candidates": {"type": "array", "items": {"type": "object"}}}
+    },
+    "coverage_ledger_row": {
+      "type": "object",
+      "description": "One row of data/coverage_ledger.csv",
+      "required": ["kind", "id", "l0_parsed", "l1_rules_evaluated", "l1_findings"],
+      "properties": {"kind": {"enum": ["tc", "td", "scenario", "br"]}, "id": {"type": "string"}, "tc_id": {"type": "string"},
+                     "step": {"type": ["string", "integer"]}, "l0_parsed": {"type": ["string", "boolean"]}, "l0_error": {"type": "string"},
+                     "l1_rules_evaluated": {"type": ["string", "integer"]}, "l1_findings": {"type": ["string", "integer"]},
+                     "l1_suppressed": {"type": ["string", "integer"]}, "l3_class_id": {"type": "string"},
+                     "l3_family_id": {"type": "string"}, "exceptions": {"type": "string"}}
+    },
+    "run_record": {
+      "type": "object",
+      "description": "data/run_record.json",
+      "required": ["run_id", "br", "engine", "engine_version", "spec", "rulebook", "delivery", "counts", "stages"],
+      "properties": {"run_id": {"type": "string"}, "br": {"type": "string"}, "engine": {"type": "string"}, "engine_version": {"type": "string"},
+                     "started_at": {"type": "string"}, "finished_at": {"type": "string"}, "l1_seconds": {"type": "number"},
+                     "spec": {"type": "object"}, "rulebook": {"type": "object"}, "delivery": {"type": "object"},
+                     "counts": {"type": "object"}, "engine_errors": {"type": "integer"}, "previous_run": {"type": ["string", "null"]},
+                     "stages": {"type": "object"}}
+    }
+  }
+}

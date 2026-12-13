@@ -1,0 +1,809 @@
+{
+ "description": "Persistent AI review decisions per rule, failure pattern (regex) and card program. Applied automatically on every run; clusters with no matching decision are held back in Pending_Review.md until reviewed.",
+ "decisions": [
+  {
+   "rule_id": "REQ-MSG-007",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Segment 100 Segment Length excludes the Field Separators that Element 84 (p.406) and the Segment 100 table (p.223) count.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-EMV-003",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "EMV Chip Data Length carries the hex character count instead of the byte length of the binary chip data (Elements 189/190, pp.477-478); the same file's Segment 130 length counts bytes.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-PRS-002",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "A new purchase carries an Approval Number, so per Element 5 (p.368) it is treated as preauthorized and is not authorized online.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-PRS-004",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Cash Amount is sent on Visa/MasterCard credit, which First Data does not support (p.160).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-TOT-010",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The Totals Request has no Password although Element 65 (p.396) requires it for a totals request.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-PRD-009",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The fuel product line carries the whole sale while Segment 100 Fuel Purchase Amount is a token value (Element 41, p.385).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-FLD-008",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Credit completions, purchase reversals, time-out reversals and cancellations carry full discretionary data instead of only the expiration date (pp.94-95).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-LIF-007",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The follow-on expiration date is in MMYY order instead of the YYMM storage format (p.94).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-LIF-008",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Completions/voids of a PAN-entry-mode-90 original repeat 90 instead of 02 (Appendix J footnote, p.638).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-LIF-015",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Local Date and Local Time is sent on a transaction type that is not a POS/CAT capture, time-out reversal or debit cancellation (Element 49, p.388).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-PRG-002",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The transaction type is not in the list of point-of-sale transactions supported for credit card processing (p.83).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-DSN-002",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The step label names a different transaction than the Transaction Type actually sent (Appendix G, pp.545-546).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-VI-001",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Segment 111 Segment Length does not count all indicator, length and data characters plus separators (p.246, p.406).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-VI-009",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "A subsequent credential-on-file request lacks Table 049 sub-table 02, required for all subsequent COF transactions (p.589).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-VI-011",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "MasterCard recurring CIT credential-on-file request sends a MIT/CIT category that does not match its recurring indicator (pp.713-716).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-VI-012",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Installment/recurring cardholder-initiated COF request sends sub-table 08 = C where p.715 requires I (Initial).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-VI-034",
+   "pattern": ".*",
+   "programs": [
+    "CREDIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Table 039 value is not a valid DDMMCCYY date (p.583).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "mastercard_credit L2 review: example files re-read, cited page checked"
+  },
+  {
+   "rule_id": "REQ-MSG-007",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Segment 100 Segment Length excludes the Field Separators that Element 84 (p.406) and the Segment 100 table (p.223) count; same generator pattern in every program.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Stage B review: examples from every affected program re-read; cited page checked"
+  },
+  {
+   "rule_id": "REQ-EMV-003",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "EMV Chip Data Length carries the hex character count instead of the byte length of the binary chip data (Elements 189/190, pp.477-478).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Stage B review: examples from every affected program re-read; cited page checked"
+  },
+  {
+   "rule_id": "REQ-EMV-010",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "EMV Card Sequence Number is populated although tag 5F34 is absent from the chip data; Element 188 (p.477) requires spaces when 5F34 is not provided.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Stage B review: examples from every affected program re-read; cited page checked"
+  },
+  {
+   "rule_id": "REQ-PRS-002",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "A new purchase carries an Approval Number, so per Element 5 (p.368) the Purchase Request is treated as preauthorized and is not authorized online.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Stage B review: examples from every affected program re-read; cited page checked"
+  },
+  {
+   "rule_id": "REQ-TOT-010",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The Totals Request has no Password although Element 65 (p.396) requires it for a totals request.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Stage B review: examples from every affected program re-read; cited page checked"
+  },
+  {
+   "rule_id": "REQ-PRD-009",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The fuel product line carries the whole sale while Segment 100 Fuel Purchase Amount is a token value (Element 41, p.385).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Stage B review: examples from every affected program re-read; cited page checked"
+  },
+  {
+   "rule_id": "REQ-LIF-015",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Local Date and Local Time is sent on a transaction that is not a POS/CAT capture, time-out reversal or debit cancellation (Element 49, p.388); no program section of 2026-5 adds other uses.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Stage B review: examples from every affected program re-read; cited page checked"
+  },
+  {
+   "rule_id": "REQ-LIF-013",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "A follow-up references an original of the wrong type (e.g. Purchase Reversal 8 after a Merchandise Return 7, whose void is type U per Appendix G).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Stage B review: examples from every affected program re-read; cited page checked"
+  },
+  {
+   "rule_id": "REQ-LIF-008",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Completions/voids of a PAN-entry-mode-90 original repeat 90 instead of 02 (Appendix J footnote, p.638, credit and debit authorizers).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Stage B review: examples from every affected program re-read; cited page checked"
+  },
+  {
+   "rule_id": "REQ-DSN-002",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The step label names a different transaction than the Transaction Type actually sent (Appendix G, pp.545-546).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Stage B review: examples from every affected program re-read; cited page checked"
+  },
+  {
+   "rule_id": "REQ-DSN-005",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The negative test's declared target is not present in the test data, so the test does not contain its own negative condition.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Stage B review: examples from every affected program re-read; cited page checked"
+  },
+  {
+   "rule_id": "REQ-PRG-004",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "A mail/phone or account-verification transaction type is sent as an EMV chip-read request, which section 10.14 does not list as an EMV point-of-sale transaction.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Stage B review: examples from every affected program re-read; cited page checked"
+  },
+  {
+   "rule_id": "REQ-VI-001",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Segment 111 Segment Length does not count all indicator, length and data characters plus separators (p.246, p.406).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Stage B review: examples from every affected program re-read; cited page checked"
+  },
+  {
+   "rule_id": "REQ-VI-002",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Variable Information Length differs from the length of its own Variable Information (e.g. 002 for 4 characters).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Stage B review: examples from every affected program re-read; cited page checked"
+  },
+  {
+   "rule_id": "REQ-VI-002",
+   "pattern": "placeholder-instead-of-length",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The DEV left an <AWAITING:...> placeholder (needs_client_input) where Element 112 requires the 3-digit length of the Variable Information in the same repetition (p.425); that data is present, so the length follows from it and needs no client input.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Readiness re-check: all 70 placeholders (4 BRs) re-read; each repetition carries 3-character Table 004 data; p.425 checked"
+  },
+  {
+   "rule_id": "REQ-EMV-011",
+   "pattern": "table-data-not-allowed",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "With EMV Additional Information Indicator 001 (EMV table data, p.479) the request value must be EMVYES or EMVNOT (Appendix T, p.701, maximum length 6); the DEV sent a 984-character synthesized string (format_synthesis, marked EMV_PROFILE_MISSING), which is not a request value in any program.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Readiness re-check: CREDIT discover_network_credit TC-002695, DEBIT accel_debit TC-007095, FLEET mastercard_fleet TC-002121, PROPRIETARY alliance_data_systems_proprietary TC-024601 re-read (Indicator 001, Length 984, random data); p.701 and p.479 checked"
+  },
+  {
+   "rule_id": "REQ-TOT-008",
+   "pattern": "unknown-label",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Card Label must be one of the Card Labels that identify the total buckets (p.237), four alphanumeric characters left-aligned and space-filled (Element 13, p.372); the DEV put a stand-in such as 5164, 9300 or 4506 (awaiting_client_value, marked CARD_LABEL_MISSING), which is not a listed label.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Readiness re-check: CREDIT american_express_credit TC-000033 step 3, STORED_VALUE esi_loyalty_canada_stored_value TC-008757 step 3, LOYALTY first_data_loyalty_solutions_loyalty TC-011389 step 3 re-read; p.237 and p.372 checked"
+  },
+  {
+   "rule_id": "REQ-PRD-008",
+   "pattern": "delta=.*;runtime-values-cancel",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "On follow-up steps the DEV fills Nonfuel Amount and the single Product Amount from the same response value (runtime link, provisional) but keeps Fuel Purchase, Tax and Cash Amount at the literal value 1, so the product total is 3 short of the Segment 100 total whatever the response value is (p.229).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Code proof over all 220 findings (21 BRs: CREDIT 5, EBT 3, FLEET 13; split tender 98, void 66, timeout reversal 31, cancellation 25): Fuel=Tax=Cash=1 (qe_example_value), Nonfuel Amount = Product Amount (flow_response_runtime_value, Nonfuel substituted from step 1), one product; acormida_bp_paypoint_fleet TC-010110 step 2 re-read; p.229 checked"
+  },
+  {
+   "rule_id": "REQ-VI-034",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Table 039 value is not a valid DDMMCCYY date (p.583).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Stage B review: examples from every affected program re-read; cited page checked"
+  },
+  {
+   "rule_id": "REQ-CIT-001",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The test case's ATL105 citation is not found word for word on the cited 2026-5 page.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Stage B review: examples from every affected program re-read; cited page checked"
+  },
+  {
+   "rule_id": "REQ-MSG-008",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The NFC Payment Tokenization Data Segment is sent with an empty Segment Type; p.267 defines Segment Type as required with the fixed value 123.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-MSG-009",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The Loyalty Card Data Segment is sent with an empty Segment Type; p.238 defines the fixed value 108 (the declared target of these negative tests is Payment Tender Type).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRS-006",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Token PAN Suffix is filled in requests although p.267 and p.483 state that the authorizer returns it in the response.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRS-007",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Loyalty Program ID is empty although Element 138 is required on all loyalty card transactions (p.446); the declared target of these negative tests is Payment Tender Type.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRS-008",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The Loyalty Expiration Date, reserved for future use (p.239), is filled with values that are not valid MMYY dates (p.449).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRS-009",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The check Account Number is a 24-digit number unrelated to the MICR data, while p.366 and p.441 require the MICR data (or the driver's license) in Account Number.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRS-010",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Manually keyed checks (PAN Entry Mode 01) are sent without Check Number, which p.244 requires for manually keyed check data.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRS-011",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Manually entered Certegy and ECA/TeleCheck checks omit the driver's license, State Code (and date of birth for Certegy) that p.132 requires.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRS-012",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The ECA/TeleCheck void (Transaction Type 8) carries no Trace ID although p.249 requires it in all Void transaction requests.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRS-013",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "A fleet card request is sent without the Fleet Data Segment, which p.226 includes in all fleet card transaction requests (the test's declared target is the Prompt Code).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-FLD-009",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Alternate MICR Indicator Y (alternate RAW TOAD format, p.243 and p.245) is sent with TAC-format MICR data (T...A...C..., p.242).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-FLD-010",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Moneris Data holds only 001 - no length and no data - instead of <tag><len><data> tables (p.489; Appendix V table 001 with length 048, p.704).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-FLD-011",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "WIC Discount Amount is zero-filled instead of Account Type 97 + Amount Type 52 + currency + amount (p.452).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-FLD-012",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "WIC Product Data is filler text without the 4-digit Total Length and the WIC subelements (p.453).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-FLD-013",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Account Number (24) plus Card Discretionary Block Data (51) exceed the 37-character Track 2 limit (p.371) on magnetic-stripe track reads (PAN Entry Mode 90/91/80/02, p.638).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-VI-054",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Table 029 carries one constant UUID on initial transactions although p.567 allows it only on subsequent transactions whose original received a UUID (requested with Table 028 = Y).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-VI-055",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Debit transactions use PAN Entry Mode 10, which Appendix J (p.638) reserves for Visa/MasterCard/Discover credit and Amex credential on file.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-VI-056",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Table 010 carries 3 characters with Table Length 003 instead of the fixed 030 Visa TAP layout (p.557).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-VI-057",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Table 009 says 0 (not supported) while Element 121 says 1 (supported) in the same request; both state the merchant's partial approval support (p.557, p.440).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-LIF-019",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Debit voids/reversals and completions send 51 characters of card discretionary data although Appendix J (p.638) allows only the account number and expiration date.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRG-007",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Debit test cases use Mail/Phone Purchase (6), Mail/Phone Authorization Only (B) and Account Verification (A), which 10.2.2 (p.97) does not list for debit.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRG-008",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Debit flows send a Time-out Reversal of a Completion, which p.97 states is not supported.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRG-009",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "EBT test cases use Authorization Only (3), Mail/Phone (6/B), Account Verification (A) and Cancellation (S), which 10.5.3 (p.114) does not list for EBT.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRG-010",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "PINless test cases use Authorization Only, Purchase Reversal, Balance Inquiry, Cancellation, Mail/Phone and Account Verification; 10.3.2 (p.106) supports only Purchase, Merchandise Return and Time-out Reversal.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRG-011",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Every PINless test case requests a Cash Amount, but transactions with cashback are excluded from PINless POS Debit (p.106).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRG-012",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Signature Debit test cases use Mail/Phone, Merchandise Return, Balance Inquiry and Account Verification, which 10.4.2 and 10.4.3 (p.108) do not support.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRG-013",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Signature Debit test cases request a Cash Amount although 'Cash back is not supported' (p.108).",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRG-014",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Stored value test cases use Mail/Phone (6/B) and Account Verification (A, listed only for InComm), which 10.7.3 (p.128) does not list.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRG-015",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Check test cases use Authorization Only, Mail/Phone, Merchandise Return, Reversal (outside ECA/TeleCheck), Account Verification, Balance Inquiry, Cancellation and Time-out Reversal; 10.8.2 (p.132) supports only Purchase.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-PRG-016",
+   "pattern": ".*",
+   "programs": [
+    "*"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "Loyalty card data is sent on Authorization Only, Mail/Phone, Merchandise Return, Cancellation, Balance Inquiry and Account Verification; 10.9.2 (p.135) allows it only on Purchase/Capture, Purchase Reversal and Time-out Reversal.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-13",
+   "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  }
+ ]
+}

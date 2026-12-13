@@ -1,0 +1,2374 @@
+{
+  "slice": "prd_tot",
+  "spec": {
+    "title": "BUYPASS Platform ATL105 Message Format Specifications",
+    "version": "2026-5",
+    "pdf_sha256": "660DB85A28B4DE4CC7FFF9288A1E1D45BA7D26967BD436C5D713252535CCD43F"
+  },
+  "authored_by": "agent:prd_tot",
+  "rules": [
+    {
+      "rule_id": "REQ-PRD-001",
+      "family": "PRD",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "102"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "segment_length_102",
+        "params": {},
+        "semantics": "Expected = 3 (Segment Type) + 1 (Field Separator) + 3 (Segment Length) + 1 (Field Separator) + len(Service Level) + len(Number of Products) + for every product entry [len(Product Code) + len(Unit of Measure) + len(Quantity) + 1 (Product Data Field Delimiter) + len(Unit Price) + 1 (Product Data Field Delimiter) + len(Product Amount) + 1 (Product Data Field Delimiter, or the closing Field Separator after the last product)]. Lengths are character counts of the JSON values. Finding when Segment Length is not this number written as 3 zero-padded digits. Appendix B check: 102|049|S 02 001 G 34170\\31199\\500\\ 411 U 010\\2179\\1790| = 49."
+      },
+      "quotes": [
+        {
+          "text": "Identifies the data segment's length, including Segment Type's length and Field Separators.",
+          "pdf_page": 230,
+          "printed_page": "12-13",
+          "section": "12.3 Product Code Data Segment"
+        },
+        {
+          "text": "A Field Separator always follows Segment Type and Segment Length. A Field Separator follows Product Amount when Product Amount is the very last element in the segment. When a field is not populated, still send the Field Separator. A Product Data Field Delimiter always follows Quantity and Unit Price. A Product Data Field Delimiter follows Product Amount when Product Amount is not the last element in the segment.",
+          "pdf_page": 229,
+          "printed_page": "12-12",
+          "section": "12.3 Product Code Data Segment"
+        },
+        {
+          "text": "Identifies the length (49 bytes) of the Product Code Data Segment, including Field Separators and Product Data Field Delimiters.",
+          "pdf_page": 508,
+          "printed_page": "B-4",
+          "section": "Appendix B. POS Purchase Example"
+        }
+      ],
+      "texts": {
+        "headline": "Product Code Data Segment length does not match its content",
+        "rule": "Segment Length of the Product Code Data Segment counts Segment Type, Segment Length, every product data element, the Field Separators after Segment Type and Segment Length, two Product Data Field Delimiters per product, and one delimiter or the closing Field Separator after each Product Amount.",
+        "why": "ATL105 2026-5 defines Segment Length as the segment length including Segment Type and Field Separators, and places separators or Product Data Field Delimiters after Segment Type, Segment Length, Quantity, Unit Price and every Product Amount.",
+        "effect": "A wrong Segment Length makes the host mis-parse the product data and the rest of the message, so the request fails on format instead of testing its intent.",
+        "fix": "Recompute Segment Length from the values in the segment with the counting rule above and write it as three digits."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-002067.step2.cancellation.json",
+          "json_pointer": "/Financial Transaction Request/Product Code Data Segment/SegmentLength",
+          "actual": "027",
+          "expected": "027",
+          "computation": "3+1+3+1 + 1 (F) + 2 (01) + [3 (001) + 1 (G) + 2 (01) + 1 + 4 (2750) + 1 + 3 (750) + 1] = 27 (match)"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 129,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "129/129 Segment 102 files match formula A; 0 findings."
+      },
+      "open_questions": [
+        "Counting conventions and pilot match rates over all Segment 102 files: (A, implemented) all elements + 2 Field Separators + 3 separators per product = 129/129; (B) without the closing Field Separator = 0/129; (C) without Segment Type/Segment Length and their separators = 0/129; (D) without Product Data Field Delimiters = 0/129. A reproduces the Appendix B example (49 bytes). Please approve A."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRD-002",
+      "family": "PRD",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "102"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "number_of_products",
+        "params": {
+          "max_products": 10
+        },
+        "semantics": "Count the product entries (groups of Product Code, Unit of Measure, Quantity, Unit Price, Product Amount; flat keys or a list). Finding when there are none, more than 10, or Number of Products is not the count as two zero-padded digits."
+      },
+      "quotes": [
+        {
+          "text": "Fixed length of two digits Purpose: Identifies the count of products reported for a transaction. Processing Rules: Always precede single digits (1-9) with a zero (01-09). Valid Codes/Values: 01-10",
+          "pdf_page": 394,
+          "printed_page": "13-54",
+          "section": "13.2 Element 62 Number of Products"
+        },
+        {
+          "text": "A maximum of ten products is allowed in the segment.",
+          "pdf_page": 229,
+          "printed_page": "12-12",
+          "section": "12.3 Product Code Data Segment"
+        }
+      ],
+      "texts": {
+        "headline": "Number of Products does not match the product entries sent",
+        "rule": "Number of Products is two digits (01-10, single digits zero-padded) and equals the number of product entries sent in the Product Code Data Segment; at most ten products are allowed.",
+        "why": "ATL105 2026-5 defines Number of Products as the count of products reported for the transaction, requires a leading zero for single digits and allows at most ten products in the segment.",
+        "effect": "The host uses the count to parse the repeated product data; a wrong count misaligns or truncates the products.",
+        "fix": "Set Number of Products to the number of product entries actually sent, as two digits, and send no more than ten products."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 129,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRD-003",
+      "family": "PRD",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "102"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "code_lists_102",
+        "params": {
+          "service_levels": [
+            "F",
+            "S",
+            "N",
+            "X",
+            "H",
+            "O"
+          ],
+          "units_of_measure": [
+            "C",
+            "G",
+            "H",
+            "I",
+            "K",
+            "L",
+            "M",
+            "P",
+            "Q",
+            "U",
+            "W",
+            "Z",
+            "O"
+          ]
+        },
+        "semantics": "Service Level must be one of the listed codes; each product's Unit of Measure must be one of the listed codes; a single digit 0-9 is accepted (private use); empty or any other value is a finding."
+      },
+      "quotes": [
+        {
+          "text": "F Full serve S Self-serve N Mini-serve X Maxi-serve H High-Speed Dispense O Other/Fuel not present. 0-9 Reserved for private use. Other Reserved for future use.",
+          "pdf_page": 410,
+          "printed_page": "13-70",
+          "section": "13.2 Element 87 Service Level"
+        },
+        {
+          "text": "C Case/Carton G Gallon H Hours I Imperial Gallons K Kilogram L Liter M Charging Minutes (EV) P Pound Q Quart U Unit W Kilowatt per hour (EV) Z Ounce O Other/Unknown unit 0-9 Reserved for private use. Other Reserved for future use.",
+          "pdf_page": 420,
+          "printed_page": "13-80",
+          "section": "13.2 Element 106 Unit of Measure"
+        }
+      ],
+      "texts": {
+        "headline": "Service Level or Unit of Measure is not a defined code",
+        "rule": "Service Level is one of the listed sale-type codes and each product's Unit of Measure is one of the listed measure codes; digits are accepted as private-use codes. Both fields are required.",
+        "why": "ATL105 2026-5 lists the valid Service Level and Unit of Measure codes, reserves digits for private use and reserves every other value for future use.",
+        "effect": "An undefined code misdescribes the sale or the product measure, so product processing cannot be verified as the test intends.",
+        "fix": "Use a listed Service Level and Unit of Measure code that matches the sale and product being tested."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 129,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRD-004",
+      "family": "PRD",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "102"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "product_code_102",
+        "params": {
+          "unused_codes": [
+            "000"
+          ]
+        },
+        "semantics": "Each product's Product Code must be exactly three digits and not 000."
+      },
+      "quotes": [
+        {
+          "text": "Fixed length of three digits",
+          "pdf_page": 400,
+          "printed_page": "13-60",
+          "section": "13.2 Element 77 Product Code"
+        },
+        {
+          "text": "These codes are valid entries for Element No. 77, Product Code, which is part of the Product Data section in Data Segment No. 102, Product Code Data Segment.",
+          "pdf_page": 523,
+          "printed_page": "F-1",
+          "section": "Appendix F. Valid Payment Systems Product Codes"
+        },
+        {
+          "text": "000 Not used.",
+          "pdf_page": 523,
+          "printed_page": "F-1",
+          "section": "Appendix F. Valid Payment Systems Product Codes"
+        }
+      ],
+      "texts": {
+        "headline": "Product Code is not a valid three-digit Appendix F code",
+        "rule": "Every product entry carries a three-digit Product Code from Appendix F; code 000 is not used.",
+        "why": "ATL105 2026-5 defines Product Code as a fixed three-digit element whose valid entries are the Appendix F product codes, where 000 is marked not used.",
+        "effect": "The host cannot classify the product, so product checks and the fuel and nonfuel split cannot be exercised.",
+        "fix": "Send the Appendix F code that identifies the product sold, as three digits."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 129,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRD-005",
+      "family": "PRD",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "102"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "implied_decimal_quantity",
+        "params": {
+          "max_length": 9,
+          "max_decimals": 3
+        },
+        "semantics": "Quantity must be 2-9 digits; first digit d (0-3) = assumed decimal places; at least max(1, d) digits must follow."
+      },
+      "quotes": [
+        {
+          "text": "Variable length of up to nine digits with a maximum of three assumed decimal places",
+          "pdf_page": 402,
+          "printed_page": "13-62",
+          "section": "13.2 Element 81 Quantity"
+        },
+        {
+          "text": "The leading number indicates the number of assumed decimal places. There is a maximum number of three assumed decimal places.",
+          "pdf_page": 402,
+          "printed_page": "13-62",
+          "section": "13.2 Element 81 Quantity"
+        },
+        {
+          "text": "Quantity value must contain a digit for every position of assumed decimal places.",
+          "pdf_page": 230,
+          "printed_page": "12-13",
+          "section": "12.3 Product Code Data Segment"
+        }
+      ],
+      "texts": {
+        "headline": "Quantity does not follow the implied-decimal format",
+        "rule": "Quantity is up to nine digits; the leading digit (0-3) gives the number of assumed decimal places and must be followed by at least one digit and a digit for every assumed decimal position.",
+        "why": "ATL105 2026-5 states that the leading number of Quantity is the number of assumed decimal places (maximum three) and that the value must contain a digit for every assumed decimal position.",
+        "effect": "The host reads a different quantity or rejects the value, so the product line does not describe the intended sale.",
+        "fix": "Write Quantity as the decimal-places digit followed by the quantity digits, within nine digits."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 129,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRD-006",
+      "family": "PRD",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "102"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "implied_decimal_unit_price",
+        "params": {
+          "max_length": 9,
+          "max_decimals": 3
+        },
+        "semantics": "Unit Price must be 2-9 digits; first digit d (0-3) = assumed decimal places; at least max(1, d) digits must follow."
+      },
+      "quotes": [
+        {
+          "text": "Variable length of up to nine digits with a maximum of three assumed decimal places",
+          "pdf_page": 421,
+          "printed_page": "13-81",
+          "section": "13.2 Element 107 Unit Price"
+        },
+        {
+          "text": "The leading number indicates the number of assumed decimal places. There is a maximum number of three assumed decimal places.",
+          "pdf_page": 421,
+          "printed_page": "13-81",
+          "section": "13.2 Element 107 Unit Price"
+        },
+        {
+          "text": "Unit Price value must contain a digit for every position of assumed decimal places.",
+          "pdf_page": 231,
+          "printed_page": "12-14",
+          "section": "12.3 Product Code Data Segment"
+        }
+      ],
+      "texts": {
+        "headline": "Unit Price does not follow the implied-decimal format",
+        "rule": "Unit Price is up to nine digits; the leading digit (0-3) gives the number of assumed decimal places and must be followed by at least one digit and a digit for every assumed decimal position.",
+        "why": "ATL105 2026-5 states that the leading number of Unit Price is the number of assumed decimal places (maximum three) and that the value must contain a digit for every assumed decimal position.",
+        "effect": "The host reads a different price or rejects the value, so the product line does not describe the intended sale.",
+        "fix": "Write Unit Price as the decimal-places digit followed by the price digits, within nine digits."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 129,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRD-007",
+      "family": "PRD",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "102"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "product_amount_format",
+        "params": {
+          "max_length": 12
+        },
+        "semantics": "Each Product Amount must be 1-12 digits with value >= 1 (two assumed decimals)."
+      },
+      "quotes": [
+        {
+          "text": "Variable length of up to 12 digits with two assumed decimal places",
+          "pdf_page": 399,
+          "printed_page": "13-59",
+          "section": "13.2 Element 76 Product Amount"
+        },
+        {
+          "text": "Valid Codes/Values: 1-999999999999",
+          "pdf_page": 399,
+          "printed_page": "13-59",
+          "section": "13.2 Element 76 Product Amount"
+        }
+      ],
+      "texts": {
+        "headline": "Product Amount is not a valid amount",
+        "rule": "Every product entry carries a Product Amount of one to twelve digits with two assumed decimal places and a value of at least one.",
+        "why": "ATL105 2026-5 defines Product Amount as up to twelve digits with two assumed decimal places and lists 1 to 999999999999 as valid values.",
+        "effect": "The host cannot value the product line, so product totals and amount checks cannot be exercised.",
+        "fix": "Send the monetary value of each product line in minor units, one to twelve digits, greater than zero."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 129,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRD-008",
+      "family": "PRD",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "102"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "undeclared",
+          "runtime_cancelled"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "product_total_vs_segment_100",
+        "params": {
+          "negative_code_ranges": [
+            [
+              900,
+              949
+            ]
+          ],
+          "unclassified_code_ranges": [
+            [
+              600,
+              624
+            ],
+            [
+              807,
+              809
+            ]
+          ]
+        },
+        "semantics": "Signed sum of Product Amounts (codes 900-949 subtracted) must equal Fuel Purchase Amount + Nonfuel Amount + Tax Amount + Cash Amount of Segment 100 (empty = 0; all with two assumed decimals). Not judged when a code with unstated sign (600-624, 807-809) is present or any value is non-numeric; findings on stand-in/runtime values are suppressed, except when every runtime-linked amount declares its response source (runtime_substitutions or FLOW_LINK_NEEDS_RUNTIME_VALUE), the amounts of one source carry the same provisional value and cancel out across the two sides: then the remaining delta holds whatever the runtime value is and is reported (value kind runtime_cancelled, pattern delta=N;runtime-values-cancel)."
+      },
+      "quotes": [
+        {
+          "text": "The total of product amounts in the segment must equal the total of the amounts [Element No. 41 (Fuel Purchase Amount), Element No. 58 (Nonfuel Amount), Element No. 99 (Tax Amount) and Element No. 17 (Cash Amount)] in the Standard Message Data Segment (Data Segment No. 100).",
+          "pdf_page": 229,
+          "printed_page": "12-12",
+          "section": "12.3 Product Code Data Segment"
+        },
+        {
+          "text": "5 77 Product Code 3 R Identifies the type of product sold or applicable discounts and/or coupons (negative Product Codes).",
+          "pdf_page": 230,
+          "printed_page": "12-13",
+          "section": "12.3 Product Code Data Segment"
+        },
+        {
+          "text": "Negative Codes (Code Nos. 900-949)",
+          "pdf_page": 543,
+          "printed_page": "F-21",
+          "section": "Appendix F. Valid Payment Systems Product Codes"
+        }
+      ],
+      "texts": {
+        "headline": "Product amounts do not add up to the Standard Message amounts",
+        "rule": "The Product Amounts in the Product Code Data Segment, with negative codes subtracted, add up to the sum of Fuel Purchase Amount, Nonfuel Amount, Tax Amount and Cash Amount in the Standard Message Data Segment.",
+        "why": "ATL105 2026-5 requires the total of product amounts in the segment to equal the total of the fuel, nonfuel, tax and cash amounts in the Standard Message Data Segment.",
+        "effect": "The request contradicts itself, so the host can reject it and the transaction amount under test is not the one described by the product data.",
+        "fix": "Align the product lines with the Standard Message amounts so that both totals are equal."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 129,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 10,
+        "notes": "119 consistent; 10 suppressed (Product Amount is a runtime value from a prior response)."
+      },
+      "open_questions": [
+        "Appendix B's own example (Tax Amount 97 without a tax product line) does not satisfy this sentence; the normative sentence on p.229 is implemented."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRD-009",
+      "family": "PRD",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "102"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "fuel_products_vs_fuel_purchase_amount",
+        "params": {
+          "fuel_code_ranges": [
+            [
+              1,
+              99
+            ],
+            [
+              150,
+              174
+            ],
+            [
+              225,
+              249
+            ],
+            [
+              300,
+              399
+            ]
+          ],
+          "negative_code_ranges": [
+            [
+              900,
+              949
+            ]
+          ],
+          "unclassified_code_ranges": [
+            [
+              600,
+              624
+            ],
+            [
+              807,
+              809
+            ]
+          ]
+        },
+        "semantics": "When no negative (900-949) or unclassified (600-624, 807-809) codes are present: sum of Product Amounts of fuel codes (001-099, 150-174, 225-249, 300-399) must equal Segment 100 Fuel Purchase Amount (empty = 0)."
+      },
+      "quotes": [
+        {
+          "text": "Identifies the total dollar amount of all fuel sold for this transaction.",
+          "pdf_page": 385,
+          "printed_page": "13-45",
+          "section": "13.2 Element 41 Fuel Purchase Amount"
+        },
+        {
+          "text": "For a transaction involving only a fuel purchase and discounts and/or coupons, this amount is the net amount derived by subtracting the discount and/or coupon amount from the sum of fuel products in Product Amount (No. 76).",
+          "pdf_page": 385,
+          "printed_page": "13-45",
+          "section": "13.2 Element 41 Fuel Purchase Amount"
+        },
+        {
+          "text": "Motor fuel codes (Code Nos. 001-099) Automotive product/service codes (Code Nos. 100-149) Aviation fuel codes (Code Nos. 150-174) Aviation product/service codes (Code Nos. 175-224) Marine fuel codes (Code Nos. 225-249) Marine product/service codes (Code Nos. 250-299) Other fuel codes (Code Nos. 300-399)",
+          "pdf_page": 523,
+          "printed_page": "F-1",
+          "section": "Appendix F. Valid Payment Systems Product Codes"
+        }
+      ],
+      "texts": {
+        "headline": "Fuel product amounts do not add up to the Fuel Purchase Amount",
+        "rule": "Without discount, coupon or other negative product codes, the Product Amounts of the fuel product codes add up to the Fuel Purchase Amount in the Standard Message Data Segment.",
+        "why": "ATL105 2026-5 defines Fuel Purchase Amount as the total dollar amount of all fuel sold in the transaction and derives it from the sum of fuel products in Product Amount; Appendix F identifies the fuel codes.",
+        "effect": "The two segments disagree about how much fuel was sold, so fuel and nonfuel processing cannot be verified and the product data does not describe the transaction.",
+        "fix": "Make the product lines mirror the Standard Message amounts (fuel codes for the fuel amount, other codes for the other amounts) or correct the Fuel Purchase Amount."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 129,
+        "findings": 119,
+        "tcs": 70,
+        "suppressed": 10,
+        "notes": "Reviewed TD-TC-002031, TD-TC-002032 and the value profile of all 129 files: single product 001 (unleaded fuel) carries the whole sale (e.g. 1503) while Fuel Purchase Amount is 1; true inconsistency. 10 suppressed (runtime Product Amount)."
+      },
+      "open_questions": [
+        "2026-5 ties Fuel Purchase Amount to the sum of fuel products explicitly only in the discount/coupon sentence; the no-discount case relies on the Element 41 purpose ('total dollar amount of all fuel sold') and Appendix B (fuel 500 = fuel product 500). Please confirm.",
+        "Fuel code set = Appendix F fuel tables 001-099, 150-174, 225-249, 300-399; codes 600-624 and 807-809 are treated as unclassified (rule not judged)."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRD-010",
+      "family": "PRD",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "102"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "fuel_products_first",
+        "params": {
+          "fuel_code_ranges": [
+            [
+              1,
+              99
+            ],
+            [
+              150,
+              174
+            ],
+            [
+              225,
+              249
+            ],
+            [
+              300,
+              399
+            ]
+          ],
+          "unclassified_code_ranges": [
+            [
+              600,
+              624
+            ],
+            [
+              807,
+              809
+            ]
+          ]
+        },
+        "semantics": "Finding when a fuel product code follows any non-fuel product code; not judged when an unclassified code is present."
+      },
+      "quotes": [
+        {
+          "text": "Fuel products must always be the first products in the segment.",
+          "pdf_page": 229,
+          "printed_page": "12-12",
+          "section": "12.3 Product Code Data Segment"
+        },
+        {
+          "text": "Motor fuel codes (Code Nos. 001-099) Automotive product/service codes (Code Nos. 100-149) Aviation fuel codes (Code Nos. 150-174) Aviation product/service codes (Code Nos. 175-224) Marine fuel codes (Code Nos. 225-249) Marine product/service codes (Code Nos. 250-299) Other fuel codes (Code Nos. 300-399)",
+          "pdf_page": 523,
+          "printed_page": "F-1",
+          "section": "Appendix F. Valid Payment Systems Product Codes"
+        }
+      ],
+      "texts": {
+        "headline": "Fuel products are not the first products in the segment",
+        "rule": "All fuel product codes come before any non-fuel product code in the Product Code Data Segment.",
+        "why": "ATL105 2026-5 requires fuel products to always be the first products in the Product Code Data Segment; Appendix F identifies the fuel codes.",
+        "effect": "The host may read the wrong product as the primary fuel, so fuel processing is not exercised as described.",
+        "fix": "Reorder the product entries so that every fuel product comes first."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 129,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-PRD-011",
+      "family": "PRD",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "102"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "segments_102_157_exclusive",
+        "params": {},
+        "semantics": "Finding when Segment 102 and Segment 157 are both present in one request."
+      },
+      "quotes": [
+        {
+          "text": "Note: This segment is mutually exclusive with segment 157 Adjusted Product Code Data. Merchants should send one or the other but never both. If both the segments are sent, the transaction will be declined.",
+          "pdf_page": 229,
+          "printed_page": "12-12",
+          "section": "12.3 Product Code Data Segment"
+        }
+      ],
+      "texts": {
+        "headline": "Product Code and Adjusted Product Code segments sent together",
+        "rule": "A request carries either the Product Code Data Segment or the Adjusted Product Code Data Segment, never both.",
+        "why": "ATL105 2026-5 states that the two segments are mutually exclusive and that a transaction carrying both is declined.",
+        "effect": "The host declines the request, so the test cannot exercise its intended outcome.",
+        "fix": "Remove one of the two product segments from the request."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 129,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-TOT-001",
+      "family": "TOT",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "105"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "segment_length_105",
+        "params": {},
+        "semantics": "Expected = len(Fields 1-14 values, Segment Length counted as 3) + 14 Field Separators + len(Card Label + Card Type Total Count + Card Type Total Amount) of every category total (no separators). Finding when Segment Length is not this number as 3 zero-padded digits."
+      },
+      "quotes": [
+        {
+          "text": "Identifies the data segment's length, including Segment Type's length and Field Separators.",
+          "pdf_page": 235,
+          "printed_page": "12-18",
+          "section": "12.6 Totals Data Segment"
+        },
+        {
+          "text": "Field Nos. 1-14 are separated by Field Separators, with a Field Separator following Field No. 14. When a field is not populated, still send the Field Separator. Field Nos. 15-17 are not separated by Field Separators.",
+          "pdf_page": 235,
+          "printed_page": "12-18",
+          "section": "12.6 Totals Data Segment"
+        },
+        {
+          "text": "This figure is calculated using the lengths of all data elements in the segment plus all Field Separators/Product Data Field Delimiters related to those elements.",
+          "pdf_page": 406,
+          "printed_page": "13-66",
+          "section": "13.2 Element 84 Segment Length"
+        }
+      ],
+      "texts": {
+        "headline": "Totals Data Segment length does not match its content",
+        "rule": "Segment Length of the Totals Data Segment counts all data elements, the fourteen Field Separators after Fields 1-14 (also for empty fields) and the category totals without separators.",
+        "why": "ATL105 2026-5 defines Segment Length as the segment length including Segment Type and Field Separators, puts a separator after each of Fields 1-14 even when empty, and sends Fields 15-17 without separators.",
+        "effect": "A wrong Segment Length makes the host mis-parse the totals data, so the totals request fails on format.",
+        "fix": "Recompute Segment Length from the values in the segment with the counting rule above and write it as three digits."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001449.step2.totals.json",
+          "json_pointer": "/Totals Request/Totals Data Segment/SegmentLength",
+          "actual": "101",
+          "expected": "101",
+          "computation": "Fields 1-14: 3+3+1+13+3+0+0+6+8+8+8+6+3+8 = 70, + 14 separators = 84, + category CC 4+5+8 = 101 (match)"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 84,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "84/84 Segment 105 files match formula A; 0 findings."
+      },
+      "open_questions": [
+        "Pilot match rates over all Segment 105 files: (A, implemented) 14 separators, none in the category section = 84/84; (B) plus a closing separator after the category section = 30/84; (C) 13 separators = 0/84; (D) separators between category fields = 30/84. Please approve A."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-TOT-002",
+      "family": "TOT",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Totals Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "totals_request_composition",
+        "params": {
+          "number_of_segments": "01"
+        },
+        "semantics": "For message 'Totals Request': Segment 105 must be present, no other segment (e.g. Segment 100) may be present, and Number of Segments must be 01."
+      },
+      "quotes": [
+        {
+          "text": "Note: Totals Request messages do not contain Data Section No. 2 [Standard Message Data Segment (Data Segment No. 100)].",
+          "pdf_page": 178,
+          "printed_page": "11-15",
+          "section": "11.4.1.1 Totals Request"
+        },
+        {
+          "text": "All Totals Request messages contain the following segment in Field No. 3.",
+          "pdf_page": 179,
+          "printed_page": "11-16",
+          "section": "11.4.1.1 Totals Request"
+        },
+        {
+          "text": "2 63 Number of Segments 2 R Identifies the number of BUYPASS-defined segments included in the message. Fixed value: 01",
+          "pdf_page": 179,
+          "printed_page": "11-16",
+          "section": "11.4.1.1 Totals Request"
+        }
+      ],
+      "texts": {
+        "headline": "Totals Request does not carry exactly the Totals Data Segment",
+        "rule": "A Totals Request carries the Totals Data Segment as its only segment, no Standard Message Data Segment, and Number of Segments 01.",
+        "why": "ATL105 2026-5 states that Totals Request messages contain the Totals Data Segment, do not contain the Standard Message Data Segment, and have the fixed Number of Segments 01.",
+        "effect": "The host cannot parse the message as a Totals Request, so the totals test is not exercised.",
+        "fix": "Send only the Totals Data Segment and set Number of Segments to 01."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 84,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-TOT-003",
+      "family": "TOT",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "105"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "runtime_link",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "totals_prompt_code",
+        "params": {
+          "prompt_code": "990"
+        },
+        "semantics": "Totals Data Segment Prompt Code must be exactly 990."
+      },
+      "quotes": [
+        {
+          "text": "Identifies the format type for the requested totals. Fixed value: 990",
+          "pdf_page": 235,
+          "printed_page": "12-18",
+          "section": "12.6 Totals Data Segment"
+        }
+      ],
+      "texts": {
+        "headline": "Totals Prompt Code is not the fixed value",
+        "rule": "The Prompt Code of the Totals Data Segment is the fixed totals value.",
+        "why": "ATL105 2026-5 gives the Totals Data Segment Prompt Code a fixed value that identifies the format of the requested totals.",
+        "effect": "The host cannot identify the totals format, so the totals request is not exercised.",
+        "fix": "Set the Totals Data Segment Prompt Code to the fixed value."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 84,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-TOT-004",
+      "family": "TOT",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "105"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "runtime_link",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "totals_information_byte",
+        "params": {
+          "valid_values": [
+            "0",
+            "1"
+          ]
+        },
+        "semantics": "Information Byte of Segment 105 must be 0 (single-message) or 1 (multimessage)."
+      },
+      "quotes": [
+        {
+          "text": "Indicates whether the request is a single-message request or a multimessage request.",
+          "pdf_page": 235,
+          "printed_page": "12-18",
+          "section": "12.6 Totals Data Segment"
+        },
+        {
+          "text": "0 Single-message transmission 1 Multimessage transmission",
+          "pdf_page": 386,
+          "printed_page": "13-46",
+          "section": "13.2 Element 44 Information Byte"
+        }
+      ],
+      "texts": {
+        "headline": "Totals Information Byte is not single- or multimessage",
+        "rule": "The Information Byte of the Totals Data Segment is the single-message or the multimessage code.",
+        "why": "ATL105 2026-5 defines the totals Information Byte as indicating a single-message or multimessage request and lists the codes for both.",
+        "effect": "The host cannot tell how the session continues, so the totals exchange may not run as intended.",
+        "fix": "Set the Information Byte to the single-message or multimessage code."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 84,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-TOT-005",
+      "family": "TOT",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "105"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "runtime_link",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "totals_version_fields",
+        "params": {
+          "lengths": {
+            "HardwareVersion": [
+              4,
+              8
+            ],
+            "SoftwareVersion": [
+              8
+            ],
+            "FirmwareVersion": [
+              8
+            ]
+          }
+        },
+        "semantics": "Hardware Version (4 or 8), Software Version (8) and Firmware Version (8) must be populated, alphanumeric, left-justified and space-filled to the fixed length."
+      },
+      "quotes": [
+        {
+          "text": "Fixed length of four or eight alphanumeric characters Purpose: Identifies the device's hardware version. Processing Rules: Required for Totals Requests, Table Load Request, and TransArmor PKI Encryption and Tokenization Load Request.",
+          "pdf_page": 386,
+          "printed_page": "13-46",
+          "section": "13.2 Element 43 Hardware Version"
+        },
+        {
+          "text": "Fixed length of eight alphanumeric characters Purpose: Identifies the device's software version at the customer location. Processing Rules: Required for Totals Request, Table Load Request, and TransArmor PKI Encryption and Tokenization Load Request.",
+          "pdf_page": 414,
+          "printed_page": "13-74",
+          "section": "13.2 Element 96 Software Version"
+        },
+        {
+          "text": "Fixed length of eight alphanumeric characters Purpose: Identifies the device's firmware version at the customer location. Processing Rules: Required for Totals Requests, Table Load Request, and TransArmor PKI Encryption and Tokenization Load Request.",
+          "pdf_page": 384,
+          "printed_page": "13-44",
+          "section": "13.2 Element 39 Firmware Version"
+        }
+      ],
+      "texts": {
+        "headline": "Hardware, software or firmware version missing or wrong length",
+        "rule": "A Totals Request carries Hardware Version (four or eight characters), Software Version and Firmware Version (eight characters each) as alphanumeric values.",
+        "why": "ATL105 2026-5 makes the three version elements required for Totals Requests and defines them as fixed-length alphanumeric values.",
+        "effect": "A missing or mis-sized version field shifts the totals data and the request can be rejected.",
+        "fix": "Populate the three version fields with alphanumeric values of the fixed lengths."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 84,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-TOT-006",
+      "family": "TOT",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "105"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "runtime_link",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "totals_date",
+        "params": {
+          "codes": [
+            "111111",
+            "222222",
+            "333333",
+            "444444",
+            "555555",
+            "999999"
+          ]
+        },
+        "semantics": "Totals Date must be six digits and either one of the request codes or a valid calendar date MMDDYY."
+      },
+      "quotes": [
+        {
+          "text": "Fixed length of six digits",
+          "pdf_page": 419,
+          "printed_page": "13-79",
+          "section": "13.2 Element 105 Totals Date"
+        },
+        {
+          "text": "MMDDYY YYMMDD Identifies a request for totals for a specified settlement date. 111111 111111 Identifies a request for totals for the period of time since the last 999999 code was used. 222222 YYMMDD Identifies a request for totals for the current settlement date; ends the current settlement date; and rolls the date to the next settlement date. 333333 YYMMDD Identifies a request for totals for the most recent date with activity. 444444 YYMMDD Identifies a request for totals for the second most recent date with activity. 555555 YYMMDD Identifies a request for totals for the third most recent date with activity. 999999 999999 Identifies a request to clear all totals since the last 999999 code was used.",
+          "pdf_page": 419,
+          "printed_page": "13-79",
+          "section": "13.2 Element 105 Totals Date"
+        }
+      ],
+      "texts": {
+        "headline": "Totals Date is not a valid totals code or date",
+        "rule": "Totals Date is six digits: a settlement date in MMDDYY form or one of the documented totals request codes.",
+        "why": "ATL105 2026-5 defines Totals Date as six digits and lists the request values: a settlement date or a code for shift, current, recent or reset totals.",
+        "effect": "The host cannot tell which totals are requested, so the totals test is not exercised.",
+        "fix": "Use a documented totals code or a valid settlement date that matches the totals the test requests."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 84,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-TOT-007",
+      "family": "TOT",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "105"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "runtime_link",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "totals_amount_count_formats",
+        "params": {},
+        "semantics": "Grand Total must be 8 digits; for every category total present: Card Type Total Count 5 digits 00001-99999 and Card Type Total Amount 8 digits."
+      },
+      "quotes": [
+        {
+          "text": "Fixed length of eight digits with two assumed decimal places",
+          "pdf_page": 386,
+          "printed_page": "13-46",
+          "section": "13.2 Element 42 Grand Total"
+        },
+        {
+          "text": "Fixed length of eight digits with two assumed decimal places",
+          "pdf_page": 374,
+          "printed_page": "13-34",
+          "section": "13.2 Element 15 Card Type Total Amount"
+        },
+        {
+          "text": "Valid Codes/Values: 00001-99999",
+          "pdf_page": 375,
+          "printed_page": "13-35",
+          "section": "13.2 Element 16 Card Type Total Count"
+        }
+      ],
+      "texts": {
+        "headline": "Totals amount or count field has the wrong fixed format",
+        "rule": "Grand Total and every Card Type Total Amount are eight digits; every Card Type Total Count is five digits from 00001.",
+        "why": "ATL105 2026-5 defines Grand Total and Card Type Total Amount as fixed eight-digit amounts and Card Type Total Count as five digits starting at 00001.",
+        "effect": "The category totals have no separators, so a wrong length shifts every following total and the host mis-reads the totals.",
+        "fix": "Write the totals with their fixed lengths, zero-filled on the left, and send a category only when its count is at least one."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 84,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-TOT-008",
+      "family": "TOT",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "105"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "totals_card_label",
+        "params": {
+          "card_labels": [
+            "CC",
+            "TE",
+            "DS",
+            "AO",
+            "DB",
+            "FL",
+            "CS",
+            "PR",
+            "CK",
+            "EF",
+            "EC",
+            "SV1",
+            "SV2",
+            "SV3",
+            "SV4",
+            "ECA",
+            "EWIC",
+            "EK"
+          ]
+        },
+        "semantics": "Each Card Label must be a listed code, left-aligned and space-filled to exactly 4 characters. Stand-in values (e.g. awaiting_client_value when the DEV could not choose a label) are judged too: the listed codes are the element's format."
+      },
+      "quotes": [
+        {
+          "text": "Fixed length of four alphanumeric characters; left-aligned and space-filled",
+          "pdf_page": 372,
+          "printed_page": "13-32",
+          "section": "13.2 Element 13 Card Label"
+        },
+        {
+          "text": "1. MasterCardÂ®/VisaÂ® (CC) 2. AmexÂ® (TE) 3. DiscoverÂ® Network, Diners ClubÂ®, JCBÂ® (DS) 4. Preauthorization (AO) 5. Debit (DB) 6. Fleet (FL) 7. Cash (CS) 8. Proprietary Card (PR) 9. Check (CK) 10. EBT Food Stamp (EF) 11. EBT Cash Benefit (EC) 12. Stored Value Card Activation/Deactivation (SV1) 13. Stored Value Card Purchase/Capture /Merchandise Return (SV2) 14. Stored Value Card Replacement (SV3) 15. Stored Value Card Recharge (SV4) 16. ECA/ TeleCheckÂ® service (ECA) 17. EBT version of WIC (EWIC) 18. EBT child care (EK)",
+          "pdf_page": 237,
+          "printed_page": "12-20",
+          "section": "12.6 Totals Data Segment"
+        }
+      ],
+      "texts": {
+        "headline": "Card Label is not a listed code of four characters",
+        "rule": "Each category total starts with a listed Card Label, left-aligned and space-filled to four characters.",
+        "why": "ATL105 2026-5 lists the Card Labels that identify the total buckets and defines Card Label as four alphanumeric characters, left-aligned and space-filled.",
+        "effect": "A wrong or mis-padded label shifts the category totals and the host cannot assign the totals to a bucket.",
+        "fix": "Use the listed Card Label of the bucket, padded with spaces on the right to four characters."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 84,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [
+        "Card Label values declared as awaiting-client stand-ins are readiness and are not judged (2026-12-13 review)."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-TOT-009",
+      "family": "TOT",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "105"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "totals_currency_code",
+        "params": {
+          "currency_codes": [
+            "008",
+            "012",
+            "032",
+            "036",
+            "044",
+            "048",
+            "050",
+            "051",
+            "052",
+            "060",
+            "064",
+            "068",
+            "072",
+            "084",
+            "090",
+            "096",
+            "104",
+            "108",
+            "116",
+            "124",
+            "132",
+            "136",
+            "144",
+            "152",
+            "156",
+            "158",
+            "170",
+            "174",
+            "188",
+            "203",
+            "208",
+            "214",
+            "222",
+            "230",
+            "232",
+            "238",
+            "242",
+            "262",
+            "270",
+            "292",
+            "320",
+            "324",
+            "328",
+            "332",
+            "340",
+            "344",
+            "348",
+            "352",
+            "356",
+            "360",
+            "368",
+            "376",
+            "388",
+            "392",
+            "398",
+            "400",
+            "404",
+            "410",
+            "414",
+            "417",
+            "418",
+            "422",
+            "426",
+            "430",
+            "434",
+            "446",
+            "454",
+            "458",
+            "462",
+            "480",
+            "484",
+            "496",
+            "498",
+            "504",
+            "512",
+            "516",
+            "524",
+            "532",
+            "533",
+            "548",
+            "554",
+            "558",
+            "566",
+            "578",
+            "586",
+            "590",
+            "598",
+            "600",
+            "604",
+            "608",
+            "634",
+            "643",
+            "646",
+            "654",
+            "682",
+            "690",
+            "702",
+            "704",
+            "706",
+            "710",
+            "728",
+            "748",
+            "752",
+            "756",
+            "764",
+            "776",
+            "780",
+            "784",
+            "788",
+            "800",
+            "807",
+            "818",
+            "826",
+            "834",
+            "840",
+            "858",
+            "860",
+            "882",
+            "886",
+            "891",
+            "901",
+            "924",
+            "925",
+            "928",
+            "929",
+            "930",
+            "933",
+            "934",
+            "936",
+            "938",
+            "941",
+            "943",
+            "944",
+            "946",
+            "949",
+            "950",
+            "951",
+            "952",
+            "953",
+            "967",
+            "968",
+            "969",
+            "971",
+            "972",
+            "973",
+            "976",
+            "977",
+            "978",
+            "980",
+            "981",
+            "985",
+            "986",
+            "996"
+          ]
+        },
+        "semantics": "Currency Code is optional; when populated it must be three digits listed in Appendix L (codes extracted from 2026-5 pp.674-682)."
+      },
+      "quotes": [
+        {
+          "text": "Fixed length of three digits",
+          "pdf_page": 376,
+          "printed_page": "13-36",
+          "section": "13.2 Element 20 Currency Code"
+        },
+        {
+          "text": "Please see Appendix L. Valid Currency Codes.",
+          "pdf_page": 376,
+          "printed_page": "13-36",
+          "section": "13.2 Element 20 Currency Code"
+        },
+        {
+          "text": "13 20 Currency Code 3 O Identifies the transaction's currency type according to country.",
+          "pdf_page": 236,
+          "printed_page": "12-19",
+          "section": "12.6 Totals Data Segment"
+        }
+      ],
+      "texts": {
+        "headline": "Totals Currency Code is not a valid Appendix L code",
+        "rule": "When the optional Currency Code of the Totals Data Segment is populated, it is a three-digit code listed in Appendix L.",
+        "why": "ATL105 2026-5 defines Currency Code as three digits whose valid values are listed in Appendix L.",
+        "effect": "An unlisted currency misdescribes the totals; the request no longer matches a documented configuration.",
+        "fix": "Send a three-digit Appendix L currency code that matches the merchant, or leave the optional field empty."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 84,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-TOT-010",
+      "family": "TOT",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "105"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "totals_password_required",
+        "params": {
+          "width": 6
+        },
+        "semantics": "Password must be populated in every Totals Data Segment; when populated it must be digits right-aligned with leading spaces to 6 characters."
+      },
+      "quotes": [
+        {
+          "text": "Password required for totals request or electronic mail request. This is matched against the password defined in the merchant's profile at BUYPASS. If entry is less than six characters long, right-align the entry using spaces.",
+          "pdf_page": 396,
+          "printed_page": "13-56",
+          "section": "13.2 Element 65 Password"
+        },
+        {
+          "text": "When requesting host totals, the device displays a prompt for entering a password and date. The password must match the data in the BUYPASS merchant profile that is obtained via a Table Load.",
+          "pdf_page": 77,
+          "printed_page": "9-13",
+          "section": "9.3 Host Totals"
+        },
+        {
+          "text": "7 65 Password 6 C Identifies the end-of-day function's password.",
+          "pdf_page": 235,
+          "printed_page": "12-18",
+          "section": "12.6 Totals Data Segment"
+        }
+      ],
+      "texts": {
+        "headline": "Totals Request is sent without the merchant password",
+        "rule": "Every Totals Request carries the merchant's totals password: up to six digits, right-aligned with spaces when shorter.",
+        "why": "ATL105 2026-5 states that the password is required for a totals request and is matched against the password in the merchant profile at BUYPASS.",
+        "effect": "Without the password the host cannot match the merchant profile, so the approved totals the test expects cannot be returned.",
+        "fix": "Populate Password with the merchant profile password, right-aligned with spaces to six characters."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 84,
+        "findings": 84,
+        "tcs": 84,
+        "suppressed": 0,
+        "notes": "Reviewed TD-TC-001447/001448/001449 step totals: Password is empty (TC method omitted, CONDITIONAL_FIELD_OMITTED) in all 84 Totals Requests; all positive running_total TCs."
+      },
+      "open_questions": [
+        "The Segment 105 table marks Password 'C' (conditional) while Element 65 says it is required for totals requests; the rule implements Element 65 because Segment 105 is used only by Totals Requests. Please confirm."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-TOT-011",
+      "family": "TOT",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "105"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "runtime_link",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "totals_employee_number_format",
+        "params": {},
+        "semantics": "Employee Number is conditional; when populated it must be exactly four digits."
+      },
+      "quotes": [
+        {
+          "text": "Fixed length of four digits",
+          "pdf_page": 381,
+          "printed_page": "13-41",
+          "section": "13.2 Element 32 Employee Number"
+        },
+        {
+          "text": "Note: Use 1111 if no employee numbers are assigned.",
+          "pdf_page": 381,
+          "printed_page": "13-41",
+          "section": "13.2 Element 32 Employee Number"
+        },
+        {
+          "text": "6 32 Employee Number 4 C Identifies a BUYPASS customer's employee.",
+          "pdf_page": 235,
+          "printed_page": "12-18",
+          "section": "12.6 Totals Data Segment"
+        }
+      ],
+      "texts": {
+        "headline": "Employee Number is not four digits",
+        "rule": "When the Employee Number of the Totals Data Segment is populated, it is exactly four digits.",
+        "why": "ATL105 2026-5 defines Employee Number as a fixed four-digit element and gives a default value for merchants without employee numbers.",
+        "effect": "A mis-sized Employee Number breaks the totals field layout and the request can be rejected.",
+        "fix": "Send a four-digit Employee Number, using the documented default when no employee numbers are assigned."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 84,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [
+        "Whether Employee Number must always be sent (default 1111) is not stated; the segment table marks it 'C' without a condition. Presence is not checked."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-TOT-012",
+      "family": "TOT",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "105"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "runtime_link",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "totals_category_order",
+        "params": {
+          "card_labels": [
+            "CC",
+            "TE",
+            "DS",
+            "AO",
+            "DB",
+            "FL",
+            "CS",
+            "PR",
+            "CK",
+            "EF",
+            "EC",
+            "SV1",
+            "SV2",
+            "SV3",
+            "SV4",
+            "ECA",
+            "EWIC",
+            "EK"
+          ]
+        },
+        "semantics": "Category totals must follow the documented card-type order and each Card Label may appear at most once."
+      },
+      "quotes": [
+        {
+          "text": "Field Nos. 15-17 are sent up to a maximum of 18 times-once for each of the following card types-in the order shown and only when data occurs for a card type.",
+          "pdf_page": 237,
+          "printed_page": "12-20",
+          "section": "12.6 Totals Data Segment"
+        },
+        {
+          "text": "Use Card Labels (in parentheses) instead of field numbers to identify total buckets.",
+          "pdf_page": 237,
+          "printed_page": "12-20",
+          "section": "12.6 Totals Data Segment"
+        }
+      ],
+      "texts": {
+        "headline": "Category totals repeated or out of the documented order",
+        "rule": "Each card-type category total is sent at most once and in the documented card-type order.",
+        "why": "ATL105 2026-5 sends the category totals once per card type, in the order shown, and only when data occurs for that card type.",
+        "effect": "The host reads the buckets in the documented order; duplicates or reordering assign totals to the wrong bucket.",
+        "fix": "Send each bucket once, in the documented order, and only buckets that have data."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 84,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-TOT-013",
+      "family": "TOT",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "105"
+        ],
+        "value_kinds": [
+          "literal",
+          "carried",
+          "derived",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "grand_total_consistency",
+        "params": {
+          "card_labels": [
+            "CC",
+            "TE",
+            "DS",
+            "AO",
+            "DB",
+            "FL",
+            "CS",
+            "PR",
+            "CK",
+            "EF",
+            "EC",
+            "SV1",
+            "SV2",
+            "SV3",
+            "SV4",
+            "ECA",
+            "EWIC",
+            "EK"
+          ],
+          "excluded_labels": [
+            "AO",
+            "SV1",
+            "SV3",
+            "SV4",
+            "HD"
+          ]
+        },
+        "semantics": "Grand Total must equal the sum of Card Type Total Amounts of the category totals whose labels are not AO, SV1, SV3, SV4 or HD. Not judged when a label or amount is malformed; findings on stand-in values are suppressed."
+      },
+      "quotes": [
+        {
+          "text": "Note: The grand total includes all transactions except the non-financial transactions grouped in the following categories: AO-Authorization only Note: Cancellations of non-gift cards must subtract from the AO bucket. SV1-Stored value-Activate/deactivate SV3-Stored value-Replace card SV4-Stored value-Recharge HD-Host Discounts used for informational purposes only",
+          "pdf_page": 72,
+          "printed_page": "9-8",
+          "section": "9.2 Local Totals"
+        },
+        {
+          "text": "A Purchase/Capture increases the count and dollar amount of the corresponding category as well as the grand total.",
+          "pdf_page": 72,
+          "printed_page": "9-8",
+          "section": "9.2 Local Totals"
+        },
+        {
+          "text": "17 15 Card Type Total Amount 8 R Identifies the total amount for a particular card type.",
+          "pdf_page": 237,
+          "printed_page": "12-20",
+          "section": "12.6 Totals Data Segment"
+        }
+      ],
+      "texts": {
+        "headline": "Grand Total does not equal the category totals it includes",
+        "rule": "The Grand Total equals the sum of the category total amounts, excluding the non-financial categories authorization only, stored value activation, replacement and recharge, and host discounts.",
+        "why": "ATL105 2026-5 states that the grand total includes all transactions except the non-financial categories it lists, and that each transaction changes its category and the grand total together.",
+        "effect": "Inconsistent device totals cannot be balanced against the host totals, so the totals comparison the test relies on is meaningless.",
+        "fix": "Recompute the Grand Total from the category totals it includes, or correct the category amounts."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 84,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "84/84 consistent (AO excluded correctly); stand-in totals not judged."
+      },
+      "open_questions": [
+        "Section 9.2 describes device local totals ('In this example'); the rule applies its grand-total composition to the totals sent in Segment 105. Please confirm."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-TOT-014",
+      "family": "TOT",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "105"
+        ],
+        "value_kinds": [
+          "literal",
+          "stand_in",
+          "runtime_link",
+          "carried",
+          "derived",
+          "omitted",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "totals_terminal_and_sequence",
+        "params": {
+          "terminal_identifier_max": 22
+        },
+        "semantics": "Terminal Identifier must be 1-22 alphanumeric characters; Sequence Number must be six digits 000001-999999."
+      },
+      "quotes": [
+        {
+          "text": "Variable length up to 22 alphanumeric characters",
+          "pdf_page": 417,
+          "printed_page": "13-77",
+          "section": "13.2 Element 102 Terminal Identifier"
+        },
+        {
+          "text": "Required for all transactions and messages.",
+          "pdf_page": 417,
+          "printed_page": "13-77",
+          "section": "13.2 Element 102 Terminal Identifier"
+        },
+        {
+          "text": "Valid Codes/Values: 000001-999999",
+          "pdf_page": 409,
+          "printed_page": "13-69",
+          "section": "13.2 Element 86 Sequence Number"
+        }
+      ],
+      "texts": {
+        "headline": "Totals Terminal Identifier or Sequence Number missing or malformed",
+        "rule": "The Totals Data Segment carries a Terminal Identifier of up to 22 alphanumeric characters and a six-digit Sequence Number from 000001.",
+        "why": "ATL105 2026-5 requires the Terminal Identifier on all messages, limits it to 22 alphanumeric characters, and defines Sequence Number as six digits from 000001 to 999999.",
+        "effect": "The host cannot identify the device or the request, so the totals request is rejected.",
+        "fix": "Populate the Terminal Identifier assigned to the device and a six-digit Sequence Number."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 84,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": ""
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:prd_tot",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    }
+  ]
+}

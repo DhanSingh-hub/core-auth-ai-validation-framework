@@ -90,6 +90,17 @@ Preferred entry point, from this module directory:
 
 From the workspace root, use `regression-artifact-validator/framework.ps1` with the same options. Tasks run inside the module and restore the caller's directory. `-DryRun` displays the command without running it. Maven, Python and Node must already be installed; the launcher does not install dependencies, rewrite producer inputs or approve evidence. Direct commands below remain supported.
 
+### ATL105 2026-5 request-level validation of AI-generated artifacts
+
+`scripts/atl105_request_validation/` validates the BR, scenario, test case and test data JSON of a delivery against ATL105 2026-5 only (request level; "AI finds, code proves"). It runs on every BR of the delivery and writes dated defect sheets to `test-output\<delivery>_<date>\`. See [its README](scripts/atl105_request_validation/README.md).
+
+**Every full run follows [ATL105_Full_Run_Validation_Prompt.md](ATL105_Full_Run_Validation_Prompt.md)**: the chat prompt that triggers the run, the standard procedure, the defect format standard and the acceptance checklist.
+
+```powershell
+.\framework.ps1 -Task atl105-request-all -PythonPath 'C:\Program Files\Python314\python.exe'
+.\framework.ps1 -Task atl105-request-selftest -PythonPath 'C:\Program Files\Python314\python.exe'
+```
+
 ### ATL105 Excel validation reference
 
 Open the [ATL105 2026-3 validation workbook](specifications/ATL105/reports/ATL105-2026-3-Validation-Reference.xlsx)

@@ -1,0 +1,4046 @@
+{
+  "slice": "vi",
+  "spec": {
+    "title": "BUYPASS Platform ATL105 Message Format Specifications",
+    "version": "2026-5",
+    "pdf_sha256": "660DB85A28B4DE4CC7FFF9288A1E1D45BA7D26967BD436C5D713252535CCD43F"
+  },
+  "authored_by": "agent:vi",
+  "rules": [
+    {
+      "rule_id": "REQ-VI-001",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "derived",
+          "literal",
+          "carried",
+          "undeclared"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "segment_length_formula",
+        "params": {
+          "header_bytes": 8,
+          "width": 3
+        },
+        "semantics": "expected = 3 + 1 + 3 + 1 + sum_i(len(indicator_i) + len(length_i) + len(data_i)) + 1, as 3 zero-padded digits. Actual string lengths are used; a placeholder token (<NAME:...>) in an indicator or length counts at the element's fixed width 3; if any data value is a placeholder the check is skipped."
+      },
+      "quotes": [
+        {
+          "text": "There is a Field Separator between Field Nos. 1 and 2 and between Field No. 2 and Variable Information Section.  Field Separators are not between the elements in Variable Information Section.  Field Separators are not between repetitions of Variable Information Section.  A Field Separator follows the final Variable Information Section.",
+          "pdf_page": 246,
+          "section": "12.10 Variable Information Data Segment",
+          "printed_page": "12-29"
+        },
+        {
+          "text": "This figure is calculated using the lengths of all data elements in the segment plus all Field Separators/Product Data Field Delimiters related to those elements.",
+          "pdf_page": 406,
+          "section": "13.2 Element 84 Segment Length",
+          "printed_page": "13-66"
+        },
+        {
+          "text": "Segment Length can only have a length of 4 digits when transmitting the following Data Segments.  It cannot have a length of 4 digits when sending any other segment.",
+          "pdf_page": 406,
+          "section": "13.2 Element 84 Segment Length",
+          "printed_page": "13-66"
+        }
+      ],
+      "texts": {
+        "headline": "Segment 111 Segment Length does not match the segment's actual content",
+        "rule": "Segment Length of Segment 111 must equal 3 (Segment Type) + 1 (Field Separator) + 3 (Segment Length) + 1 (Field Separator) + the indicator, length and data characters of every repetition + 1 (Field Separator after the last repetition), written as three zero-padded digits.",
+        "why": "2026-5 computes Segment Length from the lengths of all data elements plus their Field Separators, places separators only after Segment Type, after Segment Length and after the final repetition, and allows four digits only for the listed segments, which excludes Segment 111.",
+        "effect": "The host finds the end of the segment through Segment Length; a wrong value shifts or truncates the variable information, so the request is rejected or its tables are misread.",
+        "fix": "Recompute Segment Length from the current repetitions with the formula and write it as three zero-padded digits; recompute it whenever a table, length or data value in Segment 111 changes."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001435.json",
+          "json_pointer": "/EMV Financial Transaction Request/Variable Information Data Segment/SegmentLength",
+          "actual": "048",
+          "expected": "051",
+          "computation": "expected 8 (Segment Type + FS + Segment Length + FS) + 42 (repetitions: indicator + length + data) + 1 (final FS) = 51; placeholder values counted at their fixed 3-character width"
+        },
+        {
+          "file": "test_data/TD-TC-001436.json",
+          "json_pointer": "/EMV Financial Transaction Request/Variable Information Data Segment/SegmentLength",
+          "actual": "048",
+          "expected": "051",
+          "computation": "expected 8 (Segment Type + FS + Segment Length + FS) + 42 (repetitions: indicator + length + data) + 1 (final FS) = 51; placeholder values counted at their fixed 3-character width"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 20,
+        "tcs": 20,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={'delta=-3;placeholder-in-section': 20}. Reviewed TD-TC-001435/001521/001717 by hand: Table 004 length is a placeholder, data is 3 digits, Segment Length 3 short (048 vs 051). True defects once the length is the required 003."
+      },
+      "open_questions": [
+        "Formula match rates on the 916 pilot Segment-111 files: A (12.10: 3+FS+3+FS+sum(3+3+len(data))+FS, actual lengths, placeholder lengths at width 3) = 896/916 (97.8%, all 20 misses are the files whose Table 004 length is an <AWAITING:...> placeholder); same with the fixed width 3 also for an empty indicator = 895/916; using the declared length values instead of the data length = 915/916 (only because the placeholder counts as 0); B (no final FS) = 0/916; C (FS between all elements) = 0/916; D (header fields not counted) = 0/916. The 2026-5 Appendix B example (054 for 45 bytes of repetitions) also matches A. Please approve formula A."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-002",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "variable_information_length",
+        "params": {},
+        "semantics": "For each repetition with non-empty, non-placeholder data: expected = zfill(len(data), 3); finding when the length string differs (patterns placeholder-instead-of-length, not-3-digits, length-mismatch)."
+      },
+      "quotes": [
+        {
+          "text": "Identifies the length of Variable Information (Element No. 113) in the Variable Information Data Segment.",
+          "pdf_page": 425,
+          "section": "13.2 Element 112 Variable Information Length",
+          "printed_page": "13-85"
+        },
+        {
+          "text": "Fixed length of 3 bytes",
+          "pdf_page": 425,
+          "section": "13.2 Element 112 Variable Information Length",
+          "printed_page": "13-85"
+        },
+        {
+          "text": "There is a Field Separator between Field Nos. 1 and 2 and between Field No. 2 and Variable Information Section.  Field Separators are not between the elements in Variable Information Section.  Field Separators are not between repetitions of Variable Information Section.  A Field Separator follows the final Variable Information Section.",
+          "pdf_page": 246,
+          "section": "12.10 Variable Information Data Segment",
+          "printed_page": "12-29"
+        }
+      ],
+      "texts": {
+        "headline": "Variable Information Length is not the 3-digit length of its Variable Information",
+        "rule": "Each repetition's Variable Information Length must be exactly three digits equal to the number of characters of the Variable Information that follows it (for example 003 for a 3-character value).",
+        "why": "2026-5 defines Element 112 as a fixed 3-byte field identifying the length of Variable Information (Element 113), and Segment 111 has no Field Separators between elements or repetitions, so the host finds each table's end only through this length.",
+        "effect": "A wrong or non-numeric length makes the host read too many or too few characters, so this table and every following table are misparsed and the request is rejected or processed with corrupted data.",
+        "fix": "Set Variable Information Length to the zero-padded character count of the Variable Information in the same repetition; never leave a placeholder there, because the length follows from the data. Then recompute the Segment Length."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001435.json",
+          "json_pointer": "/EMV Financial Transaction Request/Variable Information Data Segment/VariableInformationSection/3/VariableInformationLength",
+          "actual": "<AWAITING:VariableInformationLength[4]>",
+          "expected": "003",
+          "computation": "Table 004: Variable Information has 3 character(s)"
+        },
+        {
+          "file": "test_data/TD-TC-001436.json",
+          "json_pointer": "/EMV Financial Transaction Request/Variable Information Data Segment/VariableInformationSection/3/VariableInformationLength",
+          "actual": "<AWAITING:VariableInformationLength[4]>",
+          "expected": "003",
+          "computation": "Table 004: Variable Information has 3 character(s)"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 20,
+        "tcs": 20,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={'placeholder-instead-of-length': 20}. Reviewed TD-TC-001435, 001521, 001717: <AWAITING:VariableInformationLength[n]> placeholder in a positive TC; required value 003."
+      },
+      "open_questions": [
+        "The 20 pilot findings are Positive TCs (not negative targets) whose Table 004 length is the 39-character placeholder <AWAITING:VariableInformationLength[n]> (TC method awaiting_client_value) although the 2026-5 length for a MasterCard CVC2 is fixed at 3; please confirm these are reported as test-data defects rather than execution-readiness items."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-003",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "variable_information_indicator",
+        "params": {
+          "valid_table_ids": [
+            "001",
+            "002",
+            "003",
+            "004",
+            "005",
+            "006",
+            "007",
+            "008",
+            "009",
+            "010",
+            "011",
+            "012",
+            "013",
+            "014",
+            "015",
+            "016",
+            "017",
+            "018",
+            "019",
+            "020",
+            "021",
+            "022",
+            "024",
+            "025",
+            "026",
+            "027",
+            "028",
+            "029",
+            "030",
+            "031",
+            "032",
+            "033",
+            "034",
+            "035",
+            "036",
+            "037",
+            "038",
+            "039",
+            "040",
+            "041",
+            "042",
+            "043",
+            "044",
+            "045",
+            "046",
+            "047",
+            "048",
+            "049",
+            "050",
+            "051",
+            "052",
+            "053",
+            "054",
+            "055",
+            "056",
+            "057",
+            "058",
+            "059",
+            "060",
+            "062",
+            "063",
+            "064",
+            "065",
+            "066",
+            "067",
+            "068",
+            "069",
+            "070",
+            "071",
+            "072",
+            "073",
+            "075",
+            "076",
+            "077",
+            "078",
+            "079",
+            "080",
+            "081",
+            "082"
+          ]
+        },
+        "semantics": "Finding when the section has no repetition, or an indicator is empty/absent, not 3 characters, or not in valid_table_ids (Element 111 list 001-022, 024-028, 030-032, 034-060, 062-073, 075-082 plus Appendix I tables 029 and 033)."
+      },
+      "quotes": [
+        {
+          "text": "3 | 111 | Variable Information Indicator 3 | R | Identifies the type of variable information.",
+          "pdf_page": 246,
+          "section": "12.10 Variable Information Data Segment",
+          "printed_page": "12-29"
+        },
+        {
+          "text": "Fixed length of 3 alphanumeric characters",
+          "pdf_page": 422,
+          "section": "13.2 Element 111 Variable Information Indicator",
+          "printed_page": "13-82"
+        },
+        {
+          "text": "This appendix contains data layout information for the following variable information used in conjunction with Element No. 111 (Variable Information Indicator).",
+          "pdf_page": 550,
+          "section": "Appendix I Variable Information Data Layouts",
+          "printed_page": "I-1"
+        }
+      ],
+      "texts": {
+        "headline": "Variable Information Indicator is empty or not a valid Appendix I table id",
+        "rule": "Every Variable Information repetition must start with a populated 3-character Variable Information Indicator that is one of the table ids defined for Element 111 and Appendix I, and Segment 111 must contain at least one repetition.",
+        "why": "2026-5 marks the Variable Information Indicator as required, fixes it at three alphanumeric characters, and lists the table ids whose layouts Appendix I defines; the indicator tells the host how to read the data that follows.",
+        "effect": "With an empty or unknown table id the host cannot identify or parse the variable information, so the request is rejected or the intended data is ignored.",
+        "fix": "Put the correct 3-digit Appendix I table id in each repetition (for example 005 for POS entry mode) or remove the repetition, then keep both lengths consistent."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 1,
+        "notes": "errors=0; suppressed by reason={'negative_target_element': 1}; patterns={}. Only hit is the declared empty-indicator negative target (TC-002120), suppressed centrally."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-004",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "variable_information_populated",
+        "params": {},
+        "semantics": "Finding for every repetition whose VariableInformation is absent or an empty string."
+      },
+      "quotes": [
+        {
+          "text": "Var. | R | Identifies the variable information.",
+          "pdf_page": 246,
+          "section": "12.10 Variable Information Data Segment",
+          "printed_page": "12-29"
+        },
+        {
+          "text": "Valid Codes/Values: | 001–999",
+          "pdf_page": 425,
+          "section": "13.2 Element 112 Variable Information Length",
+          "printed_page": "13-85"
+        }
+      ],
+      "texts": {
+        "headline": "Variable Information of a table repetition is empty",
+        "rule": "Each Variable Information Section repetition must carry Variable Information data (at least one character) after its indicator and length.",
+        "why": "2026-5 marks Variable Information (Element 113) as required in every repetition and allows Variable Information Length values 001 to 999 only, so a repetition without data is not a valid table.",
+        "effect": "An empty table gives the host no value for the indicated table and an invalid length, so the request is rejected or the table is ignored.",
+        "fix": "Populate the Variable Information with the value the table's Appendix I layout requires, or remove the repetition if the table is not needed; then recompute both lengths."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-005",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "segment_111_size",
+        "params": {
+          "max_section": 991,
+          "max_data": 982
+        },
+        "semantics": "section = sum(len(indicator)+len(length)+len(data)) + 1 must be <= 991; each data <= 982."
+      },
+      "quotes": [
+        {
+          "text": "It has a maximum length of 999 alphanumeric characters (01–999/a-z/A–Z).",
+          "pdf_page": 246,
+          "section": "12.10 Variable Information Data Segment",
+          "printed_page": "12-29"
+        },
+        {
+          "text": "This section is repeated—by Variable Information Indicator—for a total variable length of up to 991 bytes.",
+          "pdf_page": 246,
+          "section": "12.10 Variable Information Data Segment",
+          "printed_page": "12-29"
+        },
+        {
+          "text": "Variable length of up to 982 alphanumeric characters",
+          "pdf_page": 426,
+          "section": "13.2 Element 113 Variable Information",
+          "printed_page": "13-86"
+        }
+      ],
+      "texts": {
+        "headline": "Segment 111 or one of its tables exceeds the 2026-5 maximum length",
+        "rule": "The repeated Variable Information Section, including the Field Separator after the last repetition, must not exceed 991 bytes (segment total 999), and no single Variable Information may exceed 982 characters.",
+        "why": "2026-5 limits the Variable Information Data Segment to 999 characters, the repeated section to 991 bytes and Element 113 to 982 characters.",
+        "effect": "An oversized segment cannot be described by a 3-digit Segment Length and is rejected by the host.",
+        "fix": "Remove tables the test does not need or shorten over-long table data to its Appendix I maximum, then recompute Variable Information Length and Segment Length."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-006",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "duplicate_table_ids",
+        "params": {},
+        "semantics": "Finding on the second occurrence of any table id in one segment."
+      },
+      "quotes": [
+        {
+          "text": "This section is repeated—by Variable Information Indicator—for a total variable length of up to 991 bytes.",
+          "pdf_page": 246,
+          "section": "12.10 Variable Information Data Segment",
+          "printed_page": "12-29"
+        }
+      ],
+      "texts": {
+        "headline": "Same Variable Information table id appears more than once in Segment 111",
+        "rule": "A table id should appear at most once in one Variable Information Data Segment.",
+        "why": "2026-5 repeats the section by Variable Information Indicator but does not say whether one table id may repeat; the rule stays quarantined until this is decided.",
+        "effect": "If duplicates are not allowed the host may use only one occurrence or reject the request.",
+        "fix": "Merge the data into a single repetition of the table or remove the duplicate repetition."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 0,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "quarantined - not run"
+      },
+      "open_questions": [
+        "2026-5 does not state whether one table id may repeat within a Segment 111 (pilot: 0 duplicates in 916 segments); please decide before this rule runs."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "quarantined",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-007",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "*"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "mandatory_tables",
+        "params": {
+          "required_tables": [
+            "005",
+            "031"
+          ]
+        },
+        "semantics": "Financial requests only: finding when Segment 111 is absent or lacks any of required_tables."
+      },
+      "quotes": [
+        {
+          "text": "The POS Entry Mode field must be populated for all transactions, which include EMV, Magstripe, and Key Entered transactions from all POS devices for any given solution.",
+          "pdf_page": 555,
+          "section": "Appendix I Variable Information Data Layouts - POS Entry Mode (Table 005)",
+          "printed_page": "I-6"
+        },
+        {
+          "text": "Terminal Capability values must be populated for all transactions, which include EMV, Magstripe, and Key Entered transactions from all POS devices for any given solution.",
+          "pdf_page": 569,
+          "section": "Appendix I Variable Information Data Layouts - Terminal Capability (Table 031)",
+          "printed_page": "I-20"
+        }
+      ],
+      "texts": {
+        "headline": "POS Entry Mode (Table 005) or Terminal Capability (Table 031) missing from a financial request",
+        "rule": "Every Financial Transaction Request and EMV Financial Transaction Request must send Segment 111 with Table 005 (Point-of-Service Entry Mode) and Table 031 (Point-of-Service Terminal Capability Code).",
+        "why": "2026-5 states that the POS Entry Mode field and the Terminal Capability values must be populated for all transactions, including EMV, magnetic stripe and key-entered transactions from all POS devices.",
+        "effect": "Without these tables the host and network cannot tell how the card was read or what the terminal can do, so the request may be declined or processed under the wrong entry rules.",
+        "fix": "Add Table 005 with the 3-digit Appendix J entry mode and Table 031 with the terminal's 2-digit capability code to Segment 111, then recompute the lengths."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-008",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "Financial Transaction Request",
+          "EMV Financial Transaction Request"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "conditional_table_required",
+        "params": {},
+        "semantics": "Segment 111 present, Table 030 absent, and (EMV request or 032/08 = C or 005 positions 1-2 = 10) -> finding."
+      },
+      "quotes": [
+        {
+          "text": "Required for all EMV transactions, all internet based transactions (Ex: Mobile Commerce, ecommerce and In App), and all Credential on File transactions. Optional for all other transactions.",
+          "pdf_page": 568,
+          "section": "Appendix I Variable Information Data Layouts - POS Condition Code (Table 030)",
+          "printed_page": "I-19"
+        },
+        {
+          "text": "It is merchant’s responsibility to send the indicator as Initial (“I”) or Subsequent Credential on File (“C”) from the terminal for all COF transactions (Authorization, Completion, Cancellation, Reversal etc.).",
+          "pdf_page": 575,
+          "section": "Appendix I Variable Information Data Layouts - Table 032 sub-table 08",
+          "printed_page": "I-26"
+        }
+      ],
+      "texts": {
+        "headline": "POS Condition Code (Table 030) missing on an EMV or credential-on-file request",
+        "rule": "Table 030 must be present in Segment 111 of every EMV request (EMV Financial Transaction Request or a request with Segment 130) and of every subsequent credential-on-file request (Table 032 sub-table 08 = C or PAN Entry Mode 10).",
+        "why": "2026-5 makes Table 030 (POS Condition Code) required for all EMV transactions, all internet-based transactions and all Credential on File transactions.",
+        "effect": "Without the condition code the host cannot tell terminal class, presentation and security condition, so EMV or stored-credential rules may not be applied and the request can be declined.",
+        "fix": "Add Table 030 with the 10-digit POS condition code built from Appendix Q, then recompute the lengths in Segment 111."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [
+        "Follow-on steps of EMV transactions (reversal, void, completion, cancellation, time-out reversal) are sent without Segment 130 but keep chip entry modes 05x/07x; about 80 pilot steps lack Table 030. Are they 'EMV transactions' for Table 030? Not flagged until decided."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-009",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "subsequent_cof_initiator_required",
+        "params": {},
+        "semantics": "If 032/08 = C or 005 positions 1-2 = 10: finding when Table 049 is absent or has no sub-table 02."
+      },
+      "quotes": [
+        {
+          "text": "This field indicates the entity initiating the transaction.",
+          "pdf_page": 589,
+          "section": "Appendix I Variable Information Data Layouts - Table 049 sub-table 02",
+          "printed_page": "I-40"
+        },
+        {
+          "text": "Note: This field is required for all subsequent Credential on File transactions.",
+          "pdf_page": 589,
+          "section": "Appendix I Variable Information Data Layouts - Table 049 sub-table 02",
+          "printed_page": "I-40"
+        },
+        {
+          "text": "It is merchant’s responsibility to send the indicator as Initial (“I”) or Subsequent Credential on File (“C”) from the terminal for all COF transactions (Authorization, Completion, Cancellation, Reversal etc.).",
+          "pdf_page": 575,
+          "section": "Appendix I Variable Information Data Layouts - Table 032 sub-table 08",
+          "printed_page": "I-26"
+        }
+      ],
+      "texts": {
+        "headline": "Subsequent credential-on-file request lacks the Transaction Initiation Indicator (Table 049 sub-table 02)",
+        "rule": "When a request is a subsequent credential-on-file transaction (Table 032 sub-table 08 = C, or PAN Entry Mode 10 in Table 005), Table 049 must contain sub-table 02 with M (merchant-initiated) or C (cardholder-initiated).",
+        "why": "2026-5 states that the Transaction Initiation Indicator (Table 049 sub-table 02) is required for all subsequent Credential on File transactions; value C in Table 032 sub-table 08 identifies a subsequent credential-on-file transaction.",
+        "effect": "Without the initiator the network cannot classify the stored-credential transaction as merchant- or cardholder-initiated, so it may be declined or handled under the wrong rules.",
+        "fix": "Add sub-table 02 (021M or 021C) to the Table 049 data, keeping other sub-tables, choose the value from the test's intent, and recompute both lengths."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001734.json",
+          "json_pointer": "/Financial Transaction Request/Variable Information Data Segment/VariableInformationSection/4/VariableInformation",
+          "actual": "071Y",
+          "expected": "Table 049 data containing sub-table 02 (M or C)",
+          "computation": ""
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 1,
+        "tcs": 1,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={'missing-049-sub-table-02': 1}. Reviewed TD-TC-001734: 032/08 = C and 005 = 101 (subsequent COF) but Table 049 = 071Y without sub-table 02. True defect."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-010",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [
+        "business_rule"
+      ],
+      "check": {
+        "type": "cof_entry_mode_10",
+        "params": {},
+        "semantics": "If 032/08 = C and Table 005 present: finding when 005 positions 1-2 are not 10."
+      },
+      "quotes": [
+        {
+          "text": "POS Entry Mode 10 should be used for all subsequent COF transactions (when the COF indicator is ‘C’).",
+          "pdf_page": 575,
+          "section": "Appendix I Variable Information Data Layouts - Table 032 sub-table 08",
+          "printed_page": "I-26"
+        },
+        {
+          "text": "POS Entry Mode value of ‘10’ must be submitted in Data Element 111, Table ID 05 - Point-of-Service Entry Mode",
+          "pdf_page": 716,
+          "section": "Appendix Z Stored Credential",
+          "printed_page": "Z-4"
+        }
+      ],
+      "texts": {
+        "headline": "Subsequent credential-on-file request does not use POS Entry Mode 10 in Table 005",
+        "rule": "When Table 032 sub-table 08 is C (subsequent credential on file), the PAN Entry Mode in positions 1-2 of Table 005 must be 10.",
+        "why": "2026-5 states that POS Entry Mode 10 should be used for all subsequent credential-on-file transactions when the COF indicator is C, and Appendix Z says value 10 must be submitted in Table 005.",
+        "effect": "Mixed signals (stored-credential flag with a card-read entry mode) can make the network decline the transaction or apply card-present rules.",
+        "fix": "Set Table 005 to 10 followed by the PIN entry capability digit, or change Table 032 sub-table 08 if the transaction is not a subsequent credential-on-file payment."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-011",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "MASTERCARD"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [
+        "business_rule"
+      ],
+      "check": {
+        "type": "mastercard_mit_cit_category",
+        "params": {
+          "networks": [
+            "MASTERCARD"
+          ],
+          "all_values": [
+            "C101",
+            "C102",
+            "C103",
+            "C104",
+            "M101",
+            "M102",
+            "M103",
+            "M104"
+          ],
+          "subcategory_by_special_payment": {
+            "R": [
+              "102",
+              "103"
+            ],
+            "I": [
+              "104"
+            ]
+          },
+          "unscheduled_subcategories": [
+            "101"
+          ]
+        },
+        "semantics": "MasterCard and (032/08 present or 005 = 10x): 056/09 must exist; allowed values filtered by 049/02 initiator letter and by 013 (R -> x102/x103, I -> x104, none with 032/08 = C or entry mode 10 -> x101)."
+      },
+      "quotes": [
+        {
+          "text": "For MasterCard card type, Merchant needs to send MIT/CIT category and subcategory data with valid value as applicable to Merchant Initiated transaction (MIT) or Cardholder initiated transaction (CIT) for initial transaction while storing credential on file.",
+          "pdf_page": 713,
+          "section": "Appendix Z Stored Credential",
+          "printed_page": "Z-1"
+        },
+        {
+          "text": "For MasterCard card type, Merchant needs to send MIT/CIT category and subcategory data with valid value as applicable to CIT Standing order (Variable amount and fixed frequency) and Subscription (fixed amount and fixed frequency) transactions.",
+          "pdf_page": 715,
+          "section": "Appendix Z Stored Credential",
+          "printed_page": "Z-3"
+        },
+        {
+          "text": "For MasterCard card type, Merchant needs to send MIT/CIT category and subcategory data with valid value as applicable to CIT unscheduled credential on file transaction.",
+          "pdf_page": 716,
+          "section": "Appendix Z Stored Credential",
+          "printed_page": "Z-4"
+        }
+      ],
+      "texts": {
+        "headline": "MasterCard credential-on-file request lacks or mis-sets the MIT/CIT category (Table 056 sub-table 09)",
+        "rule": "A MasterCard credential-on-file request (Table 032 sub-table 08 present or PAN Entry Mode 10) must carry Table 056 sub-table 09 matching the initiator in Table 049 sub-table 02 (C or M) and the payment type: recurring 102/103, installment 104, subsequent unscheduled 101.",
+        "why": "2026-5 Appendix Z states that for MasterCard the merchant needs to send MIT/CIT category and subcategory data with the value applicable to the transaction (CIT or MIT; unscheduled, standing order or subscription, installment), coded C101-C104 and M101-M104 in Table 056 sub-table 09.",
+        "effect": "A missing or contradictory category misclassifies the stored-credential transaction to MasterCard, which can cause declines or wrong liability, and the test no longer exercises the intended scenario.",
+        "fix": "Add or correct Table 056 sub-table 09 (0904 + value) so it matches Table 049 sub-table 02 and Table 013: C101/M101 unscheduled, C102/C103 or M102/M103 recurring, C104/M104 installment; recompute both lengths."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001720.json",
+          "json_pointer": "/Financial Transaction Request/Variable Information Data Segment/VariableInformationSection/5/VariableInformation",
+          "actual": "C101",
+          "expected": "C102 or C103",
+          "computation": "initiator(049/02)='C' special payment(013)='R' COF indicator(032/08)='C'"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 1,
+        "tcs": 1,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={'mit-cit-category-mismatch': 1}. Reviewed TD-TC-001720: Table 013 = R, 049/02 = C, 056/09 = C101 (ad hoc) instead of CIT recurring C102/C103."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-012",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [
+        "business_rule"
+      ],
+      "check": {
+        "type": "recurring_installment_cof_indicators",
+        "params": {},
+        "semantics": "013 in {R,I}, 032/08 present, 049/02 in {C,M}: expect 032/08 = I for C and C for M; Table 004 present -> finding."
+      },
+      "quotes": [
+        {
+          "text": "When initiating a recurring transaction using a stored credential CIT (Cardholder-Initiated Transaction)",
+          "pdf_page": 715,
+          "section": "Appendix Z Stored Credential",
+          "printed_page": "Z-3"
+        },
+        {
+          "text": "Data Element 111, Table ID 32 – POS Additional Data Information, Sub table ID 08 should have Value ‘I’ (Initial)",
+          "pdf_page": 715,
+          "section": "Appendix Z Stored Credential",
+          "printed_page": "Z-3"
+        },
+        {
+          "text": "For all card types, Data Element 111, Table ID 32 – POS Additional Data Information, Sub table ID 08 should have value ‘C’ for Subsequent Credential on File",
+          "pdf_page": 713,
+          "section": "Appendix Z Stored Credential",
+          "printed_page": "Z-1"
+        }
+      ],
+      "texts": {
+        "headline": "Recurring or installment credential-on-file request has indicators that contradict its initiator",
+        "rule": "When Table 013 is R or I and Table 049 sub-table 02 names the initiator, Table 032 sub-table 08 must be I for a cardholder-initiated (C) and C for a merchant-initiated (M) transaction, and card verification data (Table 004) must not be sent.",
+        "why": "2026-5 Appendix Z describes recurring and installment stored-credential transactions: cardholder-initiated ones carry sub-table 08 value I (Initial), merchant-initiated ones value C (Subsequent Credential on File), and CVV2 data must not be sent.",
+        "effect": "Contradictory indicators misdescribe the stored-credential series to the network, so the transaction can be declined or classified as the wrong type.",
+        "fix": "For a cardholder-initiated first payment use 08001I and the original entry mode; for a merchant-initiated subsequent payment use 08001C, Table 049 sub-table 02 = M and entry mode 10; remove Table 004."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001719.json",
+          "json_pointer": "/Financial Transaction Request/Variable Information Data Segment/VariableInformationSection/3/VariableInformation",
+          "actual": "08001C",
+          "expected": "sub-table 08 = I",
+          "computation": "Table 013=I, Table 049 sub-table 02=C"
+        },
+        {
+          "file": "test_data/TD-TC-001720.json",
+          "json_pointer": "/Financial Transaction Request/Variable Information Data Segment/VariableInformationSection/3/VariableInformation",
+          "actual": "08001C",
+          "expected": "sub-table 08 = I",
+          "computation": "Table 013=R, Table 049 sub-table 02=C"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 2,
+        "tcs": 2,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={'cit-I-with-08=C': 1, 'cit-R-with-08=C': 1}. Reviewed TD-TC-001719 and TD-TC-001720: Table 013 I/R with 049/02 = C but 032/08 = C; Appendix Z requires I for cardholder-initiated recurring/installment."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-020",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            9,
+            29
+          ],
+          "charset": "AN",
+          "structure": "zip_first9",
+          "expected": "ZIP+4 or ZIP + 4 spaces, then 0-20 address characters",
+          "table_id": "003"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 003: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Table Data | an | Max. Len.: 29",
+          "pdf_page": 554,
+          "section": "Appendix I Variable Information Data Layouts - AVS (Table 003)",
+          "printed_page": "I-5"
+        },
+        {
+          "text": "ZIP Code™ (5 characters), followed by 4 spaces, for a total of 9 characters; or",
+          "pdf_page": 554,
+          "section": "Appendix I Variable Information Data Layouts - AVS (Table 003)",
+          "printed_page": "I-5"
+        },
+        {
+          "text": "The remaining 00–20 characters contain street address information.",
+          "pdf_page": 554,
+          "section": "Appendix I Variable Information Data Layouts - AVS (Table 003)",
+          "printed_page": "I-5"
+        }
+      ],
+      "texts": {
+        "headline": "AVS data (Table 003) is not ZIP or ZIP+4 followed by street address",
+        "rule": "Table 003 data must be 9 to 29 characters: the first 9 are a 5-digit ZIP Code followed by 4 spaces or a 9-digit ZIP+4, and the remaining 0-20 characters hold street address information.",
+        "why": "Appendix I defines AVS information as at most 29 characters whose first 9 are always a ZIP Code plus 4 spaces or a ZIP+4, followed by 00-20 characters of street address.",
+        "effect": "The host cannot locate the postal code and address, so address verification is not performed as the test expects.",
+        "fix": "Build the value as ZIP plus 4 spaces or ZIP+4, followed by up to 20 address characters, and set both lengths accordingly."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-021",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            1,
+            4
+          ],
+          "charset": "N",
+          "len_by_network": {
+            "AMEX": 4,
+            "AMERICAN EXPRESS": 4,
+            "DISCOVER": 3,
+            "VISA": 3,
+            "MASTERCARD": 3
+          },
+          "expected": "digits, brand length",
+          "table_id": "004"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 004: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Table Data | n | Max. Len.: 4",
+          "pdf_page": 554,
+          "section": "Appendix I Variable Information Data Layouts - Card Verification (Table 004)",
+          "printed_page": "I-5"
+        },
+        {
+          "text": "American Express: 4 bytes Discover® Network: 3 bytes Visa®: 3 bytes MasterCard: 3 bytes",
+          "pdf_page": 554,
+          "section": "Appendix I Variable Information Data Layouts - Card Verification (Table 004)",
+          "printed_page": "I-5"
+        }
+      ],
+      "texts": {
+        "headline": "Card verification data (Table 004) has the wrong length for the card brand",
+        "rule": "Table 004 data must be numeric with the brand's length: 3 digits for MasterCard, Visa and Discover, 4 for American Express (1-4 when the brand is unknown).",
+        "why": "Appendix I defines card verification information as numeric data of at most 4 bytes: American Express 4, Discover 3, Visa 3 and MasterCard 3 bytes.",
+        "effect": "A verification value of the wrong size cannot be matched by the issuer, so the CVV2/CVC2 result is not the one the test expects.",
+        "fix": "Send the card's verification value with the brand's exact length and set Variable Information Length to it."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-022",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "High",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            3,
+            3
+          ],
+          "charset": "N",
+          "positions": [
+            {
+              "from": 1,
+              "to": 2,
+              "name": "PAN Entry Mode",
+              "values": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "05",
+                "07",
+                "10",
+                "79",
+                "80",
+                "82",
+                "86",
+                "90",
+                "91",
+                "95"
+              ]
+            },
+            {
+              "from": 3,
+              "to": 3,
+              "name": "PIN Entry Capability",
+              "values": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "6",
+                "8"
+              ]
+            }
+          ],
+          "expected": "3 digits from Appendix J",
+          "table_id": "005"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 005: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Table Data | n | Fixed Len.: 3",
+          "pdf_page": 555,
+          "section": "Appendix I Variable Information Data Layouts - POS Entry Mode (Table 005)",
+          "printed_page": "I-6"
+        },
+        {
+          "text": "A valid 3-digit Point-of-Service Entry Mode code has the following components:",
+          "pdf_page": 638,
+          "section": "Appendix J Valid Point-of-Service Entry Mode Codes",
+          "printed_page": "J-1"
+        },
+        {
+          "text": "The following table contains valid Terminal PIN Entry Capability Mode codes:",
+          "pdf_page": 639,
+          "section": "Appendix J Valid Point-of-Service Entry Mode Codes",
+          "printed_page": "J-2"
+        }
+      ],
+      "texts": {
+        "headline": "POS Entry Mode (Table 005) is not a valid 3-digit Appendix J code",
+        "rule": "Table 005 data must be exactly 3 digits: positions 1-2 an Appendix J PAN Entry Mode (00, 01, 02, 04, 05, 07, 10, 79, 80, 82, 86, 90, 91, 95) and position 3 a PIN Entry Capability code (0, 1, 2, 3, 6, 8).",
+        "why": "Appendix I fixes the POS entry mode data at 3 numeric characters and refers to Appendix J, which defines a valid code as a 2-digit PAN Entry Mode plus a 1-digit capability code from its tables.",
+        "effect": "An invalid entry mode cannot be interpreted, so the transaction is declined or processed under the wrong card-read rules.",
+        "fix": "Set Table 005 to the Appendix J PAN Entry Mode matching how the card is read, followed by the terminal's PIN entry capability digit (for example 051)."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-023",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            3,
+            3
+          ],
+          "charset": "N",
+          "expected": "3 digits",
+          "table_id": "006"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 006: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Identifies the currency of the country in which the transaction originated.",
+          "pdf_page": 555,
+          "section": "Appendix I Variable Information Data Layouts - Currency Code (Table 006)",
+          "printed_page": "I-6"
+        },
+        {
+          "text": "Table Data | n | Fixed Len.: 3",
+          "pdf_page": 555,
+          "section": "Appendix I Variable Information Data Layouts - Currency Code (Table 006)",
+          "printed_page": "I-6"
+        }
+      ],
+      "texts": {
+        "headline": "Currency Code (Table 006) is not a 3-digit numeric code",
+        "rule": "Table 006 data must be exactly 3 digits (numeric currency code, default 840).",
+        "why": "Appendix I defines currency code information as numeric data of fixed length 3 identifying the currency of the country where the transaction originated.",
+        "effect": "A malformed currency code cannot be interpreted, so the amount may be rejected or handled in the wrong currency.",
+        "fix": "Send the 3-digit numeric currency code (840 for US dollars) with Variable Information Length 003."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-024",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            4,
+            6
+          ],
+          "charset": "N",
+          "expected": "4-6 digits",
+          "table_id": "007"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 007: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Table Length | n | Variable: 4 or 5 or 6",
+          "pdf_page": 555,
+          "section": "Appendix I Variable Information Data Layouts - SIC (Table 007)",
+          "printed_page": "I-6"
+        },
+        {
+          "text": "the actual SIC (4 or 5 or 6 numeric bytes) is included here.",
+          "pdf_page": 426,
+          "section": "13.2 Element 113 Variable Information",
+          "printed_page": "13-86"
+        }
+      ],
+      "texts": {
+        "headline": "SIC (Table 007) is not 4 to 6 digits",
+        "rule": "Table 007 data must be a numeric SIC of 4, 5 or 6 digits.",
+        "why": "Appendix I defines SIC information as numeric data with a length of 4, 5 or 6, and Element 113 says the actual SIC (4 or 5 or 6 numeric bytes) is sent.",
+        "effect": "A malformed SIC cannot identify the merchant's industry, so industry-specific processing can be wrong.",
+        "fix": "Send the merchant's 4- to 6-digit SIC and set Variable Information Length to its length."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-025",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            1,
+            1
+          ],
+          "charset": "AN",
+          "values": [
+            "0",
+            "1",
+            "5"
+          ],
+          "expected": "0, 1 or 5",
+          "table_id": "009"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 009: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Indicates whether or not a merchant supports credit/debit/fleet Partial Approvals.",
+          "pdf_page": 557,
+          "section": "Appendix I Variable Information Data Layouts - Partial Approval Indicator (Table 009)",
+          "printed_page": "I-8"
+        },
+        {
+          "text": "Valid values: 0 = | Not supported 1 = | Supported 5 = | Supports receipt of card balance, but not partial approval",
+          "pdf_page": 557,
+          "section": "Appendix I Variable Information Data Layouts - Partial Approval Indicator (Table 009)",
+          "printed_page": "I-8"
+        },
+        {
+          "text": "the Partial Approval Indicator (fixed length of 1 alphanumeric characters) is included here.",
+          "pdf_page": 426,
+          "section": "13.2 Element 113 Variable Information",
+          "printed_page": "13-86"
+        }
+      ],
+      "texts": {
+        "headline": "Partial Approval Indicator (Table 009) is not 0, 1 or 5",
+        "rule": "Table 009 data must be one character: 0 (not supported), 1 (supported) or 5 (card balance only).",
+        "why": "Appendix I defines the Partial Approval Indicator data with the valid values 0, 1 and 5, and Element 113 calls it a fixed length of 1 character.",
+        "effect": "An invalid indicator leaves the host unable to tell whether partial approvals are accepted.",
+        "fix": "Send 0, 1 or 5 according to the merchant's partial-approval support, with Variable Information Length 001."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [
+        "8 pilot files send Table 009 = 0 (not supported) while Segment 100 Partial Approval Indicator (Element 121) = 1 (supported); 2026-5 states no consistency rule, so this is not flagged - please decide."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-026",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            1,
+            1
+          ],
+          "charset": "A",
+          "values": [
+            "R",
+            "I"
+          ],
+          "expected": "R or I",
+          "table_id": "013"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 013: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Indicates whether special payment data is present. Valid Code: R (Recurring payment) I (Installment payment)",
+          "pdf_page": 559,
+          "section": "Appendix I Variable Information Data Layouts - Special Payments (Table 013)",
+          "printed_page": "I-10"
+        }
+      ],
+      "texts": {
+        "headline": "Special Payments Indicator (Table 013) is not R or I",
+        "rule": "Table 013 data must be one letter: R (recurring payment) or I (installment payment).",
+        "why": "Appendix I defines the Special Payments Indicator valid codes as R (Recurring payment) and I (Installment payment).",
+        "effect": "Any other value cannot be mapped to a recurring or installment payment.",
+        "fix": "Send R or I with Variable Information Length 001, or remove Table 013."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-027",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            2,
+            2
+          ],
+          "charset": "N",
+          "values": [
+            "34"
+          ],
+          "expected": "34",
+          "table_id": "017"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 017: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Table Data | n2 | Fixed value: 34",
+          "pdf_page": 561,
+          "section": "Appendix I Variable Information Data Layouts - Suspected Fraud Reversal (Table 017)",
+          "printed_page": "I-12"
+        },
+        {
+          "text": "Indicates suspected fraud in an eCommerce or card not present transaction.",
+          "pdf_page": 561,
+          "section": "Appendix I Variable Information Data Layouts - Suspected Fraud Reversal (Table 017)",
+          "printed_page": "I-12"
+        }
+      ],
+      "texts": {
+        "headline": "Suspected Fraud Reversal indicator (Table 017) is not the fixed value 34",
+        "rule": "Table 017 data must be exactly the two digits 34.",
+        "why": "Appendix I defines the Suspected Fraud Reversal Indicator data as n2 with the fixed value 34.",
+        "effect": "Any other value does not signal suspected fraud, so the reversal is not flagged as the test intends.",
+        "fix": "Send 34 with Variable Information Length 002."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-028",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            1,
+            4
+          ],
+          "charset": "N",
+          "expected": "1-4 digits",
+          "table_id": "018"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 018: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Variable, maximum value of 004.",
+          "pdf_page": 562,
+          "section": "Appendix I Variable Information Data Layouts - Card Acceptor Terminal Identifier (Table 018)",
+          "printed_page": "I-13"
+        },
+        {
+          "text": "Indicates the Point-of-Sale (POS) entry point.",
+          "pdf_page": 562,
+          "section": "Appendix I Variable Information Data Layouts - Card Acceptor Terminal Identifier (Table 018)",
+          "printed_page": "I-13"
+        }
+      ],
+      "texts": {
+        "headline": "Card Acceptor Terminal Identifier (Table 018) is not 1 to 4 digits",
+        "rule": "Table 018 data must be numeric with at most 4 digits.",
+        "why": "Appendix I defines Card Acceptor Terminal Identifier Information as n4 data with a table length of at most 004 that identifies the POS entry point.",
+        "effect": "A malformed terminal number cannot identify the POS entry point, so routing and reporting can fail.",
+        "fix": "Send the POS entry-point number as up to 4 digits and set Variable Information Length accordingly."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-029",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            1,
+            50
+          ],
+          "charset": "AN",
+          "expected": "1-50 printable characters",
+          "table_id": "027"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 027: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Variable length of up to 50 bytes",
+          "pdf_page": 566,
+          "section": "Appendix I Variable Information Data Layouts - Customer Name (Table 027)",
+          "printed_page": "I-17"
+        },
+        {
+          "text": "Indicates the customer name",
+          "pdf_page": 566,
+          "section": "Appendix I Variable Information Data Layouts - Customer Name (Table 027)",
+          "printed_page": "I-17"
+        }
+      ],
+      "texts": {
+        "headline": "Customer Name (Table 027) is empty or longer than 50 characters",
+        "rule": "Table 027 data must be 1 to 50 printable characters.",
+        "why": "Appendix I defines Customer Name as data with a variable length of up to 50 bytes that indicates the customer name.",
+        "effect": "An over-long or unprintable name is truncated or rejected by the host.",
+        "fix": "Send the customer name in at most 50 printable characters and set Variable Information Length to its length."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-030",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            1,
+            41
+          ],
+          "charset": "ANS",
+          "expected": "1-41 printable characters",
+          "table_id": "029"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 029: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Variable length of up to 41 bytes",
+          "pdf_page": 567,
+          "section": "Appendix I Variable Information Data Layouts - Universal Unique Identifier (Table 029)",
+          "printed_page": "I-18"
+        }
+      ],
+      "texts": {
+        "headline": "Universal Unique Identifier (Table 029) is empty or longer than 41 characters",
+        "rule": "Table 029 data must be 1 to 41 printable characters.",
+        "why": "Appendix I defines the Universal Unique Identifier table data as ans with a variable length of up to 41 bytes.",
+        "effect": "A malformed identifier cannot be matched to the original transaction.",
+        "fix": "Send the UUID received for the original transaction (at most 41 characters) with the matching Variable Information Length."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-031",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            10,
+            10
+          ],
+          "charset": "N",
+          "positions": [
+            {
+              "from": 9,
+              "to": 10,
+              "name": "Terminal Type",
+              "values": [
+                "00",
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08",
+                "09",
+                "10",
+                "11",
+                "19",
+                "20",
+                "21",
+                "24",
+                "25",
+                "26",
+                "27",
+                "28",
+                "29"
+              ]
+            }
+          ],
+          "expected": "10 digits; positions 9-10 an Appendix Q terminal type",
+          "table_id": "030"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 030: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Identifies device class, presentation data, security condition, and terminal type.",
+          "pdf_page": 568,
+          "section": "Appendix I Variable Information Data Layouts - POS Condition Code (Table 030)",
+          "printed_page": "I-19"
+        },
+        {
+          "text": "Fixed length of 10 digits.",
+          "pdf_page": 568,
+          "section": "Appendix I Variable Information Data Layouts - POS Condition Code (Table 030)",
+          "printed_page": "I-19"
+        },
+        {
+          "text": "The following table contains information about valid entries for Terminal Type (Position Nos. 9– 10):",
+          "pdf_page": 692,
+          "section": "Appendix Q Valid National Point-of-Service Condition Codes",
+          "printed_page": "Q-3"
+        }
+      ],
+      "texts": {
+        "headline": "POS Condition Code (Table 030) is not 10 digits with a valid terminal type",
+        "rule": "Table 030 data must be exactly 10 digits, and positions 9-10 must be an Appendix Q terminal type (00-11, 19, 20, 21, 24-29).",
+        "why": "Appendix I defines the POS Condition Code as a fixed length of 10 digits describing terminal class, presentation, security condition and terminal type, and refers to Appendix Q for valid entries.",
+        "effect": "An invalid condition code misdescribes the terminal and presentation, so the transaction can be declined or handled under the wrong rules.",
+        "fix": "Compose the 10 digits from Appendix Q (for example 0100000004 for an attended card-present ECR) and keep Variable Information Length 010."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-032",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            2,
+            2
+          ],
+          "charset": "N",
+          "values": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "09",
+            "12"
+          ],
+          "expected": "00-07, 09 or 12",
+          "table_id": "031"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 031: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Identifies the terminal capability code of the point-of-sale terminal. Fixed length of 2 digits.",
+          "pdf_page": 569,
+          "section": "Appendix I Variable Information Data Layouts - Terminal Capability (Table 031)",
+          "printed_page": "I-20"
+        },
+        {
+          "text": "Valid codes/values:",
+          "pdf_page": 569,
+          "section": "Appendix I Variable Information Data Layouts - Terminal Capability (Table 031)",
+          "printed_page": "I-20"
+        }
+      ],
+      "texts": {
+        "headline": "Terminal Capability Code (Table 031) is not a valid 2-digit code",
+        "rule": "Table 031 data must be exactly 2 digits from 00, 01, 02, 03, 04, 05, 06, 07, 09, 12.",
+        "why": "Appendix I defines the Point-of-Service Terminal Capability Code as a fixed length of 2 digits and lists its valid codes.",
+        "effect": "An invalid capability code misstates what the terminal can read, so the network may reject the transaction.",
+        "fix": "Send the terminal's certified capability code from the Appendix I list with Variable Information Length 002."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-033",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            1,
+            100
+          ],
+          "charset": "AN",
+          "structure": "subtables",
+          "id_width": 2,
+          "len_width": 3,
+          "subtables": {
+            "01": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "M"
+              ]
+            },
+            "02": {
+              "len": [
+                4,
+                4
+              ],
+              "values": [
+                "1000"
+              ]
+            },
+            "04": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "1"
+              ]
+            },
+            "05": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "1",
+                "0"
+              ]
+            },
+            "06": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "1",
+                "2"
+              ]
+            },
+            "07": {
+              "len": [
+                2,
+                2
+              ],
+              "values": [
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08"
+              ]
+            },
+            "08": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "I",
+                "C"
+              ]
+            },
+            "09": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "1"
+              ]
+            },
+            "10": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "S",
+                "P"
+              ]
+            },
+            "12": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y",
+                "N"
+              ]
+            },
+            "13": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y",
+                "H"
+              ]
+            },
+            "14": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y"
+              ]
+            }
+          },
+          "reserved": [
+            "11"
+          ],
+          "undefined_is_error": true,
+          "expected": "valid sub-tables id+len3+data",
+          "table_id": "032"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 032: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "POS Additional Data contains following sub-table ID’s.",
+          "pdf_page": 570,
+          "section": "Appendix I Variable Information Data Layouts - POS Additional Data (Table 032)",
+          "printed_page": "I-21"
+        },
+        {
+          "text": "Variable length up to 100 digits.",
+          "pdf_page": 570,
+          "section": "Appendix I Variable Information Data Layouts - POS Additional Data (Table 032)",
+          "printed_page": "I-21"
+        }
+      ],
+      "texts": {
+        "headline": "POS Additional Data (Table 032) sub-tables are malformed or use undefined values",
+        "rule": "Table 032 data (at most 100 characters) must be a sequence of sub-tables, each a 2-character id, a 3-digit length and that many characters, using only sub-tables defined in Appendix I with their fixed lengths and listed values (for example 08 = I or C).",
+        "why": "Appendix I defines POS Additional Data as up to 100 characters made of the listed sub-table ids, each with a fixed length and valid values; sub-table 11 is reserved.",
+        "effect": "A malformed sub-table shifts the parsing of everything after it, so indicators such as the credential-on-file flag are lost or misread.",
+        "fix": "Rebuild the data as id + 3-digit length + value for each needed sub-table (for example 08001C), remove undefined ones, and recompute both lengths."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-034",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            8,
+            8
+          ],
+          "charset": "N",
+          "structure": "ddmmccyy",
+          "expected": "valid DDMMCCYY date",
+          "table_id": "039"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 039: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Fixed length of 8 bytes.",
+          "pdf_page": 582,
+          "section": "Appendix I Variable Information Data Layouts - Fraud Enhanced Data (Table 039)",
+          "printed_page": "I-33"
+        },
+        {
+          "text": "Last registered user profile change date. It must be in DDMMCCYY format.",
+          "pdf_page": 583,
+          "section": "Appendix I Variable Information Data Layouts - Fraud Enhanced Data (Table 039)",
+          "printed_page": "I-34"
+        }
+      ],
+      "texts": {
+        "headline": "Fraud Enhanced Data (Table 039) is not a valid DDMMCCYY date",
+        "rule": "Table 039 data must be 8 digits forming a real calendar date in DDMMCCYY order.",
+        "why": "Appendix I defines Fraud Enhanced Data as an 8-byte field holding the last registered user profile change date and states that it must be in DDMMCCYY format.",
+        "effect": "A value that is not a valid date cannot be used for fraud scoring, so the network may reject the field.",
+        "fix": "Send a real date in DDMMCCYY form (for example 15012025) and keep Variable Information Length 008."
+      },
+      "worked_examples": [
+        {
+          "file": "test_data/TD-TC-001422.json",
+          "json_pointer": "/EMV Financial Transaction Request/Variable Information Data Segment/VariableInformationSection/3/VariableInformation",
+          "actual": "81146553",
+          "expected": "valid DDMMCCYY date",
+          "computation": "Table 039: '81146553' is not a valid DDMMCCYY date"
+        },
+        {
+          "file": "test_data/TD-TC-001465.json",
+          "json_pointer": "/EMV Financial Transaction Request/Variable Information Data Segment/VariableInformationSection/3/VariableInformation",
+          "actual": "39655838",
+          "expected": "valid DDMMCCYY date",
+          "computation": "Table 039: '39655838' is not a valid DDMMCCYY date"
+        }
+      ],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 8,
+        "tcs": 8,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={'039:date-format': 8}. Reviewed TD-TC-001422/001465/001507: stand-in values 81146553, 39655838, 87793149 are not valid DDMMCCYY dates (format defect)."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-035",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            1,
+            1
+          ],
+          "charset": "AN",
+          "values": [
+            "1"
+          ],
+          "expected": "1",
+          "table_id": "040"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 040: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "1 | Final transaction amount may change on EMV transactions only",
+          "pdf_page": 583,
+          "section": "Appendix I Variable Information Data Layouts - Final Amount Indicator (Table 040)",
+          "printed_page": "I-34"
+        }
+      ],
+      "texts": {
+        "headline": "Final Amount Indicator (Table 040) is not the value 1",
+        "rule": "Table 040 data must be the single character 1.",
+        "why": "Appendix I lists 1 (final transaction amount may change on EMV transactions only) as the Final Amount Indicator value.",
+        "effect": "Any other value is not a defined final-amount signal and the host may reject the table.",
+        "fix": "Send 1 with Variable Information Length 001, or remove the table."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-036",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            1,
+            3
+          ],
+          "charset": "AN",
+          "expected": "1-3 characters",
+          "table_id": "041"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 041: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Max. Len.: 3",
+          "pdf_page": 583,
+          "section": "Appendix I Variable Information Data Layouts - Country Subdivision (Table 041)",
+          "printed_page": "I-34"
+        },
+        {
+          "text": "Country subdivision value of the terminal based on ISO3166-2 standard.",
+          "pdf_page": 583,
+          "section": "Appendix I Variable Information Data Layouts - Country Subdivision (Table 041)",
+          "printed_page": "I-34"
+        }
+      ],
+      "texts": {
+        "headline": "Country Subdivision (Table 041) is empty or longer than 3 characters",
+        "rule": "Table 041 data must be 1 to 3 characters (ISO 3166-2 subdivision).",
+        "why": "Appendix I defines Country Subdivision as an3 data with a maximum length of 3 holding the terminal's ISO 3166-2 subdivision.",
+        "effect": "An over-long subdivision is rejected or truncated, so the terminal location is not reported as expected.",
+        "fix": "Send the ISO 3166-2 subdivision code in at most 3 characters with the matching Variable Information Length."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-037",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            3,
+            3
+          ],
+          "charset": "AN",
+          "expected": "3 characters",
+          "table_id": "042"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 042: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Fixed Value: 003",
+          "pdf_page": 584,
+          "section": "Appendix I Variable Information Data Layouts - Cardholder Language (Table 042)",
+          "printed_page": "I-35"
+        },
+        {
+          "text": "Cardholder Language from the ISO 639-2 standard (e.g. – eng = English, fre = French).",
+          "pdf_page": 584,
+          "section": "Appendix I Variable Information Data Layouts - Cardholder Language (Table 042)",
+          "printed_page": "I-35"
+        }
+      ],
+      "texts": {
+        "headline": "Cardholder Language (Table 042) is not a 3-character ISO 639-2 code",
+        "rule": "Table 042 data must be exactly 3 characters (ISO 639-2 language code such as eng).",
+        "why": "Appendix I fixes the Cardholder Language table length at 003 and defines the data as an ISO 639-2 code (for example eng, fre).",
+        "effect": "A wrong-length code cannot be mapped to a language.",
+        "fix": "Send the 3-letter ISO 639-2 code with Variable Information Length 003."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-038",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            1,
+            500
+          ],
+          "charset": "AN",
+          "structure": "subtables",
+          "id_width": 2,
+          "len_width": 1,
+          "id_range": [
+            1,
+            99
+          ],
+          "len_range": [
+            1,
+            9
+          ],
+          "subtables": {
+            "01": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y"
+              ]
+            },
+            "02": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "M",
+                "C"
+              ]
+            },
+            "03": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "0",
+                "4"
+              ]
+            },
+            "04": {
+              "len": [
+                2,
+                2
+              ],
+              "values": [
+                "CB",
+                "IR"
+              ]
+            },
+            "05": {
+              "len": [
+                1,
+                6
+              ],
+              "charset": "N"
+            },
+            "06": {
+              "len": [
+                2,
+                2
+              ],
+              "values": [
+                "AC",
+                "AS",
+                "CC",
+                "CS"
+              ]
+            },
+            "07": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y"
+              ]
+            },
+            "09": {
+              "len": [
+                3,
+                3
+              ],
+              "values": [
+                "310",
+                "910",
+                "920",
+                "200"
+              ]
+            },
+            "10": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y"
+              ]
+            },
+            "11": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y"
+              ]
+            },
+            "13": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "S",
+                "T",
+                "V"
+              ]
+            },
+            "16": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "D"
+              ]
+            },
+            "17": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "N"
+              ]
+            },
+            "18": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ]
+            },
+            "20": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y"
+              ]
+            },
+            "21": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "R",
+                "I"
+              ]
+            },
+            "22": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y"
+              ]
+            },
+            "23": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y"
+              ]
+            },
+            "24": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y"
+              ]
+            },
+            "25": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y"
+              ]
+            },
+            "26": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y"
+              ]
+            },
+            "27": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y"
+              ]
+            },
+            "28": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y"
+              ]
+            },
+            "30": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y"
+              ]
+            }
+          },
+          "expected": "valid sub-tables id+len1+data",
+          "table_id": "049"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 049: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Please use the below format for all Sub-Table IDs: Sub-Table ID - n2 - Valid values [01-99] Sub-Table Length - n1 - Valid values [1-9] Sub-Table Data - an[1-9] [Maximum length - 9 bytes]",
+          "pdf_page": 587,
+          "section": "Appendix I Variable Information Data Layouts - Merchant Supplementary Data (Table 049)",
+          "printed_page": "I-38"
+        },
+        {
+          "text": "Merchant supplementary data contains the following sub-table IDs.",
+          "pdf_page": 587,
+          "section": "Appendix I Variable Information Data Layouts - Merchant Supplementary Data (Table 049)",
+          "printed_page": "I-38"
+        }
+      ],
+      "texts": {
+        "headline": "Merchant Supplementary Data (Table 049) sub-tables are malformed or hold undefined values",
+        "rule": "Table 049 data (at most 500 characters) must be sub-tables of a 2-digit id (01-99), a 1-digit length (1-9) and that many characters; defined sub-tables must use their Appendix I length and values (for example 02 = M or C, 07 = Y).",
+        "why": "Appendix I prescribes this format for all Table 049 sub-tables and defines each sub-table's fixed length and valid values.",
+        "effect": "A malformed sub-table shifts the parsing of the remaining data, so indicators such as the transaction initiator are lost or misread.",
+        "fix": "Rebuild the data as id + 1-digit length + value for each needed sub-table (for example 021C) and recompute both lengths."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-039",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            1,
+            200
+          ],
+          "charset": "ANS",
+          "structure": "subtables",
+          "id_width": 2,
+          "len_width": 2,
+          "id_range": [
+            1,
+            24
+          ],
+          "len_range": [
+            1,
+            35
+          ],
+          "subtables": {
+            "01": {
+              "len": [
+                2,
+                2
+              ],
+              "pattern": "(0[1-9]|[1-9][0-9]|UD|UC)"
+            },
+            "02": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "F",
+                "V"
+              ]
+            },
+            "03": {
+              "len": [
+                12,
+                12
+              ],
+              "charset": "N"
+            },
+            "04": {
+              "len": [
+                14,
+                14
+              ]
+            },
+            "05": {
+              "len": [
+                2,
+                2
+              ],
+              "pattern": "(0[1-9]|1[0-2])"
+            },
+            "06": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "1",
+                "0"
+              ]
+            },
+            "07": {
+              "len": [
+                20,
+                20
+              ]
+            },
+            "08": {
+              "len": [
+                2,
+                2
+              ],
+              "charset": "N"
+            },
+            "09": {
+              "len": [
+                4,
+                4
+              ],
+              "values": [
+                "C101",
+                "C102",
+                "C103",
+                "C104",
+                "M101",
+                "M102",
+                "M103",
+                "M104"
+              ]
+            },
+            "12": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            },
+            "13": {
+              "len": [
+                35,
+                35
+              ]
+            }
+          },
+          "expected": "valid sub-tables id+len2+data",
+          "table_id": "056"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 056: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "The format for all sub-table IDs are given below: Sub-Table ID - n2 - Valid values [01-24] Sub-Table Length – n2 - Valid values [01-35] Sub-Table Data - an[1-35] [Maximum length - 35 bytes]",
+          "pdf_page": 603,
+          "section": "Appendix I Variable Information Data Layouts - Stored Credentials Additional Data (Table 056)",
+          "printed_page": "I-54"
+        },
+        {
+          "text": "This field will be used to indicate category and subcategory data for Cardholder initiated transaction (CIT) and Merchant initiated transaction (MIT).",
+          "pdf_page": 609,
+          "section": "Appendix I Variable Information Data Layouts - Table 056 sub-table 09",
+          "printed_page": "I-60"
+        }
+      ],
+      "texts": {
+        "headline": "Stored Credentials Additional Data (Table 056) sub-tables are malformed or hold undefined values",
+        "rule": "Table 056 data (at most 200 characters) must be sub-tables of a 2-digit id (01-24), a 2-digit length (01-35) and that many characters; defined sub-tables must use their length and values (for example 09 = C101-C104 or M101-M104).",
+        "why": "Appendix I prescribes this format for all Table 056 sub-tables and defines each sub-table's length and values, including the MIT/CIT category codes of sub-table 09.",
+        "effect": "A malformed sub-table shifts the parsing of the remaining data, so stored-credential details are lost or misread.",
+        "fix": "Rebuild the data as id + 2-digit length + value for each needed sub-table (for example 0904C101) and recompute both lengths."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-040",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            1,
+            100
+          ],
+          "charset": "ANS",
+          "structure": "subtables",
+          "id_width": 2,
+          "len_width": 2,
+          "id_range": [
+            1,
+            25
+          ],
+          "len_range": [
+            1,
+            25
+          ],
+          "subtables": {
+            "01": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "Y",
+                "I"
+              ]
+            },
+            "02": {
+              "len": [
+                1,
+                1
+              ],
+              "values": [
+                "O"
+              ]
+            }
+          },
+          "expected": "valid sub-tables id+len2+data",
+          "table_id": "060"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 060: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "The format for all sub-table IDs are given below: Sub-Table ID - n2 - Valid values [01-25] Sub-Table Length – n2 - Valid values [01-25] Sub-Table Data - an [1-25] [Maximum length - 25 bytes]",
+          "pdf_page": 613,
+          "section": "Appendix I Variable Information Data Layouts - Real Time Account Updater (Table 060)",
+          "printed_page": "I-64"
+        }
+      ],
+      "texts": {
+        "headline": "Real Time Account Updater data (Table 060) sub-tables are malformed or undefined",
+        "rule": "Table 060 data (at most 100 characters) must be sub-tables of a 2-digit id (01-25), a 2-digit length (01-25) and that many characters; sub-table 01 must be Y or I and sub-table 02 must be O, each with length 01.",
+        "why": "Appendix I prescribes this format for all Table 060 sub-tables and defines sub-table 01 (Y or I) and sub-table 02 (O).",
+        "effect": "A malformed or unknown value leaves the host unable to tell which account-updater service is requested.",
+        "fix": "Send 0101Y, 0101I or 0201O as Table 060 data and recompute both lengths."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-041",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            1,
+            22
+          ],
+          "charset": "ANS",
+          "expected": "1-22 printable characters",
+          "table_id": "072"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 072: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Variable length of up to 22 bytes.",
+          "pdf_page": 627,
+          "section": "Appendix I Variable Information Data Layouts - Transaction Link Identifier (Table 072)",
+          "printed_page": "I-78"
+        }
+      ],
+      "texts": {
+        "headline": "Transaction Link Identifier (Table 072) is empty or longer than 22 characters",
+        "rule": "Table 072 data must be 1 to 22 printable characters.",
+        "why": "Appendix I defines the Transaction Link Identifier as data with a variable length of up to 22 bytes.",
+        "effect": "An over-long identifier is truncated or rejected, so the subsequent transaction is not linked as expected.",
+        "fix": "Send the identifier returned for the original transaction (at most 22 characters) with the matching length."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-042",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ],
+        "value_kinds": [
+          "literal",
+          "derived",
+          "carried",
+          "stand_in",
+          "runtime_link",
+          "undeclared",
+          "omitted"
+        ]
+      },
+      "negative_classes_exempt": [],
+      "check": {
+        "type": "appendix_i_table_layout",
+        "params": {
+          "len": [
+            12,
+            12
+          ],
+          "charset": "N",
+          "expected": "12 digits",
+          "table_id": "073"
+        },
+        "semantics": "For every Segment 111 repetition whose indicator is 073: check the Variable Information against the params (length range, charset, structure such as sub-tables or dates) for every value kind; check code lists/positions/sub-table values only when the TC element of the value is not a stand-in or runtime-linked value. Empty values and placeholders are left to REQ-VI-004/REQ-VI-002."
+      },
+      "quotes": [
+        {
+          "text": "Fixed length of 12 bytes",
+          "pdf_page": 628,
+          "section": "Appendix I Variable Information Data Layouts - Future Transaction Amount (Table 073)",
+          "printed_page": "I-79"
+        },
+        {
+          "text": "This field contains a value that indicates the anticipated amount of a future completion.",
+          "pdf_page": 628,
+          "section": "Appendix I Variable Information Data Layouts - Future Transaction Amount (Table 073)",
+          "printed_page": "I-79"
+        }
+      ],
+      "texts": {
+        "headline": "Future Transaction Amount (Table 073) is not exactly 12 digits",
+        "rule": "Table 073 data must be exactly 12 digits (amount with leading zeros).",
+        "why": "Appendix I defines Future Transaction Amount as n12 data with a fixed length of 12 bytes.",
+        "effect": "A wrong-length amount cannot be read as the anticipated completion amount.",
+        "fix": "Send the anticipated amount as 12 digits with leading zeros and Variable Information Length 012."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-050",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ]
+      },
+      "negative_classes_exempt": [
+        "business_rule"
+      ],
+      "check": {
+        "type": "table_context",
+        "params": {
+          "allowed_transaction_types": [
+            "8",
+            "C"
+          ],
+          "unclear_transaction_types": [
+            "Z"
+          ]
+        },
+        "semantics": "Table 017 present and Transaction Type not in allowed or unclear lists -> finding."
+      },
+      "quotes": [
+        {
+          "text": "It is sent only in a purchase reversal transaction request.",
+          "pdf_page": 561,
+          "section": "Appendix I Variable Information Data Layouts - Suspected Fraud Reversal (Table 017)",
+          "printed_page": "I-12"
+        },
+        {
+          "text": "8 | Purchase reversal | Purchase reversal/void",
+          "pdf_page": 546,
+          "section": "Appendix G Valid Transaction Type Codes",
+          "printed_page": "G-2"
+        }
+      ],
+      "texts": {
+        "headline": "Suspected Fraud Reversal indicator (Table 017) sent outside a purchase reversal request",
+        "rule": "Table 017 may only be sent when the Prompt Code Transaction Type is a purchase reversal (8, or C for a mail/phone reversal).",
+        "why": "Appendix I states that the Suspected Fraud Reversal Indicator is sent only in a purchase reversal transaction request; Appendix G names Transaction Type 8 Purchase reversal.",
+        "effect": "On another transaction type the indicator is undefined, so the host may reject the request or the fraud flag is lost.",
+        "fix": "Remove Table 017 from requests that are not purchase reversals, or make the step a purchase reversal if that is the intent; recompute the lengths."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [
+        "Is a time-out reversal (Z) of a purchase a 'purchase reversal transaction request'? Z is not flagged."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-051",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ]
+      },
+      "negative_classes_exempt": [
+        "business_rule"
+      ],
+      "check": {
+        "type": "table_context",
+        "params": {
+          "follow_on_transaction_types": [
+            "8",
+            "C",
+            "S",
+            "U",
+            "Z"
+          ]
+        },
+        "semantics": "Table 040 present and (not EMV request or step is follow-on) -> finding."
+      },
+      "quotes": [
+        {
+          "text": "Allowed on EMV initial transactions where the final Settlement Amount may be different from the original Authorization Amount.",
+          "pdf_page": 583,
+          "section": "Appendix I Variable Information Data Layouts - Final Amount Indicator (Table 040)",
+          "printed_page": "I-34"
+        },
+        {
+          "text": "Note: This data element should NOT be sent in transactions where the final Settlement Amount will be the same as the original Authorization Amount.",
+          "pdf_page": 583,
+          "section": "Appendix I Variable Information Data Layouts - Final Amount Indicator (Table 040)",
+          "printed_page": "I-34"
+        }
+      ],
+      "texts": {
+        "headline": "Final Amount Indicator (Table 040) sent outside an EMV initial transaction",
+        "rule": "Table 040 may only be sent on an initial EMV request (EMV Financial Transaction Request or a request with Segment 130) that is not a reversal, void, cancellation, completion or time-out reversal.",
+        "why": "Appendix I allows the Final Amount Indicator on EMV initial transactions where the final settlement amount may differ from the authorized amount and says it should not be sent where both amounts are equal.",
+        "effect": "Outside its defined use the indicator may be rejected or change amount handling from what the test expects.",
+        "fix": "Remove Table 040 from non-EMV and follow-on requests; keep it only on the EMV authorization whose final amount may change, then recompute the lengths."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [
+        "Purchases (Transaction Type 0/4/6) settle the authorized amount; should Table 040 on an EMV purchase be flagged? Not flagged now (one pilot business_rule negative TC tests this)."
+      ],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-052",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ]
+      },
+      "negative_classes_exempt": [
+        "business_rule"
+      ],
+      "check": {
+        "type": "table_context",
+        "params": {
+          "allowed_transaction_types": [
+            "0",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "B"
+          ],
+          "unclear_transaction_types": [
+            "A"
+          ],
+          "card_present_pan_entry_modes": [
+            "02",
+            "05",
+            "07",
+            "79",
+            "80",
+            "82",
+            "86",
+            "90",
+            "91",
+            "95"
+          ]
+        },
+        "semantics": "Finding when sub-tables 01 and 02 are both present; separate finding when Transaction Type is outside allowed+unclear or Table 005 shows a card-read PAN Entry Mode."
+      },
+      "quotes": [
+        {
+          "text": "Note: The sub-table IDs 01 and 02 are mutually exclusive. Merchant can send any one of them in the request, based on the type of request.",
+          "pdf_page": 613,
+          "section": "Appendix I Variable Information Data Layouts - Real Time Account Updater (Table 060)",
+          "printed_page": "I-64"
+        },
+        {
+          "text": "Applicable only to Card Not Present transactions.",
+          "pdf_page": 614,
+          "section": "Appendix I Variable Information Data Layouts - Real Time Account Updater (Table 060)",
+          "printed_page": "I-65"
+        },
+        {
+          "text": "Applicable only to Auth, Sale, and Refund transactions",
+          "pdf_page": 614,
+          "section": "Appendix I Variable Information Data Layouts - Real Time Account Updater (Table 060)",
+          "printed_page": "I-65"
+        }
+      ],
+      "texts": {
+        "headline": "Real Time Account Updater data (Table 060) used where 2026-5 does not allow it",
+        "rule": "Table 060 must carry sub-table 01 or 02 but not both, and may only be sent on card-not-present authorization, sale or refund requests (not on reversals, voids, cancellations or balance inquiries, nor with a card-read PAN Entry Mode such as 05, 07, 90 or 91).",
+        "why": "Appendix I states that Table 060 sub-tables 01 and 02 are mutually exclusive and that each applies only to card-not-present transactions and only to Auth, Sale and Refund transactions.",
+        "effect": "Conflicting or misplaced account-updater requests may be rejected or processed differently from the test's expectation.",
+        "fix": "Send only one of 0101Y, 0101I or 0201O, and only on card-not-present authorization, sale or refund requests; recompute the lengths."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 1,
+        "notes": "errors=0; suppressed by reason={'negative_class_exempt': 1}; patterns={}. Only hit is business_rule negative TC-001714 (both sub-tables 01 and 02), exempted by negative class."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    },
+    {
+      "rule_id": "REQ-VI-053",
+      "family": "VI",
+      "category": "TEST_DATA",
+      "severity": "Medium",
+      "scope": "td",
+      "applies_to": {
+        "programs": [
+          "*"
+        ],
+        "networks": [
+          "*"
+        ],
+        "message_types": [
+          "*"
+        ],
+        "step_roles": [
+          "*"
+        ],
+        "segments_present": [
+          "111"
+        ]
+      },
+      "negative_classes_exempt": [
+        "business_rule"
+      ],
+      "check": {
+        "type": "table_context",
+        "params": {
+          "card_type": "020",
+          "networks": [
+            "AMERICAN EXPRESS",
+            "AMERICAN_EXPRESS",
+            "AMEX",
+            "DISCOVER",
+            "DISCOVER_NETWORK",
+            "MASTERCARD",
+            "VISA"
+          ]
+        },
+        "semantics": "Table 013 = R and (Card Type != 020 or network not eligible) -> finding."
+      },
+      "quotes": [
+        {
+          "text": "Note: R is valid only if Card Type is “credit” (020) and the BIN is either a Visa® or MasterCard® or Discover® or Amex® cards.",
+          "pdf_page": 559,
+          "section": "Appendix I Variable Information Data Layouts - Special Payments (Table 013)",
+          "printed_page": "I-10"
+        }
+      ],
+      "texts": {
+        "headline": "Recurring indicator R (Table 013) sent for a non-credit or ineligible card brand",
+        "rule": "Table 013 value R may only be sent when the Prompt Code Card Type is 020 (credit) and the card is a Visa, MasterCard, Discover or American Express card.",
+        "why": "Appendix I states that R is valid only if the Card Type is credit (020) and the BIN is a Visa, MasterCard, Discover or Amex card.",
+        "effect": "R on another card type is invalid, so the recurring payment is rejected or not recognized as recurring.",
+        "fix": "Use Card Type 020 with an eligible credit card for recurring payments, or remove Table 013 R."
+      },
+      "worked_examples": [],
+      "pilot_result": {
+        "evaluated": 916,
+        "findings": 0,
+        "tcs": 0,
+        "suppressed": 0,
+        "notes": "errors=0; suppressed by reason={}; patterns={}. No pilot findings; pilot values of this table/context were inspected and conform."
+      },
+      "open_questions": [],
+      "provenance": {
+        "kb_rule_id": null,
+        "authored_by": "agent:vi",
+        "approved_by": null,
+        "approved_at": null
+      },
+      "status": "proposed",
+      "version": 1
+    }
+  ]
+}

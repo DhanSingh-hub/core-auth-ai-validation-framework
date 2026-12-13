@@ -1,0 +1,1833 @@
+{
+ "description": "Extended request-level rules (2026-12-13): non-core segment layouts (101/103/108/110/113/123/135), Segment 111 tables and chapter 10 program rules, found by reviewing the DEV's pending_sme / needs_client_input areas. Every quote is verbatim ATL105 2026-5.",
+ "rules": [
+  {
+   "rule_id": "REQ-MSG-008",
+   "family": "MSG",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "nfc_segment_type",
+    "params": {},
+    "semantics": "The NFC Payment Tokenization Data Segment (JSON key) must carry Segment Type 123."
+   },
+   "quotes": [
+    {
+     "text": "This section describes Data Segment No. 123, NFC Payment Tokenization Data Segment",
+     "pdf_page": 267,
+     "printed_page": "12-50",
+     "section": "12.19 NFC Payment Tokenization Data Segment"
+    },
+    {
+     "text": "Identifies the type of data segment being formatted.",
+     "pdf_page": 267,
+     "printed_page": "12-50",
+     "section": "12.19 NFC Payment Tokenization Data Segment"
+    },
+    {
+     "text": "Fixed value:  123",
+     "pdf_page": 267,
+     "printed_page": "12-50",
+     "section": "12.19 NFC Payment Tokenization Data Segment"
+    }
+   ],
+   "texts": {
+    "headline": "NFC Payment Tokenization Data Segment is sent without its Segment Type 123",
+    "rule": "Field 1 of Data Segment No. 123 is the required Segment Type with the fixed value 123.",
+    "why": "2026-5 defines Segment Type as required (R) with the fixed value 123 for the NFC Payment Tokenization Data Segment; an empty Segment Type does not identify the segment.",
+    "effect": "The host cannot recognise the segment, so the tokenization data is ignored or the request is rejected as malformed.",
+    "fix": "Set Segment Type to 123 and recompute the Segment Length."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-MSG-009",
+   "family": "MSG",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "loyalty_segment_type",
+    "params": {},
+    "semantics": "The Loyalty Card Data Segment (JSON key) must carry Segment Type 108."
+   },
+   "quotes": [
+    {
+     "text": "This section describes Data Segment No. 108, Loyalty Card Data Segment.",
+     "pdf_page": 238,
+     "printed_page": "12-21",
+     "section": "12.7 Loyalty Card Data Segment"
+    },
+    {
+     "text": "Fixed value:  108",
+     "pdf_page": 238,
+     "printed_page": "12-21",
+     "section": "12.7 Loyalty Card Data Segment"
+    }
+   ],
+   "texts": {
+    "headline": "Loyalty Card Data Segment is sent without its Segment Type 108",
+    "rule": "Field 1 of Data Segment No. 108 is the required Segment Type with the fixed value 108.",
+    "why": "2026-5 defines Segment Type as required (R) with the fixed value 108 for the Loyalty Card Data Segment; an empty value does not identify the segment.",
+    "effect": "The loyalty data cannot be located, and a negative test that targets another loyalty field fails for this unintended reason instead.",
+    "fix": "Set Segment Type to 108; keep only the declared negative target wrong."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRS-006",
+   "family": "PRS",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "token_pan_suffix_in_request",
+    "params": {},
+    "semantics": "Token PAN Suffix (Element 197) of Segment 123 must be empty in a request; the authorizer returns it."
+   },
+   "quotes": [
+    {
+     "text": "The Token PAN suffix is returned in the response, if supplied by the authorizer.",
+     "pdf_page": 267,
+     "printed_page": "12-50",
+     "section": "12.19 NFC Payment Tokenization Data Segment"
+    },
+    {
+     "text": "This Data Element is returned only for Visa/MasterCard, and Interlink/Maestro tokenized transactions",
+     "pdf_page": 483,
+     "printed_page": "13-143",
+     "section": "13.2 Element 197 Token PAN Suffix"
+    }
+   ],
+   "texts": {
+    "headline": "Token PAN Suffix is sent in the request although the authorizer returns it",
+    "rule": "Token PAN Suffix is supplied by the issuer/authorizer and returned in the response; a request leaves it empty.",
+    "why": "2026-5 states that the Token PAN suffix is returned in the response if supplied by the authorizer, and only for Visa/MasterCard and Interlink/Maestro tokenized transactions.",
+    "effect": "The request carries an invented PAN suffix, so the test does not reflect a real device message and the receipt check is meaningless.",
+    "fix": "Leave Token PAN Suffix empty in the request (keep its Field Separator)."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRS-007",
+   "family": "PRS",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "loyalty_program_id_required",
+    "params": {},
+    "semantics": "Loyalty Program ID (Element 138) must be present in the Loyalty Card Data Segment."
+   },
+   "quotes": [
+    {
+     "text": "Identifies the loyalty card’s program ID.",
+     "pdf_page": 446,
+     "printed_page": "13-106",
+     "section": "13.2 Element 138 Loyalty Program ID"
+    },
+    {
+     "text": "Required on all loyalty card transactions.",
+     "pdf_page": 446,
+     "printed_page": "13-106",
+     "section": "13.2 Element 138 Loyalty Program ID"
+    }
+   ],
+   "texts": {
+    "headline": "Loyalty Program ID missing from the Loyalty Card Data Segment",
+    "rule": "Every Loyalty Card Data Segment carries the loyalty card's program ID (up to 6 digits).",
+    "why": "2026-5 marks Loyalty Program ID as required on all loyalty card transactions.",
+    "effect": "The host cannot identify the loyalty program; a negative test targeting another field fails for this unintended reason.",
+    "fix": "Send the loyalty program ID; keep only the declared negative target wrong."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRS-008",
+   "family": "PRS",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "loyalty_expiration_reserved",
+    "params": {},
+    "semantics": "Expiration Date (Element 146) of Segment 108 is reserved for future use: it must be empty."
+   },
+   "quotes": [
+    {
+     "text": "This data element is reserved for future use.",
+     "pdf_page": 239,
+     "printed_page": "12-22",
+     "section": "12.7 Loyalty Card Data Segment"
+    },
+    {
+     "text": "Variable length of 4 digits (MMYY)",
+     "pdf_page": 449,
+     "printed_page": "13-109",
+     "section": "13.2 Element 146 Expiration Date"
+    }
+   ],
+   "texts": {
+    "headline": "Loyalty Expiration Date is populated although it is reserved for future use",
+    "rule": "Field 11 (Expiration Date) of the Loyalty Card Data Segment is reserved for future use and is sent empty.",
+    "why": "2026-5 notes that this data element is reserved for future use; when populated it would be MMYY, but the values sent are not valid MMYY dates.",
+    "effect": "The request carries data the host does not expect, with invalid month values.",
+    "fix": "Leave Expiration Date empty (keep its Field Separator)."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRS-009",
+   "family": "PRS",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "check_account_number_micr",
+    "params": {},
+    "semantics": "For check services the Segment 100 Account Number carries the check's MICR data (up to 23 bytes) or the driver's license."
+   },
+   "quotes": [
+    {
+     "text": "All MICR data (scanned or manually entered) up to 23 bytes are included in this field.",
+     "pdf_page": 366,
+     "printed_page": "13-26",
+     "section": "13.2 Element 2 Account Number"
+    },
+    {
+     "text": "MICR Data is also included in Account Number (Element No. 2) of the Standard Message Data Segment (Segment No. 100).",
+     "pdf_page": 441,
+     "printed_page": "13-101",
+     "section": "13.2 Element 122 MICR Data"
+    }
+   ],
+   "texts": {
+    "headline": "Check Account Number does not carry the check's MICR data",
+    "rule": "In a check transaction the Account Number holds the MICR data (up to 23 bytes) or, where the service requires it, the driver's license number.",
+    "why": "2026-5 states that all MICR data up to 23 bytes is included in Account Number and that MICR Data is also included in Account Number of Segment 100.",
+    "effect": "The host verifies the check against a number unrelated to the MICR line, so the check authorization cannot be performed as designed.",
+    "fix": "Put the check's MICR data (first 23 bytes) - or the driver's license number where the service requires it - in Account Number."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRS-010",
+   "family": "PRS",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "manual_check_number",
+    "params": {},
+    "semantics": "A manually keyed check (POS Entry Mode 01) must carry the Check Number (Element 127)."
+   },
+   "quotes": [
+    {
+     "text": "Identifies the check number.  Required for manually keyed check data.",
+     "pdf_page": 244,
+     "printed_page": "12-27",
+     "section": "12.9 Check Data Segment"
+    }
+   ],
+   "texts": {
+    "headline": "Manually keyed check is sent without its Check Number",
+    "rule": "When check data is keyed (PAN Entry Mode 01), Field 8 Check Number is required.",
+    "why": "2026-5 marks Check Number as required for manually keyed check data.",
+    "effect": "The check cannot be identified by the check service, so the keyed check test does not exercise a valid request.",
+    "fix": "Send the check number (up to 8 characters) on manually keyed check requests."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRS-011",
+   "family": "PRS",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "CERTEGY",
+     "ECA_TELECHECK_SERVICE"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "manual_check_identity",
+    "params": {},
+    "semantics": "Manual check entry: Certegy needs driver's license, alphabetical State Code and date of birth; ECA/TeleCheck needs driver's license and State Code."
+   },
+   "quotes": [
+    {
+     "text": "The following check processor requires driver’s license data, the alphabetical State Code (See Appendix D, Valid State Codes), and date of birth for check processing when manual data entry is used:",
+     "pdf_page": 132,
+     "printed_page": "10-53",
+     "section": "10.8.1.2 Manual Entry Requirements"
+    },
+    {
+     "text": "Certegy (Formerly Telecredit)",
+     "pdf_page": 132,
+     "printed_page": "10-53",
+     "section": "10.8.1.2 Manual Entry Requirements"
+    },
+    {
+     "text": "The following check processors require driver’s license data and the alphabetical State Code (See Appendix D, Valid State Codes), for check processing when manual data entry is used:",
+     "pdf_page": 132,
+     "printed_page": "10-53",
+     "section": "10.8.1.2 Manual Entry Requirements"
+    }
+   ],
+   "texts": {
+    "headline": "Manually entered check lacks the driver's license data its check processor requires",
+    "rule": "For manual check entry, Certegy requires driver's license, alphabetical State Code and date of birth; ECA/TeleCheck requires driver's license and State Code.",
+    "why": "2026-5 section 10.8.1.2 lists these identification fields as required by the named check processors when manual data entry is used.",
+    "effect": "The check processor cannot identify the check writer, so the manual check test does not send a processable request.",
+    "fix": "Populate Driver's License, State Code (and Date of Birth for Certegy) in the Check Data Segment for manual entries."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRS-012",
+   "family": "PRS",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "eca_void_trace_id",
+    "params": {},
+    "semantics": "An ECA/TeleCheck void (Transaction Type 8 or C) must carry the ECA/TeleCheck Trace ID of the original."
+   },
+   "quotes": [
+    {
+     "text": "Identifies the trace ID of the original ECA/ TeleCheck® transaction.",
+     "pdf_page": 249,
+     "printed_page": "12-32",
+     "section": "12.12 ECA/ TeleCheck Data Segment"
+    },
+    {
+     "text": "This data element must be present in all Void transaction requests.",
+     "pdf_page": 249,
+     "printed_page": "12-32",
+     "section": "12.12 ECA/ TeleCheck Data Segment"
+    },
+    {
+     "text": "Purchase reversal/void",
+     "pdf_page": 546,
+     "printed_page": "G-2",
+     "section": "Appendix G Valid Transaction Type Codes"
+    }
+   ],
+   "texts": {
+    "headline": "ECA/TeleCheck void request is sent without the original Trace ID",
+    "rule": "Every ECA/TeleCheck void request carries the trace ID of the original ECA/TeleCheck transaction.",
+    "why": "2026-5 states that ECA/TeleCheck Trace ID must be present in all Void transaction requests; Transaction Type 8 is the purchase reversal/void.",
+    "effect": "The check service cannot find the transaction to void, so the void is declined or voids the wrong item.",
+    "fix": "Carry the original transaction's ECA/TeleCheck Trace ID (runtime link) into the void."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRS-013",
+   "family": "PRS",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "FLEET"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "Financial Transaction Request",
+     "EMV Financial Transaction Request"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "fleet_segment_required",
+    "params": {},
+    "semantics": "Every fleet card Financial Transaction request carries the Fleet Data Segment (101)."
+   },
+   "quotes": [
+    {
+     "text": "The Fleet Data Segment is included in all fleet card transaction requests.",
+     "pdf_page": 226,
+     "printed_page": "12-9",
+     "section": "12.2 Fleet Data Segment"
+    }
+   ],
+   "texts": {
+    "headline": "Fleet card request is sent without the Fleet Data Segment",
+    "rule": "A fleet card financial transaction request includes Data Segment No. 101.",
+    "why": "2026-5 states that the Fleet Data Segment is included in all fleet card transaction requests.",
+    "effect": "The fleet prompts are missing, so the request does not represent a fleet transaction; a negative test targeting another field fails for this unintended reason.",
+    "fix": "Include the Fleet Data Segment; keep only the declared negative target wrong."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-FLD-009",
+   "family": "FLD",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "alternate_micr_with_tac",
+    "params": {},
+    "semantics": "Alternate MICR Indicator Y declares the alternate (RAW TOAD) MICR format; TAC-format MICR data (T...A...C...) must not carry Y."
+   },
+   "quotes": [
+    {
+     "text": "Full MICR Line – TAC Format -  Example T999999999A999999999999999999C999999",
+     "pdf_page": 242,
+     "printed_page": "12-25",
+     "section": "12.9 Check Data Segment"
+    },
+    {
+     "text": "Merchants who want support for the RAW MICR format should send Alternate MICR Indicator.",
+     "pdf_page": 243,
+     "printed_page": "12-26",
+     "section": "12.9 Check Data Segment"
+    },
+    {
+     "text": "Value ‘Y’ - Indicates that the Alternate MICR format is being sent from the terminal.",
+     "pdf_page": 245,
+     "printed_page": "12-28",
+     "section": "12.9 Check Data Segment"
+    }
+   ],
+   "texts": {
+    "headline": "Alternate MICR Indicator says RAW TOAD format but the MICR data is in TAC format",
+    "rule": "Alternate MICR Indicator Y is sent only when the MICR data is in the alternate RAW TOAD format; TAC-format MICR data leaves it empty.",
+    "why": "2026-5 defines the TAC format (T...A...C...) and states that Y indicates that the Alternate MICR format is being sent.",
+    "effect": "The host parses TAC data as RAW TOAD, so the routing, account and check numbers are read incorrectly.",
+    "fix": "Leave Alternate MICR Indicator empty for TAC-format MICR data, or send RAW TOAD MICR data with Y."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-FLD-010",
+   "family": "FLD",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "moneris_tag_length_data",
+    "params": {},
+    "semantics": "Moneris Data (Element 213) is a sequence of <3-digit tag><3-digit length><data>."
+   },
+   "quotes": [
+    {
+     "text": "This data should be in <tag><len><data> format.",
+     "pdf_page": 489,
+     "printed_page": "13-149",
+     "section": "13.2 Element 213 Moneris Data"
+    },
+    {
+     "text": "Any alpha-numeric characters, formatted in <tag><len><data> format.",
+     "pdf_page": 489,
+     "printed_page": "13-149",
+     "section": "13.2 Element 213 Moneris Data"
+    },
+    {
+     "text": "Fixed Value: 048",
+     "pdf_page": 704,
+     "printed_page": "V-1",
+     "section": "Appendix V Moneris Data Layout"
+    }
+   ],
+   "texts": {
+    "headline": "Moneris Data holds only a table ID instead of <tag><len><data>",
+    "rule": "Moneris Data carries complete <tag><len><data> tables, for example tag 001 with length 048 and the 48-character SPDH header.",
+    "why": "2026-5 requires Moneris Data in <tag><len><data> format; Appendix V defines table 001 (SPDH header) with the fixed length 048.",
+    "effect": "The Moneris authorizer receives no header, terminal or merchant data, so the request cannot be processed.",
+    "fix": "Send complete Moneris tables (001 + 048 + SPDH header, 002 terminal ID, 003 merchant ID, ...)."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-FLD-011",
+   "family": "FLD",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "wic_discount_amount_format",
+    "params": {},
+    "semantics": "WIC Discount Amount (Element 153) entries are Account Type 97 + Amount Type 52 + Currency Code + C/D/0 + 12-digit amount."
+   },
+   "quotes": [
+    {
+     "text": "eWIC merchant discount/cents-off information is transmitted in this field, using the following format:",
+     "pdf_page": 452,
+     "printed_page": "13-112",
+     "section": "13.2 Element 153 WIC Discount Amount"
+    },
+    {
+     "text": "Account Type | 97",
+     "pdf_page": 452,
+     "printed_page": "13-112",
+     "section": "13.2 Element 153 WIC Discount Amount"
+    },
+    {
+     "text": "Amount Type | 52",
+     "pdf_page": 452,
+     "printed_page": "13-112",
+     "section": "13.2 Element 153 WIC Discount Amount"
+    }
+   ],
+   "texts": {
+    "headline": "WIC Discount Amount does not follow Account Type 97 / Amount Type 52 / currency / amount",
+    "rule": "Each eWIC discount entry is 20 characters: Account Type 97, Amount Type 52, Currency Code, then the amount (0, C or D plus 12 digits).",
+    "why": "2026-5 defines this positional format for WIC Discount Amount with the fixed values 97 and 52.",
+    "effect": "The host cannot read the discount, so the eWIC discount/cents-off processing is not tested.",
+    "fix": "Build the field as 97 + 52 + currency (e.g. 840) + C/D/0 + 12-digit amount."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-FLD-012",
+   "family": "FLD",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "wic_product_data_format",
+    "params": {},
+    "semantics": "WIC Product Data (Element 154) starts with a 4-digit Total Length (000n, max 2997) followed by WIC subelements."
+   },
+   "quotes": [
+    {
+     "text": "Composed of two or more of the following subelements:",
+     "pdf_page": 453,
+     "printed_page": "13-113",
+     "section": "13.2 Element 154 WIC Product Data"
+    },
+    {
+     "text": "Identifies the total count of the bytes in the subelement to follow.",
+     "pdf_page": 453,
+     "printed_page": "13-113",
+     "section": "13.2 Element 154 WIC Product Data"
+    }
+   ],
+   "texts": {
+    "headline": "WIC Product Data is not a Total Length followed by WIC subelements",
+    "rule": "WIC Product Data begins with the 4-digit Total Length of the subelements that follow (for a request, the WIC UPC Purchase Information).",
+    "why": "2026-5 composes WIC Product Data of a Total Length subelement (format 000n, maximum 2997) and the WIC subelements.",
+    "effect": "The eWIC purchase lines cannot be parsed, so the eWIC authorization is not exercised.",
+    "fix": "Send Total Length + WIC UPC Purchase Information records instead of filler text."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-FLD-013",
+   "family": "FLD",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "track2_combined_length",
+    "params": {},
+    "semantics": "For magnetic-stripe track reads (PAN Entry Mode 90, 91, 80 or 02) Account Number + Card Discretionary Block Data (Track 2) must not exceed 37 characters."
+   },
+   "quotes": [
+    {
+     "text": "Account Number and Card Discretionary Block Data combined do not exceed 76 characters for Track 1 or 37 characters for Track 2.",
+     "pdf_page": 371,
+     "printed_page": "13-31",
+     "section": "13.2 Element 12 Card Discretionary Block Data"
+    },
+    {
+     "text": "Magnetic stripe read with full track data1 sent to the host",
+     "pdf_page": 638,
+     "printed_page": "J-1",
+     "section": "Appendix J Valid Point-of-Service Entry Mode Codes"
+    },
+    {
+     "text": "Full contactless magnetic stripe read with track data1 sent to the host",
+     "pdf_page": 638,
+     "printed_page": "J-1",
+     "section": "Appendix J Valid Point-of-Service Entry Mode Codes"
+    }
+   ],
+   "texts": {
+    "headline": "Track 2 data is longer than 37 characters",
+    "rule": "For a Track 2 read, Account Number plus Card Discretionary Block Data is at most 37 characters.",
+    "why": "2026-5 limits the combined Account Number and Card Discretionary Block Data to 37 characters for Track 2 data.",
+    "effect": "The track data cannot come from a real card; the host rejects or truncates it, so card-present swipe tests use impossible data.",
+    "fix": "Use a realistic Track 2: account number + = + YYMM + service code + discretionary data, 37 characters at most."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-VI-054",
+   "family": "VI",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "uuid_only_when_received",
+    "params": {},
+    "semantics": "Table 029 (UUID) is sent only on a subsequent transaction whose original received a UUID (requested with Table 028 = Y)."
+   },
+   "quotes": [
+    {
+     "text": "This table must be sent on subsequent transactions if, and only if, the original transaction received a UUID in Segment 112, Table 027.",
+     "pdf_page": 567,
+     "printed_page": "I-18",
+     "section": "Appendix I Universal Unique Identifier (Table 029)"
+    },
+    {
+     "text": "The Universal Unique Identifier is returned in the response if a merchant sends the Use Unique Identifier with value ‘Y’.",
+     "pdf_page": 567,
+     "printed_page": "I-18",
+     "section": "Appendix I Use Unique ID (Table 028)"
+    }
+   ],
+   "texts": {
+    "headline": "Universal Unique Identifier (Table 029) sent on a transaction that never received one",
+    "rule": "Table 029 carries the UUID the host returned for the original transaction; it is sent only on subsequent transactions of such an original.",
+    "why": "2026-5 allows Table 029 if, and only if, the original received a UUID, which the host returns only when the merchant sent Table 028 = Y.",
+    "effect": "The request quotes a UUID the host never issued (the same value in every BR), so the host cannot match it.",
+    "fix": "Remove Table 029 from initial requests; on a follow-up, send it only as a runtime link to the UUID returned for an original that sent Table 028 = Y."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-VI-055",
+   "family": "VI",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "DEBIT"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "entry_mode_10_on_debit",
+    "params": {},
+    "semantics": "PAN Entry Mode 10 (credential on file) is for Visa, MasterCard, Discover credit and Amex; not for debit transactions."
+   },
+   "quotes": [
+    {
+     "text": "Entry Mode 10 is applicable  to Visa Credit, MasterCard Credit, Discover Credit, and Amex transactions where merchant or cardholder is initiating a transaction based on the credentials already stored on the file.",
+     "pdf_page": 638,
+     "printed_page": "J-1",
+     "section": "Appendix J Valid Point-of-Service Entry Mode Codes"
+    },
+    {
+     "text": "The value is also applicable to the subsequent Debit Completions and Debit Reversals when the original transaction was initiated as a Credit COF transaction.",
+     "pdf_page": 638,
+     "printed_page": "J-1",
+     "section": "Appendix J Valid Point-of-Service Entry Mode Codes"
+    }
+   ],
+   "texts": {
+    "headline": "POS Entry Mode 10 (credential on file) sent on a debit transaction",
+    "rule": "Entry mode 10 is used only for credit credential-on-file transactions (and debit follow-ups of a credit COF original).",
+    "why": "2026-5 Appendix J restricts PAN Entry Mode 10 to Visa, MasterCard, Discover credit and Amex, plus debit completions/reversals of a credit COF original.",
+    "effect": "A PIN debit network does not accept a credential-on-file entry mode, so the debit tests use an entry mode the card program cannot have.",
+    "fix": "Use the PAN Entry Mode of the actual card read for debit transactions."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-VI-056",
+   "family": "VI",
+   "category": "TEST_DATA",
+   "severity": "High",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "visa_tap_length",
+    "params": {},
+    "semantics": "Table 010 (Visa TAP) data has the fixed length 030: BID (10) + TAP (12) + TPP/VAR ID (6) + 2 reserved."
+   },
+   "quotes": [
+    {
+     "text": "Identifies TAP code for Visa®.",
+     "pdf_page": 557,
+     "printed_page": "I-8",
+     "section": "Appendix I Visa Trusted Agent Program (Table 010)"
+    },
+    {
+     "text": "Fixed value:  030",
+     "pdf_page": 557,
+     "printed_page": "I-8",
+     "section": "Appendix I Visa Trusted Agent Program (Table 010)"
+    }
+   ],
+   "texts": {
+    "headline": "Visa Trusted Agent Program data (Table 010) is not the fixed 30 characters",
+    "rule": "Table 010 always carries 30 characters: Visa BID, Visa TAP value, First Data TPP/VAR ID and 2 reserved spaces.",
+    "why": "2026-5 fixes the Table 010 length at 030 and defines positions 1-30.",
+    "effect": "The host reads 30 characters for this table, so a 3-character table shifts every following table of Segment 111.",
+    "fix": "Send the 30-character Table 010 layout (zero-fill unused BID/TAP parts) with Table Length 030."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-VI-057",
+   "family": "VI",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "partial_approval_tables_agree",
+    "params": {},
+    "semantics": "Table 009 and Element 121 both state the merchant's partial approval support; in one request they must agree."
+   },
+   "quotes": [
+    {
+     "text": "Indicates whether or not a merchant supports credit/debit/fleet Partial Approvals.",
+     "pdf_page": 557,
+     "printed_page": "I-8",
+     "section": "Appendix I Partial Approval Indicator (Table 009)"
+    },
+    {
+     "text": "Indicates whether or not a merchant supports credit/debit/fleet Partial Approvals.",
+     "pdf_page": 440,
+     "printed_page": "13-100",
+     "section": "13.2 Element 121 Partial Approval Indicator"
+    },
+    {
+     "text": "Required on all transactions.",
+     "pdf_page": 440,
+     "printed_page": "13-100",
+     "section": "13.2 Element 121 Partial Approval Indicator"
+    }
+   ],
+   "texts": {
+    "headline": "Partial Approval Indicator in Table 009 contradicts Element 121",
+    "rule": "When Table 009 is sent, it states the same partial approval support as Element 121 of Segment 100.",
+    "why": "2026-5 gives Table 009 and Element 121 the same meaning (whether the merchant supports partial approvals); the request says both 0 (not supported) and 1 (supported).",
+    "effect": "The host receives contradictory merchant capabilities, so the partial approval outcome of the test is unpredictable.",
+    "fix": "Send the same value in Table 009 and Element 121, or omit Table 009."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-LIF-019",
+   "family": "LIF",
+   "category": "TEST_DATA",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "DEBIT"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "Financial Transaction Request",
+     "EMV Financial Transaction Request"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "debit_followup_track_data",
+    "params": {},
+    "semantics": "Debit voids/reversals (8) and completions pass only the account number and expiration date (YYMM)."
+   },
+   "quotes": [
+    {
+     "text": "previously authorized credit and debit transactions (Voids and Completions) can only pass the account number and expiration date to BUYPASS.",
+     "pdf_page": 638,
+     "printed_page": "J-1",
+     "section": "Appendix J Valid Point-of-Service Entry Mode Codes"
+    }
+   ],
+   "texts": {
+    "headline": "Debit void or completion sends full card discretionary (track) data",
+    "rule": "A debit void or completion carries only the Account Number and the 4-digit expiration date, not the full track data.",
+    "why": "2026-5 Appendix J states that previously authorized credit and debit transactions (voids and completions) can only pass the account number and expiration date.",
+    "effect": "Full track data is stored and resent against debit authorizer regulatory requirements.",
+    "fix": "Send only the 4-digit expiration date (YYMM) in Card Discretionary Block Data on debit voids and completions."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRG-007",
+   "family": "PRG",
+   "category": "TEST_DESIGN",
+   "severity": "High",
+   "scope": "tc",
+   "applies_to": {
+    "programs": [
+     "DEBIT"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [
+    "*"
+   ],
+   "check": {
+    "type": "program_transaction_types",
+    "params": {
+     "unsupported_transaction_types": [
+      "6",
+      "A",
+      "B",
+      "C",
+      "D",
+      "K",
+      "L",
+      "M",
+      "N",
+      "Q",
+      "T",
+      "V"
+     ]
+    },
+    "semantics": "A declared transaction leg uses a transaction type 2026-5 does not list for debit card processing: 6, A, B, C, D, K, L, M, N, Q, T, V."
+   },
+   "quotes": [
+    {
+     "text": "The following point-of-sale transactions are supported for debit card processing:",
+     "pdf_page": 97,
+     "printed_page": "10-18",
+     "section": "10.2.2 Supported Transaction Types"
+    },
+    {
+     "text": "The following customer-activated transactions are supported for debit card processing:",
+     "pdf_page": 97,
+     "printed_page": "10-18",
+     "section": "10.2.2 Supported Transaction Types"
+    }
+   ],
+   "texts": {
+    "headline": "Transaction type not supported for debit card processing",
+    "rule": "Test cases for debit card processing use only the transaction types 2026-5 lists as supported for it.",
+    "why": "2026-5 lists the transaction types supported for debit card processing; the declared legs use a type outside that list.",
+    "effect": "The test case can never run as designed on the BUYPASS platform; its expected outcome cannot be verified.",
+    "fix": "Remove the test case or redesign it with a supported transaction type (or as a negative test that expects the decline)."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRG-008",
+   "family": "PRG",
+   "category": "TEST_DESIGN",
+   "severity": "High",
+   "scope": "tc",
+   "applies_to": {
+    "programs": [
+     "DEBIT"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [
+    "*"
+   ],
+   "check": {
+    "type": "debit_tor_of_completion",
+    "params": {},
+    "semantics": "A debit test case must not time-out reverse a debit Completion."
+   },
+   "quotes": [
+    {
+     "text": "Note: Time-out Reversal for debit Completion transaction is not supported.",
+     "pdf_page": 97,
+     "printed_page": "10-18",
+     "section": "10.2.2 Supported Transaction Types"
+    }
+   ],
+   "texts": {
+    "headline": "Time-out reversal of a debit completion",
+    "rule": "Debit test cases do not send a Time-out Reversal for a debit Completion.",
+    "why": "2026-5 notes that a Time-out Reversal for a debit Completion transaction is not supported.",
+    "effect": "The flow tests a transaction the platform does not support; its outcome cannot be verified.",
+    "fix": "Remove the time-out reversal leg after the completion (or redesign as a negative test)."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRG-009",
+   "family": "PRG",
+   "category": "TEST_DESIGN",
+   "severity": "High",
+   "scope": "tc",
+   "applies_to": {
+    "programs": [
+     "EBT"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [
+    "*"
+   ],
+   "check": {
+    "type": "program_transaction_types",
+    "params": {
+     "unsupported_transaction_types": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "A",
+      "B",
+      "C",
+      "D",
+      "K",
+      "L",
+      "M",
+      "N",
+      "Q",
+      "S",
+      "T",
+      "V"
+     ]
+    },
+    "semantics": "A declared transaction leg uses a transaction type 2026-5 does not list for EBT processing: 3, 4, 5, 6, A, B, C, D, K, L, M, N, Q, S, T, V."
+   },
+   "quotes": [
+    {
+     "text": "The following transaction types are supported for EBT processing:",
+     "pdf_page": 114,
+     "printed_page": "10-35",
+     "section": "10.5.3 Supported Transaction Types"
+    }
+   ],
+   "texts": {
+    "headline": "Transaction type not supported for EBT processing",
+    "rule": "Test cases for EBT processing use only the transaction types 2026-5 lists as supported for it.",
+    "why": "2026-5 lists the transaction types supported for EBT processing; the declared legs use a type outside that list.",
+    "effect": "The test case can never run as designed on the BUYPASS platform; its expected outcome cannot be verified.",
+    "fix": "Remove the test case or redesign it with a supported transaction type (or as a negative test that expects the decline)."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRG-010",
+   "family": "PRG",
+   "category": "TEST_DESIGN",
+   "severity": "High",
+   "scope": "tc",
+   "applies_to": {
+    "programs": [
+     "PINLESS_DEBIT"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [
+    "*"
+   ],
+   "check": {
+    "type": "program_transaction_types",
+    "params": {
+     "unsupported_transaction_types": [
+      "3",
+      "4",
+      "5",
+      "8",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "K",
+      "L",
+      "M",
+      "N",
+      "Q",
+      "S",
+      "T",
+      "U",
+      "V"
+     ]
+    },
+    "semantics": "A declared transaction leg uses a transaction type 2026-5 does not list for PINless POS Debit card processing: 3, 4, 5, 8, A, B, C, D, E, K, L, M, N, Q, S, T, U, V."
+   },
+   "quotes": [
+    {
+     "text": "The following point-of-sale transactions are supported for PINless POS Debit card processing:",
+     "pdf_page": 106,
+     "printed_page": "10-27",
+     "section": "10.3.2 Supported Transaction Types"
+    }
+   ],
+   "texts": {
+    "headline": "Transaction type not supported for PINless POS Debit card processing",
+    "rule": "Test cases for PINless POS Debit card processing use only the transaction types 2026-5 lists as supported for it.",
+    "why": "2026-5 lists the transaction types supported for PINless POS Debit card processing; the declared legs use a type outside that list.",
+    "effect": "The test case can never run as designed on the BUYPASS platform; its expected outcome cannot be verified.",
+    "fix": "Remove the test case or redesign it with a supported transaction type (or as a negative test that expects the decline)."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRG-011",
+   "family": "PRG",
+   "category": "TEST_DESIGN",
+   "severity": "High",
+   "scope": "tc",
+   "applies_to": {
+    "programs": [
+     "PINLESS_DEBIT"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [
+    "*"
+   ],
+   "check": {
+    "type": "program_no_cash_back",
+    "params": {},
+    "semantics": "PINless POS Debit excludes transactions with cash back: no step requests a Cash Amount."
+   },
+   "quotes": [
+    {
+     "text": "The following exclusions are applicable for PINless POS Debit transactions:",
+     "pdf_page": 106,
+     "printed_page": "10-27",
+     "section": "10.3.2 Supported Transaction Types"
+    },
+    {
+     "text": "Transactions with cashback",
+     "pdf_page": 106,
+     "printed_page": "10-27",
+     "section": "10.3.2 Supported Transaction Types"
+    }
+   ],
+   "texts": {
+    "headline": "PINless POS Debit test case requests cash back",
+    "rule": "PINless POS Debit test cases send no Cash Amount.",
+    "why": "2026-5 excludes transactions with cashback from PINless POS Debit.",
+    "effect": "Every such request is a transaction the PINless program excludes, so the test cannot pass as designed.",
+    "fix": "Leave Cash Amount empty in PINless POS Debit test cases (or design a negative test expecting the exclusion)."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRG-012",
+   "family": "PRG",
+   "category": "TEST_DESIGN",
+   "severity": "High",
+   "scope": "tc",
+   "applies_to": {
+    "programs": [
+     "SIGNATURE_DEBIT"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [
+    "*"
+   ],
+   "check": {
+    "type": "program_transaction_types",
+    "params": {
+     "unsupported_transaction_types": [
+      "6",
+      "7",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "K",
+      "L",
+      "M",
+      "N",
+      "Q",
+      "T",
+      "U",
+      "V"
+     ]
+    },
+    "semantics": "A declared transaction leg uses a transaction type 2026-5 does not list for Signature Debit card processing: 6, 7, A, B, C, D, E, K, L, M, N, Q, T, U, V."
+   },
+   "quotes": [
+    {
+     "text": "The following point-of-sale transactions are supported for Signature Debit card processing:",
+     "pdf_page": 108,
+     "printed_page": "10-29",
+     "section": "10.4.2 Supported Transaction Types"
+    },
+    {
+     "text": "Recharge, Activate, or Inquiry transactions are not supported",
+     "pdf_page": 108,
+     "printed_page": "10-29",
+     "section": "10.4.3 Restrictions for Processing STAR Single and Dual Message"
+    }
+   ],
+   "texts": {
+    "headline": "Transaction type not supported for Signature Debit card processing",
+    "rule": "Test cases for Signature Debit card processing use only the transaction types 2026-5 lists as supported for it.",
+    "why": "2026-5 lists the transaction types supported for Signature Debit card processing; the declared legs use a type outside that list.",
+    "effect": "The test case can never run as designed on the BUYPASS platform; its expected outcome cannot be verified.",
+    "fix": "Remove the test case or redesign it with a supported transaction type (or as a negative test that expects the decline)."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRG-013",
+   "family": "PRG",
+   "category": "TEST_DESIGN",
+   "severity": "High",
+   "scope": "tc",
+   "applies_to": {
+    "programs": [
+     "SIGNATURE_DEBIT"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [
+    "*"
+   ],
+   "check": {
+    "type": "program_no_cash_back",
+    "params": {},
+    "semantics": "STAR Signature Debit does not support cash back: no step requests a Cash Amount."
+   },
+   "quotes": [
+    {
+     "text": "Cash back is not supported",
+     "pdf_page": 108,
+     "printed_page": "10-29",
+     "section": "10.4.3 Restrictions for Processing STAR Single and Dual Message"
+    }
+   ],
+   "texts": {
+    "headline": "Signature Debit test case requests cash back",
+    "rule": "STAR Signature Debit test cases send no Cash Amount.",
+    "why": "2026-5 lists 'Cash back is not supported' among the restrictions for STAR Signature Debit processing.",
+    "effect": "Every such request is a transaction the program does not support, so the test cannot pass as designed.",
+    "fix": "Leave Cash Amount empty in Signature Debit test cases (or design a negative test expecting the restriction)."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRG-014",
+   "family": "PRG",
+   "category": "TEST_DESIGN",
+   "severity": "High",
+   "scope": "tc",
+   "applies_to": {
+    "programs": [
+     "STORED_VALUE"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [
+    "*"
+   ],
+   "check": {
+    "type": "program_transaction_types",
+    "params": {
+     "unsupported_transaction_types": [
+      "6",
+      "A",
+      "B",
+      "C",
+      "D",
+      "T",
+      "U",
+      "V"
+     ],
+     "allowed_by_network": {
+      "INCOMM": [
+       "A"
+      ]
+     }
+    },
+    "semantics": "A declared transaction leg uses a transaction type 2026-5 does not list for stored value card processing: 6, A, B, C, D, T, U, V."
+   },
+   "quotes": [
+    {
+     "text": "The following point-of-sale transactions are supported for SVC processing:",
+     "pdf_page": 128,
+     "printed_page": "10-49",
+     "section": "10.7.3 Supported Transaction Types"
+    },
+    {
+     "text": "The following customer-activated transactions are supported for SVC processing:",
+     "pdf_page": 128,
+     "printed_page": "10-49",
+     "section": "10.7.3 Supported Transaction Types"
+    }
+   ],
+   "texts": {
+    "headline": "Transaction type not supported for stored value card processing",
+    "rule": "Test cases for stored value card processing use only the transaction types 2026-5 lists as supported for it.",
+    "why": "2026-5 lists the transaction types supported for stored value card processing; the declared legs use a type outside that list.",
+    "effect": "The test case can never run as designed on the BUYPASS platform; its expected outcome cannot be verified.",
+    "fix": "Remove the test case or redesign it with a supported transaction type (or as a negative test that expects the decline)."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRG-015",
+   "family": "PRG",
+   "category": "TEST_DESIGN",
+   "severity": "High",
+   "scope": "tc",
+   "applies_to": {
+    "programs": [
+     "CHECK"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [
+    "*"
+   ],
+   "check": {
+    "type": "program_transaction_types",
+    "params": {
+     "unsupported_transaction_types": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "K",
+      "L",
+      "M",
+      "N",
+      "Q",
+      "S",
+      "T",
+      "U",
+      "V",
+      "Z"
+     ],
+     "allowed_by_network": {
+      "ECA_TELECHECK_SERVICE": [
+       "8"
+      ]
+     }
+    },
+    "semantics": "A declared transaction leg uses a transaction type 2026-5 does not list for check processing (Purchase only): 3, 4, 5, 6, 7, 8, A, B, C, D, E, K, L, M, N, Q, S, T, U, V, Z."
+   },
+   "quotes": [
+    {
+     "text": "The following transaction is supported for check processing:",
+     "pdf_page": 132,
+     "printed_page": "10-53",
+     "section": "10.8.2 Supported Transaction Types"
+    },
+    {
+     "text": "This data element must be present in all Void transaction requests.",
+     "pdf_page": 249,
+     "printed_page": "12-32",
+     "section": "12.12 ECA/ TeleCheck Data Segment"
+    }
+   ],
+   "texts": {
+    "headline": "Transaction type not supported for check processing (Purchase only)",
+    "rule": "Test cases for check processing (Purchase only) use only the transaction types 2026-5 lists as supported for it.",
+    "why": "2026-5 lists the transaction types supported for check processing (Purchase only); the declared legs use a type outside that list.",
+    "effect": "The test case can never run as designed on the BUYPASS platform; its expected outcome cannot be verified.",
+    "fix": "Remove the test case or redesign it with a supported transaction type (or as a negative test that expects the decline)."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  },
+  {
+   "rule_id": "REQ-PRG-016",
+   "family": "PRG",
+   "category": "TEST_DESIGN",
+   "severity": "Medium",
+   "scope": "td",
+   "applies_to": {
+    "programs": [
+     "*"
+    ],
+    "networks": [
+     "*"
+    ],
+    "message_types": [
+     "*"
+    ],
+    "step_roles": [
+     "*"
+    ],
+    "value_kinds": [
+     "*"
+    ]
+   },
+   "negative_classes_exempt": [],
+   "check": {
+    "type": "loyalty_on_transaction_type",
+    "params": {
+     "allowed_transaction_types": [
+      "0",
+      "4",
+      "8",
+      "Z",
+      "V",
+      "D"
+     ]
+    },
+    "semantics": "Loyalty card information (Segment 108) may be sent only on Purchase/Capture, Purchase Reversal and Time-out Reversal (and loyalty functions V/D)."
+   },
+   "quotes": [
+    {
+     "text": "The following point-of-sale transactions can include loyalty card information:",
+     "pdf_page": 135,
+     "printed_page": "10-56",
+     "section": "10.9.2 Supported Transaction Types"
+    }
+   ],
+   "texts": {
+    "headline": "Loyalty card information sent on a transaction type that cannot carry it",
+    "rule": "The Loyalty Card Data Segment accompanies only Purchase/Capture, Purchase Reversal and Time-out Reversal requests (besides the loyalty functions themselves).",
+    "why": "2026-5 lists Purchase/Capture, Purchase Reversal and Time-out Reversal as the point-of-sale transactions that can include loyalty card information.",
+    "effect": "The loyalty data travels on a transaction that cannot carry it, so the loyalty behaviour under test is undefined.",
+    "fix": "Remove the loyalty segment from these steps or use a supported transaction type."
+   },
+   "worked_examples": [],
+   "open_questions": [],
+   "status": "proposed",
+   "version": 1,
+   "origin": "extended review 2026-12-13 (DEV pending_sme / needs_client_input areas, segment layouts, chapter 10 program rules)"
+  }
+ ]
+}
