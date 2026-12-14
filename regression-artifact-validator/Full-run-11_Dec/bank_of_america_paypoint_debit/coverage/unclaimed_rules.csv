@@ -1,0 +1,109 @@
+﻿rule_id,state,theme_id,page,kind,statement
+BR-102-4,claimed_no_template,SRC-ATL105-PDF-001:10.2,102,info,Approved Purchase/Capture transactions add to count and amount of card type totals bucket
+BR-102-6,claimed_no_template,SRC-ATL105-PDF-001:10.2,102,info,Approved Purchase Reversal transactions subtract from count and amount of card type totals bucket
+BR-102-9,claimed_no_template,SRC-ATL105-PDF-001:10.2,102,info,Approved Merchandise Return transactions add to count and subtract from amount of card type totals bucket
+BR-105-12,claimed_no_template,SRC-ATL105-PDF-001:10.2,105,soft,"Host message should only contain Account Number followed by '=' and 4-digit Expiration Date, no further data, for specific debit transaction types."
+BR-162-2,claimed_no_template,SRC-ATL105-PDF-001:10.14,162,require,"In a traditional PIN Debit transaction, PIN field is mandatory; a PIN or all F's (for offline PIN) must be sent or transaction declines as invalid."
+BR-190-1,claimed_no_template,SRC-ATL105-PDF-001:11.7,190,forbid,Merchant profile load flag must be set to TABL for a Table Load to occur.
+BR-235-1,claimed_no_template,SRC-ATL105-PDF-001:12.6,235,info,Totals Data Segment has a maximum length of 409 alphanumeric characters.
+BR-237-2,claimed_no_template,SRC-ATL105-PDF-001:12.6,237,info,Card Labels in parentheses are used instead of field numbers to identify total buckets.
+BR-252-4,claimed_no_template,SRC-ATL105-PDF-001:12.14,252,forbid,No other data segments are contained in the Financial Transaction Response.
+BR-264-4,claimed_no_template,SRC-ATL105-PDF-001:12.17,264,info,Use Card Labels (in parentheses) instead of field numbers to identify total buckets.
+BR-279-1,claimed_no_template,SRC-ATL105-PDF-001:12.26,279,info,Segment 139 is used to retrieve debit totals for the previous period used in day end batch close transaction.
+BR-285-7,claimed_no_template,SRC-ATL105-PDF-001:12.30,285,allow,"For Canadian transactions, valid Tax Type values are GST, HST, PST; 0 to 3 may be specified"
+BR-312-2,claimed_no_template,SRC-ATL105-PDF-001:12.38,312,soft,Ucom should echo back the Network Token PAN Indicator data in the response from the original transaction.
+BR-368-4,claimed_no_template,SRC-ATL105-PDF-001:13.2,368,require,"Authorization Only Reversal enables reversal of POS Authorization Only, POS Mail/Phone Authorization Only, and CAT Authorization Only transactions within required timeframes."
+BR-382-4,claimed_no_template,SRC-ATL105-PDF-001:13.2,382,require,"For EMV offline PIN validated debit transactions, PIN block portion must contain a PIN or all F's, else transaction declines."
+BR-39-3,claimed_no_template,SRC-ATL105-PDF-001:2.3,39,require,"A TOR is generated when a POS Purchase/Capture, CAT Purchase/Capture, or Mail/Phone Purchase transaction is unsuccessful."
+BR-391-2,claimed_no_template,SRC-ATL105-PDF-001:13.2,391,require,"For Financial Transaction Requests, Element 63 and Data Segment 100 always follow Element 55."
+BR-409-6,claimed_no_template,SRC-ATL105-PDF-001:13.2,409,require,"Authorization Only Reversal enables reversal of POS Authorization Only, POS Mail/Phone Authorization Only, and CAT Authorization Only within required timeframes."
+BR-419-4,claimed_no_template,SRC-ATL105-PDF-001:13.2,419,info,Code 111111 requests totals for the period since the last 999999 code was used.
+BR-419-6,claimed_no_template,SRC-ATL105-PDF-001:13.2,419,info,Code 333333 requests totals for the most recent date with activity.
+BR-419-8,claimed_no_template,SRC-ATL105-PDF-001:13.2,419,info,Code 555555 requests totals for the third most recent date with activity.
+BR-419-9,claimed_no_template,SRC-ATL105-PDF-001:13.2,419,info,"Code 999999 clears all totals since the last 999999 code was used, used with code 111111."
+BR-42-3,claimed_no_template,SRC-ATL105-PDF-001:2.3,42,forbid,"A new financial transaction is subject to a TOR if BUYPASS does not respond within the 30-second response interval, or cannot forward its response."
+BR-440-4,claimed_no_template,SRC-ATL105-PDF-001:13.2,440,allow,"Value 5 indicates merchant only supports receipt of card balance, not Partial Approval processing."
+BR-47-9,claimed_no_template,SRC-ATL105-PDF-001:2.3,47,require,"When multiple TORs are queued, device must throttle submission to no more than one every 30 seconds."
+BR-483-4,claimed_no_template,SRC-ATL105-PDF-001:13.2,483,require,"If Settlement Type is 'S' in EMV response, subsequent completion/void/reversal transactions must be sent as debit, reflected in Prompt Code."
+BR-484-2,claimed_no_template,SRC-ATL105-PDF-001:13.2,484,require,Receipt Card Description is required in the Common AID EMV and non-traditional Signature Debit Financial Transaction Response.
+BR-49-8,claimed_no_template,SRC-ATL105-PDF-001:3.3,49,info,BUYPASS directs responses over the same circuit as the initiating customer request.
+BR-522-5,claimed_no_template,SRC-ATL105-PDF-001:Appendix E,522,info,Prompt Code 990 (Totals) returns a single fixed-length block response with no print data.
+BR-54-6,claimed_no_template,SRC-ATL105-PDF-001:6.2,54,require,Cardholder enters a 4- to 12-digit PIN using a secure PIN pad at point of entry.
+BR-572-2,claimed_no_template,SRC-ATL105-PDF-001:Appendix I,572,forbid,"Sub-Table ID 05 Terminal Type value '1' indicates host prompts supported, '0' indicates not supported."
+BR-576-4,claimed_no_template,SRC-ATL105-PDF-001:Appendix I,576,info,Sub Table ID 12 identifies the Alternate Routing Fallback Indicator for Debit Card Not Present Ecommerce transactions.
+BR-577-1,claimed_no_template,SRC-ATL105-PDF-001:Appendix I,577,allow,Alternate Routing Fallback Indicator is optional with value 'Y' if merchant allows fallback to credit routing when debit routing unavailable.
+BR-577-2,claimed_no_template,SRC-ATL105-PDF-001:Appendix I,577,require,"If transaction must be processed through debit only with no credit fallback, merchant must send value 'N'."
+BR-577-3,claimed_no_template,SRC-ATL105-PDF-001:Appendix I,577,soft,"When Alternate Routing Fallback Indicator is 'N', transaction should NOT be routed to credit and should be declined if no debit routes available."
+BR-577-5,claimed_no_template,SRC-ATL105-PDF-001:Appendix I,577,info,"If merchant does not send the Alternate Routing Fallback Indicator, value 'Y' is assumed by default."
+BR-583-1,claimed_no_template,SRC-ATL105-PDF-001:Appendix I,583,soft,This field should not be sent when Settlement Amount will equal original Authorization Amount.
+BR-583-2,claimed_no_template,SRC-ATL105-PDF-001:Appendix I,583,allow,Final Amount Indicator is allowed on EMV initial transactions where final Settlement Amount may differ.
+BR-656-4,claimed_no_template,SRC-ATL105-PDF-001:Appendix K,656,info,Card Accepted As value 011 means transaction processed as debit card or Signature Debit eligible to Debit Authorizer.
+BR-657-3,claimed_no_template,SRC-ATL105-PDF-001:Appendix K,657,require,"A response value of 011 acts as indicator for merchant to send subsequent transactions (completions, reversals) as Debit."
+BR-66-3,claimed_no_template,SRC-ATL105-PDF-001:9.1,66,info,"Local totals, in the example, accumulate transactions from the electronic journal, including authorization only transactions."
+BR-66-4,claimed_no_template,SRC-ATL105-PDF-001:9.1,66,info,The electronic journal and local totals are separate functions; local totals are calculated from the electronic journal.
+BR-662-2,claimed_no_template,SRC-ATL105-PDF-001:Appendix K,662,require,Transaction Identifier is returned only for transactions with Credential on File Indicator 'I' or 'C'.
+BR-713-6,claimed_no_template,SRC-ATL105-PDF-001:Appendix Z,713,require,Original POS Entry mode must be sent as defined in Appendix J.
+BR-72-2,claimed_no_template,SRC-ATL105-PDF-001:9.2,72,require,Cancellations of non-gift cards must subtract from the AO bucket.
+BR-77-5,claimed_no_template,SRC-ATL105-PDF-001:9.3,77,info,Totals Date code 111111 requests shift totals as read only without resetting amounts.
+BR-77-6,claimed_no_template,SRC-ATL105-PDF-001:9.3,77,info,"Totals Date code 999999 requests shift totals as read and reset, ending current shift and resetting totals to zero."
+BR-77-7,claimed_no_template,SRC-ATL105-PDF-001:9.3,77,info,"If merchant fails to request shift totals at shift end, totals continue to accumulate until a Read and Reset Total Request is made."
+BR-77-8,claimed_no_template,SRC-ATL105-PDF-001:9.3,77,info,Host maintains shift totals available until the first transaction in a new shift completes.
+BR-77-9,claimed_no_template,SRC-ATL105-PDF-001:9.3,77,info,Shift totals are scratch totals that do not affect settlement and can accumulate beyond a merchant's cut time.
+BR-78-3,claimed_no_template,SRC-ATL105-PDF-001:9.3,78,info,Entering Totals Date code MMDDYY requests read-only settlement totals for that specific business day.
+BR-78-4,claimed_no_template,SRC-ATL105-PDF-001:9.3,78,info,Entering Totals Date code 222222 requests read and cut totals for current settlement date.
+BR-79-1,claimed_no_template,SRC-ATL105-PDF-001:9.3,79,info,"If merchant does not request read and cut totals, BUYPASS auto-closes business day at designated cut time"
+BR-79-10,claimed_no_template,SRC-ATL105-PDF-001:9.3,79,allow,Calendar days may elapse between business days for business day before previous business day request
+BR-79-2,claimed_no_template,SRC-ATL105-PDF-001:9.3,79,info,Transactions performed after close of business are included in next business day's totals
+BR-79-4,claimed_no_template,SRC-ATL105-PDF-001:9.3,79,info,Totals Date code 222222 requests a read and cut total
+BR-79-5,claimed_no_template,SRC-ATL105-PDF-001:9.3,79,info,Totals Date code 333333 requests current business day read only totals
+BR-79-7,claimed_no_template,SRC-ATL105-PDF-001:9.3,79,info,Totals Date code 444444 requests previous business day read only totals
+BR-79-8,claimed_no_template,SRC-ATL105-PDF-001:9.3,79,allow,Calendar days may elapse between business days for previous business day request
+BR-79-9,claimed_no_template,SRC-ATL105-PDF-001:9.3,79,info,Totals Date code 555555 requests totals for business day before previous business day
+BR-99-4,claimed_no_template,SRC-ATL105-PDF-001:10.2,99,allow,Authorization Only Reversal enables reversal of POS Authorization Only and CAT Authorization Only transactions.
+BR-ATL105-TRANSARMOR-13-7,claimed_no_template,SRC-ATL105-TRANSARMOR-PDF-001:3.1,13,allow,"PKI is hardware agnostic and can be applied to numerous certified devices, encrypting Track 1, Track 2, and Keyed data"
+BR-ATL105-TRANSARMOR-14-3,claimed_no_template,SRC-ATL105-TRANSARMOR-PDF-001:3.1,14,info,"FPE output retains same length and character set as input, with first 6 and last 4 digits left in the clear."
+BR-ATL105-TRANSARMOR-14-4,claimed_no_template,SRC-ATL105-TRANSARMOR-PDF-001:3.1,14,info,TransArmor (RSA) PKI also has BIN routing capabilities.
+BR-ATL105-TRANSARMOR-27-4,claimed_no_template,SRC-ATL105-TRANSARMOR-PDF-001:3.9,27,require,"The masked number printed on receipts is the masked token, whose last four digits match the card's PAN last four digits"
+BR-ATL105-TRANSARMOR-28-4,claimed_no_template,SRC-ATL105-TRANSARMOR-PDF-001:3.9,28,require,Device must be connected to POS and powered on before registration.
+BR-ATL105-TRANSARMOR-28-9,claimed_no_template,SRC-ATL105-TRANSARMOR-PDF-001:3.9,28,require,"When a device moves between lanes, or is new, it must be re-registered using the Registration Process."
+BR-ATL105-TRANSARMOR-76-5,claimed_no_template,SRC-ATL105-TRANSARMOR-PDF-001:7,76,require,"For purchase reversal/void or time-out reversal transactions, Sequence Number must match the original transaction request"
+BR-BUYPASS-IIN-9-6,claimed_no_template,SRC-BUYPASS-IIN-PDF-001:document,9,soft,"Partners should review changes for impacts on Merchant Choice Routing, Merchant Loyalty, Dual Branded BIN lists, and PIN bypass eligibility for mag-stripe transactions."
+BR-BUYPASS-PIPS-130-1,claimed_no_template,SRC-BUYPASS-PIPS-PDF-001:12.1,130,allow,POS Capture Transaction is the only supported transaction for Express Code processing (Card Type 095).
+BR-BUYPASS-PIPS-17-6,claimed_no_template,SRC-BUYPASS-PIPS-PDF-001:2.2,17,forbid,A transaction declined by BUYPASS cannot be resubmitted
+BR-BUYPASS-PIPS-179-3,claimed_no_template,SRC-BUYPASS-PIPS-PDF-001:17,179,allow,Value 0/1 for Additional Terminal Capabilities bits indicates either 0 or 1 is allowed
+BR-BUYPASS-PIPS-23-8,claimed_no_template,SRC-BUYPASS-PIPS-PDF-001:3.1,23,require,"Valid payment methods for a POS Authorization Only transaction are debit, credit, fleet, stored value, or proprietary card."
+BR-BUYPASS-PIPS-26-6,claimed_no_template,SRC-BUYPASS-PIPS-PDF-001:3.3,26,allow,"Valid payment methods for CAT Authorization Only transaction are debit, credit, fleet, stored value, or proprietary card."
+BR-BUYPASS-PIPS-35-5,claimed_no_template,SRC-BUYPASS-PIPS-PDF-001:4.13,35,require,"Signature Line must print on a receipt when the transaction occurs at a POS device, except CAT transactions"
+BR-FISERV-EMV-GUIDE-102-2,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:6,102,require,Refund policy must be clearly printed on the paper or email receipt in a face-to-face environment.
+BR-FISERV-EMV-GUIDE-107-2,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:6,107,forbid,Tag 5F20 (Cardholder Name) must not be printed for Interac receipts.
+BR-FISERV-EMV-GUIDE-111-10,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:8,111,allow,EMV Clerk Fallback Report can be set up to display all clerks or only clerks over a defined Fallback percentage threshold.
+BR-FISERV-EMV-GUIDE-111-2,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:8,111,soft,"This report should be available for the last transaction processed, approved or declined."
+BR-FISERV-EMV-GUIDE-111-7,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:8,111,soft,It is highly recommended that the EMV POS Solution include Fallback reports to identify clerks and PIN Pads with high Fallback rates.
+BR-FISERV-EMV-GUIDE-113-1,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:8,113,soft,POS Entry Mode Report is recommended
+BR-FISERV-EMV-GUIDE-113-2,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:8,113,require,It is Fiserv best practice that POS Entry Mode Report be available
+BR-FISERV-EMV-GUIDE-120-10,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:9,120,info,"Not all AID tags are needed; only one of Tags 4F, 84, 9F06 is used for routing, in priority order 84, 4F, 9F06"
+BR-FISERV-EMV-GUIDE-125-2,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:9,125,info,"For routing purposes, only the RID portion of the DF name needs to be examined."
+BR-FISERV-EMV-GUIDE-133-1,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:9,133,require,The UDOL must at least include the UN (Numeric).
+BR-FISERV-EMV-GUIDE-161-9,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:12,161,info,"Payment Network field identifies the network to which transaction was routed, from Network Label in response message."
+BR-FISERV-EMV-GUIDE-182-4,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:15,182,info,Global AIDs sent to one specific network; Common Debit AIDs licensed to independent regional debit networks allowing Regulation II routing
+BR-FISERV-EMV-GUIDE-195-1,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:15,195,require,PPSE is mandatory in all contactless implementations.
+BR-FISERV-EMV-GUIDE-36-9,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:3,36,require,"After issues addressed and waivers obtained, client must perform an error-free 'Clean Run' of each Brand's test transactions."
+BR-FISERV-EMV-GUIDE-37-11,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:3,37,require,"If Go-Live testing fails, developer must modify failover processing and redo Go-Live testing"
+BR-FISERV-EMV-GUIDE-39-12,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:3,39,require,Full certification not required when verifying solutions that integrate a pre-certified POS solution
+BR-FISERV-EMV-GUIDE-43-4,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:4,43,allow,Partial Selection allows AID match excluding issuer assigned suffix.
+BR-FISERV-EMV-GUIDE-43-5,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:4,43,require,"RQ 1100: Partial Selection of AID must be mandatorily supported, except for new Union Pay AIDs."
+BR-FISERV-EMV-GUIDE-45-6,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:4,45,allow,"If candidate list has two+ mutually supported apps and no Common Debit AID auto-select possible, present list to cardholder"
+BR-FISERV-EMV-GUIDE-46-3,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:4,46,require,"Final selection application names must be displayed only to the cardholder, not the clerk/cashier."
+BR-FISERV-EMV-GUIDE-46-6,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:4,46,forbid,"Candidate List Filter cannot isolate to a CAID, but Auto Select of CAID can."
+BR-FISERV-EMV-GUIDE-54-11,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:4,54,allow,"If a 19-digit PAN is sent in a Dual Message, it may authorize but will not settle"
+BR-FISERV-EMV-GUIDE-67-3,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:5,67,info,"When eligible, offer DCC choice and submit transaction in cardholder-selected currency/amount as DUAL MSG with maximum payload for routing."
+BR-FISERV-EMV-GUIDE-72-12,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:5,72,info,"If total incremental authorization(s) exceed final settlement amount, a Partial Reversal is used to reverse the excess accrued amount"
+BR-FISERV-EMV-GUIDE-73-6,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:5,73,allow,"Merchandise returns can be processed as store credit/cash/gift card, settlement request as credit, or Online PIN Debit Refund"
+BR-FISERV-EMV-GUIDE-78-2,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:5,78,allow,Use Final Amount Indicator or Debit-Credit field when settlement amount may differ from authorization amount
+BR-FISERV-EMV-GUIDE-84-5,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:5,84,require,Final Amount Indicator must be sent when U.S. Common Debit AID used with unknown tip amount
+BR-FISERV-EMV-GUIDE-84-8,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:5,84,allow,Failure to use Final Amount Indicator may result in cardholder being debited twice
+BR-FISERV-EMV-GUIDE-86-8,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:5,86,allow,Online PIN Debit Returns may not be applicable for all Global Debit AIDs
+BR-FISERV-EMV-GUIDE-87-1,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:5,87,allow,Debit (Online or Near Real Time Debit) Merchandise Returns can be EMV transactions if desired
+BR-FISERV-EMV-GUIDE-87-5,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:5,87,soft,Online PIN Debit Returns should not be sent in the Dual/Credit message regardless of CAID support
+BR-FISERV-EMV-GUIDE-87-8,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:5,87,info,Fiserv informs EMV POS Solution in response message which path the transaction was routed to ensure proper settlement/signature requirements
+BR-FISERV-EMV-GUIDE-88-6,claimed_no_template,SRC-FISERV-EMV-GUIDE-PDF-001:5,88,info,Response message indicates whether transaction routed to credit or debit auth.

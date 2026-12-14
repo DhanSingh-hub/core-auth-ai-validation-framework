@@ -1,0 +1,2669 @@
+{
+ "build_id": "full-atl105-67eebde16d",
+ "build_ids": [
+  "full-atl105-67eebde16d"
+ ],
+ "run_set": "all",
+ "test_cases": 228,
+ "files": 377,
+ "meta_files": 377,
+ "index": [
+  {
+   "id": "TC-006829",
+   "display_id": "BR18_TS1_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Purchase/Capture → approved (to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006829.json"
+   ]
+  },
+  {
+   "id": "TC-006830",
+   "display_id": "BR18_TS1_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Purchase/Capture with Currency Code Information → approved",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006830.json"
+   ]
+  },
+  {
+   "id": "TC-006831",
+   "display_id": "BR18_TS1_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Purchase/Capture, then Purchase Reversal → approved",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006831.step1.purchase.json",
+    "TD-TC-006831.step2.reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006832",
+   "display_id": "BR18_TS1_TC4",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Purchase/Capture, then Time-out Reversal → approved",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006832.step1.purchase.json",
+    "TD-TC-006832.step2.timeout-reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006833",
+   "display_id": "BR18_TS1_TC5",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Purchase/Capture (no response), then Time-out Reversal, then Purchase/Capture (authored flow FLOW-TIMEOUT-NEXT-TRANSACTION) → approved",
+   "test_type": "fault_recovery",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006833.step1.purchase.json",
+    "TD-TC-006833.step2.timeout-reversal.json",
+    "TD-TC-006833.step3.purchase.json"
+   ]
+  },
+  {
+   "id": "TC-006834",
+   "display_id": "BR18_TS1_TC6",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Purchase/Capture (no response), then Time-out Reversal → approved",
+   "test_type": "fault_recovery",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006834.step1.purchase.json",
+    "TD-TC-006834.step2.timeout-reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006835",
+   "display_id": "BR18_TS1_TC7",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Purchase/Capture, then Time-out Reversal x3 resent (authored flow FLOW-TOR-RETRY) → issuer_decides",
+   "test_type": "idempotency_retry",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006835.step1.purchase.json",
+    "TD-TC-006835.step2.timeout-reversal.json",
+    "TD-TC-006835.step3.timeout-reversal.json",
+    "TD-TC-006835.step4.timeout-reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006836",
+   "display_id": "BR18_TS1_TC8",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Purchase/Capture, then Purchase Reversal, then Totals Request (totals before/after the flow) → approved",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006836.step1.purchase.json",
+    "TD-TC-006836.step2.reversal.json",
+    "TD-TC-006836.step3.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006837",
+   "display_id": "BR18_TS1_TC9",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Purchase/Capture, then Time-out Reversal, then Totals Request (totals before/after the flow) → approved",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006837.step1.purchase.json",
+    "TD-TC-006837.step2.timeout-reversal.json",
+    "TD-TC-006837.step3.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006838",
+   "display_id": "BR18_TS1_TC10",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Purchase/Capture, then Totals Request (totals before/after the flow) → approved",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006838.step1.purchase.json",
+    "TD-TC-006838.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006840",
+   "display_id": "BR18_TS2_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture → approved (to confirm) (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006840.json"
+   ]
+  },
+  {
+   "id": "TC-006841",
+   "display_id": "BR18_TS2_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture with Currency Code Information → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006841.json"
+   ]
+  },
+  {
+   "id": "TC-006842",
+   "display_id": "BR18_TS2_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture, then Purchase Reversal → approved (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006842.step1.purchase.json",
+    "TD-TC-006842.step2.reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006843",
+   "display_id": "BR18_TS2_TC4",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture, then Time-out Reversal → approved (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006843.step1.purchase.json",
+    "TD-TC-006843.step2.timeout-reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006844",
+   "display_id": "BR18_TS2_TC5",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture (no response), then Time-out Reversal, then Purchase/Capture (authored flow FLOW-TIMEOUT-NEXT-TRANSACTION) → approved (support to confirm)",
+   "test_type": "fault_recovery",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006844.step1.purchase.json",
+    "TD-TC-006844.step2.timeout-reversal.json",
+    "TD-TC-006844.step3.purchase.json"
+   ]
+  },
+  {
+   "id": "TC-006845",
+   "display_id": "BR18_TS2_TC6",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture (no response), then Time-out Reversal → approved (support to confirm)",
+   "test_type": "fault_recovery",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006845.step1.purchase.json",
+    "TD-TC-006845.step2.timeout-reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006846",
+   "display_id": "BR18_TS2_TC7",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture, then Time-out Reversal x3 resent (authored flow FLOW-TOR-RETRY) → issuer_decides (support to confirm)",
+   "test_type": "idempotency_retry",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006846.step1.purchase.json",
+    "TD-TC-006846.step2.timeout-reversal.json",
+    "TD-TC-006846.step3.timeout-reversal.json",
+    "TD-TC-006846.step4.timeout-reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006847",
+   "display_id": "BR18_TS2_TC8",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture, then Purchase Reversal, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006847.step1.purchase.json",
+    "TD-TC-006847.step2.reversal.json",
+    "TD-TC-006847.step3.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006848",
+   "display_id": "BR18_TS2_TC9",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture, then Time-out Reversal, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006848.step1.purchase.json",
+    "TD-TC-006848.step2.timeout-reversal.json",
+    "TD-TC-006848.step3.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006849",
+   "display_id": "BR18_TS2_TC10",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006849.step1.purchase.json",
+    "TD-TC-006849.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006851",
+   "display_id": "BR18_TS2_TC11",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006851.json"
+   ]
+  },
+  {
+   "id": "TC-006852",
+   "display_id": "BR18_TS3_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Purchase/Capture → approved (to confirm) (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006852.json"
+   ]
+  },
+  {
+   "id": "TC-006853",
+   "display_id": "BR18_TS3_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Purchase/Capture with Currency Code Information → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006853.json"
+   ]
+  },
+  {
+   "id": "TC-006854",
+   "display_id": "BR18_TS3_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Purchase/Capture, then Purchase Reversal → approved (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006854.step1.purchase.json",
+    "TD-TC-006854.step2.reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006855",
+   "display_id": "BR18_TS3_TC4",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Purchase/Capture, then Time-out Reversal → approved (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006855.step1.purchase.json",
+    "TD-TC-006855.step2.timeout-reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006856",
+   "display_id": "BR18_TS3_TC5",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Purchase/Capture (no response), then Time-out Reversal, then Purchase/Capture (authored flow FLOW-TIMEOUT-NEXT-TRANSACTION) → approved (support to confirm)",
+   "test_type": "fault_recovery",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006856.step1.purchase.json",
+    "TD-TC-006856.step2.timeout-reversal.json",
+    "TD-TC-006856.step3.purchase.json"
+   ]
+  },
+  {
+   "id": "TC-006857",
+   "display_id": "BR18_TS3_TC6",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Purchase/Capture (no response), then Time-out Reversal → approved (support to confirm)",
+   "test_type": "fault_recovery",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006857.step1.purchase.json",
+    "TD-TC-006857.step2.timeout-reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006858",
+   "display_id": "BR18_TS3_TC7",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Purchase/Capture, then Time-out Reversal x3 resent (authored flow FLOW-TOR-RETRY) → issuer_decides (support to confirm)",
+   "test_type": "idempotency_retry",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006858.step1.purchase.json",
+    "TD-TC-006858.step2.timeout-reversal.json",
+    "TD-TC-006858.step3.timeout-reversal.json",
+    "TD-TC-006858.step4.timeout-reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006859",
+   "display_id": "BR18_TS3_TC8",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Purchase/Capture, then Purchase Reversal, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006859.step1.purchase.json",
+    "TD-TC-006859.step2.reversal.json",
+    "TD-TC-006859.step3.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006860",
+   "display_id": "BR18_TS3_TC9",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Purchase/Capture, then Time-out Reversal, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006860.step1.purchase.json",
+    "TD-TC-006860.step2.timeout-reversal.json",
+    "TD-TC-006860.step3.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006861",
+   "display_id": "BR18_TS3_TC10",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Purchase/Capture, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006861.step1.purchase.json",
+    "TD-TC-006861.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006862",
+   "display_id": "BR18_TS3_TC11",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Purchase/Capture (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006862.json"
+   ]
+  },
+  {
+   "id": "TC-006863",
+   "display_id": "BR18_TS4_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Purchase/Capture → approved (to confirm) (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006863.json"
+   ]
+  },
+  {
+   "id": "TC-006864",
+   "display_id": "BR18_TS4_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Purchase/Capture with Currency Code Information → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006864.json"
+   ]
+  },
+  {
+   "id": "TC-006865",
+   "display_id": "BR18_TS4_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Purchase/Capture, then Purchase Reversal → approved (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006865.step1.purchase.json",
+    "TD-TC-006865.step2.reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006866",
+   "display_id": "BR18_TS4_TC4",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Purchase/Capture, then Time-out Reversal → approved (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006866.step1.purchase.json",
+    "TD-TC-006866.step2.timeout-reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006867",
+   "display_id": "BR18_TS4_TC5",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Purchase/Capture (no response), then Time-out Reversal, then Purchase/Capture (authored flow FLOW-TIMEOUT-NEXT-TRANSACTION) → approved (support to confirm)",
+   "test_type": "fault_recovery",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006867.step1.purchase.json",
+    "TD-TC-006867.step2.timeout-reversal.json",
+    "TD-TC-006867.step3.purchase.json"
+   ]
+  },
+  {
+   "id": "TC-006868",
+   "display_id": "BR18_TS4_TC6",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Purchase/Capture (no response), then Time-out Reversal → approved (support to confirm)",
+   "test_type": "fault_recovery",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006868.step1.purchase.json",
+    "TD-TC-006868.step2.timeout-reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006869",
+   "display_id": "BR18_TS4_TC7",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Purchase/Capture, then Time-out Reversal x3 resent (authored flow FLOW-TOR-RETRY) → issuer_decides (support to confirm)",
+   "test_type": "idempotency_retry",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006869.step1.purchase.json",
+    "TD-TC-006869.step2.timeout-reversal.json",
+    "TD-TC-006869.step3.timeout-reversal.json",
+    "TD-TC-006869.step4.timeout-reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006870",
+   "display_id": "BR18_TS4_TC8",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Purchase/Capture, then Purchase Reversal, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006870.step1.purchase.json",
+    "TD-TC-006870.step2.reversal.json",
+    "TD-TC-006870.step3.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006871",
+   "display_id": "BR18_TS4_TC9",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Purchase/Capture, then Time-out Reversal, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006871.step1.purchase.json",
+    "TD-TC-006871.step2.timeout-reversal.json",
+    "TD-TC-006871.step3.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006872",
+   "display_id": "BR18_TS4_TC10",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Purchase/Capture, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006872.step1.purchase.json",
+    "TD-TC-006872.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006873",
+   "display_id": "BR18_TS4_TC11",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Purchase/Capture (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006873.json"
+   ]
+  },
+  {
+   "id": "TC-006874",
+   "display_id": "BR18_TS5_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only → approved (to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006874.json"
+   ]
+  },
+  {
+   "id": "TC-006876",
+   "display_id": "BR18_TS5_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only with Currency Code Information → approved",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006876.json"
+   ]
+  },
+  {
+   "id": "TC-006877",
+   "display_id": "BR18_TS5_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only with Card Acceptor Terminal Identifier Information → approved",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006877.json"
+   ]
+  },
+  {
+   "id": "TC-006878",
+   "display_id": "BR18_TS5_TC4",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only with Customer Name → approved",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006878.json"
+   ]
+  },
+  {
+   "id": "TC-006880",
+   "display_id": "BR18_TS5_TC5",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only with Fraud Enhanced Data → approved",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006880.json"
+   ]
+  },
+  {
+   "id": "TC-006881",
+   "display_id": "BR18_TS5_TC6",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only with Cardholder Language → approved",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006881.json"
+   ]
+  },
+  {
+   "id": "TC-006885",
+   "display_id": "BR18_TS5_TC7",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only (US / Canada terminal with the table sent (not validated)) → approved (to confirm)",
+   "test_type": "decision_table",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006885.json"
+   ]
+  },
+  {
+   "id": "TC-006886",
+   "display_id": "BR18_TS5_TC8",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only with avs = true → approved (to confirm)",
+   "test_type": "decision_table",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006886.json"
+   ]
+  },
+  {
+   "id": "TC-006887",
+   "display_id": "BR18_TS5_TC9",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only with cvm = offline_pin → approved",
+   "test_type": "decision_table",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006887.json"
+   ]
+  },
+  {
+   "id": "TC-006888",
+   "display_id": "BR18_TS5_TC10",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only with cvm = online_pin → approved",
+   "test_type": "decision_table",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006888.json"
+   ]
+  },
+  {
+   "id": "TC-006889",
+   "display_id": "BR18_TS5_TC11",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only (terminal state code 00 with the table sent) → approved",
+   "test_type": "decision_table",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006889.json"
+   ]
+  },
+  {
+   "id": "TC-006890",
+   "display_id": "BR18_TS5_TC12",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only (terminal state code 00 without the table) → declined (to confirm)",
+   "test_type": "decision_table",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006890.json"
+   ]
+  },
+  {
+   "id": "TC-006891",
+   "display_id": "BR18_TS5_TC13",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only, then Cancellation → approved",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006891.step1.auth-only.json",
+    "TD-TC-006891.step2.cancellation.json"
+   ]
+  },
+  {
+   "id": "TC-006892",
+   "display_id": "BR18_TS5_TC14",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only, then Purchase/Capture → approved",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006892.step1.auth-only.json",
+    "TD-TC-006892.step2.completion.json"
+   ]
+  },
+  {
+   "id": "TC-006893",
+   "display_id": "BR18_TS5_TC15",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only, then Purchase/Capture, then Purchase Reversal (3-step lifecycle the spec links step by step) → approved (to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006893.step1.auth-only.json",
+    "TD-TC-006893.step2.completion.json",
+    "TD-TC-006893.step3.reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006894",
+   "display_id": "BR18_TS5_TC16",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only, then Purchase/Capture, then Time-out Reversal (3-step lifecycle the spec links step by step) → approved (to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006894.step1.auth-only.json",
+    "TD-TC-006894.step2.completion.json",
+    "TD-TC-006894.step3.timeout-reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006895",
+   "display_id": "BR18_TS5_TC17",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only, then Purchase/Capture (completed for a higher final amount) → approved (to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006895.step1.auth-only.json",
+    "TD-TC-006895.step2.completion.json"
+   ]
+  },
+  {
+   "id": "TC-006896",
+   "display_id": "BR18_TS5_TC18",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only, then Purchase/Capture (completed for a lower final amount) → approved (to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006896.step1.auth-only.json",
+    "TD-TC-006896.step2.completion.json"
+   ]
+  },
+  {
+   "id": "TC-006897",
+   "display_id": "BR18_TS5_TC19",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only, then Authorization Only (first card partly approved, balance on a second card) → approved (to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006897.step1.auth-only.json",
+    "TD-TC-006897.step2.split-tender.json"
+   ]
+  },
+  {
+   "id": "TC-006898",
+   "display_id": "BR18_TS5_TC20",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only, then Cancellation x2 (the second one after the original is already closed) → declined (to confirm)",
+   "test_type": "invalid_transition",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006898.step1.auth-only.json",
+    "TD-TC-006898.step2.cancellation.json",
+    "TD-TC-006898.step3.cancellation.json"
+   ]
+  },
+  {
+   "id": "TC-006899",
+   "display_id": "BR18_TS5_TC21",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only, then Cancellation, then Totals Request (totals before/after the flow) → approved",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006899.step1.auth-only.json",
+    "TD-TC-006899.step2.cancellation.json",
+    "TD-TC-006899.step3.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006900",
+   "display_id": "BR18_TS5_TC22",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only, then Purchase/Capture, then Totals Request (totals before/after the flow) → approved",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006900.step1.auth-only.json",
+    "TD-TC-006900.step2.completion.json",
+    "TD-TC-006900.step3.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006901",
+   "display_id": "BR18_TS5_TC23",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only, then Totals Request (totals before/after the flow) → approved",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006901.step1.auth-only.json",
+    "TD-TC-006901.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006903",
+   "display_id": "BR18_TS5_TC24",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only, then Purchase/Capture (card issuer declines) → declined",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006903.step1.auth-only.json",
+    "TD-TC-006903.step2.completion.json"
+   ]
+  },
+  {
+   "id": "TC-006905",
+   "display_id": "BR18_TS5_TC25",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only with Universal Unique Identifier, response table checked → approved",
+   "test_type": "response_check",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006905.json"
+   ]
+  },
+  {
+   "id": "TC-006907",
+   "display_id": "BR18_TS5_TC26",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Authorization Only with CVV Information (match), result returned → approved",
+   "test_type": "response_check",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006907.json"
+   ]
+  },
+  {
+   "id": "TC-006908",
+   "display_id": "BR18_TS5_TC27",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Mail/Phone Purchase (support to confirm) → outcome awaits SME",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006908.json"
+   ]
+  },
+  {
+   "id": "TC-006909",
+   "display_id": "BR18_TS5_TC28",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Mail/Phone Authorization Only (support to confirm) → outcome awaits SME",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006909.json"
+   ]
+  },
+  {
+   "id": "TC-006910",
+   "display_id": "BR18_TS5_TC29",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Account Verification (support to confirm) → outcome awaits SME",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006910.json"
+   ]
+  },
+  {
+   "id": "TC-006911",
+   "display_id": "BR18_TS6_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only → approved (to confirm) (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006911.json"
+   ]
+  },
+  {
+   "id": "TC-006913",
+   "display_id": "BR18_TS6_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only with Currency Code Information → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006913.json"
+   ]
+  },
+  {
+   "id": "TC-006914",
+   "display_id": "BR18_TS6_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only with Card Acceptor Terminal Identifier Information → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006914.json"
+   ]
+  },
+  {
+   "id": "TC-006915",
+   "display_id": "BR18_TS6_TC4",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only with Customer Name → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006915.json"
+   ]
+  },
+  {
+   "id": "TC-006917",
+   "display_id": "BR18_TS6_TC5",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only with Fraud Enhanced Data → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006917.json"
+   ]
+  },
+  {
+   "id": "TC-006918",
+   "display_id": "BR18_TS6_TC6",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only with Cardholder Language → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006918.json"
+   ]
+  },
+  {
+   "id": "TC-006922",
+   "display_id": "BR18_TS6_TC7",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only with avs = true → approved (to confirm) (support to confirm)",
+   "test_type": "decision_table",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006922.json"
+   ]
+  },
+  {
+   "id": "TC-006923",
+   "display_id": "BR18_TS6_TC8",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only with cvm = offline_pin → approved (support to confirm)",
+   "test_type": "decision_table",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006923.json"
+   ]
+  },
+  {
+   "id": "TC-006924",
+   "display_id": "BR18_TS6_TC9",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only with cvm = online_pin → approved (support to confirm)",
+   "test_type": "decision_table",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006924.json"
+   ]
+  },
+  {
+   "id": "TC-006925",
+   "display_id": "BR18_TS6_TC10",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only, then Cancellation → approved (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006925.step1.auth-only.json",
+    "TD-TC-006925.step2.cancellation.json"
+   ]
+  },
+  {
+   "id": "TC-006926",
+   "display_id": "BR18_TS6_TC11",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only, then Purchase/Capture → approved (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006926.step1.auth-only.json",
+    "TD-TC-006926.step2.completion.json"
+   ]
+  },
+  {
+   "id": "TC-006927",
+   "display_id": "BR18_TS6_TC12",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only, then Purchase/Capture, then Purchase Reversal (3-step lifecycle the spec links step by step) → approved (to confirm) (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006927.step1.auth-only.json",
+    "TD-TC-006927.step2.completion.json",
+    "TD-TC-006927.step3.reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006928",
+   "display_id": "BR18_TS6_TC13",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only, then Purchase/Capture, then Time-out Reversal (3-step lifecycle the spec links step by step) → approved (to confirm) (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006928.step1.auth-only.json",
+    "TD-TC-006928.step2.completion.json",
+    "TD-TC-006928.step3.timeout-reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006929",
+   "display_id": "BR18_TS6_TC14",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only, then Purchase/Capture (completed for a higher final amount) → approved (to confirm) (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006929.step1.auth-only.json",
+    "TD-TC-006929.step2.completion.json"
+   ]
+  },
+  {
+   "id": "TC-006930",
+   "display_id": "BR18_TS6_TC15",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only, then Purchase/Capture (completed for a lower final amount) → approved (to confirm) (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006930.step1.auth-only.json",
+    "TD-TC-006930.step2.completion.json"
+   ]
+  },
+  {
+   "id": "TC-006931",
+   "display_id": "BR18_TS6_TC16",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only, then Authorization Only (first card partly approved, balance on a second card) → approved (to confirm) (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006931.step1.auth-only.json",
+    "TD-TC-006931.step2.split-tender.json"
+   ]
+  },
+  {
+   "id": "TC-006932",
+   "display_id": "BR18_TS6_TC17",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only, then Cancellation x2 (the second one after the original is already closed) → declined (to confirm) (support to confirm)",
+   "test_type": "invalid_transition",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006932.step1.auth-only.json",
+    "TD-TC-006932.step2.cancellation.json",
+    "TD-TC-006932.step3.cancellation.json"
+   ]
+  },
+  {
+   "id": "TC-006933",
+   "display_id": "BR18_TS6_TC18",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only, then Cancellation, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006933.step1.auth-only.json",
+    "TD-TC-006933.step2.cancellation.json",
+    "TD-TC-006933.step3.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006934",
+   "display_id": "BR18_TS6_TC19",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only, then Purchase/Capture, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006934.step1.auth-only.json",
+    "TD-TC-006934.step2.completion.json",
+    "TD-TC-006934.step3.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006935",
+   "display_id": "BR18_TS6_TC20",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006935.step1.auth-only.json",
+    "TD-TC-006935.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006937",
+   "display_id": "BR18_TS6_TC21",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only, then Purchase/Capture (card issuer declines) → declined (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006937.step1.auth-only.json",
+    "TD-TC-006937.step2.completion.json"
+   ]
+  },
+  {
+   "id": "TC-006938",
+   "display_id": "BR18_TS6_TC22",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006938.json"
+   ]
+  },
+  {
+   "id": "TC-006939",
+   "display_id": "BR18_TS6_TC23",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only with Universal Unique Identifier, response table checked → approved (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006939.json"
+   ]
+  },
+  {
+   "id": "TC-006941",
+   "display_id": "BR18_TS6_TC24",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Authorization Only with CVV Information (match), result returned → approved (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006941.json"
+   ]
+  },
+  {
+   "id": "TC-006942",
+   "display_id": "BR18_TS7_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only → approved (to confirm) (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006942.json"
+   ]
+  },
+  {
+   "id": "TC-006944",
+   "display_id": "BR18_TS7_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only with Currency Code Information → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006944.json"
+   ]
+  },
+  {
+   "id": "TC-006945",
+   "display_id": "BR18_TS7_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only with Card Acceptor Terminal Identifier Information → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006945.json"
+   ]
+  },
+  {
+   "id": "TC-006946",
+   "display_id": "BR18_TS7_TC4",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only with Customer Name → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006946.json"
+   ]
+  },
+  {
+   "id": "TC-006948",
+   "display_id": "BR18_TS7_TC5",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only with Fraud Enhanced Data → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006948.json"
+   ]
+  },
+  {
+   "id": "TC-006949",
+   "display_id": "BR18_TS7_TC6",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only with Cardholder Language → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006949.json"
+   ]
+  },
+  {
+   "id": "TC-006953",
+   "display_id": "BR18_TS7_TC7",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only with avs = true → approved (to confirm) (support to confirm)",
+   "test_type": "decision_table",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006953.json"
+   ]
+  },
+  {
+   "id": "TC-006954",
+   "display_id": "BR18_TS7_TC8",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only with cvm = offline_pin → approved (support to confirm)",
+   "test_type": "decision_table",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006954.json"
+   ]
+  },
+  {
+   "id": "TC-006955",
+   "display_id": "BR18_TS7_TC9",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only with cvm = online_pin → approved (support to confirm)",
+   "test_type": "decision_table",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006955.json"
+   ]
+  },
+  {
+   "id": "TC-006956",
+   "display_id": "BR18_TS7_TC10",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only with track = 1 → approved (support to confirm)",
+   "test_type": "decision_table",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006956.json"
+   ]
+  },
+  {
+   "id": "TC-006957",
+   "display_id": "BR18_TS7_TC11",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only, then Cancellation → approved (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006957.step1.auth-only.json",
+    "TD-TC-006957.step2.cancellation.json"
+   ]
+  },
+  {
+   "id": "TC-006958",
+   "display_id": "BR18_TS7_TC12",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only, then Purchase/Capture → approved (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006958.step1.auth-only.json",
+    "TD-TC-006958.step2.completion.json"
+   ]
+  },
+  {
+   "id": "TC-006959",
+   "display_id": "BR18_TS7_TC13",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only, then Purchase/Capture, then Purchase Reversal (3-step lifecycle the spec links step by step) → approved (to confirm) (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006959.step1.auth-only.json",
+    "TD-TC-006959.step2.completion.json",
+    "TD-TC-006959.step3.reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006960",
+   "display_id": "BR18_TS7_TC14",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only, then Purchase/Capture, then Time-out Reversal (3-step lifecycle the spec links step by step) → approved (to confirm) (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006960.step1.auth-only.json",
+    "TD-TC-006960.step2.completion.json",
+    "TD-TC-006960.step3.timeout-reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006961",
+   "display_id": "BR18_TS7_TC15",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only, then Purchase/Capture (completed for a higher final amount) → approved (to confirm) (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006961.step1.auth-only.json",
+    "TD-TC-006961.step2.completion.json"
+   ]
+  },
+  {
+   "id": "TC-006962",
+   "display_id": "BR18_TS7_TC16",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only, then Purchase/Capture (completed for a lower final amount) → approved (to confirm) (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006962.step1.auth-only.json",
+    "TD-TC-006962.step2.completion.json"
+   ]
+  },
+  {
+   "id": "TC-006963",
+   "display_id": "BR18_TS7_TC17",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only, then Authorization Only (first card partly approved, balance on a second card) → approved (to confirm) (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006963.step1.auth-only.json",
+    "TD-TC-006963.step2.split-tender.json"
+   ]
+  },
+  {
+   "id": "TC-006964",
+   "display_id": "BR18_TS7_TC18",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only, then Cancellation x2 (the second one after the original is already closed) → declined (to confirm) (support to confirm)",
+   "test_type": "invalid_transition",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006964.step1.auth-only.json",
+    "TD-TC-006964.step2.cancellation.json",
+    "TD-TC-006964.step3.cancellation.json"
+   ]
+  },
+  {
+   "id": "TC-006965",
+   "display_id": "BR18_TS7_TC19",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only, then Cancellation, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006965.step1.auth-only.json",
+    "TD-TC-006965.step2.cancellation.json",
+    "TD-TC-006965.step3.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006966",
+   "display_id": "BR18_TS7_TC20",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only, then Purchase/Capture, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006966.step1.auth-only.json",
+    "TD-TC-006966.step2.completion.json",
+    "TD-TC-006966.step3.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006967",
+   "display_id": "BR18_TS7_TC21",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006967.step1.auth-only.json",
+    "TD-TC-006967.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006969",
+   "display_id": "BR18_TS7_TC22",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only, then Purchase/Capture (card issuer declines) → declined (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006969.step1.auth-only.json",
+    "TD-TC-006969.step2.completion.json"
+   ]
+  },
+  {
+   "id": "TC-006970",
+   "display_id": "BR18_TS7_TC23",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006970.json"
+   ]
+  },
+  {
+   "id": "TC-006971",
+   "display_id": "BR18_TS7_TC24",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only with Universal Unique Identifier, response table checked → approved (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006971.json"
+   ]
+  },
+  {
+   "id": "TC-006973",
+   "display_id": "BR18_TS7_TC25",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Authorization Only with CVV Information (match), result returned → approved (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006973.json"
+   ]
+  },
+  {
+   "id": "TC-006974",
+   "display_id": "BR18_TS8_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only → approved (to confirm) (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006974.json"
+   ]
+  },
+  {
+   "id": "TC-006976",
+   "display_id": "BR18_TS8_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only with Currency Code Information → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006976.json"
+   ]
+  },
+  {
+   "id": "TC-006977",
+   "display_id": "BR18_TS8_TC4",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only with Card Acceptor Terminal Identifier Information → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006977.json"
+   ]
+  },
+  {
+   "id": "TC-006978",
+   "display_id": "BR18_TS8_TC5",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only with Customer Name → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006978.json"
+   ]
+  },
+  {
+   "id": "TC-006980",
+   "display_id": "BR18_TS8_TC6",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only with Fraud Enhanced Data → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006980.json"
+   ]
+  },
+  {
+   "id": "TC-006981",
+   "display_id": "BR18_TS8_TC7",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only with Cardholder Language → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006981.json"
+   ]
+  },
+  {
+   "id": "TC-006985",
+   "display_id": "BR18_TS8_TC8",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only with avs = true → approved (to confirm) (support to confirm)",
+   "test_type": "decision_table",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006985.json"
+   ]
+  },
+  {
+   "id": "TC-006986",
+   "display_id": "BR18_TS8_TC9",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only with cvm = offline_pin → approved (support to confirm)",
+   "test_type": "decision_table",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006986.json"
+   ]
+  },
+  {
+   "id": "TC-006987",
+   "display_id": "BR18_TS8_TC10",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only with cvm = online_pin → approved (support to confirm)",
+   "test_type": "decision_table",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006987.json"
+   ]
+  },
+  {
+   "id": "TC-006988",
+   "display_id": "BR18_TS8_TC11",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only with NFC Payment Tokenization Data Segment sent → approved (support to confirm)",
+   "test_type": "decision_table",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006988.json"
+   ]
+  },
+  {
+   "id": "TC-006989",
+   "display_id": "BR18_TS8_TC12",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only, then Cancellation → approved (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006989.step1.auth-only.json",
+    "TD-TC-006989.step2.cancellation.json"
+   ]
+  },
+  {
+   "id": "TC-006990",
+   "display_id": "BR18_TS8_TC13",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only, then Purchase/Capture → approved (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006990.step1.auth-only.json",
+    "TD-TC-006990.step2.completion.json"
+   ]
+  },
+  {
+   "id": "TC-006991",
+   "display_id": "BR18_TS8_TC14",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only, then Purchase/Capture, then Purchase Reversal (3-step lifecycle the spec links step by step) → approved (to confirm) (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006991.step1.auth-only.json",
+    "TD-TC-006991.step2.completion.json",
+    "TD-TC-006991.step3.reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006992",
+   "display_id": "BR18_TS8_TC15",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only, then Purchase/Capture, then Time-out Reversal (3-step lifecycle the spec links step by step) → approved (to confirm) (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006992.step1.auth-only.json",
+    "TD-TC-006992.step2.completion.json",
+    "TD-TC-006992.step3.timeout-reversal.json"
+   ]
+  },
+  {
+   "id": "TC-006993",
+   "display_id": "BR18_TS8_TC16",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only, then Purchase/Capture (completed for a higher final amount) → approved (to confirm) (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006993.step1.auth-only.json",
+    "TD-TC-006993.step2.completion.json"
+   ]
+  },
+  {
+   "id": "TC-006994",
+   "display_id": "BR18_TS8_TC17",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only, then Purchase/Capture (completed for a lower final amount) → approved (to confirm) (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006994.step1.auth-only.json",
+    "TD-TC-006994.step2.completion.json"
+   ]
+  },
+  {
+   "id": "TC-006995",
+   "display_id": "BR18_TS8_TC18",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only, then Authorization Only (first card partly approved, balance on a second card) → approved (to confirm) (support to confirm)",
+   "test_type": "valid_flow",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006995.step1.auth-only.json",
+    "TD-TC-006995.step2.split-tender.json"
+   ]
+  },
+  {
+   "id": "TC-006996",
+   "display_id": "BR18_TS8_TC19",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only, then Cancellation x2 (the second one after the original is already closed) → declined (to confirm) (support to confirm)",
+   "test_type": "invalid_transition",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006996.step1.auth-only.json",
+    "TD-TC-006996.step2.cancellation.json",
+    "TD-TC-006996.step3.cancellation.json"
+   ]
+  },
+  {
+   "id": "TC-006997",
+   "display_id": "BR18_TS8_TC20",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only, then Cancellation, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006997.step1.auth-only.json",
+    "TD-TC-006997.step2.cancellation.json",
+    "TD-TC-006997.step3.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006998",
+   "display_id": "BR18_TS8_TC21",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only, then Purchase/Capture, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006998.step1.auth-only.json",
+    "TD-TC-006998.step2.completion.json",
+    "TD-TC-006998.step3.totals.json"
+   ]
+  },
+  {
+   "id": "TC-006999",
+   "display_id": "BR18_TS8_TC22",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-006999.step1.auth-only.json",
+    "TD-TC-006999.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007001",
+   "display_id": "BR18_TS8_TC23",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only, then Purchase/Capture (card issuer declines) → declined (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007001.step1.auth-only.json",
+    "TD-TC-007001.step2.completion.json"
+   ]
+  },
+  {
+   "id": "TC-007002",
+   "display_id": "BR18_TS8_TC24",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007002.json"
+   ]
+  },
+  {
+   "id": "TC-007003",
+   "display_id": "BR18_TS8_TC25",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only with Universal Unique Identifier, response table checked → approved (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007003.json"
+   ]
+  },
+  {
+   "id": "TC-007005",
+   "display_id": "BR18_TS8_TC26",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only with CVV Information (match), result returned → approved (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007005.json"
+   ]
+  },
+  {
+   "id": "TC-007006",
+   "display_id": "BR18_TS9_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Merchandise Return → approved (to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007006.json"
+   ]
+  },
+  {
+   "id": "TC-007007",
+   "display_id": "BR18_TS9_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Merchandise Return, then Totals Request (totals before/after the flow) → approved",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007007.step1.return.json",
+    "TD-TC-007007.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007009",
+   "display_id": "BR18_TS9_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Merchandise Return, then Void of a Merchandise Return (not supported for this card) → declined (to confirm)",
+   "test_type": "single_rule_broken",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007009.step1.return.json",
+    "TD-TC-007009.step2.void-return.json"
+   ]
+  },
+  {
+   "id": "TC-007010",
+   "display_id": "BR18_TS10_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Merchandise Return → approved (to confirm) (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007010.json"
+   ]
+  },
+  {
+   "id": "TC-007011",
+   "display_id": "BR18_TS10_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Merchandise Return, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007011.step1.return.json",
+    "TD-TC-007011.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007012",
+   "display_id": "BR18_TS10_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Merchandise Return (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007012.json"
+   ]
+  },
+  {
+   "id": "TC-007013",
+   "display_id": "BR18_TS11_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Merchandise Return → approved (to confirm) (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007013.json"
+   ]
+  },
+  {
+   "id": "TC-007014",
+   "display_id": "BR18_TS11_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Merchandise Return, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007014.step1.return.json",
+    "TD-TC-007014.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007015",
+   "display_id": "BR18_TS11_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Merchandise Return (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007015.json"
+   ]
+  },
+  {
+   "id": "TC-007016",
+   "display_id": "BR18_TS12_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Merchandise Return → approved (to confirm) (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007016.json"
+   ]
+  },
+  {
+   "id": "TC-007017",
+   "display_id": "BR18_TS12_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Merchandise Return, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007017.step1.return.json",
+    "TD-TC-007017.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007018",
+   "display_id": "BR18_TS12_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Merchandise Return (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007018.json"
+   ]
+  },
+  {
+   "id": "TC-007019",
+   "display_id": "BR18_TS13_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Balance Inquiry → approved",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007019.json"
+   ]
+  },
+  {
+   "id": "TC-007020",
+   "display_id": "BR18_TS13_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Balance Inquiry, then Totals Request (totals before/after the flow) → approved",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007020.step1.balance-inquiry.json",
+    "TD-TC-007020.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007022",
+   "display_id": "BR18_TS14_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Balance Inquiry → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007022.json"
+   ]
+  },
+  {
+   "id": "TC-007023",
+   "display_id": "BR18_TS14_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Balance Inquiry, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007023.step1.balance-inquiry.json",
+    "TD-TC-007023.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007024",
+   "display_id": "BR18_TS14_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Balance Inquiry (card issuer declines) → declined (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007024.json"
+   ]
+  },
+  {
+   "id": "TC-007025",
+   "display_id": "BR18_TS15_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Balance Inquiry → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007025.json"
+   ]
+  },
+  {
+   "id": "TC-007026",
+   "display_id": "BR18_TS15_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Balance Inquiry, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007026.step1.balance-inquiry.json",
+    "TD-TC-007026.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007027",
+   "display_id": "BR18_TS15_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Balance Inquiry (card issuer declines) → declined (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007027.json"
+   ]
+  },
+  {
+   "id": "TC-007028",
+   "display_id": "BR18_TS16_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Balance Inquiry → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007028.json"
+   ]
+  },
+  {
+   "id": "TC-007029",
+   "display_id": "BR18_TS16_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Balance Inquiry, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007029.step1.balance-inquiry.json",
+    "TD-TC-007029.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007030",
+   "display_id": "BR18_TS16_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Balance Inquiry (card issuer declines) → declined (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007030.json"
+   ]
+  },
+  {
+   "id": "TC-007031",
+   "display_id": "BR18_TS17_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Activate → approved",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007031.json"
+   ]
+  },
+  {
+   "id": "TC-007032",
+   "display_id": "BR18_TS17_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Activate, then Totals Request (totals before/after the flow) → approved",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007032.step1.sv-activation.json",
+    "TD-TC-007032.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007034",
+   "display_id": "BR18_TS18_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Activate → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007034.json"
+   ]
+  },
+  {
+   "id": "TC-007035",
+   "display_id": "BR18_TS18_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Activate, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007035.step1.sv-activation.json",
+    "TD-TC-007035.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007036",
+   "display_id": "BR18_TS18_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Activate (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007036.json"
+   ]
+  },
+  {
+   "id": "TC-007037",
+   "display_id": "BR18_TS19_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Activate → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007037.json"
+   ]
+  },
+  {
+   "id": "TC-007038",
+   "display_id": "BR18_TS19_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Activate, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007038.step1.sv-activation.json",
+    "TD-TC-007038.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007039",
+   "display_id": "BR18_TS19_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Activate (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007039.json"
+   ]
+  },
+  {
+   "id": "TC-007040",
+   "display_id": "BR18_TS20_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Activate → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007040.json"
+   ]
+  },
+  {
+   "id": "TC-007041",
+   "display_id": "BR18_TS20_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Activate, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007041.step1.sv-activation.json",
+    "TD-TC-007041.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007042",
+   "display_id": "BR18_TS20_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Activate (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007042.json"
+   ]
+  },
+  {
+   "id": "TC-007043",
+   "display_id": "BR18_TS21_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Deactivate → approved",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007043.json"
+   ]
+  },
+  {
+   "id": "TC-007044",
+   "display_id": "BR18_TS21_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Deactivate, then Totals Request (totals before/after the flow) → approved",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007044.step1.sv-deactivation.json",
+    "TD-TC-007044.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007046",
+   "display_id": "BR18_TS22_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Deactivate → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007046.json"
+   ]
+  },
+  {
+   "id": "TC-007047",
+   "display_id": "BR18_TS22_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Deactivate, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007047.step1.sv-deactivation.json",
+    "TD-TC-007047.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007048",
+   "display_id": "BR18_TS22_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Deactivate (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007048.json"
+   ]
+  },
+  {
+   "id": "TC-007049",
+   "display_id": "BR18_TS23_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Deactivate → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007049.json"
+   ]
+  },
+  {
+   "id": "TC-007050",
+   "display_id": "BR18_TS23_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Deactivate, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007050.step1.sv-deactivation.json",
+    "TD-TC-007050.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007051",
+   "display_id": "BR18_TS23_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Deactivate (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007051.json"
+   ]
+  },
+  {
+   "id": "TC-007052",
+   "display_id": "BR18_TS24_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Deactivate → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007052.json"
+   ]
+  },
+  {
+   "id": "TC-007053",
+   "display_id": "BR18_TS24_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Deactivate, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007053.step1.sv-deactivation.json",
+    "TD-TC-007053.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007054",
+   "display_id": "BR18_TS24_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Deactivate (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007054.json"
+   ]
+  },
+  {
+   "id": "TC-007055",
+   "display_id": "BR18_TS25_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Balance Merge → approved",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007055.json"
+   ]
+  },
+  {
+   "id": "TC-007056",
+   "display_id": "BR18_TS25_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Balance Merge, then Totals Request (totals before/after the flow) → approved",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007056.step1.sv-balance-merge.json",
+    "TD-TC-007056.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007058",
+   "display_id": "BR18_TS26_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Balance Merge → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007058.json"
+   ]
+  },
+  {
+   "id": "TC-007059",
+   "display_id": "BR18_TS26_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Balance Merge, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007059.step1.sv-balance-merge.json",
+    "TD-TC-007059.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007060",
+   "display_id": "BR18_TS26_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Balance Merge (card issuer declines) → declined (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007060.json"
+   ]
+  },
+  {
+   "id": "TC-007061",
+   "display_id": "BR18_TS27_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Balance Merge → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007061.json"
+   ]
+  },
+  {
+   "id": "TC-007062",
+   "display_id": "BR18_TS27_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Balance Merge, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007062.step1.sv-balance-merge.json",
+    "TD-TC-007062.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007063",
+   "display_id": "BR18_TS27_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Balance Merge (card issuer declines) → declined (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007063.json"
+   ]
+  },
+  {
+   "id": "TC-007064",
+   "display_id": "BR18_TS28_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Balance Merge → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007064.json"
+   ]
+  },
+  {
+   "id": "TC-007065",
+   "display_id": "BR18_TS28_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Balance Merge, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007065.step1.sv-balance-merge.json",
+    "TD-TC-007065.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007066",
+   "display_id": "BR18_TS28_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Balance Merge (card issuer declines) → declined (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007066.json"
+   ]
+  },
+  {
+   "id": "TC-007067",
+   "display_id": "BR18_TS29_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Replace Card → approved",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007067.json"
+   ]
+  },
+  {
+   "id": "TC-007068",
+   "display_id": "BR18_TS29_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Replace Card, then Totals Request (totals before/after the flow) → approved",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007068.step1.sv-replace-card.json",
+    "TD-TC-007068.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007070",
+   "display_id": "BR18_TS30_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Replace Card → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007070.json"
+   ]
+  },
+  {
+   "id": "TC-007071",
+   "display_id": "BR18_TS30_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Replace Card, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007071.step1.sv-replace-card.json",
+    "TD-TC-007071.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007072",
+   "display_id": "BR18_TS30_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Replace Card (card issuer declines) → declined (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007072.json"
+   ]
+  },
+  {
+   "id": "TC-007073",
+   "display_id": "BR18_TS31_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Replace Card → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007073.json"
+   ]
+  },
+  {
+   "id": "TC-007074",
+   "display_id": "BR18_TS31_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Replace Card, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007074.step1.sv-replace-card.json",
+    "TD-TC-007074.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007075",
+   "display_id": "BR18_TS31_TC4",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Replace Card (card issuer declines) → declined (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007075.json"
+   ]
+  },
+  {
+   "id": "TC-007076",
+   "display_id": "BR18_TS32_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Replace Card → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007076.json"
+   ]
+  },
+  {
+   "id": "TC-007077",
+   "display_id": "BR18_TS32_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Replace Card, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007077.step1.sv-replace-card.json",
+    "TD-TC-007077.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007078",
+   "display_id": "BR18_TS32_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Replace Card (card issuer declines) → declined (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007078.json"
+   ]
+  },
+  {
+   "id": "TC-007079",
+   "display_id": "BR18_TS33_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Recharge Card → approved",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007079.json"
+   ]
+  },
+  {
+   "id": "TC-007080",
+   "display_id": "BR18_TS33_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Recharge Card, then Totals Request (totals before/after the flow) → approved",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007080.step1.sv-recharge.json",
+    "TD-TC-007080.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007082",
+   "display_id": "BR18_TS34_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Recharge Card → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007082.json"
+   ]
+  },
+  {
+   "id": "TC-007083",
+   "display_id": "BR18_TS34_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Recharge Card, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007083.step1.sv-recharge.json",
+    "TD-TC-007083.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007084",
+   "display_id": "BR18_TS34_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Magnetic Stripe Recharge Card (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007084.json"
+   ]
+  },
+  {
+   "id": "TC-007085",
+   "display_id": "BR18_TS35_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Recharge Card → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007085.json"
+   ]
+  },
+  {
+   "id": "TC-007086",
+   "display_id": "BR18_TS35_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Recharge Card, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007086.step1.sv-recharge.json",
+    "TD-TC-007086.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007087",
+   "display_id": "BR18_TS35_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Recharge Card (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007087.json"
+   ]
+  },
+  {
+   "id": "TC-007088",
+   "display_id": "BR18_TS36_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Recharge Card → approved (support to confirm)",
+   "test_type": "happy_path",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007088.json"
+   ]
+  },
+  {
+   "id": "TC-007089",
+   "display_id": "BR18_TS36_TC2",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Recharge Card, then Totals Request (totals before/after the flow) → approved (support to confirm)",
+   "test_type": "running_total",
+   "polarity": "Positive",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007089.step1.sv-recharge.json",
+    "TD-TC-007089.step2.totals.json"
+   ]
+  },
+  {
+   "id": "TC-007090",
+   "display_id": "BR18_TS36_TC3",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Recharge Card (card issuer declines) → declined (to confirm) (support to confirm)",
+   "test_type": "response_check",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007090.json"
+   ]
+  },
+  {
+   "id": "TC-007091",
+   "display_id": "BR18_TS8_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Contactless Mobile Commerce Device Authorization Only Prompt Code one byte over its documented maximum length (4) → declined (support to confirm)",
+   "test_type": "N-C2",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007091.json"
+   ]
+  },
+  {
+   "id": "TC-007092",
+   "display_id": "BR18_TS31_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Manual / Keyed Replace Card Account Number one byte over its documented maximum length (24) → declined (support to confirm)",
+   "test_type": "N-C2",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007092.json"
+   ]
+  },
+  {
+   "id": "TC-007093",
+   "display_id": "BR18_TS29_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Replace Card Required field Terminal Identifier omitted → declined",
+   "test_type": "N-C1",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007093.json"
+   ]
+  },
+  {
+   "id": "TC-007094",
+   "display_id": "BR18_TS33_TC1",
+   "name": "BUYPASS ATL105 Safeway Stored Value MERCHANT 01 POS Magnetic Stripe Recharge Card Required field Terminal Identifier sent empty → declined",
+   "test_type": "N-C4",
+   "polarity": "Negative",
+   "status": "pending_sme",
+   "test_data_files": [
+    "TD-TC-007094.json"
+   ]
+  }
+ ]
+}

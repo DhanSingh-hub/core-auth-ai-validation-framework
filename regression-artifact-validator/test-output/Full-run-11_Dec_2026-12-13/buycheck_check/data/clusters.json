@@ -1,0 +1,313 @@
+{
+ "K-8d2df38b6d": {
+  "cluster_id": "K-8d2df38b6d",
+  "br": "buycheck_check",
+  "rule_id": "REQ-MSG-007",
+  "pattern": "data-lengths-minus-1-no-separators",
+  "segment": "Standard Message Data Segment",
+  "element": "SegmentLength",
+  "role_family": "original",
+  "instances": 103,
+  "tcs": 103,
+  "files": 103,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "7baf3fd51f88b3b1",
+   "88caaffc8b692dc9",
+   "c72309418f2c6ed2"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Segment 100 Segment Length excludes the Field Separators that Element 84 (p.406) and the Segment 100 table (p.223) count; same generator pattern in every program.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-6ab45bc370": {
+  "cluster_id": "K-6ab45bc370",
+  "br": "buycheck_check",
+  "rule_id": "REQ-PRS-002",
+  "pattern": "approval-number-on-original-purchase:tt=0",
+  "segment": "Standard Message Data Segment",
+  "element": "ApprovalNumber",
+  "role_family": "original",
+  "instances": 64,
+  "tcs": 64,
+  "files": 64,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "c6bff4d1659b713b",
+   "2c2159c12bfda68e",
+   "401096d5ee4eac75"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "A new purchase carries an Approval Number, so per Element 5 (p.368) the Purchase Request is treated as preauthorized and is not authorized online.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-26db9c0c53": {
+  "cluster_id": "K-26db9c0c53",
+  "br": "buycheck_check",
+  "rule_id": "REQ-VI-034",
+  "pattern": "039:date-format",
+  "segment": "Variable Information Data Segment",
+  "element": "VariableInformation",
+  "role_family": "original",
+  "instances": 4,
+  "tcs": 4,
+  "files": 4,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "21f267c5141c05bd",
+   "ac8c70643dec1226"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Table 039 value is not a valid DDMMCCYY date (p.583).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-6517c3e78b": {
+  "cluster_id": "K-6517c3e78b",
+  "br": "buycheck_check",
+  "rule_id": "REQ-MSG-007",
+  "pattern": "data-lengths-minus-1-no-separators",
+  "segment": "Standard Message Data Segment",
+  "element": "SegmentLength",
+  "role_family": "follow-up",
+  "instances": 24,
+  "tcs": 24,
+  "files": 24,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "4c23c86294ff3abb",
+   "efed9b18c461185e",
+   "4a09a5d98513cc58"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Segment 100 Segment Length excludes the Field Separators that Element 84 (p.406) and the Segment 100 table (p.223) count; same generator pattern in every program.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-05aa4838dd": {
+  "cluster_id": "K-05aa4838dd",
+  "br": "buycheck_check",
+  "rule_id": "REQ-TOT-010",
+  "pattern": "missing",
+  "segment": "Totals Data Segment",
+  "element": "Password",
+  "role_family": "follow-up",
+  "instances": 12,
+  "tcs": 12,
+  "files": 12,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "90498384cf715368",
+   "2d93fc8aadf50351"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The Totals Request has no Password although Element 65 (p.396) requires it for a totals request.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-6e7d26de8c": {
+  "cluster_id": "K-6e7d26de8c",
+  "br": "buycheck_check",
+  "rule_id": "REQ-VI-002",
+  "pattern": "length-mismatch",
+  "segment": "Variable Information Data Segment",
+  "element": "VariableInformationLength",
+  "role_family": "original",
+  "instances": 4,
+  "tcs": 4,
+  "files": 4,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "0546248941eb152e",
+   "045255ac356c526f"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Variable Information Length differs from the length of its own Variable Information (e.g. 002 for 4 characters).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-16a59f4783": {
+  "cluster_id": "K-16a59f4783",
+  "br": "buycheck_check",
+  "rule_id": "REQ-LIF-015",
+  "pattern": "local-date-time-on-6",
+  "segment": "Standard Message Data Segment",
+  "element": "LocalDateandLocalTime",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "71a3ce2cf4b3aeba"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Local Date and Local Time is sent on a transaction that is not a POS/CAT capture, time-out reversal or debit cancellation (Element 49, p.388); no program section of 2026-5 adds other uses.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-e6a42191da": {
+  "cluster_id": "K-e6a42191da",
+  "br": "buycheck_check",
+  "rule_id": "REQ-PRS-002",
+  "pattern": "approval-number-on-original-purchase:tt=6",
+  "segment": "Standard Message Data Segment",
+  "element": "ApprovalNumber",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "1d82a2f8b343da75"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "A new purchase carries an Approval Number, so per Element 5 (p.368) the Purchase Request is treated as preauthorized and is not authorized online.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-a9f7ca6b7f": {
+  "cluster_id": "K-a9f7ca6b7f",
+  "br": "buycheck_check",
+  "rule_id": "REQ-LIF-015",
+  "pattern": "local-date-time-on-B",
+  "segment": "Standard Message Data Segment",
+  "element": "LocalDateandLocalTime",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "409cd13983e00513"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Local Date and Local Time is sent on a transaction that is not a POS/CAT capture, time-out reversal or debit cancellation (Element 49, p.388); no program section of 2026-5 adds other uses.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-dcffb9d176": {
+  "cluster_id": "K-dcffb9d176",
+  "br": "buycheck_check",
+  "rule_id": "REQ-LIF-015",
+  "pattern": "local-date-time-on-7",
+  "segment": "Standard Message Data Segment",
+  "element": "LocalDateandLocalTime",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "1d52e9368a896aa7"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Local Date and Local Time is sent on a transaction that is not a POS/CAT capture, time-out reversal or debit cancellation (Element 49, p.388); no program section of 2026-5 adds other uses.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-4f66ffc2bc": {
+  "cluster_id": "K-4f66ffc2bc",
+  "br": "buycheck_check",
+  "rule_id": "REQ-LIF-015",
+  "pattern": "local-date-time-on-8",
+  "segment": "Standard Message Data Segment",
+  "element": "LocalDateandLocalTime",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "231c76ab3632d5ad"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Local Date and Local Time is sent on a transaction that is not a POS/CAT capture, time-out reversal or debit cancellation (Element 49, p.388); no program section of 2026-5 adds other uses.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-a233f79a9d": {
+  "cluster_id": "K-a233f79a9d",
+  "br": "buycheck_check",
+  "rule_id": "REQ-LIF-015",
+  "pattern": "local-date-time-on-S",
+  "segment": "Standard Message Data Segment",
+  "element": "LocalDateandLocalTime",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "331df45cfde53c47"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Local Date and Local Time is sent on a transaction that is not a POS/CAT capture, time-out reversal or debit cancellation (Element 49, p.388); no program section of 2026-5 adds other uses.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-951b01f294": {
+  "cluster_id": "K-951b01f294",
+  "br": "buycheck_check",
+  "rule_id": "REQ-LIF-015",
+  "pattern": "local-date-time-on-E",
+  "segment": "Standard Message Data Segment",
+  "element": "LocalDateandLocalTime",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "cb1f58aa27129a74"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Local Date and Local Time is sent on a transaction that is not a POS/CAT capture, time-out reversal or debit cancellation (Element 49, p.388); no program section of 2026-5 adds other uses.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-fb778fbcd3": {
+  "cluster_id": "K-fb778fbcd3",
+  "br": "buycheck_check",
+  "rule_id": "REQ-LIF-015",
+  "pattern": "local-date-time-on-A",
+  "segment": "Standard Message Data Segment",
+  "element": "LocalDateandLocalTime",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "de38cdf75da2f421"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Local Date and Local Time is sent on a transaction that is not a POS/CAT capture, time-out reversal or debit cancellation (Element 49, p.388); no program section of 2026-5 adds other uses.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-dc5531a18f": {
+  "cluster_id": "K-dc5531a18f",
+  "br": "buycheck_check",
+  "rule_id": "REQ-LIF-015",
+  "pattern": "local-date-time-on-3",
+  "segment": "Standard Message Data Segment",
+  "element": "LocalDateandLocalTime",
+  "role_family": "original",
+  "instances": 31,
+  "tcs": 31,
+  "files": 31,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "23aed91f4f4ca5ea",
+   "06b81179cb4e7732",
+   "0aa753276450ed72"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Local Date and Local Time is sent on a transaction that is not a POS/CAT capture, time-out reversal or debit cancellation (Element 49, p.388); no program section of 2026-5 adds other uses.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ }
+}

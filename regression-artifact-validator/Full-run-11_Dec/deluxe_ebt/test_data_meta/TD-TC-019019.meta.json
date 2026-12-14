@@ -1,0 +1,828 @@
+{
+  "configurationVersion": "1.0",
+  "specification": "ATL105",
+  "generatedAt": "2026-12-10T14:51:19.075000+00:00",
+  "testCaseId": "TC-019019",
+  "testCaseName": "BUYPASS ATL105 Deluxe EBT MERCHANT 01 POS Manual / Keyed Purchase/Capture with optional EBT Data Segment → approved (support to confirm)",
+  "flowId": null,
+  "step": null,
+  "role": null,
+  "scenarioId": "TS-ATL105-EBT-DELUXE-PURCHASE-MANUAL",
+  "requirementId": "BR-E684DD5B",
+  "sourceRuleId": null,
+  "sourcePage": 512,
+  "sourceDocumentId": "SRC-ATL105-PDF-001",
+  "messageFamily": "Financial Transaction Request",
+  "scenarioType": "positive",
+  "priority": null,
+  "negativeClass": null,
+  "violatedElementName": null,
+  "qeCoverage": {
+    "qeFields": 2,
+    "totalFields": 31,
+    "ratio": 0.0645
+  },
+  "dataSections": {
+    "1": {
+      "elements": [
+        "MessageFormatVersionIdentifier",
+        "NumberofSegments"
+      ]
+    },
+    "2": {
+      "segments": [
+        "100"
+      ],
+      "source": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "position": 0
+      }
+    },
+    "3": {
+      "segments": [
+        "103",
+        "111"
+      ],
+      "source": {
+        "rule": "CH12-SEGMENT-MATRIX",
+        "page": 219,
+        "position": 2
+      }
+    }
+  },
+  "fields": [
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "SegmentType",
+      "specElementName": "Segment Type",
+      "nameSource": "derived_stripped",
+      "value": "100",
+      "dataSource": "spec_derived",
+      "provisional": false,
+      "sourceSamples": [],
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      }
+    },
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "InformationByte",
+      "specElementName": "Information Byte",
+      "nameSource": "derived_stripped",
+      "value": "0",
+      "dataSource": "qe_sample_observed",
+      "provisional": true,
+      "sourceSamples": [
+        "platform/Bypass/specs/ATL105/test_data/atl105_test_data.json 'Information Byte' (qe_sample; sample-run (Copilot, dev approval); 2026-10-08T15:10:01.733022+00:00)"
+      ],
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      }
+    },
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "TerminalIdentifier",
+      "specElementName": "Terminal Identifier",
+      "nameSource": "derived_stripped",
+      "value": "JX41894821001",
+      "dataSource": "platform_default",
+      "provisional": true,
+      "sourceSamples": [],
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      }
+    },
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "PromptCode",
+      "specElementName": "Prompt Code",
+      "nameSource": "derived_stripped",
+      "value": "0073",
+      "dataSource": "spec_derived",
+      "provisional": true,
+      "sourceSamples": [],
+      "reshapedInto": "PromptCode",
+      "note": "CONSTRAINT_RULE_UNDEFINED: element '78' ('Prompt Code') has no DEFINED length rule (UNRESOLVED_KB_GAP) — see docs/client-inputs/CLIENT_INPUT_REGISTER.md; max_length=4 is one arbitrary catalog pick, not length-verifiable",
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      }
+    },
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "AccountNumber",
+      "specElementName": "Account Number",
+      "nameSource": "derived_stripped",
+      "value": "651429171016385093953645",
+      "dataSource": "TODO_CLIENT_VALUE",
+      "provisional": true,
+      "sourceSamples": [],
+      "note": "client card profile for network DELUXE, program EBT",
+      "provisionalBasis": "format-only stand-in; client card profile required",
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      },
+      "valueSubstitution": "awaiting_client_value"
+    },
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "CardDiscretionaryBlockData",
+      "specElementName": "Card Discretionary Block Data",
+      "nameSource": "derived_stripped",
+      "value": "0827",
+      "dataSource": "TODO_CLIENT_VALUE",
+      "provisional": true,
+      "sourceSamples": [],
+      "note": "expiration date MMYY (keyed entry) of the client's test card, together with its Account Number",
+      "provisionalBasis": "format-only stand-in (expiration date MMYY); client card profile required",
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      },
+      "valueSubstitution": "awaiting_client_value"
+    },
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "EncryptedPINBlockData",
+      "specElementName": "Encrypted PIN Block Data",
+      "nameSource": "derived_stripped",
+      "value": "6602AC8AACDBEBFEBE7734CB3108D843D559",
+      "dataSource": "TODO_CLIENT_VALUE",
+      "provisional": true,
+      "sourceSamples": [],
+      "note": "value from the client's PIN encryption device / test key profile",
+      "provisionalBasis": "format-only stand-in using content codec hex (the element's own description); awaiting client/device value, not evidence",
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      },
+      "valueSubstitution": "awaiting_client_value"
+    },
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "PumpLaneNumber",
+      "specElementName": "Pump/Lane Number",
+      "nameSource": "derived_stripped",
+      "value": "1",
+      "dataSource": "client_supplied",
+      "provisional": false,
+      "sourceSamples": [],
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      }
+    },
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "FuelPurchaseAmount",
+      "specElementName": "Fuel Purchase Amount",
+      "nameSource": "derived_stripped",
+      "value": "1",
+      "dataSource": "client_supplied",
+      "provisional": false,
+      "sourceSamples": [],
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      }
+    },
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "NonfuelAmount",
+      "specElementName": "Nonfuel Amount",
+      "nameSource": "derived_stripped",
+      "value": "1500",
+      "dataSource": "spec_derived",
+      "provisional": false,
+      "sourceSamples": [],
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      }
+    },
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "TaxAmount",
+      "specElementName": "Tax Amount",
+      "nameSource": "derived_stripped",
+      "value": "1",
+      "dataSource": "client_supplied",
+      "provisional": false,
+      "sourceSamples": [],
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      }
+    },
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "CashAmount",
+      "specElementName": "Cash Amount",
+      "nameSource": "derived_stripped",
+      "value": "1",
+      "dataSource": "client_supplied",
+      "provisional": false,
+      "sourceSamples": [],
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      }
+    },
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "SequenceNumber",
+      "specElementName": "Sequence Number",
+      "nameSource": "derived_stripped",
+      "value": "190191",
+      "dataSource": "generated",
+      "provisional": false,
+      "sourceSamples": [],
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      }
+    },
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "ApprovalNumber",
+      "specElementName": "Approval Number",
+      "nameSource": "derived_stripped",
+      "value": "EBW614",
+      "dataSource": "platform_default",
+      "provisional": true,
+      "sourceSamples": [],
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      }
+    },
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "LocalDateandLocalTime",
+      "specElementName": "Local Date and Local Time",
+      "nameSource": "derived_stripped",
+      "value": "0615251430",
+      "dataSource": "client_supplied",
+      "provisional": false,
+      "sourceSamples": [],
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      }
+    },
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "PartialApprovalIndicator",
+      "specElementName": "Partial Approval Indicator",
+      "nameSource": "derived_stripped",
+      "value": "1",
+      "dataSource": "qe_sample_observed",
+      "provisional": true,
+      "sourceSamples": [
+        "platform/Bypass/specs/ATL105/test_data/atl105_test_data.json 'Partial Approval Indicator' (qe_sample; sample-run (Copilot, dev approval); 2026-10-08T15:10:01.733022+00:00)"
+      ],
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      }
+    },
+    {
+      "segment": "100",
+      "segmentFriendlyName": "Standard Message Data Segment",
+      "element": "SegmentLength",
+      "specElementName": "Segment Length",
+      "nameSource": "derived_stripped",
+      "value": "118",
+      "dataSource": "spec_derived",
+      "provisional": true,
+      "sourceSamples": [],
+      "note": "SEGMENT_LENGTH_PROVISIONAL: Account Number's own separator ('=' Track 2 / '^' Track 1 instead of a Field Separator when swiped, p.356-359/364) depends on card entry mode, which composed test data does not model yet — computed using the default Field-Separator convention only, flagged provisional; SEGMENT_LENGTH_WITH_STAND_INS: computed with the sent stand-in values of AccountNumber, CardDiscretionaryBlockData, EncryptedPINBlockData; recompute when a substituted value has a different length (meta.valueSubstitutions)",
+      "dataSection": "2",
+      "dataSectionSource": {
+        "rule": "Financial Transaction Request",
+        "page": 167,
+        "basis": "named in Financial Transaction Request's (p.167) own Data Section No. 2 clause",
+        "position": 0
+      }
+    },
+    {
+      "segment": "103",
+      "segmentFriendlyName": "EBT Data Segment",
+      "element": "SegmentType",
+      "specElementName": "Segment Type",
+      "nameSource": "derived_stripped",
+      "value": "103",
+      "dataSource": "spec_derived",
+      "provisional": false,
+      "sourceSamples": [],
+      "dataSection": "3",
+      "dataSectionSource": {
+        "rule": "CH12-SEGMENT-MATRIX",
+        "page": 219,
+        "basis": "named in CH12-SEGMENT-MATRIX's (p.219) own Data Section No. 3 clause",
+        "position": 2
+      }
+    },
+    {
+      "segment": "103",
+      "segmentFriendlyName": "EBT Data Segment",
+      "element": "ClerkID",
+      "specElementName": "Clerk ID",
+      "nameSource": "derived_stripped",
+      "value": "1",
+      "dataSource": "client_supplied",
+      "provisional": false,
+      "sourceSamples": [],
+      "dataSection": "3",
+      "dataSectionSource": {
+        "rule": "CH12-SEGMENT-MATRIX",
+        "page": 219,
+        "basis": "named in CH12-SEGMENT-MATRIX's (p.219) own Data Section No. 3 clause",
+        "position": 2
+      }
+    },
+    {
+      "segment": "103",
+      "segmentFriendlyName": "EBT Data Segment",
+      "element": "VoucherID",
+      "specElementName": "Voucher ID",
+      "nameSource": "derived_stripped",
+      "value": "3443983018",
+      "dataSource": "platform_default",
+      "provisional": true,
+      "sourceSamples": [],
+      "dataSection": "3",
+      "dataSectionSource": {
+        "rule": "CH12-SEGMENT-MATRIX",
+        "page": 219,
+        "basis": "named in CH12-SEGMENT-MATRIX's (p.219) own Data Section No. 3 clause",
+        "position": 2
+      }
+    },
+    {
+      "segment": "103",
+      "segmentFriendlyName": "EBT Data Segment",
+      "element": "WICDiscountAmount",
+      "specElementName": "WIC Discount Amount",
+      "nameSource": "derived_stripped",
+      "value": "0000000000000000000000000000000042697534",
+      "dataSource": "platform_default",
+      "provisional": true,
+      "sourceSamples": [],
+      "dataSection": "3",
+      "dataSectionSource": {
+        "rule": "CH12-SEGMENT-MATRIX",
+        "page": 219,
+        "basis": "named in CH12-SEGMENT-MATRIX's (p.219) own Data Section No. 3 clause",
+        "position": 2
+      }
+    },
+    {
+      "segment": "103",
+      "segmentFriendlyName": "EBT Data Segment",
+      "element": "WICProductData",
+      "specElementName": "WIC Product Data",
+      "nameSource": "derived_stripped",
+      "value": "Y2V7GIGC19GIJ06LVKE8RFF9W9L87954BVC00BCZJ3ECT8QF1RFSS5VZC51Z8VYS7EFZQOF49YQPIU3X66HVHW4HJL6AO4IR17EZSACCKZ8ECQGIL1R0RJRN8HTRXOPO7TRWND5F52NXP5JI79C0HO7GSIUH28JWOSURA0NXQZRTE9WC2SPUW3BCMG7U634NMAGEG8CF1WBVGPR5JZL1SLNFPYCOBZCVKAGW5QEJLAQ2BGTAVG1GQCRIN0XV8HHDAWCNEQD2YGCE8J8ROBFSTT15VHV29L4N3XL8YK4Z5F761JLM53881MKLSNHYYLJH4HA9BH1AKH4BWCO3EKH5VUJ3CHJ3FWKHBIT7WHKMK49PJ93T6BCCH84XOFX4RTTECKOO0QCLGVRDWHT8CWWMZIALON04HBN4NS3S8XVWBTSY6GZOJ6S4MHBAQBS8ZR1SBWRGY4E9S45Y90P1GW4C18JG1SNVPAC5X82ZL8X5HT2MH0BVQJHLX5EWATYUYOVCCDIDQEH3HEB4Q06D0T44NEAV5ZHGWSJMVG0NAHY54HT7D5Z2JBU8HGQH9F57SPRC711NEQMOLKWNNW6KP84DIDA5RZVMUTSGCBFQYDCHGCIPSAACCQD4IDQ7N4IID108YNJDGLC0F7EQ7CP51YV14IXMHA8PXRNEIBV4UDRANTSTD3WUG9LZCAA5BO2GLM1XLOJ16Q4PHX93AAX16J44TAO7Q0GR8O1Z1VKFZ8ZYHLO26U7C5YDC6Q0S1AIN6XNWFAKI5VD2EP4B832P5Z2PIQHMP3GKRL28Q1B4QD7TLYYHULCWF6XAZ3AZ9ZJJOHDG1JHWRPI7VKDFYXKW55BJCUUN5RJS4S08AX86X1CMNUYBSIAIZO5FJJAYDRZSXQMYBBVCM1SZJ8AI9YDURFUTNAMLJ8DCY70K895S4OQLUPAUJGGBP6PL00EA1USDY69CEF8SQAVE2R6SIQJ50HPO1A5E7R5LATZUSA4UYVB2HX2K96M65WKBST6AT3NWZBDP3I3UYLSM07RUD6F66SUSB1QCMG77RD68WF0L3TD86GB0CZ1UAAPE0ITU81JN23RO5L7EB8MSN9A0J67DVUXZ7MRI0V7SC3UCG8LC0DFSBNNMJ8BCX960Q352ZWJDRNFJAWEOZN7QZN8NZJBF1XBXIGCHD4WFXNO66AYC758T46TIP98JCB3F529Y4K1G4PPPWYLKAC7WVJRYPD0CUB3DHYPYTFU1QH2GV4U934D3CNRQTLTBU0VSGH6FFX3TM1LQLVNMURBIFQ8RJMUINQG7TJHR97E9IIFA4HE2MLAP4MWC4R805X91QPYJ9TYXX8XR0OU3EBYX20DOE35B29GVG86YUV3PCRVFEFM63NJBKOIRAGWMCXKRD7MDG7IYTXMNY67TEE63CSFLPU2NZH8WI2EGR0VNA0VT1S06SFQBJYKSR6EEWR3S56OWDASMPNW4VWIAYBUAOAWQY48EDW578OZ2F02CRPQ73USNX38NOJQ2P9KBDWEDJBDPMWITWTDKHDTBNU4XCS15NEN46SADDNWZL2UVCCZUXZV4XMF973A4571V0Y0K84P4A172IO2O2YK54RCJWY8VU5RP1IJ9GRH1F5TJZNABA8F70T0UQP0R7GRE97YFXB5QLHOCIBP7BQW1GQDO73Q3IYJQ5WMVAPK7QFK004B3AZCCQWFZX3BVOD3VNQ11WKYYWIOJWWDAVYO9C58S3HRIYIE6SEISGNUNGLU8IFJ14RJFCYUDH3G2UJU2E1795ESXN5Z3E0Q440H7RNL8FDJQDGDVT9C6TQ4RXC6JI1HVTJNKA3H4UIVDE8T50ZH7FWI039XEOIQTLBCKHVOHOZ0HT8VJG2UPPG28E42E95X2FRT0JOUGIC0LVYPL2OHMFH7HS7IMF79C5S3C8M9HBVQSBT6VMFKDRH0WNCBBHET5XYX8YG46P2E9F75JA2087KTBWRTZWU7H23PEF2PQYQS5UJL0RRY74OF19LYVDC3JFSE0O7XBEAWK4DHPBF8HTA5G69ZBGTYB37NGKJ2O2YBBDYOOYYH32FJ2NYDDXOBEPZ4Z88UY8TJSDXLL4N7FJNBI0U1OUE7XVVSQ00UNIRNB4GL7D9LY18M0DZ0NHG5B1HDDQBM9T7FL9S2QG2P4D6NS0L10RLHFRMA40SU4KAX63UV1BKGZE4USS0FEXHFLWA4JCXGOOC3MPJL0RFHCFIYCLYM0X5LUAWYL82YMGVE44UYZF3NAP2MSD3EO9MBBSXSKJS38LWDRESTGSEU1GF08V2ROVF1IFGPEJD7WR1LPHIMVNWSYGEU0KL2PMC9IRSP72PB232WY2R9XDWPH43MJCILB765VN2IB62J5T5D5F2K531U83Y2TIGS5PP9MCL5WHSW4D1WA3QN161G7XVIIST6LWWTP4V2ZN2GQKXVZSKBCGR1UOY5ZKOI4BJV2BRO1WMK58NW5L6YHA3G0SFB78O6C35NPD2VTJBE782F3NIQWDCQIEBDMS606ISC7JIY9Y69JZTWDR6FE45ZWSQTZ4XZ2D7AL5WAWS8YDZG9D1NNJG739JSXA2U9RTEMYQSA3PIPA5T2RPRPWBJAW4F582UJX8U235WHC7XXC73IPSBI74DDSMHXNCU7PLJNMDVVWPXALARI1G11JLEEUMWBVIJUOTM72EQHUJ8H3LQDSDQDB3SHGM316788ZVW4PXCXVPZG8MGUJTQ9JERIB5JPAWZ2VVRU68B0FQDOXZHKCGMC9CV4J37W82VRBI0U4CAPM9CL3RJES0XX636D5LHW5GGRLFD55ATEKAUL3LJGGELG67CZND40AHV5G9PQETY32RQL6UN1FAG5ZTGVSCGPJLI8K30LIOCGJ9DWYQ73C0DE2R1II2P1G0X7R7XCTZHBC19N6XU6DN8L1PAF8HJIKVTCPG8NWZ0DJ3NH3M8KWDM2NJ55C7EFMMOQ1YD5WMO9TBQZV45WFJ5584JP7APZXE",
+      "dataSource": "platform_default",
+      "provisional": true,
+      "sourceSamples": [],
+      "dataSection": "3",
+      "dataSectionSource": {
+        "rule": "CH12-SEGMENT-MATRIX",
+        "page": 219,
+        "basis": "named in CH12-SEGMENT-MATRIX's (p.219) own Data Section No. 3 clause",
+        "position": 2
+      }
+    },
+    {
+      "segment": "103",
+      "segmentFriendlyName": "EBT Data Segment",
+      "element": "SegmentLength",
+      "specElementName": "Segment Length",
+      "nameSource": "derived_stripped",
+      "value": "3066",
+      "dataSource": "spec_derived",
+      "provisional": false,
+      "sourceSamples": [],
+      "note": "ATTR-84 (p.399): calculated from this segment's own rendered bytes plus Field Separators",
+      "dataSection": "3",
+      "dataSectionSource": {
+        "rule": "CH12-SEGMENT-MATRIX",
+        "page": 219,
+        "basis": "named in CH12-SEGMENT-MATRIX's (p.219) own Data Section No. 3 clause",
+        "position": 2
+      }
+    },
+    {
+      "segment": "111",
+      "segmentFriendlyName": "Variable Information Data Segment",
+      "element": "SegmentType",
+      "specElementName": "Segment Type",
+      "nameSource": "derived_stripped",
+      "value": "111",
+      "dataSource": "spec_derived",
+      "provisional": false,
+      "sourceSamples": [],
+      "dataSection": "3",
+      "dataSectionSource": {
+        "rule": "CH12-SEGMENT-MATRIX",
+        "page": 219,
+        "basis": "named in CH12-SEGMENT-MATRIX's (p.219) own Data Section No. 3 clause",
+        "position": 6
+      }
+    },
+    {
+      "segment": "111",
+      "segmentFriendlyName": "Variable Information Data Segment",
+      "element": "VariableInformationIndicator",
+      "specElementName": "Variable Information Indicator",
+      "nameSource": "derived_stripped",
+      "value": "005",
+      "dataSource": "spec_derived",
+      "provisional": false,
+      "sourceSamples": [],
+      "foldedInto": "VariableInformationSection",
+      "dataSection": "3",
+      "dataSectionSource": {
+        "rule": "CH12-SEGMENT-MATRIX",
+        "page": 219,
+        "basis": "named in CH12-SEGMENT-MATRIX's (p.219) own Data Section No. 3 clause",
+        "position": 6
+      }
+    },
+    {
+      "segment": "111",
+      "segmentFriendlyName": "Variable Information Data Segment",
+      "element": "VariableInformationLength",
+      "specElementName": "Variable Information Length",
+      "nameSource": "derived_stripped",
+      "value": "003",
+      "dataSource": "spec_derived",
+      "provisional": false,
+      "sourceSamples": [],
+      "foldedInto": "VariableInformationSection",
+      "dataSection": "3",
+      "dataSectionSource": {
+        "rule": "CH12-SEGMENT-MATRIX",
+        "page": 219,
+        "basis": "named in CH12-SEGMENT-MATRIX's (p.219) own Data Section No. 3 clause",
+        "position": 6
+      }
+    },
+    {
+      "segment": "111",
+      "segmentFriendlyName": "Variable Information Data Segment",
+      "element": "VariableInformation",
+      "specElementName": "Variable Information",
+      "nameSource": "derived_stripped",
+      "value": "011",
+      "dataSource": "spec_derived",
+      "provisional": false,
+      "sourceSamples": [],
+      "foldedInto": "VariableInformationSection",
+      "dataSection": "3",
+      "dataSectionSource": {
+        "rule": "CH12-SEGMENT-MATRIX",
+        "page": 219,
+        "basis": "named in CH12-SEGMENT-MATRIX's (p.219) own Data Section No. 3 clause",
+        "position": 6
+      }
+    },
+    {
+      "segment": "111",
+      "segmentFriendlyName": "Variable Information Data Segment",
+      "element": "VariableInformationIndicator",
+      "specElementName": "Variable Information Indicator [2]",
+      "nameSource": "derived_stripped",
+      "value": "031",
+      "dataSource": "spec_derived",
+      "provisional": false,
+      "sourceSamples": [],
+      "foldedInto": "VariableInformationSection",
+      "dataSection": "3",
+      "dataSectionSource": {
+        "rule": "CH12-SEGMENT-MATRIX",
+        "page": 219,
+        "basis": "named in CH12-SEGMENT-MATRIX's (p.219) own Data Section No. 3 clause",
+        "position": 6
+      }
+    },
+    {
+      "segment": "111",
+      "segmentFriendlyName": "Variable Information Data Segment",
+      "element": "VariableInformationLength",
+      "specElementName": "Variable Information Length [2]",
+      "nameSource": "derived_stripped",
+      "value": "002",
+      "dataSource": "spec_derived",
+      "provisional": false,
+      "sourceSamples": [],
+      "foldedInto": "VariableInformationSection",
+      "dataSection": "3",
+      "dataSectionSource": {
+        "rule": "CH12-SEGMENT-MATRIX",
+        "page": 219,
+        "basis": "named in CH12-SEGMENT-MATRIX's (p.219) own Data Section No. 3 clause",
+        "position": 6
+      }
+    },
+    {
+      "segment": "111",
+      "segmentFriendlyName": "Variable Information Data Segment",
+      "element": "VariableInformation",
+      "specElementName": "Variable Information [2]",
+      "nameSource": "derived_stripped",
+      "value": "12",
+      "dataSource": "platform_default",
+      "provisional": true,
+      "sourceSamples": [],
+      "foldedInto": "VariableInformationSection",
+      "dataSection": "3",
+      "dataSectionSource": {
+        "rule": "CH12-SEGMENT-MATRIX",
+        "page": 219,
+        "basis": "named in CH12-SEGMENT-MATRIX's (p.219) own Data Section No. 3 clause",
+        "position": 6
+      }
+    },
+    {
+      "segment": "111",
+      "segmentFriendlyName": "Variable Information Data Segment",
+      "element": "SegmentLength",
+      "specElementName": "Segment Length",
+      "nameSource": "derived_stripped",
+      "value": "026",
+      "dataSource": "spec_derived",
+      "provisional": false,
+      "sourceSamples": [],
+      "note": "ATTR-84 (p.399): calculated from this segment's own rendered bytes plus Field Separators",
+      "dataSection": "3",
+      "dataSectionSource": {
+        "rule": "CH12-SEGMENT-MATRIX",
+        "page": 219,
+        "basis": "named in CH12-SEGMENT-MATRIX's (p.219) own Data Section No. 3 clause",
+        "position": 6
+      }
+    },
+    {
+      "segment": "DS1",
+      "segmentFriendlyName": "Data Section No. 1",
+      "element": "MessageFormatVersionIdentifier",
+      "specElementName": "MessageFormatVersionIdentifier",
+      "nameSource": "spec_element_name",
+      "value": "ATL105",
+      "dataSource": "spec_derived",
+      "provisional": false,
+      "sourceSamples": [],
+      "dataSection": "1",
+      "note": "ELEMENT-55-PROCESSING-RULES (p.391); value: ATTR-55 definition (valid values) (p.391)"
+    },
+    {
+      "segment": "DS1",
+      "segmentFriendlyName": "Data Section No. 1",
+      "element": "NumberofSegments",
+      "specElementName": "NumberofSegments",
+      "nameSource": "spec_element_name",
+      "value": "03",
+      "dataSource": "spec_derived",
+      "provisional": false,
+      "sourceSamples": [],
+      "dataSection": "1",
+      "note": "Financial Transaction Request (p.167); value: Financial Transaction Request (p.167)"
+    }
+  ],
+  "unavailableFields": [
+    {
+      "segment": "103",
+      "element": "EBT Program Data",
+      "friendly": "EBTProgramData",
+      "reason": "DERIVED_AT_WIRE_ENCODING: 'EBT Program Data''s own spec text defines its value as computed from other rendered content (e.g. segment/element lengths), never synthesized — computed separately by shared/segment_length.py from this segment's own rendered bytes, not by per-field value fill",
+      "dataSource": "spec_derived"
+    }
+  ],
+  "unavailableSegments": [
+    {
+      "segment": "101",
+      "specSegmentName": "Fleet Data Segment",
+      "fieldCount": 18,
+      "reason": "NOT_APPLICABLE: 'Sent only on transactions requiring fleet data.' (p.168) [BR-226-1]",
+      "decision": "NOT_APPLICABLE",
+      "kbRuleIds": [
+        "BR-226-1"
+      ]
+    },
+    {
+      "segment": "102",
+      "specSegmentName": "Product Code Data Segment",
+      "fieldCount": 9,
+      "reason": "NOT_APPLICABLE: 'Sent only on transactions requiring product data.' (p.168)",
+      "decision": "NOT_APPLICABLE",
+      "kbRuleIds": []
+    },
+    {
+      "segment": "104",
+      "specSegmentName": "Purchase Card Data Segment",
+      "fieldCount": 10,
+      "reason": "NOT_APPLICABLE: 'purchase card data.' (p.168)",
+      "decision": "NOT_APPLICABLE",
+      "kbRuleIds": []
+    },
+    {
+      "segment": "108",
+      "specSegmentName": "Loyalty Card Data Segment",
+      "fieldCount": 15,
+      "reason": "NOT_APPLICABLE: 'This section describes Data Segment No. 108, Loyalty Card Data Segment.' (p.238)",
+      "decision": "NOT_APPLICABLE",
+      "kbRuleIds": []
+    },
+    {
+      "segment": "110",
+      "specSegmentName": "Check Data Segment",
+      "fieldCount": 12,
+      "reason": "NOT_APPLICABLE: 'This section describes Data Segment No. 110, Check Data Segment.' (p.242)",
+      "decision": "NOT_APPLICABLE",
+      "kbRuleIds": []
+    },
+    {
+      "segment": "113",
+      "specSegmentName": "ECA/ TeleCheck Data Segment Format ®",
+      "fieldCount": 9,
+      "reason": "NOT_APPLICABLE: 'This section describes Data Segment No. 113, ECA/ TeleCheck Data Segment.' (p.249)",
+      "decision": "NOT_APPLICABLE",
+      "kbRuleIds": []
+    },
+    {
+      "segment": "114",
+      "specSegmentName": "SKU Data Segment",
+      "fieldCount": 3,
+      "reason": "NOT_APPLICABLE: 'This section describes Data Segment No. 114, SKU Data Segment.' (p.251)",
+      "decision": "NOT_APPLICABLE",
+      "kbRuleIds": []
+    },
+    {
+      "segment": "123",
+      "specSegmentName": "NFC Payment Tokenization Data Segment",
+      "fieldCount": 10,
+      "reason": "NOT_APPLICABLE: 'It is required on all initial and recurring transactions involving' (p.267) [BR-157-1]",
+      "decision": "NOT_APPLICABLE",
+      "kbRuleIds": [
+        "BR-157-1"
+      ]
+    },
+    {
+      "segment": "135",
+      "specSegmentName": "Moneris Data Segment (Request)",
+      "fieldCount": 3,
+      "reason": "NOT_APPLICABLE: 'This segment contains data required by the Moneris authorizer.' (p.277) [BR-168-7]",
+      "decision": "NOT_APPLICABLE",
+      "kbRuleIds": [
+        "BR-168-7"
+      ]
+    },
+    {
+      "segment": "143",
+      "specSegmentName": "Tax by Product Data Segment",
+      "fieldCount": 13,
+      "reason": "EXCLUDED_BY_SPEC: 'included if instructed by your' (p.168) [BR-206-9]",
+      "decision": "EXCLUDED_BY_SPEC",
+      "kbRuleIds": [
+        "BR-206-9"
+      ]
+    },
+    {
+      "segment": "145",
+      "specSegmentName": "Enhanced Fleet Request",
+      "fieldCount": 3,
+      "reason": "NOT_APPLICABLE: 'The Enhanced Fleet Request Segment contains fleet data that applies to the enhanced fleet' (p.289)",
+      "decision": "NOT_APPLICABLE",
+      "kbRuleIds": []
+    },
+    {
+      "segment": "151",
+      "specSegmentName": "Request InComm OTC Market Basket Data",
+      "fieldCount": 3,
+      "reason": "NOT_APPLICABLE: 'This section describes Data Segment No. 151, Incomm OTC Market Basket Data (Input)' (p.308)",
+      "decision": "NOT_APPLICABLE",
+      "kbRuleIds": []
+    },
+    {
+      "segment": "153",
+      "specSegmentName": "Network Token Data Request",
+      "fieldCount": 3,
+      "reason": "NOT_APPLICABLE: 'When a merchant is entitled to use both First Data provisioned Network Tokens and Auth' (p.310)",
+      "decision": "NOT_APPLICABLE",
+      "kbRuleIds": []
+    },
+    {
+      "segment": "156",
+      "specSegmentName": "EV Charging Data Segment",
+      "fieldCount": 3,
+      "reason": "NOT_APPLICABLE: 'This segment is sent for an EV charging transaction only (EV fuel code in Product Code Segment 102).' (p.318)",
+      "decision": "NOT_APPLICABLE",
+      "kbRuleIds": []
+    }
+  ],
+  "presenceUnknownSegments": [],
+  "sourceBatch": null,
+  "sourceBatchSha256": null,
+  "valueSubstitutions": [
+    {
+      "segment": "100",
+      "element": "Account Number",
+      "wireKey": "AccountNumber",
+      "sentValue": "651429171016385093953645",
+      "kind": "awaiting_client_value",
+      "replaceWith": "client card profile for network DELUXE, program EBT",
+      "basis": "format-only stand-in; client card profile required"
+    },
+    {
+      "segment": "100",
+      "element": "Card Discretionary Block Data",
+      "wireKey": "CardDiscretionaryBlockData",
+      "sentValue": "0827",
+      "kind": "awaiting_client_value",
+      "replaceWith": "expiration date MMYY (keyed entry) of the client's test card, together with its Account Number",
+      "basis": "format-only stand-in (expiration date MMYY); client card profile required"
+    },
+    {
+      "segment": "100",
+      "element": "Encrypted PIN Block Data",
+      "wireKey": "EncryptedPINBlockData",
+      "sentValue": "6602AC8AACDBEBFEBE7734CB3108D843D559",
+      "kind": "awaiting_client_value",
+      "replaceWith": "value from the client's PIN encryption device / test key profile",
+      "basis": "format-only stand-in using content codec hex (the element's own description); awaiting client/device value, not evidence"
+    }
+  ],
+  "testDataId": "TD-TC-019019"
+}

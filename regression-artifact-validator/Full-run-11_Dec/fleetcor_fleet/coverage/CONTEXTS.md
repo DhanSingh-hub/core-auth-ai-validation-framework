@@ -1,0 +1,15 @@
+# Acceptance contexts
+
+Where a transaction is accepted: industry, terminal (a valid terminal combination of the spec's own terminal-profile appendix) and presentation, each sent on the wire in the terminal-profile table. Contexts with status `candidate` wait for SME confirmation: their scenarios are listed (SCENARIOS.md) with no test cases until confirmed. `excluded` / `merged` ones are not built, with the reason.
+
+| Context | Status | Terminal profile | Presentation | Transactions | Test cases | Reason |
+|---|---|---|---|---|---|---|
+| General Retail · attended POS (`GENERAL`) | general | 010+04 Attended on premise Card acceptor-operated ECR (Appendix Q p.693) | 0000 Customer and card present | PURCHASE, AUTH_ONLY, RETURN | 187 | the mapping's own card-present scenarios on the spec's first listed industry |
+| General Retail · attended POS (`GENERAL_RETAIL-ATTENDED`) | merged_into_general | 010+04 Attended on premise Card acceptor-operated ECR (Appendix Q p.693) |   |  | 0 | the general context's own industry and attendance (its themes run on it) |
+| Hospitality · attended POS (`HOSPITALITY-ATTENDED`) | active | 010+04 Attended on premise Card acceptor-operated ECR (Appendix Q p.693) | 0000 Customer and card present | PURCHASE, AUTH_ONLY | 0 |  |
+| Supermarket · attended POS (`SUPERMARKET-ATTENDED`) | active | 010+04 Attended on premise Card acceptor-operated ECR (Appendix Q p.693) | 0000 Customer and card present | PURCHASE, RETURN | 0 |  |
+| Mail Order · attended POS (`MAIL_ORDER-ATTENDED`) | candidate | 010+04 Attended on premise Card acceptor-operated ECR (Appendix Q p.693) | 0000 Customer and card present | PURCHASE, AUTH_ONLY, RETURN | scenarios only - awaiting SME | no verified rule or theme profile binds this industry and attendance: built with baseline tests for SME review |
+| Utilities · attended POS (`UTILITIES-ATTENDED`) | candidate | 010+04 Attended on premise Card acceptor-operated ECR (Appendix Q p.693) | 0000 Customer and card present | PURCHASE, AUTH_ONLY, RETURN | scenarios only - awaiting SME | no verified rule or theme profile binds this industry and attendance: built with baseline tests for SME review |
+| Petroleum · attended POS (`PETROLEUM-ATTENDED`) | active | 010+04 Attended on premise Card acceptor-operated ECR (Appendix Q p.693) | 0000 Customer and card present | PURCHASE, AUTH_ONLY, RETURN | 2 |  |
+| Merchant category 6051 (these) · attended POS (`MCC_6051`) | candidate | 010+04 Attended on premise Card acceptor-operated ECR (Appendix Q p.693) | 0000 Customer and card present | PURCHASE, AUTH_ONLY, RETURN | scenarios only - awaiting SME | the spec names this merchant category but no verified rule binds it to this BR: SME to confirm the context and its rules |
+| Merchant category 6211 (these) · attended POS (`MCC_6211`) | candidate | 010+04 Attended on premise Card acceptor-operated ECR (Appendix Q p.693) | 0000 Customer and card present | PURCHASE, AUTH_ONLY, RETURN | scenarios only - awaiting SME | the spec names this merchant category but no verified rule binds it to this BR: SME to confirm the context and its rules |

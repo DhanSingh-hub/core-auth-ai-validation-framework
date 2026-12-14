@@ -1,0 +1,36 @@
+# Payment completeness
+
+Standard card-authorization risk areas (config/payment_obligations.json) matched to this BR's own KB rules. Nothing is generated from the checklist: a matched rule is tested through the normal techniques; an area with no KB rule is an SME question (domain_gap_candidates.csv).
+
+| Group | Area | Status | Network rules | Tested | Duties met | Shared (DE / OP) rules | Defined in spec |
+|---|---|---|---|---|---|---|---|
+| Card data | pan_validity | partly | 20 | 0 | 0 / 23 | 75 |  |
+| Card data | expiry | partly | 19 | 0 | 0 / 33 | 37 |  |
+| Card data | chip_swipe_fallback | partly | 45 | 0 | 0 / 59 | 1 |  |
+| Card data | track_data | partly | 19 | 0 | 0 / 17 | 21 |  |
+| Card data | commercial_card | partly | 3 | 0 | 0 / 2 | 5 |  |
+| EMV / CVM | emv_data | partly | 15 | 0 | 0 / 17 | 17 |  |
+| EMV / CVM | cvm | partly | 42 | 0 | 0 / 60 | 13 |  |
+| Network rules | transaction_link | partly | 2 | 0 | 0 / 4 | 7 |  |
+| Network rules | stored_credential | partly | 19 | 0 | 0 / 39 | 17 |  |
+| Network rules | auth_hold | gap | 1 | 0 | 0 / 2 | 0 |  |
+| Network rules | incremental | partly | 12 | 0 | 0 / 18 | 1 |  |
+| Network rules | three_ds | partly | 5 | 0 | 0 / 6 | 2 |  |
+| Network rules | cashback | partly | 2 | 0 | 0 / 2 | 7 |  |
+| Network rules | account_verification | gap | 0 | 0 | 0 / 0 | 0 |  |
+| Lifecycle | reversal_void | partly | 50 | 0 | 0 / 64 | 14 |  |
+| Lifecycle | duplicate_resubmission | gap | 7 | 0 | 0 / 10 | 0 |  |
+| Lifecycle | sequence_uniqueness | partly | 11 | 0 | 0 / 11 | 38 |  |
+| Lifecycle | partial_approval | partly | 17 | 0 | 0 / 24 | 11 |  |
+| Lifecycle | split_tender | gap | 3 | 0 | 0 / 3 | 0 |  |
+| Lifecycle | completion_amount | partly | 17 | 0 | 0 / 23 | 13 |  |
+| Ordering | ordering | partly | 9 | 0 | 0 / 10 | 3 |  |
+| Time / offline | store_forward | partly | 60 | 0 | 0 / 68 | 4 |  |
+| Time / offline | timeout | partly | 8 | 0 | 0 / 11 | 1 |  |
+| Time / offline | cut_time | partly | 8 | 0 | 0 / 9 | 4 |  |
+| Security | pan_masking | partly | 15 | 0 | 0 / 17 | 2 |  |
+| Security | data_retention | partly | 2 | 0 | 0 / 2 | 5 |  |
+| Security | key_management | partly | 7 | 0 | 0 / 12 | 21 |  |
+| Security | tokenization | partly | 16 | 0 | 0 / 18 | 45 |  |
+| Hospitality | tip_gratuity | gap | 1 | 0 | 0 / 1 | 0 |  |
+| Hospitality | batch_capture | partly | 3 | 0 | 0 / 4 | 2 |  |

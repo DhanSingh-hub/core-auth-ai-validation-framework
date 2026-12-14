@@ -1,0 +1,55 @@
+== Extraction validation: C:\Users\FB1W4XP\OneDrive - Fiserv Corp\CoreAuth_Framework\core-auth-ai-validation-framework\regression-artifact-validator\specifications\ATL105\docs\specs\BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 1.pdf
+SHA-256 660DB85A28B4DE4CC7FFF9288A1E1D45BA7D26967BD436C5D713252535CCD43F; parse 0.16 s, extract 11.5 s (C# compile adds ~5-15 s on first load)
+Page count: 730 (expected 730, sequential 1..N: True) -> PASS
+Page 1 contains '2026-5': True -> PASS   [Version 2026-5]
+Pages with > 200 characters: 724/730 = 99.2%
+Total characters: 1058919; replacement/control/private-use characters: 0; Catalog /PageLabels present: False
+
+Pages that are empty or near-empty (body text after removing running header/footer):
+  PDF p. 82 (10-3): 0 body chars: ''
+  PDF p. 113 (10-34): 71 body chars: '10.5.1.6 Balance Inquiry Devices must support inquiries by tender type.'
+  PDF p. 158 (10-79): 0 body chars: ''
+  PDF p. 163 (10-84): 0 body chars: ''
+  PDF p. 303 (12-86): 49 body chars: 'Example: “010032|FNAM:JOHN|LNAM:SMITH|ATHN:1234|“'
+  PDF p. 411 (13-71): 67 body chars: 'Processing Rules: Valid Codes/Values: Any valid postal country code'
+  PDF p. 700 (S-3): 0 body chars: ''
+  PDF p. 709 (X-1): 22 body chars: 'Appendix X. Reserved .'
+Pages flagged as possibly garbled (bad chars > 0 or alnum ratio < 0.30):
+  PDF p. 22 (i): badChars=0 alnumRatio=0.26 first line: Table of Contents
+  PDF p. 24 (iii): badChars=0 alnumRatio=0.282 first line: 10.1.6.1.2	Partial Approval ............................................................................................. 10-8
+  PDF p. 26 (v): badChars=0 alnumRatio=0.288 first line: 10.4.8.5	Receipt Requirements ............................................................................ 10-32
+  PDF p. 28 (vii): badChars=0 alnumRatio=0.299 first line: 10.9.3	Supported Loyalty Advice Functions ............................................................ 10-57
+  PDF p. 29 (viii): badChars=0 alnumRatio=0.193 first line: 11.4	Totals ........................................................................................................... 11-15
+Superscript runs (footnote markers etc.): 262 on 154 pages; white-filled glyphs (e.g. table headers on dark shading): 75; Tr 3/7 invisible glyphs: 0; rotated glyphs: 1480 (pages 219,220,221,222)
+
+== Spot checks (verbatim lines from the extracted text, each re-verified with Test-SpecQuote)
+-- Revision history (current): PDF p. 2, printed i
+   "Changes Made to Ver. No. 2026-4"  -> Found=True (normalized), label ok=True
+   "NA  12-72  Updated availability time for MasterCard"  -> Found=True (normalized), label ok=True
+-- 12.1 Standard Message Data Segment: PDF p. 223, printed 12-6
+   "This section describes Data Segment No. 100, Standard Message Data Segment."  -> Found=True (normalized), label ok=True
+   "It is the only required data segment on all Financial Transaction Request messages."  -> Found=True (normalized), label ok=True
+-- Element 5 Approval Number: PDF p. 368, printed 13-28
+   "Number: 5 Name: Approval Number"  -> Found=True (normalized), label ok=True
+   "Representation: Fixed length of six alphanumeric characters; space-filled"  -> Found=True (normalized), label ok=True
+-- Appendix E card type codes: PDF p. 521, printed E-4
+   "020 Credit Credit"  -> Found=True (normalized), label ok=True
+   "073 EBT food stamps EBT"  -> Found=True (normalized), label ok=True
+-- Appendix J POS entry mode codes: PDF p. 638, printed J-1
+   "A valid 3-digit Point-of-Service Entry Mode code has the following components:"  -> Found=True (normalized), label ok=True
+   "05 Integrated circuit card (ICC) read - CVV data reliable (used for EMV chip read)"  -> Found=True (normalized), label ok=True
+
+== Test-SpecQuote demo: 3 true quotes, 2 false quotes
+[PASS] expected=True Found=True MatchType=normalized SpansNextPage=False PDF p. 368 printed 13-28
+       quote: "Purpose: Identifies the assigned Approval Number."
+[PASS] expected=True Found=True MatchType=normalized SpansNextPage=False PDF p. 2 printed i
+       quote: "Updated availability time for Purchase Restriction Method functionality in sub-table '18' under table ID '49' in Appendix I"
+[PASS] expected=True Found=True MatchType=normalized SpansNextPage=True PDF p. 97 printed 10-18..10-19
+       quote: "If any debit transaction requesting authorization for purchase with cashback is partially approved, then the partially approved amount will be for the purchase only"
+[PASS] expected=False Found=False MatchType=none SpansNextPage=False PDF p. 368 printed 13-28
+       quote: "Purpose: Identifies the assigned Approval Code."
+[PASS] expected=False Found=False MatchType=none SpansNextPage=False PDF p. 369 printed 13-29
+       quote: "Purpose: Identifies the assigned Approval Number."
+Demo result: 5/5 as expected; 38 ms per check
+Extra (footnote marker omitted by the quoter): Found=True MatchType=normalized-nosup
+Extra (wrong letter case): Found=False MatchType=case-mismatch

@@ -7,9 +7,9 @@ machine-verified on the cited 2026-5 PDF page.
 
 ## Run (Python 3.14, standard library only)
 
-**One-time setup on a machine:** the ATL105 2026-5 PDF and its extracted text are not versioned (proprietary; the repository
-is public). Put the PDF at `specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 1.pdf`
-(SHA-256 pinned in `paths.SPEC_PDF_SHA256`) and build its text once from `scripts`:
+**Specification files:** the ATL105 2026-5 PDF (`specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 1.pdf`,
+SHA-256 pinned in `paths.SPEC_PDF_SHA256`) and its extracted text (`specifications/ATL105/docs/specs/atl105-2026-5/`) are in
+the repository. To rebuild the text from the PDF, from `scripts`:
 `python -m atl105_request_validation.pdf_extract build --out ..\specifications\ATL105\docs\specs\atl105-2026-5`.
 
 From `regression-artifact-validator`:
@@ -80,5 +80,5 @@ extended rules (26 unique defects, `Consolidated_Defect_Report.*` kept unchanged
 `total_Consildated_BR_Defect.*` (56 unique defects); `test-output/Full-run-11_Dec_2026-12-13_ext/` holds the same delivery
 validated with all 153 rules (per-BR sheets with all 56 defects). Both folders are sealed. A fresh standard run of the same
 delivery reproduced the `_ext` folder exactly (all 91,389 reported findings, every BR sheet, the consolidated and complete
-reports; only run ID and time differ). Delivery and output folders and the 2026-5 specification files are not versioned
-(`regression-artifact-validator/.gitignore`).
+reports; only run ID and time differ). The delivery, both output folders and the 2026-5 specification files are versioned
+and kept byte-exact (root `.gitattributes`); the four `test_cases.jsonl` files over 100 MB are stored with Git LFS.

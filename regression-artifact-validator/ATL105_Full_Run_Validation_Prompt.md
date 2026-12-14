@@ -307,13 +307,13 @@ VS Code tasks (Terminal → Run Task, with the folder `core-auth-ai-validation-f
 
 | Case | What to do |
 |---|---|
-| First use on a machine: `verify-quotes` fails because the 2026-5 specification is missing | The PDF and its extracted text are not versioned: they are proprietary and the repository is public. Put the PDF at `specifications\ATL105\docs\specs\BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 1.pdf` (SHA-256 `660DB85A28B4DE4CC7FFF9288A1E1D45BA7D26967BD436C5D713252535CCD43F`). Then build its text once, from `scripts`: `& "C:\Program Files\Python314\python.exe" -m atl105_request_validation.pdf_extract build --out ..\specifications\ATL105\docs\specs\atl105-2026-5`. `verify-quotes` must then pass. |
+| `verify-quotes` fails because the 2026-5 specification text is missing or out of date | The PDF (`specifications\ATL105\docs\specs\BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5 1.pdf`, SHA-256 `660DB85A28B4DE4CC7FFF9288A1E1D45BA7D26967BD436C5D713252535CCD43F`) and its extracted text (`specifications\ATL105\docs\specs\atl105-2026-5\`) are in the repository. Rebuild the text from the PDF, from `scripts`: `& "C:\Program Files\Python314\python.exe" -m atl105_request_validation.pdf_extract build --out ..\specifications\ATL105\docs\specs\atl105-2026-5`. `verify-quotes` must then pass. |
 | A BR has no test data files | The test-case checks still run, and its sheet says "this BR has no test data files". Report those BRs to DEV. |
 | A test case has no test data file | It is a readiness gap, not reported as a defect, and counted under "How the defects were found". |
 | The output folder of today is sealed | `all` writes to `<delivery>_<YYYY-MM-DD>_run2` (then `_run3`, …) automatically. Every command refuses to write into a sealed folder. To reopen one on purpose, delete its `SEALED.json`. |
 | The rule book grew, and an earlier consolidated sheet of the **same delivery** must stay unchanged | Validate again into a new folder (`--output-root`), then `total --output-root <earlier folder> --ext-root <new folder> --delivery "<folder>"`. It writes `total_Consildated_BR_Defect.md` / `.html`: the earlier defects copied verbatim, then the further ones. It stops if the new folder does not reproduce the earlier defects exactly. |
-| `git` reports "Filename too long" | Use `git -c core.longpaths=true …` for that command. |
-| Disk space | One full run of 99 BRs needs about 0.7 GB. Delivery folders, output folders and the 2026-5 specification files are not versioned (`regression-artifact-validator\.gitignore`). |
+| `git` reports "Filename too long" | Run `git config core.longpaths true` once in the repository (or use `git -c core.longpaths=true …` for that command). |
+| Disk space and pushing to GitHub | One full run of 99 BRs needs about 0.7 GB. The delivery folders, the output folders and the 2026-5 specification files are versioned and kept byte-exact (root `.gitattributes`), so the SHA-256 values in `run_record.json` and `SEALED.json` stay valid in every clone. GitHub rejects a file over 100 MB: store it with Git LFS (`git lfs track "<path>"`, as for the four largest `test_cases.jsonl` of Full-run-11_Dec). It also rejects a single push over 2 GB: commit and push a large delivery in parts. |
 
 ## 10. How the framework is trained, and why every run looks the same
 

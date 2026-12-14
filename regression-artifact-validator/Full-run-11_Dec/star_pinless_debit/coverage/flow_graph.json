@@ -1,0 +1,2631 @@
+{
+ "edges": [
+  {
+   "id": "PURCHASE>TIMEOUT_REVERSAL",
+   "original": "PURCHASE",
+   "follow_on": "TIMEOUT_REVERSAL",
+   "flow_id": "FLOW-TIMEOUT-REVERSAL",
+   "flow_ids": {
+    "non_emv": "FLOW-TIMEOUT-REVERSAL",
+    "emv": "FLOW-EMV-TIMEOUT-REVERSAL"
+   },
+   "role": "timeout_reversal",
+   "links": [
+    {
+     "type": "carry_request_field",
+     "element_name": "Sequence Number",
+     "source_rule_id": "BR-40-9",
+     "source_page": 40,
+     "rule": "The Sequence Number of a TOR must be the same as the Sequence Number of the financial transaction being reversed.",
+     "source_rule_ids": [
+      "BR-40-9",
+      "BR-45-4"
+     ],
+     "source_sentence_ids": [],
+     "attribution": {
+      "was": "BR-38-9",
+      "was_page": null,
+      "match": 1.0,
+      "page_states_text": true,
+      "finding": {
+       "code": "KB_GAP",
+       "reason": "source text or matching sentence evidence is unavailable",
+       "source_id": "SRC-ATL105-PDF-001",
+       "page": null,
+       "quote": null
+      }
+     }
+    },
+    {
+     "type": "carry_request_field",
+     "element_name": "Terminal Identifier",
+     "source_rule_id": "BR-40-5",
+     "source_page": 40,
+     "rule": "A TOR must be sent from the same device as the original financial transaction request that resulted in the TOR.",
+     "source_rule_ids": [
+      "BR-40-5",
+      "BR-45-1"
+     ],
+     "source_sentence_ids": [],
+     "attribution": {
+      "was": "BR-38-4",
+      "was_page": 38,
+      "match": 1.0,
+      "page_states_text": true,
+      "finding": {
+       "code": "KB_GAP",
+       "reason": "source text or matching sentence evidence is unavailable",
+       "source_id": "SRC-ATL105-PDF-001",
+       "page": null,
+       "quote": null
+      }
+     }
+    },
+    {
+     "type": "amount_relation",
+     "element_name": "Nonfuel Amount",
+     "source_rule_id": "BR-84-8",
+     "source_page": 84,
+     "rule": "Plan v7 W2: p.84 'The amount in a TOR request must be the amount requested in the original transaction'.",
+     "relation": "equal",
+     "source_rule_ids": [
+      "BR-84-8"
+     ],
+     "source_sentence_ids": [
+      "S-e7d0737c2d3529746910"
+     ],
+     "attribution": {
+      "was": "BR-84-4",
+      "was_page": 84,
+      "match": 0.57,
+      "page_states_text": true
+     }
+    }
+   ],
+   "dropped_links": [],
+   "basis": {
+    "page": 39,
+    "quote": "A TOR is generated when any of the following transactions is unsuccessful",
+    "support_quote": "Mail/Phone Purchase transaction"
+   },
+   "kind": "follow_on",
+   "forbidden_by": [],
+   "analogy_of": null,
+   "requires_prior_outcome": "no_response",
+   "prior_outcome_basis": {
+    "rule_id": "BR-43-3",
+    "why": "a fault rule of its section that is not verified triggers it (SME)",
+    "undecided": true
+   }
+  }
+ ],
+ "gaps": [
+  {
+   "type": "KB_GAP",
+   "code": "KB_GAP",
+   "reason": "source text or matching sentence evidence is unavailable",
+   "source_id": "SRC-ATL105-PDF-001",
+   "page": null,
+   "quote": null,
+   "original": "PURCHASE",
+   "follow_on": "TIMEOUT_REVERSAL",
+   "flow": "FLOW-TIMEOUT-REVERSAL"
+  },
+  {
+   "type": "KB_GAP",
+   "code": "KB_GAP",
+   "reason": "source text or matching sentence evidence is unavailable",
+   "source_id": "SRC-ATL105-PDF-001",
+   "page": null,
+   "quote": null,
+   "original": "PURCHASE",
+   "follow_on": "TIMEOUT_REVERSAL",
+   "flow": "FLOW-TIMEOUT-REVERSAL"
+  }
+ ],
+ "follow_ons": [
+  "TIMEOUT_REVERSAL"
+ ],
+ "originals": [
+  "PURCHASE",
+  "RETURN"
+ ],
+ "fault_follow_ons": {},
+ "retry_follow_ons": {},
+ "timed_edges": {},
+ "undecided_triggers": {
+  "fault": {
+   "TIMEOUT_REVERSAL": [
+    "BR-43-3",
+    "BR-44-2",
+    "BR-40-13",
+    "BR-45-7",
+    "BR-41-3",
+    "BR-47-2"
+   ]
+  },
+  "retry": {}
+ },
+ "catalog_flows": [
+  {
+   "flow_id": "FLOW-AUTH-CANCELLATION",
+   "name": "Authorization followed by Cancellation",
+   "technique": "follow_on",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "authorization",
+     "how": "role",
+     "category": null,
+     "transaction": "Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "cancellation",
+     "how": "role",
+     "category": null,
+     "transaction": "Financial Transaction Request",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-97-7",
+       "source_page": 83,
+       "rule": "§10.1.2.2/§10.2.2.2 (p.83/97): 'Element No.86 (Sequence Number)-present in the original transaction-must be present and identical in the Authorization Only Reversal transaction.' Element No. 78 (Prompt Code) must contain Transaction Type code 'S' — verified verbatim against raw/pdf_pages/page_0083.txt and page_0097.txt, 2026-10-01.",
+       "spec_anchor": {
+        "keywords": [
+         "element no.86",
+         "sequence number",
+         "authorization only reversal transaction"
+        ],
+        "page_hint": 97
+       }
+      },
+      {
+       "type": "carry_response_field",
+       "from_step": 1,
+       "element_name": "Approval Number",
+       "source_rule_id": "BR-85-2",
+       "source_page": 85,
+       "rule": "Plan v7 W2: p.85 'Element No. 5 (Approval Number)-present in the original transaction-must be present and identical in the Authorization Only Reversal transaction' - value from the original's RESPONSE (runtime link).",
+       "spec_anchor": {
+        "keywords": [
+         "approval number",
+         "present and identical in the authorization only reversal"
+        ]
+       }
+      },
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Terminal Identifier",
+       "source_rule_id": "BR-40-2",
+       "source_page": 40,
+       "rule": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching).",
+       "spec_anchor": {
+        "keywords": [
+         "same device as the original financial"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": null,
+   "applicable_domains": null,
+   "description": "The spec's actual Authorization Only Reversal (§10.1.2.2 p.83 credit / §10.2.2.2 p.97 debit): Authorization Only (code 3 or 5) followed by Cancellation (code S, the ONLY documented Prompt Code for this reversal — confirmed verbatim in raw/pdf_pages/page_0083.txt and page_0097.txt 2026-10-01). Reuses the original transaction identity; Approval Number and Sequence Number must both be present and identical.",
+   "reason": "its name / description names program(s) ['CREDIT', 'DEBIT'], not PINLESS_DEBIT",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-97-7",
+    "BR-85-2",
+    "BR-40-2"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 83,
+     "quote": "§10.1.2.2/§10.2.2.2 (p.83/97): 'Element No.86 (Sequence Number)-present in the original transaction-must be present and identical in the Authorization Only Reversal transaction.' Element No. 78 (Prompt Code) must contain Transaction Type code 'S' — verified verbatim against raw/pdf_pages/page_0083.txt and page_0097.txt, 2026-10-01."
+    },
+    {
+     "page": 85,
+     "quote": "Plan v7 W2: p.85 'Element No. 5 (Approval Number)-present in the original transaction-must be present and identical in the Authorization Only Reversal transaction' - value from the original's RESPONSE (runtime link)."
+    },
+    {
+     "page": 40,
+     "quote": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching)."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-AUTH-COMPLETION",
+   "name": "Authorization followed by Completion",
+   "technique": "follow_on",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "authorization",
+     "how": "role",
+     "category": null,
+     "transaction": "Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "completion",
+     "how": "role",
+     "category": null,
+     "transaction": "Purchase/Capture",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-402-1",
+       "source_page": null,
+       "rule": "Sequence Number must persist in all subsequent transactions associated with the initial authorization request.",
+       "spec_anchor": {
+        "keywords": [
+         "sequence number must persist",
+         "subsequent transactions"
+        ],
+        "element_no": "86"
+       }
+      },
+      {
+       "type": "carry_response_field",
+       "from_step": 1,
+       "element_name": "Approval Number",
+       "source_rule_id": "BR-368-6",
+       "source_page": 368,
+       "rule": "Plan v7 W2: Element 5 (p.368) 'If it is included in a Purchase Request, then the Purchase Request is considered preauthorized' - the Authorization Only response's Approval Number (runtime link).",
+       "spec_anchor": {
+        "keywords": [
+         "purchase request is considered preauthorized"
+        ]
+       }
+      },
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Terminal Identifier",
+       "source_rule_id": "BR-40-2",
+       "source_page": 40,
+       "rule": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching).",
+       "spec_anchor": {
+        "keywords": [
+         "same device as the original financial"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": null,
+   "applicable_domains": [
+    "Credit",
+    "Debit",
+    "Fleet"
+   ],
+   "description": "Preauthorization then Purchase/Capture against it. The Sequence Number in the Purchase/Capture identifies the original Authorization Only request.",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet'], not this program",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-402-1",
+    "BR-368-6",
+    "BR-40-2"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 368,
+     "quote": "Plan v7 W2: Element 5 (p.368) 'If it is included in a Purchase Request, then the Purchase Request is considered preauthorized' - the Authorization Only response's Approval Number (runtime link)."
+    },
+    {
+     "page": 40,
+     "quote": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching)."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-AUTH-COMPLETION-DUPLICATE",
+   "name": "Authorization, Completion, then duplicate Completion",
+   "technique": "duplicate",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "authorization",
+     "how": "role",
+     "category": null,
+     "transaction": "Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "completion",
+     "how": "role",
+     "category": null,
+     "transaction": "Purchase/Capture",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-402-1",
+       "source_page": null,
+       "rule": "Sequence Number must match the original transaction request.",
+       "spec_anchor": {
+        "keywords": [
+         "sequence number must persist",
+         "subsequent transactions"
+        ],
+        "element_no": "86"
+       }
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "role": "duplicate_completion",
+     "how": "role:completion",
+     "category": null,
+     "transaction": "Purchase/Capture",
+     "expected_outcome_note": "Duplicate of step 2. Whether this is declined, ignored or accepted is BUYPASS business logic and is NOT documented in ATL105 — outcome deliberately not asserted.",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 2,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-402-1",
+       "source_page": null,
+       "rule": "Duplicate repeats the prior completion identically.",
+       "spec_anchor": {
+        "keywords": [
+         "sequence number must persist",
+         "subsequent transactions"
+        ],
+        "element_no": "86"
+       }
+      },
+      {
+       "type": "amount_relation",
+       "from_step": 2,
+       "relation": "equal",
+       "element_name": "Fuel Purchase Amount",
+       "rule": "Duplicate carries the same amount as the completion it repeats. Fix 2026-09-28: 'Transaction Amount' is not a real ATL105 element (no field of that name exists in any extracted template) — ATL105's Standard Message Data Segment has no single combined amount field, only Fuel Purchase Amount/Nonfuel Amount/Tax Amount/Cash Amount; split into one amount_relation link per real field below instead of guessing which one field was meant.",
+       "citation_kind": "unresolved_kb_gap"
+      },
+      {
+       "type": "amount_relation",
+       "from_step": 2,
+       "relation": "equal",
+       "element_name": "Nonfuel Amount",
+       "rule": "Duplicate carries the same amount as the completion it repeats.",
+       "citation_kind": "unresolved_kb_gap"
+      },
+      {
+       "type": "amount_relation",
+       "from_step": 2,
+       "relation": "equal",
+       "element_name": "Tax Amount",
+       "rule": "Duplicate carries the same amount as the completion it repeats.",
+       "citation_kind": "unresolved_kb_gap"
+      },
+      {
+       "type": "amount_relation",
+       "from_step": 2,
+       "relation": "equal",
+       "element_name": "Cash Amount",
+       "rule": "Duplicate carries the same amount as the completion it repeats.",
+       "citation_kind": "unresolved_kb_gap"
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": null,
+   "applicable_domains": null,
+   "description": "Duplicate-completion detection — the second capture repeats the first exactly and must not double-capture. Directly mirrors the client's '...followed by Dup Completion' cases.",
+   "reason": "step 1 (authorization) needs AUTH_ONLY, MOTO_AUTH_ONLY, not a transaction of this BR",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-402-1"
+   ],
+   "verified_rule_ids": [],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-AUTH-COMPLETION-VOID",
+   "name": "Authorization, Completion, then Void",
+   "technique": "chain",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "authorization",
+     "how": "role",
+     "category": null,
+     "transaction": "Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "completion",
+     "how": "role",
+     "category": null,
+     "transaction": "Purchase/Capture",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-402-1",
+       "source_page": null,
+       "rule": "Sequence Number must persist in all subsequent transactions associated with the initial authorization request.",
+       "spec_anchor": {
+        "keywords": [
+         "sequence number must persist",
+         "subsequent transactions"
+        ],
+        "element_no": "86"
+       }
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "role": "void",
+     "how": "role",
+     "category": null,
+     "transaction": "Purchase Reversal",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 2,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-402-3",
+       "source_page": null,
+       "rule": "CORRECTED 2026-10-01 (was from_step 1): a code '8' Void reverses a purchase (Appendix G p.539) — the Completion (step 2) is the purchase being voided, not the Authorization. REVIEW_REQUIRED, see flow description.",
+       "spec_anchor": {
+        "keywords": [
+         "purchase reversal void",
+         "time-out reversal",
+         "must match original transaction request"
+        ],
+        "element_no": "86"
+       }
+      },
+      {
+       "type": "carry_response_field",
+       "from_step": 2,
+       "element_name": "Approval Number",
+       "source_rule_id": "BR-361-1",
+       "source_page": 361,
+       "rule": "Declared explicitly so auto-derivation (which resolves origin by the Authorization's quoted Transaction Type code '3') cannot re-attach this to step 1 instead of step 2. Same correction and REVIEW_REQUIRED status as the Sequence Number link above.",
+       "spec_anchor": {
+        "keywords": [
+         "approval number is required on reversals",
+         "matching information to the original purchase"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": null,
+   "applicable_domains": [
+    "Credit",
+    "Debit",
+    "Fleet"
+   ],
+   "description": "The three-leg chain distinguishing itself from FLOW-AUTH-VOID by WHICH transaction the Void references. CORRECTED 2026-10-01 (was: Void carries the Authorization's own Sequence Number/Approval Number from_step 1): a code '8' Void reverses a PURCHASE (Appendix G p.539, 'Purchase reversal/void'), and the Completion (step 2) IS the purchase — Element No. 5/86's own 'original purchase'/'original transaction request' language points at the Completion, not the Authorization. The composed VALUE is unaffected either way (the Completion already copied both fields from the Authorization in step 2), only the asserted from_step changes. REVIEW_REQUIRED: the full 3-leg Auth->Completion->Void chain is not itself explicitly defined as a unit anywhere in the extracted source; this reading is inferred from the 2-leg rules for Completion (§8.2/Element 5) and for Void of a purchase (Appendix G code 8), not confirmed end-to-end.",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet'], not this program",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-402-1",
+    "BR-402-3",
+    "BR-361-1"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 361,
+     "quote": "Declared explicitly so auto-derivation (which resolves origin by the Authorization's quoted Transaction Type code '3') cannot re-attach this to step 1 instead of step 2. Same correction and REVIEW_REQUIRED status as the Sequence Number link above."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-AUTH-PARTIAL-COMPLETION",
+   "name": "Authorization followed by Partial Completion",
+   "technique": "partial",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "authorization",
+     "how": "role",
+     "category": null,
+     "transaction": "Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "partial_completion",
+     "how": "role:completion",
+     "category": null,
+     "transaction": "Purchase/Capture",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-402-1",
+       "source_page": null,
+       "rule": "Sequence Number must match the original transaction request.",
+       "spec_anchor": {
+        "keywords": [
+         "sequence number must persist",
+         "subsequent transactions"
+        ],
+        "element_no": "86"
+       }
+      },
+      {
+       "type": "amount_relation",
+       "from_step": 1,
+       "relation": "partial",
+       "element_name": "Fuel Purchase Amount",
+       "rule": "Capture amount is less than the authorized amount. Fix 2026-09-28: 'Transaction Amount' is not a real ATL105 element (no field of that name exists in any extracted template) — ATL105's Standard Message Data Segment has no single combined amount field, only Fuel Purchase Amount/Nonfuel Amount/Tax Amount/Cash Amount; split into one amount_relation link per real field below instead of guessing which one field was meant.",
+       "citation_kind": "unresolved_kb_gap"
+      },
+      {
+       "type": "amount_relation",
+       "from_step": 1,
+       "relation": "partial",
+       "element_name": "Nonfuel Amount",
+       "rule": "Capture amount is less than the authorized amount.",
+       "citation_kind": "unresolved_kb_gap"
+      },
+      {
+       "type": "amount_relation",
+       "from_step": 1,
+       "relation": "partial",
+       "element_name": "Tax Amount",
+       "rule": "Capture amount is less than the authorized amount.",
+       "citation_kind": "unresolved_kb_gap"
+      },
+      {
+       "type": "amount_relation",
+       "from_step": 1,
+       "relation": "partial",
+       "element_name": "Cash Amount",
+       "rule": "Capture amount is less than the authorized amount.",
+       "citation_kind": "unresolved_kb_gap"
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": null,
+   "applicable_domains": null,
+   "description": "Completion captured for less than the authorized amount.",
+   "reason": "step 1 (authorization) needs AUTH_ONLY, MOTO_AUTH_ONLY, not a transaction of this BR",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-402-1"
+   ],
+   "verified_rule_ids": [],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-AUTH-VOID",
+   "name": "Authorization reversed with the wrong Transaction Type code (negative)",
+   "technique": "negative",
+   "negative_class": "wrong_transaction_type",
+   "violated_step": 2,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "authorization",
+     "how": "role",
+     "category": null,
+     "transaction": "Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "void",
+     "how": "role",
+     "category": null,
+     "transaction": "Purchase Reversal",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-402-3",
+       "source_page": null,
+       "rule": "The Sequence Number must be the Sequence Number contained in the original transaction.",
+       "spec_anchor": {
+        "keywords": [
+         "purchase reversal void",
+         "time-out reversal",
+         "must match original transaction request"
+        ],
+        "element_no": "86"
+       }
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": null,
+   "applicable_domains": [
+    "Credit",
+    "Debit",
+    "Fleet"
+   ],
+   "description": "CORRECTED 2026-10-01: verbatim spec text (§10.1.2.2 p.83 credit / §10.2.2.2 p.97 debit, confirmed against raw/pdf_pages/page_0083.txt and page_0097.txt) states an Authorization Only (code 3 or 5) may ONLY be reversed by sending 'Element No. 78 (Prompt Code) ... Transaction Type code \"S\" to indicate cancellation' — that is FLOW-AUTH-CANCELLATION. This flow instead reverses the Authorization with code '8' (Appendix G: 'Purchase reversal/void', a transaction type scoped to reversing PURCHASES, per §10.1.2/Appendix G — never documented against an Authorization Only). Marked negative at the flow level: there is no spec-documented positive case for this code combination, so every variant below is a probe of an unsupported/invalid request, not a legitimate chain. Outcome is not asserted (BUYPASS processor logic, not documented in ATL105).",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet'], not this program",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-402-3"
+   ],
+   "verified_rule_ids": [],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-CAPK-BLOCKS",
+   "name": "CA Public Key File Load continued by Block Number",
+   "technique": "follow_on",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": true,
+   "steps": [
+    {
+     "step": 1,
+     "role": "capk_request",
+     "how": "operation_code",
+     "category": null,
+     "transaction": "CA Public Key File Load Request",
+     "special_transaction": {
+      "source_rule_id": "BR-214-1",
+      "source_page": 214,
+      "basis": "no Data Section No. 2 Standard Message Data Segment, so no Prompt Code / Transaction Type"
+     },
+     "operation_code": "OP_CA_PUBLIC_KEY_LOAD"
+    },
+    {
+     "step": 2,
+     "role": "next_capk_request",
+     "how": "operation_code",
+     "category": null,
+     "transaction": "CA Public Key File Load Request",
+     "expected_outcome_note": "The host sends the requested CA Public Key data block; key data is host content and is not asserted.",
+     "operation_code": "OP_CA_PUBLIC_KEY_LOAD",
+     "links": [
+      {
+       "type": "carry_response_field",
+       "from_step": 1,
+       "element_name": "Block Number",
+       "source_rule_id": "BR-370-11",
+       "source_page": 370,
+       "rule": "Device can request a particular block by sending that Block Number in next Electronic Mail or CA Public Key File request.",
+       "spec_anchor": {
+        "keywords": [
+         "request a particular block",
+         "ca public key file request"
+        ]
+       }
+      }
+     ],
+     "of": 1
+    }
+   ],
+   "status": "candidate",
+   "origin": "spec_derived",
+   "applicable_domains": [],
+   "description": "Plan OD2 (spec-derived, decision D4 approved 2026-10-19). A CA Public Key File Load Request (no Standard Message Data Segment - BR-214-1 p.214; segment 132 only) followed by the next CA Public Key File Load Request naming the block to continue from. BR-370-11 (p.370): 'Device can request a particular block by sending that Block Number in next Electronic Mail or CA Public Key File request'; BR-370-1: the host tracks the Block Number of the last complete block sent in a CA Public Key File Load response. No response template is assembled, so the carry is a runtime substitution.",
+   "reason": null,
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-370-11"
+   ],
+   "verified_rule_ids": [],
+   "review_status": "pending_sme",
+   "scope_status": "pending_sme",
+   "cited": [
+    {
+     "page": 370,
+     "quote": "Device can request a particular block by sending that Block Number in next Electronic Mail or CA Public Key File request."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-DCT-TOTALS-THEN-LOAD",
+   "name": "Totals then Totals with Dynamic Card Table data",
+   "technique": "follow_on",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": true,
+   "steps": [
+    {
+     "step": 1,
+     "role": "totals",
+     "how": "operation_code",
+     "category": null,
+     "transaction": "Totals Request",
+     "special_transaction": {
+      "source_rule_id": "BR-401-3",
+      "source_page": 401,
+      "basis": "Totals Prompt Code is the fixed 3-character Card Type 990; BR-178-3 (p.178): no Data Section No. 2"
+     },
+     "operation_code": "OP_TOTALS"
+    },
+    {
+     "step": 2,
+     "role": "totals_with_card_table",
+     "how": "operation_code",
+     "category": null,
+     "transaction": "Totals with Proprietary Data Load Request",
+     "expected_outcome_note": "Per BR-BUYPASS-DCT-48-3 the host may return a Card Table load on this totals request; whether one is pending is host state and is not asserted.",
+     "operation_code": "OP_TOTALS_PROPRIETARY",
+     "of": 1
+    }
+   ],
+   "status": "candidate",
+   "origin": "spec_derived",
+   "applicable_domains": [],
+   "description": "Plan OD2 (spec-derived, Dynamic Card Table addendum). A Totals Request (segment 105) followed by the location's next totals request using the Totals with Proprietary Data Load Request (segment 119). BR-BUYPASS-DCT-48-3 (DCT p.48): 'Locations get a Card Table load to the new version on their next Totals request after Global record update'; BR-BUYPASS-DCT-10-4 (p.10): Totals with Dynamic Card Table Data uses Segment 119 instead of Segment 105. No request field relation between the legs is documented (the Card Table Version is host-returned, BR-BUYPASS-DCT-11-1), so step 2 carries no link.",
+   "reason": null,
+   "edge_ids": [],
+   "rule_ids": [],
+   "verified_rule_ids": [],
+   "review_status": "pending_sme",
+   "scope_status": "pending_sme",
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-DUPLICATE-SEQUENCE-NUMBER-VIOLATION",
+   "name": "Two independent transactions forced to share a Sequence Number (negative)",
+   "technique": "negative",
+   "negative_class": "duplicate_sequence_violation",
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "first_independent_transaction",
+     "how": "same_message_and_code",
+     "category": "PURCHASE",
+     "transaction": "Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "second_independent_transaction_duplicate_sequence",
+     "how": "same_message_and_code",
+     "category": "PURCHASE",
+     "transaction": "Financial Transaction Request",
+     "links": [
+      {
+       "type": "duplicate_sequence_violation",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-38-10",
+       "source_page": null,
+       "rule": "Each time any financial transaction request is forwarded to BUYPASS, the financial transaction should be assigned a new Sequence Number by the customer's host/controller/POS system.",
+       "spec_anchor": {
+        "keywords": [
+         "new sequence number",
+         "forwarded to buypass"
+        ],
+        "element_no": "86",
+        "page_hint": 38
+       }
+      }
+     ],
+     "of": 1
+    }
+   ],
+   "status": "candidate",
+   "origin": null,
+   "applicable_domains": null,
+   "description": "Phase E1 negative class. Two DIFFERENT financial transactions (not a legitimate follow-on pair) are deliberately given the same Sequence Number, violating 'each time any financial transaction request is forwarded to BUYPASS, the transaction should be assigned a new Sequence Number'. A correct system should reject or flag the second one; the specific decline behavior is BUYPASS processor logic, not documented in ATL105, so the outcome is not asserted.",
+   "reason": null,
+   "edge_ids": [
+    "FLOW-DUPLICATE-SEQUENCE-NUMBER-VIOLATION:2"
+   ],
+   "rule_ids": [
+    "BR-38-10"
+   ],
+   "verified_rule_ids": [],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-EMAIL-BLOCKS",
+   "name": "Electronic Mail request continued by Block Number",
+   "technique": "follow_on",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": true,
+   "steps": [
+    {
+     "step": 1,
+     "role": "mail_request",
+     "how": "special_transaction",
+     "category": null,
+     "transaction": "Electronic Mail Request",
+     "special_transaction": {
+      "source_rule_id": "BR-401-3",
+      "source_page": 401,
+      "basis": "3-character Prompt Code (Card Type 981/995/996/997, Appendix E p.522); no Transaction Type"
+     }
+    },
+    {
+     "step": 2,
+     "role": "next_mail_request",
+     "how": null,
+     "category": null,
+     "transaction": "Electronic Mail Request",
+     "expected_outcome_note": "The host resends from the named block (BR-370-10/11); response content is host data and is not asserted.",
+     "links": [
+      {
+       "type": "carry_response_field",
+       "from_step": 1,
+       "element_name": "Block Number",
+       "source_rule_id": "BR-370-3",
+       "source_page": 370,
+       "rule": "If tracking and processing is interrupted, device reinstates transmission using Block Number in next Electronic Mail request.",
+       "spec_anchor": {
+        "keywords": [
+         "reinstates transmission",
+         "block number in next electronic mail request"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": "spec_derived",
+   "applicable_domains": [],
+   "description": "Plan OD2 (spec-derived, 2026-10-19). An Electronic Mail Request (special transaction, 3-character Prompt Code - BR-401-3 p.401) followed by the next Electronic Mail Request that names the block to resume from. BR-370-3 (p.370): 'If tracking and processing is interrupted, device reinstates transmission using Block Number in next Electronic Mail request'; BR-370-11: the device can request a particular block by sending that Block Number. The block number is host-returned (BR-370-1) and no Electronic Mail Response template is assembled, so the carry is a runtime substitution.",
+   "reason": "step 1 (mail_request) is an operations message (Electronic Mail Request) without a unique operation-code message mapping",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-370-3"
+   ],
+   "verified_rule_ids": [],
+   "review_status": "pending_sme",
+   "scope_status": "pending_sme",
+   "cited": [
+    {
+     "page": 370,
+     "quote": "If tracking and processing is interrupted, device reinstates transmission using Block Number in next Electronic Mail request."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-EMV-AUTH-CANCELLATION",
+   "name": "EMV Authorization followed by Cancellation",
+   "technique": "follow_on",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "emv_authorization",
+     "how": "role",
+     "category": null,
+     "transaction": "EMV Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "cancellation",
+     "how": "role",
+     "category": null,
+     "transaction": "Financial Transaction Request",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-97-7",
+       "source_page": 83,
+       "rule": "§10.1.2.2/§10.2.2.2 (p.83/97): 'Element No.86 (Sequence Number)-present in the original transaction-must be present and identical in the Authorization Only Reversal transaction.' Element No. 78 (Prompt Code) must contain Transaction Type code 'S'.",
+       "spec_anchor": {
+        "keywords": [
+         "element no.86",
+         "sequence number",
+         "authorization only reversal transaction"
+        ],
+        "page_hint": 97
+       }
+      },
+      {
+       "type": "carry_response_field",
+       "from_step": 1,
+       "element_name": "Approval Number",
+       "source_rule_id": "BR-85-2",
+       "source_page": 85,
+       "rule": "Plan v7 W2: p.85 'Element No. 5 (Approval Number)-present in the original transaction-must be present and identical in the Authorization Only Reversal transaction' - value from the original's RESPONSE (runtime link).",
+       "spec_anchor": {
+        "keywords": [
+         "approval number",
+         "present and identical in the authorization only reversal"
+        ]
+       }
+      },
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Terminal Identifier",
+       "source_rule_id": "BR-40-2",
+       "source_page": 40,
+       "rule": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching).",
+       "spec_anchor": {
+        "keywords": [
+         "same device as the original financial"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": null,
+   "applicable_domains": [
+    "Credit",
+    "Debit",
+    "Fleet"
+   ],
+   "description": "EMV Financial Transaction (§11.8 p.201, Segment 130 required p.203). §10.14.2.4 (p.158) lists both Authorization Only and Cancellation among EMV's supported transaction types. The spec's actual Authorization Only Reversal (§10.1.2.2 p.83 credit / §10.2.2.2 p.97 debit) names code 'S' as the only documented Prompt Code for this reversal, requiring Sequence Number present and identical — same rule FLOW-AUTH-CANCELLATION already models, originating from an EMV chip transaction here.",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet'], not this program",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-97-7",
+    "BR-85-2",
+    "BR-40-2"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 83,
+     "quote": "§10.1.2.2/§10.2.2.2 (p.83/97): 'Element No.86 (Sequence Number)-present in the original transaction-must be present and identical in the Authorization Only Reversal transaction.' Element No. 78 (Prompt Code) must contain Transaction Type code 'S'."
+    },
+    {
+     "page": 85,
+     "quote": "Plan v7 W2: p.85 'Element No. 5 (Approval Number)-present in the original transaction-must be present and identical in the Authorization Only Reversal transaction' - value from the original's RESPONSE (runtime link)."
+    },
+    {
+     "page": 40,
+     "quote": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching)."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-EMV-AUTH-COMPLETION",
+   "name": "EMV Authorization followed by Completion",
+   "technique": "follow_on",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "emv_authorization",
+     "how": "role",
+     "category": null,
+     "transaction": "EMV Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "completion",
+     "how": "role",
+     "category": null,
+     "transaction": "Purchase/Capture",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-402-1",
+       "source_page": null,
+       "rule": "Sequence Number must persist in all subsequent transactions associated with the initial authorization request.",
+       "spec_anchor": {
+        "keywords": [
+         "sequence number must persist",
+         "subsequent transactions"
+        ],
+        "element_no": "86"
+       }
+      },
+      {
+       "type": "carry_response_field",
+       "from_step": 1,
+       "element_name": "Approval Number",
+       "source_rule_id": "BR-368-6",
+       "source_page": 368,
+       "rule": "Plan v7 W2: Element 5 (p.368) 'If it is included in a Purchase Request, then the Purchase Request is considered preauthorized' - the Authorization Only response's Approval Number (runtime link).",
+       "spec_anchor": {
+        "keywords": [
+         "purchase request is considered preauthorized"
+        ]
+       }
+      },
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Terminal Identifier",
+       "source_rule_id": "BR-40-2",
+       "source_page": 40,
+       "rule": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching).",
+       "spec_anchor": {
+        "keywords": [
+         "same device as the original financial"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": null,
+   "applicable_domains": [
+    "Credit",
+    "Debit",
+    "Fleet"
+   ],
+   "description": "EMV Financial Transaction (§11.8 p.201: 'Please refer to section 11.1, Financial Transactions, for Financial Transaction message formats' — the identical structure plus Segment No. 130, EMV Request Data Segment, required on all EMV financial transactions, p.203). §10.14.2.4 (p.158) lists Authorization Only and Purchase/Capture among EMV's supported transaction types. The origin leg renders the EMV template (Segment 130 present); the completion leg uses the same Purchase/Capture shape FLOW-AUTH-COMPLETION already models — the spec states no rule dropping EMV data on completion, so Segment 130's presence there is unasserted, never assumed.",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet'], not this program",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-402-1",
+    "BR-368-6",
+    "BR-40-2"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 368,
+     "quote": "Plan v7 W2: Element 5 (p.368) 'If it is included in a Purchase Request, then the Purchase Request is considered preauthorized' - the Authorization Only response's Approval Number (runtime link)."
+    },
+    {
+     "page": 40,
+     "quote": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching)."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-EMV-RETURN-VOID",
+   "name": "EMV Merchandise Return followed by Void of a Merchandise Return",
+   "technique": "follow_on",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "emv_return",
+     "how": "role",
+     "category": null,
+     "transaction": "EMV Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "void",
+     "how": "role",
+     "category": null,
+     "transaction": "Purchase Reversal",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-402-3",
+       "source_page": null,
+       "rule": "The Sequence Number must be the Sequence Number contained in the original transaction.",
+       "spec_anchor": {
+        "keywords": [
+         "purchase reversal void",
+         "time-out reversal",
+         "must match original transaction request"
+        ],
+        "element_no": "86"
+       }
+      },
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Terminal Identifier",
+       "source_rule_id": "BR-40-2",
+       "source_page": 40,
+       "rule": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching).",
+       "spec_anchor": {
+        "keywords": [
+         "same device as the original financial"
+        ]
+       }
+      },
+      {
+       "type": "amount_relation",
+       "from_step": 1,
+       "element_name": "Nonfuel Amount",
+       "source_rule_id": "BR-84-3",
+       "source_page": 84,
+       "rule": "Plan v7 W2: p.84 'The amount in a Reversal (Void) request must be the amount approved in the original transaction response' (full approval: equal to the original requested amount).",
+       "spec_anchor": {
+        "keywords": [
+         "amount in a reversal (void) request",
+         "amount approved in the original"
+        ]
+       },
+       "relation": "equal"
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": null,
+   "applicable_domains": [
+    "Credit",
+    "Debit",
+    "Fleet"
+   ],
+   "description": "Plan v7 W1 (user decision 2026-10-28): EMV Financial Transaction (Segment 130 required, p.203) Merchandise Return (code 7, listed for EMV on p.161) followed by its Void of a Merchandise Return (code U, p.546). The void keeps the original's entry mode (p.638) and, like every reversal, carries no EMV data (p.161 'EMV data is not required on Reversal transactions'). p.161 does not name Void of a Merchandise Return in the EMV list, so these scenarios stay unconfirmed for SME.",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet'], not this program",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-402-3",
+    "BR-40-2",
+    "BR-84-3"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 40,
+     "quote": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching)."
+    },
+    {
+     "page": 84,
+     "quote": "Plan v7 W2: p.84 'The amount in a Reversal (Void) request must be the amount approved in the original transaction response' (full approval: equal to the original requested amount)."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-EMV-SALE-VOID",
+   "name": "EMV Purchase followed by Void or Reversal",
+   "technique": "follow_on",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "emv_sale",
+     "how": "role",
+     "category": null,
+     "transaction": "EMV Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "void",
+     "how": "role",
+     "category": null,
+     "transaction": "Purchase Reversal",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-402-3",
+       "source_page": null,
+       "rule": "The Sequence Number must be the Sequence Number contained in the original transaction.",
+       "spec_anchor": {
+        "keywords": [
+         "purchase reversal void",
+         "time-out reversal",
+         "must match original transaction request"
+        ],
+        "element_no": "86"
+       }
+      },
+      {
+       "type": "carry_response_field",
+       "from_step": 1,
+       "element_name": "Approval Number",
+       "source_rule_id": "BR-368-5",
+       "source_page": 368,
+       "rule": "Plan v7 W2: Element 5 (p.368) 'Required on reversals for matching information to the original purchase' - the Approval Number returned in the original transaction's RESPONSE (runtime link, never invented).",
+       "spec_anchor": {
+        "keywords": [
+         "required on reversals",
+         "matching information to the original purchase"
+        ]
+       }
+      },
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Terminal Identifier",
+       "source_rule_id": "BR-40-2",
+       "source_page": 40,
+       "rule": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching).",
+       "spec_anchor": {
+        "keywords": [
+         "same device as the original financial"
+        ]
+       }
+      },
+      {
+       "type": "amount_relation",
+       "from_step": 1,
+       "element_name": "Nonfuel Amount",
+       "source_rule_id": "BR-84-3",
+       "source_page": 84,
+       "rule": "Plan v7 W2: p.84 'The amount in a Reversal (Void) request must be the amount approved in the original transaction response' (full approval: equal to the original requested amount).",
+       "spec_anchor": {
+        "keywords": [
+         "amount in a reversal (void) request",
+         "amount approved in the original"
+        ]
+       },
+       "relation": "equal"
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": null,
+   "applicable_domains": [
+    "Credit",
+    "Debit",
+    "Fleet"
+   ],
+   "description": "EMV Financial Transaction (§11.8 p.201, Segment 130 required p.203). §10.14.2.4 (p.158) lists Purchase/Capture and Purchase Reversal among EMV's supported transaction types, and states explicitly: 'EMV data is not required on Reversal transactions.' The origin Purchase/Capture leg renders the EMV template (Segment 130 present); the Reversal leg resolves to the plain Financial Transaction Request shape FLOW-SALE-VOID already models (physical_message_map), which never carries Segment 130 — directly matching the spec's own stated rule.",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet'], not this program",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-402-3",
+    "BR-368-5",
+    "BR-40-2",
+    "BR-84-3"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 368,
+     "quote": "Plan v7 W2: Element 5 (p.368) 'Required on reversals for matching information to the original purchase' - the Approval Number returned in the original transaction's RESPONSE (runtime link, never invented)."
+    },
+    {
+     "page": 40,
+     "quote": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching)."
+    },
+    {
+     "page": 84,
+     "quote": "Plan v7 W2: p.84 'The amount in a Reversal (Void) request must be the amount approved in the original transaction response' (full approval: equal to the original requested amount)."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-EMV-TIMEOUT-REVERSAL",
+   "name": "EMV transaction followed by Time-out Reversal",
+   "technique": "follow_on",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "emv_financial_transaction",
+     "how": "role",
+     "category": null,
+     "transaction": "EMV Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "timeout_reversal",
+     "how": "role",
+     "category": null,
+     "transaction": "Time-out Reversal",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-38-9",
+       "source_page": null,
+       "rule": "The Sequence Number of a TOR must be the same as the Sequence Number of the financial transaction being reversed.",
+       "spec_anchor": {
+        "keywords": [
+         "sequence number of a tor",
+         "must be the same"
+        ],
+        "element_no": "86"
+       }
+      },
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Terminal Identifier",
+       "source_rule_id": "BR-38-4",
+       "source_page": 38,
+       "rule": "A TOR must be sent from the same device as the original financial transaction request that resulted in the TOR.",
+       "spec_anchor": {
+        "keywords": [
+         "sent from the same device",
+         "financial transaction request that resulted"
+        ]
+       }
+      },
+      {
+       "type": "amount_relation",
+       "from_step": 1,
+       "element_name": "Nonfuel Amount",
+       "source_rule_id": "BR-84-4",
+       "source_page": 84,
+       "rule": "Plan v7 W2: p.84 'The amount in a TOR request must be the amount requested in the original transaction'.",
+       "spec_anchor": {
+        "keywords": [
+         "amount in a tor request",
+         "amount requested in the original"
+        ]
+       },
+       "relation": "equal"
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": null,
+   "applicable_domains": [
+    "Credit",
+    "Debit",
+    "Fleet"
+   ],
+   "description": "EMV Financial Transaction (§11.8 p.201, Segment 130 required p.203). §10.14.2.4 (p.158) lists Time-out Reversal (TOR) among EMV's supported transaction types. A response interval expires, so a TOR is queued and sent, same rule FLOW-TIMEOUT-REVERSAL already models (Sequence Number + Terminal Identifier, BR-38-5 p.38), originating from an EMV chip transaction here.",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet'], not this program",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-38-9",
+    "BR-38-4",
+    "BR-84-4"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 38,
+     "quote": "A TOR must be sent from the same device as the original financial transaction request that resulted in the TOR."
+    },
+    {
+     "page": 84,
+     "quote": "Plan v7 W2: p.84 'The amount in a TOR request must be the amount requested in the original transaction'."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-ESTIMATED-INCREMENTAL-AUTH",
+   "name": "Visa Estimated/Initial Authorization followed by Incremental Authorization then Completion",
+   "technique": "incremental",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "estimated_or_initial_authorization",
+     "how": "role:authorization",
+     "category": null,
+     "transaction": "Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "incremental_authorization",
+     "how": "role:authorization",
+     "category": null,
+     "transaction": "Financial Transaction Request",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-722-5",
+       "source_page": 722,
+       "rule": "Incremental authorization requests contain the same Sequence Number as the estimated or initial transaction request.",
+       "spec_anchor": {
+        "keywords": [
+         "incremental authorization request must contain",
+         "same sequence number"
+        ]
+       }
+      },
+      {
+       "type": "carry_response_field",
+       "from_step": 1,
+       "element_name": "Approval Number",
+       "source_rule_id": "BR-722-8",
+       "source_page": 722,
+       "rule": "Declared explicitly (2026-10-01) because carry_obligations.py's auto-derivation can never reach this step: it resolves origin steps by matching Transaction Type code, and step 1 and step 2 both use code '3', so step 2 is itself treated as an origin candidate and skipped. Appendix AE (p.722) says BUYPASS 'will identify the transactions as incremental based on the approval code that the merchant sends ... in the subsequent transactions' — the incremental leg must carry the estimated/initial leg's own response approval code.",
+       "spec_anchor": {
+        "keywords": [
+         "buypass host identifies",
+         "incremental authorization",
+         "approval code"
+        ]
+       }
+      },
+      {
+       "type": "carry_var_info_table_field",
+       "from_step": 1,
+       "element_name": "Terminal Transaction Number",
+       "table_id": "063",
+       "positions": [
+        7,
+        10
+       ],
+       "source_rule_id": "BR-722-7",
+       "source_page": 722,
+       "rule": "Contains the same Terminal transaction number (Table ID 63 in Segment 111) as the estimated or initial transaction request. Table 063's own layout (p.609-610): Table Data = Arrival Date (positions 1-4) + Duration (5-6) + Terminal Transaction Number (7-10) + Preferred Customer Indicator (11). Only takes effect when step 1's own composed request already carries a Table 063 row — never fabricated (composer.py::_carry_var_info_table_field).",
+       "spec_anchor": {
+        "keywords": [
+         "incremental authorization request must contain",
+         "terminal transaction number"
+        ]
+       }
+      },
+      {
+       "type": "carry_var_info_table_field",
+       "from_step": 1,
+       "element_name": "Terminal Transaction Number",
+       "table_id": "082",
+       "positions": [
+        1,
+        4
+       ],
+       "source_page": 637,
+       "rule": "Plan WS-1.5 (2026-4 Table 082 Incremental Auth Data, p.636-637): 'This field should be sent with the same value for all subsequent transactions tied to this original transaction (Incremental Auths, Partial or Full Reversals, IA Completions).' Table Data = Terminal Transaction Number (N4). Only takes effect when both steps' composed requests carry a Table 082 row - never fabricated.",
+       "spec_anchor": {
+        "keywords": [
+         "same value for all subsequent transactions",
+         "terminal transaction number"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "role": "completion",
+     "how": "role",
+     "category": null,
+     "transaction": "Purchase/Capture",
+     "links": [
+      {
+       "type": "carry_var_info_table_field",
+       "from_step": 1,
+       "element_name": "Terminal Transaction Number",
+       "table_id": "082",
+       "positions": [
+        1,
+        4
+       ],
+       "source_page": 637,
+       "rule": "Plan WS-1.5 (2026-4 Table 082, p.637): the Terminal Transaction Number keeps the original's value on the IA Completion. Only takes effect when both steps' composed requests carry a Table 082 row - never fabricated.",
+       "spec_anchor": {
+        "keywords": [
+         "same value for all subsequent transactions",
+         "incremental auth series"
+        ]
+       }
+      },
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-402-2",
+       "source_page": 402,
+       "rule": "In the case of a preauthorized transaction, the Sequence Number in the Purchase/Capture identifies the Sequence Number in the transaction's Authorization Only request.",
+       "spec_anchor": {
+        "keywords": [
+         "preauthorized transactions",
+         "purchase/capture equals"
+        ],
+        "element_no": "86"
+       }
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": null,
+   "applicable_domains": null,
+   "description": "ATL105 Appendix AE-1 (p.722, 'Visa Estimated and Incremental Authorization Transactions'), Visa-only (MCC 4121/5411 Card-Not-Present, MCC 5552 EV). An estimated or initial authorization is followed by an incremental authorization referencing the same Sequence Number, then completed with the final amount via Purchase/Capture ('Merchants must send the final amount in the completion transaction message'). No new Prompt Code/Transaction Type distinguishes these legs from an ordinary Authorization Only request -- BUYPASS identifies the incremental leg by the approval code returned in the estimated/initial leg's own response, not by a request-side code. GAPS deliberately NOT modeled here (see /memories/session/plan.md Phase 3 -- do not silently fill these in): (1) the Acquirer Trace Data Sub Table ID 09 Estimated Auth Indicator's required presence on step 1 and required absence on step 2 has no representable link in this schema yet; (2) the 'Transaction Identifier in Segment ___' carry (same page) has NO segment number anywhere in the source PDF text itself (verified via word-level position extraction, not a parsing artifact) -- genuinely unresolved at the source, never guessed here. The Table ID 63 'Terminal transaction number' carry (2026-10-08, Stage H7) is now representable via carry_var_info_table_field (Table 063 Table Data positions 7-10 of 11, p.609-610) -- it only takes effect for a scenario whose own composed request already carries a Table 063 row (this flow's own BR-722-7 relationship was previously misattributed to ENT-ELEM-63/Number of Segments instead of the Table 063 entity; corrected in step4_deep_extraction/approved/deep_extraction_catalog.json). It does not fabricate a Table 063 row where none exists.",
+   "reason": "its name / description names network(s) ['VISA'], not STAR",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-722-5",
+    "BR-722-8",
+    "BR-722-7",
+    "BR-402-2"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 722,
+     "quote": "Incremental authorization requests contain the same Sequence Number as the estimated or initial transaction request."
+    },
+    {
+     "page": 722,
+     "quote": "Declared explicitly (2026-10-01) because carry_obligations.py's auto-derivation can never reach this step: it resolves origin steps by matching Transaction Type code, and step 1 and step 2 both use code '3', so step 2 is itself treated as an origin candidate and skipped. Appendix AE (p.722) says BUYPASS 'will identify the transactions as incremental based on the approval code that the merchant sends ... in the subsequent transactions' — the incremental leg must carry the estimated/initial leg's own response approval code."
+    },
+    {
+     "page": 722,
+     "quote": "Contains the same Terminal transaction number (Table ID 63 in Segment 111) as the estimated or initial transaction request. Table 063's own layout (p.609-610): Table Data = Arrival Date (positions 1-4) + Duration (5-6) + Terminal Transaction Number (7-10) + Preferred Customer Indicator (11). Only takes effect when step 1's own composed request already carries a Table 063 row — never fabricated (composer.py::_carry_var_info_table_field)."
+    },
+    {
+     "page": 637,
+     "quote": "Plan WS-1.5 (2026-4 Table 082 Incremental Auth Data, p.636-637): 'This field should be sent with the same value for all subsequent transactions tied to this original transaction (Incremental Auths, Partial or Full Reversals, IA Completions).' Table Data = Terminal Transaction Number (N4). Only takes effect when both steps' composed requests carry a Table 082 row - never fabricated."
+    },
+    {
+     "page": 637,
+     "quote": "Plan WS-1.5 (2026-4 Table 082, p.637): the Terminal Transaction Number keeps the original's value on the IA Completion. Only takes effect when both steps' composed requests carry a Table 082 row - never fabricated."
+    },
+    {
+     "page": 402,
+     "quote": "In the case of a preauthorized transaction, the Sequence Number in the Purchase/Capture identifies the Sequence Number in the transaction's Authorization Only request."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-LOYALTY-SALE-REVERSAL",
+   "name": "Loyalty Sale followed by Reversal",
+   "technique": "follow_on",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "sale",
+     "how": "role",
+     "category": null,
+     "transaction": "Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "reversal",
+     "how": "same_message_and_code",
+     "category": null,
+     "transaction": "Purchase Reversal",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Unit of Work",
+       "source_rule_id": "BR-444-2",
+       "source_page": 444,
+       "rule": "Required on loyalty reversals for matching information to the original purchase. Appears in Loyalty Card Data Segment (Segment No. 108).",
+       "spec_anchor": {
+        "keywords": [
+         "required on loyalty reversals",
+         "matching information to the original purchase"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": null,
+   "applicable_domains": [
+    "Loyalty"
+   ],
+   "description": "G5 — the 6th client-named chain. A Loyalty-domain Sale (code 0) reversed (code 8) must carry the ORIGINAL transaction's Unit of Work (Element No. 151, ATL105 p.444, Segment No. 108 Loyalty Card Data Segment) so the Loyalty host can match the reversal to the original purchase. Verified: Segment 108 / element 151 is already wired into both the Financial Transaction Request and Purchase Reversal templates (assembled/output/complete_templates.json) - no template mapping fix needed. Step 8 (2026-10 multi-leg axis coverage plan) - this flow deliberately has NO minimal-visa variant: Unit of Work (element 151) is an Optional field in Segment 108, so it is omitted under the minimal field-inclusion profile (config/field_inclusion_profiles.json); composing under minimal vs typical (files/check_minimal_gate.py, run against the real templates/KB) showed BOTH legs silently losing Unit of Work, which would compose a 'reversal' this flow's own BR-444-2 carry link could never actually carry — adding minimal-visa here would produce a test case that looks complete while missing the value it exists to test.",
+   "reason": "declared for card group(s) ['Loyalty'], not this program",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-444-2"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 444,
+     "quote": "Required on loyalty reversals for matching information to the original purchase. Appears in Loyalty Card Data Segment (Segment No. 108)."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-MOTO-REVERSAL",
+   "name": "Mail/Phone Purchase followed by Mail/Phone Reversal",
+   "technique": "follow_on",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "moto_sale",
+     "how": "role",
+     "category": null,
+     "transaction": "Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "moto_void",
+     "how": "role",
+     "category": null,
+     "transaction": "Mail/Phone Reversal",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-402-3",
+       "source_page": 402,
+       "rule": "The Sequence Number must be the Sequence Number contained in the original transaction (reversal matching).",
+       "spec_anchor": {
+        "keywords": [
+         "sequence number",
+         "original transaction"
+        ]
+       }
+      },
+      {
+       "type": "carry_response_field",
+       "from_step": 1,
+       "element_name": "Approval Number",
+       "source_rule_id": "BR-368-5",
+       "source_page": 368,
+       "rule": "Plan v7 W2: Element 5 (p.368) 'Required on reversals for matching information to the original purchase' - the Approval Number returned in the original transaction's RESPONSE (runtime link, never invented).",
+       "spec_anchor": {
+        "keywords": [
+         "required on reversals",
+         "matching information to the original purchase"
+        ]
+       }
+      },
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Terminal Identifier",
+       "source_rule_id": "BR-40-2",
+       "source_page": 40,
+       "rule": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching).",
+       "spec_anchor": {
+        "keywords": [
+         "same device as the original financial"
+        ]
+       }
+      },
+      {
+       "type": "amount_relation",
+       "from_step": 1,
+       "element_name": "Nonfuel Amount",
+       "source_rule_id": "BR-84-3",
+       "source_page": 84,
+       "rule": "Plan v7 W2: p.84 'The amount in a Reversal (Void) request must be the amount approved in the original transaction response' (full approval: equal to the original requested amount).",
+       "spec_anchor": {
+        "keywords": [
+         "amount in a reversal (void) request",
+         "amount approved in the original"
+        ]
+       },
+       "relation": "equal"
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": null,
+   "applicable_domains": [
+    "Credit"
+   ],
+   "description": "Plan v7 W1: Appendix G p.545-546: 6 Mail/Phone Purchase (Mail/Telephone order) is reversed by C Mail/Phone Reversal (Mail/Telephone reversal/void), the Mail/Phone counterpart of 0 -> 8. Same message shape as FLOW-SALE-VOID (physical_message_map). Mail/Phone is attended POS only (p.83) and customer-not-present (p.695).",
+   "reason": "declared for card group(s) ['Credit'], not this program",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-402-3",
+    "BR-368-5",
+    "BR-40-2",
+    "BR-84-3"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 402,
+     "quote": "The Sequence Number must be the Sequence Number contained in the original transaction (reversal matching)."
+    },
+    {
+     "page": 368,
+     "quote": "Plan v7 W2: Element 5 (p.368) 'Required on reversals for matching information to the original purchase' - the Approval Number returned in the original transaction's RESPONSE (runtime link, never invented)."
+    },
+    {
+     "page": 40,
+     "quote": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching)."
+    },
+    {
+     "page": 84,
+     "quote": "Plan v7 W2: p.84 'The amount in a Reversal (Void) request must be the amount approved in the original transaction response' (full approval: equal to the original requested amount)."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-RETURN-VOID",
+   "name": "Return followed by Void of return",
+   "technique": "follow_on",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "return",
+     "how": "role",
+     "category": null,
+     "transaction": "Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "void",
+     "how": "role",
+     "category": null,
+     "transaction": "Purchase Reversal",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-402-3",
+       "source_page": null,
+       "rule": "The Sequence Number must be the Sequence Number contained in the original transaction.",
+       "spec_anchor": {
+        "keywords": [
+         "purchase reversal void",
+         "time-out reversal",
+         "must match original transaction request"
+        ],
+        "element_no": "86"
+       }
+      },
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Terminal Identifier",
+       "source_rule_id": "BR-40-2",
+       "source_page": 40,
+       "rule": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching).",
+       "spec_anchor": {
+        "keywords": [
+         "same device as the original financial"
+        ]
+       }
+      },
+      {
+       "type": "amount_relation",
+       "from_step": 1,
+       "element_name": "Nonfuel Amount",
+       "source_rule_id": "BR-84-3",
+       "source_page": 84,
+       "rule": "Plan v7 W2: p.84 'The amount in a Reversal (Void) request must be the amount approved in the original transaction response' (full approval: equal to the original requested amount).",
+       "spec_anchor": {
+        "keywords": [
+         "amount in a reversal (void) request",
+         "amount approved in the original"
+        ]
+       },
+       "relation": "equal"
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": null,
+   "applicable_domains": [
+    "Credit",
+    "Debit",
+    "Fleet",
+    "Check"
+   ],
+   "description": "Mirrors the client's 'Return followed by Void of return' cases. QE feedback (2026-09-16) confirms this is Segment 5 (Refund/Return -> Void of Return): original Transaction Type code 7, follow-up code U.",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet', 'Check'], not this program",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-402-3",
+    "BR-40-2",
+    "BR-84-3"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 40,
+     "quote": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching)."
+    },
+    {
+     "page": 84,
+     "quote": "Plan v7 W2: p.84 'The amount in a Reversal (Void) request must be the amount approved in the original transaction response' (full approval: equal to the original requested amount)."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-SALE-VOID",
+   "name": "Purchase/Sale followed by Void or Reversal",
+   "technique": "follow_on",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "sale",
+     "how": "role",
+     "category": null,
+     "transaction": "Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "void",
+     "how": "role",
+     "category": null,
+     "transaction": "Purchase Reversal",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-402-3",
+       "source_page": null,
+       "rule": "The Sequence Number must be the Sequence Number contained in the original transaction.",
+       "spec_anchor": {
+        "keywords": [
+         "purchase reversal void",
+         "time-out reversal",
+         "must match original transaction request"
+        ],
+        "element_no": "86"
+       }
+      },
+      {
+       "type": "carry_response_field",
+       "from_step": 1,
+       "element_name": "Approval Number",
+       "source_rule_id": "BR-368-5",
+       "source_page": 368,
+       "rule": "Plan v7 W2: Element 5 (p.368) 'Required on reversals for matching information to the original purchase' - the Approval Number returned in the original transaction's RESPONSE (runtime link, never invented).",
+       "spec_anchor": {
+        "keywords": [
+         "required on reversals",
+         "matching information to the original purchase"
+        ]
+       }
+      },
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Terminal Identifier",
+       "source_rule_id": "BR-40-2",
+       "source_page": 40,
+       "rule": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching).",
+       "spec_anchor": {
+        "keywords": [
+         "same device as the original financial"
+        ]
+       }
+      },
+      {
+       "type": "amount_relation",
+       "from_step": 1,
+       "element_name": "Nonfuel Amount",
+       "source_rule_id": "BR-84-3",
+       "source_page": 84,
+       "rule": "Plan v7 W2: p.84 'The amount in a Reversal (Void) request must be the amount approved in the original transaction response' (full approval: equal to the original requested amount).",
+       "spec_anchor": {
+        "keywords": [
+         "amount in a reversal (void) request",
+         "amount approved in the original"
+        ]
+       },
+       "relation": "equal"
+      }
+     ]
+    }
+   ],
+   "status": "gap",
+   "origin": null,
+   "applicable_domains": [
+    "Credit",
+    "Debit",
+    "Fleet",
+    "EBT",
+    "Check"
+   ],
+   "description": "QE feedback (2026-09-16), Segment 4: Purchase/Sale (code 0, 4 or 6) followed by Void or Reversal (code 8 or C depending on context). Representative code 0 (POS Purchase/Capture, BR-499-2) modeled for the original leg; 4/6 (customer-activated / mail-phone purchase) are the same flow shape, not separately declared. Also absorbs the former FLOW-AUTH-REVERSAL (retired 2026-10-01): BR-84-2's own source text (§10.1.3 p.84, verified verbatim) scopes the AVS-triggered Purchase Reversal to a Purchase/Capture, not an Authorization Only — see the 'avs-triggered-reversal' variant below.",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet', 'EBT', 'Check'], not this program",
+   "edge_ids": [],
+   "rule_ids": [
+    "BR-402-3",
+    "BR-368-5",
+    "BR-40-2",
+    "BR-84-3"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 368,
+     "quote": "Plan v7 W2: Element 5 (p.368) 'Required on reversals for matching information to the original purchase' - the Approval Number returned in the original transaction's RESPONSE (runtime link, never invented)."
+    },
+    {
+     "page": 40,
+     "quote": "Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 'A TOR must be sent from the same device as the original financial transaction request'; applied to every follow-on for matching)."
+    },
+    {
+     "page": 84,
+     "quote": "Plan v7 W2: p.84 'The amount in a Reversal (Void) request must be the amount approved in the original transaction response' (full approval: equal to the original requested amount)."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-TA-KEY-LOAD-THEN-FINANCIAL",
+   "name": "TransArmor Key Load then financial transaction",
+   "technique": "follow_on",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": true,
+   "steps": [
+    {
+     "step": 1,
+     "role": "key_load",
+     "how": "operation_code",
+     "category": null,
+     "transaction": "TransArmor Key Load Request",
+     "special_transaction": {
+      "source_rule_id": "BR-392-1",
+      "source_page": 392,
+      "basis": "TransArmor Load Request carries only segment 116 (no Standard Message Data Segment, no Prompt Code)"
+     },
+     "operation_code": "OP_TRANSARMOR_KEY_LOAD"
+    },
+    {
+     "step": 2,
+     "role": "financial",
+     "how": "same_message_and_code",
+     "category": null,
+     "transaction": "Financial Transaction Request",
+     "expected_outcome_note": "TransArmor processing uses the Key ID approved in step 1 (BR-ATL105-TRANSARMOR-20-2, BR-459-2); the Key ID value is host-issued and not asserted."
+    }
+   ],
+   "status": "gap",
+   "origin": "spec_derived",
+   "applicable_domains": [
+    "Credit"
+   ],
+   "description": "Plan OD2 (spec-derived, TransArmor supporting spec). A TransArmor Key Load Request (segment 116 only - BR-392-1 p.392) followed by a Financial Transaction Request. BR-ATL105-TRANSARMOR-20-2 (TA p.20): 'Device must have appropriate Key ID before TransArmor processing can occur'; BR-459-2 (p.459): 'Once requested and approved, Key ID must be used for all subsequent TransArmor transactions from this device.' The Key ID is host-returned and the TransArmor Key Load Response is a non-segmented message with no assembled template, so step 2 carries no link (TA version skew CI-045).",
+   "reason": "declared for card group(s) ['Credit'], not this program",
+   "edge_ids": [],
+   "rule_ids": [],
+   "verified_rule_ids": [],
+   "review_status": "pending_sme",
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-TIMEOUT-NEXT-TRANSACTION",
+   "name": "Original request, Time-out Reversal, then next financial transaction",
+   "technique": "timeout_next",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "original_transaction",
+     "how": "same_message_and_code",
+     "category": "PURCHASE",
+     "transaction": "Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "timeout_reversal",
+     "how": "role",
+     "category": "TIMEOUT_REVERSAL",
+     "transaction": "Time-out Reversal",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-38-9",
+       "source_page": null,
+       "rule": "The Sequence Number of a TOR must be the same as the Sequence Number of the financial transaction being reversed.",
+       "spec_anchor": {
+        "keywords": [
+         "sequence number of a tor",
+         "must be the same"
+        ],
+        "element_no": "86"
+       }
+      },
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Terminal Identifier",
+       "source_rule_id": "BR-38-4",
+       "source_page": 38,
+       "rule": "A TOR must be sent from the same device as the original financial transaction request that resulted in the TOR.",
+       "spec_anchor": {
+        "keywords": [
+         "sent from the same device",
+         "financial transaction request that resulted"
+        ]
+       }
+      }
+     ],
+     "of": 1
+    },
+    {
+     "step": 3,
+     "role": "next_transaction",
+     "how": "same_message_and_code",
+     "category": "PURCHASE",
+     "transaction": "Financial Transaction Request",
+     "expected_outcome_note": "TOR must be sent before the next financial transaction from the same device (QE feedback) — sequencing is not asserted here, only the Sequence Number relationship.",
+     "links": [
+      {
+       "type": "must_differ",
+       "from_step": 2,
+       "element_name": "Sequence Number",
+       "source_rule_id": "QE-2026-09-16",
+       "source_page": null,
+       "rule": "QE feedback: the next financial transaction uses a new Sequence Number.",
+       "citation_kind": "qe_source"
+      }
+     ],
+     "of": 2
+    }
+   ],
+   "status": "candidate",
+   "origin": null,
+   "applicable_domains": null,
+   "description": "QE feedback (2026-09-16), Segment 7 (three-message timeout flow): original eligible purchase (code 0, 4 or 6) followed by TOR (code Z), followed by the next financial transaction from the same device — which must be assigned a NEW Sequence Number, not the TOR's.",
+   "reason": null,
+   "edge_ids": [
+    "PURCHASE>TIMEOUT_REVERSAL",
+    "FLOW-TIMEOUT-NEXT-TRANSACTION:3"
+   ],
+   "rule_ids": [
+    "BR-38-9",
+    "BR-38-4",
+    "QE-2026-09-16"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 38,
+     "quote": "A TOR must be sent from the same device as the original financial transaction request that resulted in the TOR."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-TIMEOUT-REVERSAL",
+   "name": "Timed-out transaction followed by Time-out Reversal",
+   "technique": "follow_on",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "financial_transaction",
+     "how": "role",
+     "category": "PURCHASE",
+     "transaction": "Financial Transaction Request"
+    },
+    {
+     "step": 2,
+     "role": "timeout_reversal",
+     "how": "role",
+     "category": "TIMEOUT_REVERSAL",
+     "transaction": "Time-out Reversal",
+     "links": [
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "BR-38-9",
+       "source_page": null,
+       "rule": "The Sequence Number of a TOR must be the same as the Sequence Number of the financial transaction being reversed.",
+       "spec_anchor": {
+        "keywords": [
+         "sequence number of a tor",
+         "must be the same"
+        ],
+        "element_no": "86"
+       }
+      },
+      {
+       "type": "carry_request_field",
+       "from_step": 1,
+       "element_name": "Terminal Identifier",
+       "source_rule_id": "BR-38-4",
+       "source_page": 38,
+       "rule": "A TOR must be sent from the same device as the original financial transaction request that resulted in the TOR.",
+       "spec_anchor": {
+        "keywords": [
+         "sent from the same device",
+         "financial transaction request that resulted"
+        ]
+       }
+      },
+      {
+       "type": "amount_relation",
+       "from_step": 1,
+       "element_name": "Nonfuel Amount",
+       "source_rule_id": "BR-84-4",
+       "source_page": 84,
+       "rule": "Plan v7 W2: p.84 'The amount in a TOR request must be the amount requested in the original transaction'.",
+       "spec_anchor": {
+        "keywords": [
+         "amount in a tor request",
+         "amount requested in the original"
+        ]
+       },
+       "relation": "equal"
+      }
+     ],
+     "of": 1
+    }
+   ],
+   "status": "candidate",
+   "origin": null,
+   "applicable_domains": null,
+   "description": "A response interval expires, so a TOR is queued and sent. The Sequence Number of a TOR must equal that of the financial transaction being reversed.",
+   "reason": null,
+   "edge_ids": [
+    "PURCHASE>TIMEOUT_REVERSAL"
+   ],
+   "rule_ids": [
+    "BR-38-9",
+    "BR-38-4",
+    "BR-84-4"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 38,
+     "quote": "A TOR must be sent from the same device as the original financial transaction request that resulted in the TOR."
+    },
+    {
+     "page": 84,
+     "quote": "Plan v7 W2: p.84 'The amount in a TOR request must be the amount requested in the original transaction'."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-TOR-RETRY",
+   "name": "Time-out Reversal retransmitted up to three times",
+   "technique": "retry",
+   "negative_class": null,
+   "violated_step": null,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "timeout_reversal_attempt_1",
+     "how": "role:timeout_reversal",
+     "category": "TIMEOUT_REVERSAL",
+     "transaction": "Time-out Reversal"
+    },
+    {
+     "step": 2,
+     "role": "timeout_reversal_attempt_2",
+     "how": "role:timeout_reversal",
+     "category": "TIMEOUT_REVERSAL",
+     "transaction": "Time-out Reversal",
+     "links": [
+      {
+       "type": "retransmission",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "QE-2026-09-16",
+       "source_page": null,
+       "rule": "QE feedback: TOR retry attempts are retransmissions of the same TOR, not separate business transactions — must preserve the original TOR transaction identity.",
+       "citation_kind": "qe_source"
+      },
+      {
+       "type": "retransmission",
+       "from_step": 1,
+       "element_name": "Terminal Identifier",
+       "source_rule_id": "BR-38-4",
+       "source_page": 38,
+       "rule": "A TOR must be sent from the same device as the original financial transaction request that resulted in the TOR.",
+       "spec_anchor": {
+        "keywords": [
+         "sent from the same device",
+         "financial transaction request that resulted"
+        ]
+       }
+      }
+     ],
+     "of": 1
+    },
+    {
+     "step": 3,
+     "role": "timeout_reversal_attempt_3",
+     "how": "role:timeout_reversal",
+     "category": "TIMEOUT_REVERSAL",
+     "transaction": "Time-out Reversal",
+     "links": [
+      {
+       "type": "retransmission",
+       "from_step": 2,
+       "element_name": "Sequence Number",
+       "source_rule_id": "QE-2026-09-16",
+       "source_page": null,
+       "rule": "QE feedback: TOR retry attempts are retransmissions of the same TOR, not separate business transactions — must preserve the original TOR transaction identity.",
+       "citation_kind": "qe_source"
+      },
+      {
+       "type": "retransmission",
+       "from_step": 2,
+       "element_name": "Terminal Identifier",
+       "source_rule_id": "BR-38-4",
+       "source_page": 38,
+       "rule": "A TOR must be sent from the same device as the original financial transaction request that resulted in the TOR.",
+       "spec_anchor": {
+        "keywords": [
+         "sent from the same device",
+         "financial transaction request that resulted"
+        ]
+       }
+      }
+     ],
+     "of": 2
+    }
+   ],
+   "status": "candidate",
+   "origin": null,
+   "applicable_domains": null,
+   "description": "QE feedback (2026-09-16): a TOR can be attempted up to three times when no valid response is received. These are retransmissions of the same TOR, not separate business transactions — all attempts must preserve the original TOR transaction identity.",
+   "reason": null,
+   "edge_ids": [
+    "FLOW-TOR-RETRY:2",
+    "FLOW-TOR-RETRY:3"
+   ],
+   "rule_ids": [
+    "QE-2026-09-16",
+    "BR-38-4"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 38,
+     "quote": "A TOR must be sent from the same device as the original financial transaction request that resulted in the TOR."
+    },
+    {
+     "page": 38,
+     "quote": "A TOR must be sent from the same device as the original financial transaction request that resulted in the TOR."
+    }
+   ],
+   "violated_rule_ids": []
+  },
+  {
+   "flow_id": "FLOW-TOR-RETRY-FOURTH-INVALID",
+   "name": "Fourth Time-out Reversal attempt (invalid, negative)",
+   "technique": "negative",
+   "negative_class": "excess_retransmission",
+   "violated_step": 2,
+   "requires_sme_ack": false,
+   "steps": [
+    {
+     "step": 1,
+     "role": "timeout_reversal_attempt_3",
+     "how": "role:timeout_reversal",
+     "category": "TIMEOUT_REVERSAL",
+     "transaction": "Time-out Reversal"
+    },
+    {
+     "step": 2,
+     "role": "timeout_reversal_attempt_4_invalid",
+     "how": "role:timeout_reversal",
+     "category": "TIMEOUT_REVERSAL",
+     "transaction": "Time-out Reversal",
+     "expected_outcome_note": "A fourth TOR attempt is invalid per QE feedback — outcome deliberately not asserted (BUYPASS processor logic, not documented in ATL105).",
+     "links": [
+      {
+       "type": "retransmission",
+       "from_step": 1,
+       "element_name": "Sequence Number",
+       "source_rule_id": "QE-2026-09-16",
+       "source_page": null,
+       "rule": "QE feedback: a fourth TOR attempt is invalid.",
+       "citation_kind": "qe_source"
+      },
+      {
+       "type": "retransmission",
+       "from_step": 1,
+       "element_name": "Terminal Identifier",
+       "source_rule_id": "BR-38-4",
+       "source_page": 38,
+       "rule": "A TOR must be sent from the same device as the original financial transaction request that resulted in the TOR.",
+       "spec_anchor": {
+        "keywords": [
+         "sent from the same device",
+         "financial transaction request that resulted"
+        ]
+       }
+      }
+     ],
+     "of": 1
+    }
+   ],
+   "status": "candidate",
+   "origin": null,
+   "applicable_domains": null,
+   "description": "QE feedback (2026-09-16): a TOR can be attempted up to three times; a fourth attempt is invalid. Negative class mirroring FLOW-DUPLICATE-SEQUENCE-NUMBER-VIOLATION's outcome-not-asserted pattern — the specific decline behavior is BUYPASS processor logic, not documented in ATL105.",
+   "reason": null,
+   "edge_ids": [
+    "FLOW-TOR-RETRY-FOURTH-INVALID:2"
+   ],
+   "rule_ids": [
+    "QE-2026-09-16",
+    "BR-38-4"
+   ],
+   "verified_rule_ids": [],
+   "cited": [
+    {
+     "page": 38,
+     "quote": "A TOR must be sent from the same device as the original financial transaction request that resulted in the TOR."
+    }
+   ],
+   "violated_rule_ids": [
+    "QE-2026-09-16",
+    "BR-38-4"
+   ]
+  }
+ ],
+ "catalog_edges": [
+  {
+   "id": "FLOW-DUPLICATE-SEQUENCE-NUMBER-VIOLATION:2",
+   "original": "PURCHASE",
+   "follow_on": "PURCHASE",
+   "flow_id": "FLOW-DUPLICATE-SEQUENCE-NUMBER-VIOLATION",
+   "kind": "catalog",
+   "role": "second_independent_transaction_duplicate_sequence",
+   "links": [],
+   "dropped_links": [],
+   "basis": {},
+   "forbidden_by": [],
+   "analogy_of": null,
+   "graph_edge": null,
+   "step": 2
+  },
+  {
+   "id": "FLOW-TIMEOUT-NEXT-TRANSACTION:3",
+   "original": "TIMEOUT_REVERSAL",
+   "follow_on": "PURCHASE",
+   "flow_id": "FLOW-TIMEOUT-NEXT-TRANSACTION",
+   "kind": "catalog",
+   "role": "next_transaction",
+   "links": [],
+   "dropped_links": [],
+   "basis": {},
+   "forbidden_by": [],
+   "analogy_of": null,
+   "graph_edge": null,
+   "step": 3
+  },
+  {
+   "id": "FLOW-TOR-RETRY:2",
+   "original": "TIMEOUT_REVERSAL",
+   "follow_on": "TIMEOUT_REVERSAL",
+   "flow_id": "FLOW-TOR-RETRY",
+   "kind": "catalog",
+   "role": "timeout_reversal_attempt_2",
+   "links": [],
+   "dropped_links": [],
+   "basis": {},
+   "forbidden_by": [],
+   "analogy_of": null,
+   "graph_edge": null,
+   "step": 2
+  },
+  {
+   "id": "FLOW-TOR-RETRY:3",
+   "original": "TIMEOUT_REVERSAL",
+   "follow_on": "TIMEOUT_REVERSAL",
+   "flow_id": "FLOW-TOR-RETRY",
+   "kind": "catalog",
+   "role": "timeout_reversal_attempt_3",
+   "links": [],
+   "dropped_links": [],
+   "basis": {},
+   "forbidden_by": [],
+   "analogy_of": null,
+   "graph_edge": null,
+   "step": 3
+  },
+  {
+   "id": "FLOW-TOR-RETRY-FOURTH-INVALID:2",
+   "original": "TIMEOUT_REVERSAL",
+   "follow_on": "TIMEOUT_REVERSAL",
+   "flow_id": "FLOW-TOR-RETRY-FOURTH-INVALID",
+   "kind": "catalog",
+   "role": "timeout_reversal_attempt_4_invalid",
+   "links": [],
+   "dropped_links": [],
+   "basis": {},
+   "forbidden_by": [],
+   "analogy_of": null,
+   "graph_edge": null,
+   "step": 2
+  }
+ ],
+ "context_edges": [],
+ "closing": {},
+ "repeatable": {},
+ "flow_usage": {
+  "FLOW-AUTH-CANCELLATION": {
+   "status": "gap",
+   "technique": "follow_on",
+   "reason": "its name / description names program(s) ['CREDIT', 'DEBIT'], not PINLESS_DEBIT"
+  },
+  "FLOW-AUTH-COMPLETION": {
+   "status": "gap",
+   "technique": "follow_on",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet'], not this program"
+  },
+  "FLOW-AUTH-COMPLETION-DUPLICATE": {
+   "status": "gap",
+   "technique": "duplicate",
+   "reason": "step 1 (authorization) needs AUTH_ONLY, MOTO_AUTH_ONLY, not a transaction of this BR"
+  },
+  "FLOW-AUTH-COMPLETION-VOID": {
+   "status": "gap",
+   "technique": "chain",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet'], not this program"
+  },
+  "FLOW-AUTH-PARTIAL-COMPLETION": {
+   "status": "gap",
+   "technique": "partial",
+   "reason": "step 1 (authorization) needs AUTH_ONLY, MOTO_AUTH_ONLY, not a transaction of this BR"
+  },
+  "FLOW-AUTH-VOID": {
+   "status": "gap",
+   "technique": "negative",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet'], not this program"
+  },
+  "FLOW-CAPK-BLOCKS": {
+   "status": "gap",
+   "technique": "follow_on",
+   "reason": "the pending operation flow has explicit field links but no resolved message categories or supported link-set mapping"
+  },
+  "FLOW-DCT-TOTALS-THEN-LOAD": {
+   "status": "intent",
+   "technique": "follow_on",
+   "by": "valid_flow",
+   "intent": "Totals then Totals with Dynamic Card Table data (authored flow FLOW-DCT-TOTALS-THEN-LOAD)",
+   "intent_status": "sme_required"
+  },
+  "FLOW-DUPLICATE-SEQUENCE-NUMBER-VIOLATION": {
+   "status": "sme_question",
+   "technique": "negative",
+   "signature": "duplicate_sequence_violation|PURCHASE",
+   "reason": "no verified violated rule"
+  },
+  "FLOW-EMAIL-BLOCKS": {
+   "status": "gap",
+   "technique": "follow_on",
+   "reason": "step 1 (mail_request) is an operations message (Electronic Mail Request) without a unique operation-code message mapping"
+  },
+  "FLOW-EMV-AUTH-CANCELLATION": {
+   "status": "gap",
+   "technique": "follow_on",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet'], not this program"
+  },
+  "FLOW-EMV-AUTH-COMPLETION": {
+   "status": "gap",
+   "technique": "follow_on",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet'], not this program"
+  },
+  "FLOW-EMV-RETURN-VOID": {
+   "status": "gap",
+   "technique": "follow_on",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet'], not this program"
+  },
+  "FLOW-EMV-SALE-VOID": {
+   "status": "gap",
+   "technique": "follow_on",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet'], not this program"
+  },
+  "FLOW-EMV-TIMEOUT-REVERSAL": {
+   "status": "gap",
+   "technique": "follow_on",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet'], not this program"
+  },
+  "FLOW-ESTIMATED-INCREMENTAL-AUTH": {
+   "status": "gap",
+   "technique": "incremental",
+   "reason": "its name / description names network(s) ['VISA'], not STAR"
+  },
+  "FLOW-LOYALTY-SALE-REVERSAL": {
+   "status": "gap",
+   "technique": "follow_on",
+   "reason": "declared for card group(s) ['Loyalty'], not this program"
+  },
+  "FLOW-MOTO-REVERSAL": {
+   "status": "gap",
+   "technique": "follow_on",
+   "reason": "declared for card group(s) ['Credit'], not this program"
+  },
+  "FLOW-RETURN-VOID": {
+   "status": "gap",
+   "technique": "follow_on",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet', 'Check'], not this program"
+  },
+  "FLOW-SALE-VOID": {
+   "status": "gap",
+   "technique": "follow_on",
+   "reason": "declared for card group(s) ['Credit', 'Debit', 'Fleet', 'EBT', 'Check'], not this program"
+  },
+  "FLOW-TA-KEY-LOAD-THEN-FINANCIAL": {
+   "status": "gap",
+   "technique": "follow_on",
+   "reason": "declared for card group(s) ['Credit'], not this program"
+  },
+  "FLOW-TIMEOUT-NEXT-TRANSACTION": {
+   "status": "intent",
+   "technique": "timeout_next",
+   "by": "fault_recovery",
+   "intent": "Original request, Time-out Reversal, then next financial transaction (authored flow FLOW-TIMEOUT-NEXT-TRANSACTION)",
+   "intent_status": "sme_required"
+  },
+  "FLOW-TIMEOUT-REVERSAL": {
+   "status": "used",
+   "technique": "follow_on",
+   "by": "valid_flow",
+   "intent": "Purchase/Capture -> Time-out Reversal"
+  },
+  "FLOW-TOR-RETRY": {
+   "status": "intent",
+   "technique": "retry",
+   "by": "idempotency_retry",
+   "intent": "Time-out Reversal retransmitted up to three times (authored flow FLOW-TOR-RETRY)",
+   "intent_status": "sme_required"
+  },
+  "FLOW-TOR-RETRY-FOURTH-INVALID": {
+   "status": "sme_question",
+   "technique": "negative",
+   "signature": "excess_retransmission|TIMEOUT_REVERSAL",
+   "reason": "no verified violated rule"
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "spec": "ATL105",
+ "spec_version": "2026-5",
+ "knowledge_base_hash": "41dd8fe5bd6ad42b38393efb158dc6d3341a202dc047cf53a11a1f7f3e28b3e0",
+ "rules": {
+  "BR-227-1": {
+   "rule_id": "BR-227-1",
+   "status": "verified",
+   "quote_verbatim": true,
+   "source_id": "SRC-ATL105-PDF-001",
+   "page": 227,
+   "quote": "Sent only in Auth Completion message in\nthe following data format:\nTag - 3 bytes fixed length\nData - Up to 31 bytes",
+   "kind": "require",
+   "hardness": "hard",
+   "modality_source": "unresolved",
+   "modality_conflict": {
+    "lexical": "info",
+    "proposed": "require"
+   },
+   "modality_resolution": null,
+   "constraint_source": "then:llm_proposal",
+   "when_source": null,
+   "when": {
+    "card_group": [
+     "Fleet"
+    ]
+   },
+   "then": {
+    "segment": [
+     "101"
+    ]
+   },
+   "constraint": {
+    "op": "segment_present",
+    "segment": "101"
+   },
+   "obligation_route": "merchant_request"
+  }
+ },
+ "judge": {
+  "available": true,
+  "stale_kinds": [],
+  "rules": {
+   "BR-227-1": {
+    "status": "accepted",
+    "confirm_status": "agreed",
+    "obligated_party": "acquirer_or_merchant",
+    "host_enforced": false,
+    "host_outcome": "not_stated",
+    "quote": "14 Fleet Tag 1 34 C Sent only in Auth Completion message in",
+    "page": 227,
+    "networks": [
+     "any"
+    ],
+    "programs": [
+     "FLEET"
+    ],
+    "txn_categories": [
+     "AUTH_ONLY"
+    ],
+    "follow_on_categories": [
+     "AUTH_ONLY"
+    ],
+    "entry_modes": [
+     "any"
+    ],
+    "leg_role": "follow_on",
+    "channel": "any",
+    "scope_exclusions": []
+   }
+  }
+ }
+}
