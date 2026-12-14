@@ -1,0 +1,254 @@
+{
+ "K-d2a5c67cb0": {
+  "cluster_id": "K-d2a5c67cb0",
+  "br": "star_pinless_debit",
+  "rule_id": "REQ-EMV-003",
+  "pattern": "counts-hex-characters",
+  "segment": "EMV Request Data Segment",
+  "element": "EMVChipDataLength",
+  "role_family": "original",
+  "instances": 57,
+  "tcs": 57,
+  "files": 57,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "a1fcabcd98af3785",
+   "9711686287b40a79",
+   "7ddf94bec7370b76"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "EMV Chip Data Length carries the hex character count instead of the byte length of the binary chip data (Elements 189/190, pp.477-478).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-9acebf5776": {
+  "cluster_id": "K-9acebf5776",
+  "br": "star_pinless_debit",
+  "rule_id": "REQ-EMV-008",
+  "pattern": "no-aid-tag",
+  "segment": "EMV Request Data Segment",
+  "element": "EMVChipData",
+  "role_family": "original",
+  "instances": 57,
+  "tcs": 57,
+  "files": 57,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "c1728cc438d18119",
+   "e060414bdf6d8f9b",
+   "6125e4548c8c58db"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The PINless EMV request's EMV Chip Data has neither tag 9F06 nor tag 84; Element 190 (p.478) requires one of them for the EMV transaction to be processed properly, and 10.3.1 (p.106) makes POS PINless EMV transactions eligible only with the US Common Debit AID.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-ad2c96c69f": {
+  "cluster_id": "K-ad2c96c69f",
+  "br": "star_pinless_debit",
+  "rule_id": "REQ-VI-034",
+  "pattern": "039:date-format",
+  "segment": "Variable Information Data Segment",
+  "element": "VariableInformation",
+  "role_family": "original",
+  "instances": 4,
+  "tcs": 4,
+  "files": 4,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "6e3a67c38695240c",
+   "3c76c194b93b67d8"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Table 039 value is not a valid DDMMCCYY date (p.583).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-3dfacb3217": {
+  "cluster_id": "K-3dfacb3217",
+  "br": "star_pinless_debit",
+  "rule_id": "REQ-LIF-016",
+  "pattern": "tor-local-date-time-missing",
+  "segment": "Standard Message Data Segment",
+  "element": "LocalDateandLocalTime",
+  "role_family": "follow-up",
+  "instances": 35,
+  "tcs": 25,
+  "files": 35,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "4ab9e50834d24a50",
+   "f15bb40ab2f2ca2a",
+   "8d6950f4fdcb3bd9"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The PINless time-out reversal leaves Local Date and Local Time empty; Element 49 (p.388) says merchants should also send the terminal local date and time for Time out Reversal transactions, as BUYPASS otherwise cannot send it to the associations, and 10.3.2 (p.106) lists the Time-out Reversal as a supported PINless POS Debit transaction.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-9a87a72b0e": {
+  "cluster_id": "K-9a87a72b0e",
+  "br": "star_pinless_debit",
+  "rule_id": "REQ-EMV-003",
+  "pattern": "counts-hex-characters",
+  "segment": "EMV Request Data Segment",
+  "element": "EMVChipDataLength",
+  "role_family": "follow-up",
+  "instances": 4,
+  "tcs": 4,
+  "files": 4,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "8fef2f3fd6457bb2",
+   "a2576387177aaf70",
+   "914e2f9800d7a22f"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "EMV Chip Data Length carries the hex character count instead of the byte length of the binary chip data (Elements 189/190, pp.477-478).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-71a3373a74": {
+  "cluster_id": "K-71a3373a74",
+  "br": "star_pinless_debit",
+  "rule_id": "REQ-EMV-008",
+  "pattern": "no-aid-tag",
+  "segment": "EMV Request Data Segment",
+  "element": "EMVChipData",
+  "role_family": "follow-up",
+  "instances": 4,
+  "tcs": 4,
+  "files": 4,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "3ba9208c9d9f1d92",
+   "861c514da2c3070e",
+   "e0ee0549858dc283"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The PINless EMV request's EMV Chip Data has neither tag 9F06 nor tag 84; Element 190 (p.478) requires one of them for the EMV transaction to be processed properly, and 10.3.1 (p.106) makes POS PINless EMV transactions eligible only with the US Common Debit AID.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-2d929da083": {
+  "cluster_id": "K-2d929da083",
+  "br": "star_pinless_debit",
+  "rule_id": "REQ-VI-054",
+  "pattern": "uuid-without-original-uuid",
+  "segment": "Variable Information Data Segment",
+  "element": "VariableInformation",
+  "role_family": "original",
+  "instances": 5,
+  "tcs": 5,
+  "files": 5,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "2f8b63bdcaf5e1c9",
+   "d2e986e8429539a2"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Table 029 carries one constant UUID on initial transactions although p.567 allows it only on subsequent transactions whose original received a UUID (requested with Table 028 = Y).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-7a4f85eca7": {
+  "cluster_id": "K-7a4f85eca7",
+  "br": "star_pinless_debit",
+  "rule_id": "REQ-PRG-010",
+  "pattern": "unsupported-3",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "40564310aacfbcbf"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The declared transaction type is not one that 10.3.2 (p.106) supports for PINless POS Debit card processing: Purchase, Merchandise Return/Refund and Time-out Reversal.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-96ffe5d0c9": {
+  "cluster_id": "K-96ffe5d0c9",
+  "br": "star_pinless_debit",
+  "rule_id": "REQ-PRG-010",
+  "pattern": "unsupported-B",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "d94534c9a519d508"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The declared transaction type is not one that 10.3.2 (p.106) supports for PINless POS Debit card processing: Purchase, Merchandise Return/Refund and Time-out Reversal.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-591ed04988": {
+  "cluster_id": "K-591ed04988",
+  "br": "star_pinless_debit",
+  "rule_id": "REQ-PRG-010",
+  "pattern": "unsupported-E",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "2f2db349a8ef44fe"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The declared transaction type is not one that 10.3.2 (p.106) supports for PINless POS Debit card processing: Purchase, Merchandise Return/Refund and Time-out Reversal.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-ce22110034": {
+  "cluster_id": "K-ce22110034",
+  "br": "star_pinless_debit",
+  "rule_id": "REQ-PRG-010",
+  "pattern": "unsupported-A",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "996cbdb2f22617ab"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The declared transaction type is not one that 10.3.2 (p.106) supports for PINless POS Debit card processing: Purchase, Merchandise Return/Refund and Time-out Reversal.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-2500127d8f": {
+  "cluster_id": "K-2500127d8f",
+  "br": "star_pinless_debit",
+  "rule_id": "REQ-DSN-002",
+  "pattern": "Purchase Reversal->U",
+  "segment": "",
+  "element": "",
+  "role_family": "follow-up",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "35d14f8235a205f2"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The step label names a different transaction than the Transaction Type actually sent (Appendix G, pp.545-546).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ }
+}

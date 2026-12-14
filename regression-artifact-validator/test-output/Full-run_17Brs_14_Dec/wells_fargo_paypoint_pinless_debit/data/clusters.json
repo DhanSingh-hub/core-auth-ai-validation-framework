@@ -1,0 +1,166 @@
+{
+ "K-490678c831": {
+  "cluster_id": "K-490678c831",
+  "br": "wells_fargo_paypoint_pinless_debit",
+  "rule_id": "REQ-VI-034",
+  "pattern": "039:date-format",
+  "segment": "Variable Information Data Segment",
+  "element": "VariableInformation",
+  "role_family": "original",
+  "instances": 2,
+  "tcs": 2,
+  "files": 2,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "da7100cd74f6e73a",
+   "cfc428dc90c84152"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Table 039 value is not a valid DDMMCCYY date (p.583).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-03d94c7fe7": {
+  "cluster_id": "K-03d94c7fe7",
+  "br": "wells_fargo_paypoint_pinless_debit",
+  "rule_id": "REQ-LIF-016",
+  "pattern": "tor-local-date-time-missing",
+  "segment": "Standard Message Data Segment",
+  "element": "LocalDateandLocalTime",
+  "role_family": "follow-up",
+  "instances": 14,
+  "tcs": 10,
+  "files": 14,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "3a9c34ab79ee5bd1",
+   "d107279d47af4911",
+   "d2b1fa3bd6eeb114"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The PINless time-out reversal leaves Local Date and Local Time empty; Element 49 (p.388) says merchants should also send the terminal local date and time for Time out Reversal transactions, as BUYPASS otherwise cannot send it to the associations, and 10.3.2 (p.106) lists the Time-out Reversal as a supported PINless POS Debit transaction.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-b26a019545": {
+  "cluster_id": "K-b26a019545",
+  "br": "wells_fargo_paypoint_pinless_debit",
+  "rule_id": "REQ-VI-054",
+  "pattern": "uuid-without-original-uuid",
+  "segment": "Variable Information Data Segment",
+  "element": "VariableInformation",
+  "role_family": "original",
+  "instances": 2,
+  "tcs": 2,
+  "files": 2,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "1882df5393071e4f",
+   "9b4a4d44a23fd33c"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Table 029 carries one constant UUID on initial transactions although p.567 allows it only on subsequent transactions whose original received a UUID (requested with Table 028 = Y).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-ad83e2e658": {
+  "cluster_id": "K-ad83e2e658",
+  "br": "wells_fargo_paypoint_pinless_debit",
+  "rule_id": "REQ-PRG-010",
+  "pattern": "unsupported-3",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "edbcd00ac72b4a0c"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The declared transaction type is not one that 10.3.2 (p.106) supports for PINless POS Debit card processing: Purchase, Merchandise Return/Refund and Time-out Reversal.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-2ef4a7946e": {
+  "cluster_id": "K-2ef4a7946e",
+  "br": "wells_fargo_paypoint_pinless_debit",
+  "rule_id": "REQ-PRG-010",
+  "pattern": "unsupported-B",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "8e15853524aa7ac4"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The declared transaction type is not one that 10.3.2 (p.106) supports for PINless POS Debit card processing: Purchase, Merchandise Return/Refund and Time-out Reversal.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-87c6239021": {
+  "cluster_id": "K-87c6239021",
+  "br": "wells_fargo_paypoint_pinless_debit",
+  "rule_id": "REQ-PRG-010",
+  "pattern": "unsupported-E",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "b4341602ae7b32df"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The declared transaction type is not one that 10.3.2 (p.106) supports for PINless POS Debit card processing: Purchase, Merchandise Return/Refund and Time-out Reversal.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-69f2344354": {
+  "cluster_id": "K-69f2344354",
+  "br": "wells_fargo_paypoint_pinless_debit",
+  "rule_id": "REQ-PRG-010",
+  "pattern": "unsupported-A",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "a846432b12be06e3"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The declared transaction type is not one that 10.3.2 (p.106) supports for PINless POS Debit card processing: Purchase, Merchandise Return/Refund and Time-out Reversal.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-759499b160": {
+  "cluster_id": "K-759499b160",
+  "br": "wells_fargo_paypoint_pinless_debit",
+  "rule_id": "REQ-DSN-002",
+  "pattern": "Purchase Reversal->U",
+  "segment": "",
+  "element": "",
+  "role_family": "follow-up",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "4cf7d1d426ed3801"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The step label names a different transaction than the Transaction Type actually sent (Appendix G, pp.545-546).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "K-0648f578bf": {
+  "cluster_id": "K-0648f578bf",
+  "br": "connectpay_pinless_debit",
+  "rule_id": "REQ-VI-034",
+  "pattern": "039:date-format",
+  "segment": "Variable Information Data Segment",
+  "element": "VariableInformation",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "8d387ba3894ce9ae"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Table 039 value is not a valid DDMMCCYY date (p.583).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-bc5a1b2798": {
+  "cluster_id": "K-bc5a1b2798",
+  "br": "connectpay_pinless_debit",
+  "rule_id": "REQ-LIF-016",
+  "pattern": "tor-local-date-time-missing",
+  "segment": "Standard Message Data Segment",
+  "element": "LocalDateandLocalTime",
+  "role_family": "follow-up",
+  "instances": 14,
+  "tcs": 10,
+  "files": 14,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "5ce564cd22d5de01",
+   "648f4d5ab1e401d8",
+   "f0cd14b89b149157"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The PINless time-out reversal leaves Local Date and Local Time empty; Element 49 (p.388) says merchants should also send the terminal local date and time for Time out Reversal transactions, as BUYPASS otherwise cannot send it to the associations, and 10.3.2 (p.106) lists the Time-out Reversal as a supported PINless POS Debit transaction.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-d79a01af58": {
+  "cluster_id": "K-d79a01af58",
+  "br": "connectpay_pinless_debit",
+  "rule_id": "REQ-VI-054",
+  "pattern": "uuid-without-original-uuid",
+  "segment": "Variable Information Data Segment",
+  "element": "VariableInformation",
+  "role_family": "original",
+  "instances": 2,
+  "tcs": 2,
+  "files": 2,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "ce9facf0601f3366",
+   "10d56653267476f1"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Table 029 carries one constant UUID on initial transactions although p.567 allows it only on subsequent transactions whose original received a UUID (requested with Table 028 = Y).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-eeeb036c3c": {
+  "cluster_id": "K-eeeb036c3c",
+  "br": "connectpay_pinless_debit",
+  "rule_id": "REQ-PRG-010",
+  "pattern": "unsupported-3",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "35cfca4cfe068d1b"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The declared transaction type is not one that 10.3.2 (p.106) supports for PINless POS Debit card processing: Purchase, Merchandise Return/Refund and Time-out Reversal.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-434c0bd148": {
+  "cluster_id": "K-434c0bd148",
+  "br": "connectpay_pinless_debit",
+  "rule_id": "REQ-PRG-010",
+  "pattern": "unsupported-B",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "1c3f59a9f00418a9"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The declared transaction type is not one that 10.3.2 (p.106) supports for PINless POS Debit card processing: Purchase, Merchandise Return/Refund and Time-out Reversal.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-8e57c3048a": {
+  "cluster_id": "K-8e57c3048a",
+  "br": "connectpay_pinless_debit",
+  "rule_id": "REQ-PRG-010",
+  "pattern": "unsupported-E",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "909236983a618028"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The declared transaction type is not one that 10.3.2 (p.106) supports for PINless POS Debit card processing: Purchase, Merchandise Return/Refund and Time-out Reversal.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-06a60ed4ac": {
+  "cluster_id": "K-06a60ed4ac",
+  "br": "connectpay_pinless_debit",
+  "rule_id": "REQ-PRG-010",
+  "pattern": "unsupported-A",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "47802839db2ad488"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The declared transaction type is not one that 10.3.2 (p.106) supports for PINless POS Debit card processing: Purchase, Merchandise Return/Refund and Time-out Reversal.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-a0f65e3351": {
+  "cluster_id": "K-a0f65e3351",
+  "br": "connectpay_pinless_debit",
+  "rule_id": "REQ-DSN-002",
+  "pattern": "Purchase Reversal->U",
+  "segment": "",
+  "element": "",
+  "role_family": "follow-up",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "79b28a003f60a6cc"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The step label names a different transaction than the Transaction Type actually sent (Appendix G, pp.545-546).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ }
+}

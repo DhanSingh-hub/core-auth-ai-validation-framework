@@ -804,6 +804,42 @@
    "reviewed_by": "assistant:main-session",
    "reviewed_at": "2026-12-13",
    "evidence": "Extended review 2026-12-13: condition measured by code on all 32,387 TD files / 22,352 TCs with declared negative-test targets excluded; example files re-read; cited 2026-5 page checked"
+  },
+  {
+   "rule_id": "REQ-EMV-008",
+   "pattern": "no-aid-tag",
+   "programs": [
+    "PINLESS_DEBIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The PINless EMV request's EMV Chip Data has neither tag 9F06 nor tag 84; Element 190 (p.478) requires one of them for the EMV transaction to be processed properly, and 10.3.1 (p.106) makes POS PINless EMV transactions eligible only with the US Common Debit AID.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-14",
+   "evidence": "17Brs_14_Dec review 2026-12-14: all 421 EMV requests of the 7 PINless BRs with EMV test cases re-parsed by code (2-byte BCD length = EMV Chip Data Length, TLV stream complete, no 9F06 or 84 in 421/421); TD-TC-051618 and TD-TC-051633.step2.split-tender (accel_pinless_debit) re-read; the test case element is a provisional synthetic sample awaiting a client value; pp.106, 478, 697 checked"
+  },
+  {
+   "rule_id": "REQ-LIF-016",
+   "pattern": "tor-local-date-time-missing",
+   "programs": [
+    "PINLESS_DEBIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The PINless time-out reversal leaves Local Date and Local Time empty; Element 49 (p.388) says merchants should also send the terminal local date and time for Time out Reversal transactions, as BUYPASS otherwise cannot send it to the associations, and 10.3.2 (p.106) lists the Time-out Reversal as a supported PINless POS Debit transaction.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-14",
+   "evidence": "17Brs_14_Dec review 2026-12-14: all 385 Financial Transaction Requests with Transaction Type Z in the 17 PINless BRs counted by code (LocalDateandLocalTime empty in 385/385); TD-TC-051925.step2.timeout-reversal (a_toda_hora_banco_popular_pinless_debit) re-read; pp.106, 225, 388 checked"
+  },
+  {
+   "rule_id": "REQ-PRG-010",
+   "pattern": ".*",
+   "programs": [
+    "PINLESS_DEBIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The declared transaction type is not one that 10.3.2 (p.106) supports for PINless POS Debit card processing: Purchase, Merchandise Return/Refund and Time-out Reversal.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-14",
+   "evidence": "17Brs_14_Dec review 2026-12-14: same verdict as the '*' decision, with a reason that does not depend on the delivery (the '*' reason names transaction types this delivery does not use); 68 test cases with types 3, A, B, E re-read (TC-051937 etc.); declared negative-test targets (e.g. TC-051966, type U) stay exempt; p.106 checked"
   }
  ]
 }

@@ -1,0 +1,674 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>17Brs_14_Dec - bank_of_america_direct_pinless_debit (BR9 BUYPASS ATL105 Bank of America Direct PINless POS Debit): Defect Sheet - confirmed request-level defects (Spec BUYPASS_Platform_ATL105_Message 2026-5)</title><style>body{font-family:Segoe UI,Arial,sans-serif;margin:22px;color:#1d2430;font-size:13.5px;line-height:1.4}
+h1{font-size:20px}h2{font-size:17px;margin-top:28px;border-bottom:2px solid #13294b;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid #c9d1dd;padding:6px 8px;vertical-align:top;text-align:left}
+th{background:#e9edf3}code{background:#f1f3f6;padding:0 3px;border-radius:3px}
+pre.json{background:#0f1720;color:#d7dde6;padding:8px 10px;border-radius:4px;overflow-x:auto;font-size:12px;line-height:1.35;white-space:pre}
+pre.json span{display:block}pre.json span.bad{background:#5c1d1d;color:#ffd7d7;font-weight:600}pre.json span.cm{display:inline;color:#7ee787;font-weight:600}
+pre.json span.bad span.cm{color:#9cf0a8}details summary{cursor:pointer;color:#13294b;font-weight:600}
+td:nth-child(5){min-width:420px}@media print{details{display:block}}</style></head><body>
+<h1>17Brs_14_Dec - bank_of_america_direct_pinless_debit (BR9 BUYPASS ATL105 Bank of America Direct PINless POS Debit): Defect Sheet - confirmed request-level defects (Spec BUYPASS_Platform_ATL105_Message 2026-5)</h1>
+<div><table>
+<thead>
+<tr>
+<th align="left" valign="top">Item</th>
+<th align="left" valign="top">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top">Run</td>
+<td align="left" valign="top"><a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/17Brs_14_Dec/bank_of_america_direct_pinless_debit">17Brs_14_Dec/bank_of_america_direct_pinless_debit</a> - BR <code>bank_of_america_direct_pinless_debit</code> (BR9 BUYPASS ATL105 Bank of America Direct PINless POS Debit, build <code>pinless-cardtype-fix-3dd3c49680</code>), validated only from this run's own files</td>
+</tr>
+<tr>
+<td align="left" valign="top">Test cases / test data</td>
+<td align="left" valign="top">50 TCs (42 positive / 8 negative; 17 multi-step) · 73 test data files · 30 scenarios · 1 BR</td>
+</tr>
+<tr>
+<td align="left" valign="top">DEV status of the test cases</td>
+<td align="left" valign="top">Every test case was validated, whatever its DEV status. <b>status:</b> <code>pending_sme</code> 50; <b>status_reasons:</b> <code>pending_sme</code> 50 · <code>needs_client_input</code> 28 · <code>requires_review</code> 47 (of 50 test cases). A DEV status is not itself reported as a defect; the defects in this sheet are in 19 of these test cases (status_reasons: <code>pending_sme</code> 19 · <code>needs_client_input</code> 4 · <code>requires_review</code> 19).</td>
+</tr>
+<tr>
+<td align="left" valign="top">Specification</td>
+<td align="left" valign="top"><b>Spec BUYPASS_Platform_ATL105_Message</b> - BUYPASS Platform ATL105 Message Format Specifications <b>2026-5</b> (November 06, 2026; SHA-256 <code>660DB85A28B4DE4CC7FFF9288A1E1D45BA7D26967BD436C5D713252535CCD43F</code>); every quoted sentence below was found word for word on the cited PDF page</td>
+</tr>
+<tr>
+<td align="left" valign="top">Not used</td>
+<td align="left" valign="top">ATL105 Reference Compendium; other ATL105 versions (2026-3, 2026-4) and addenda (incl. TransArmor); network, EMV and other product guides (incl. IIN, Petroleum, Conexxus, InComm); earlier defect reports and earlier runs; MANIFEST.json, build_manifest.json, run_set.json, DELIVERY_CONTRACT.md, coverage\, reports\, test_data_meta\ and the generator's own validation/coverage/readiness files</td>
+</tr>
+<tr>
+<td align="left" valign="top">Scope</td>
+<td align="left" valign="top">Request level only: BR, scenarios, test cases and test data JSON. Not in scope: response codes and expected responses, wire conversion by the Provo converter, coverage gaps, the generator's open questions (open items, fact tickets) and a readiness status as a defect in itself (pending/blocked status, awaiting inputs, test cases without test data). Test cases and values that carry a DEV readiness status (pending_sme, needs_client_input, requires_review, blocked_verification) are validated like all others and their defects are reported.</td>
+</tr>
+<tr>
+<td align="left" valign="top">How the defects were found</td>
+<td align="left" valign="top">Rules on 100%: 73/73 test data files and 50/50 test cases evaluated by 142 rules; AI review: 8/8 failure patterns reviewed</td>
+</tr>
+<tr>
+<td align="left" valign="top">Result</td>
+<td align="left" valign="top"><b>5 defects</b> (3 test data · 2 test design · 0 BR / scenario) in 19 test cases and 18 test data files; High 1 · Medium 2 · Low 2. The <code>D-</code> numbers are the same in the consolidated sheet, where a defect found in several BRs is listed once</td>
+</tr>
+<tr>
+<td align="left" valign="top">Signs used in the examples</td>
+<td align="left" valign="top">❌ = the actual value in the test data that breaks the rule · ✅ = the value ATL105 2026-5 requires (written as a comment on the same line) · 🎯 = declared negative-test target (never reported) · bold TC = the worked example</td>
+</tr>
+</tbody>
+</table></div>
+<div><b>How to read the example test data:</b> a test-data file is the request message sent to BUYPASS. It is built from <b>segments</b> (Segment 100 Standard Message, Segment 102 Product Code, Segment 105 Totals, Segment 111 Variable Information, Segment 130 EMV, ...). Segment 111 holds small <b>tables</b> (Table ID, Length, Data). The <b>Prompt Code</b> in Segment 100 is the <b>Transaction Type</b> (Appendix G) plus the 3-digit <b>Card Type</b> (Appendix E). Every worked example below shows the <b>complete test data</b> of the example test case exactly as delivered; the line with the defect carries a comment: ❌ the actual value → ✅ the value ATL105 2026-5 requires.</div>
+<div><b>Confirmation gates (a candidate is reported only if it passes all of them):</b><ol><li><b>Spec only</b> - the rule is a sentence or table row of the ATL105 2026-5 PDF, quoted word for word and machine-verified on the cited page.</li><li><b>Program-aware</b> - the rule applies only to the card programs, message types, transaction types and step roles it names.</li><li><b>Not an intended violation</b> - a negative test's own target is never reported.</li><li><b>DEV status does not exempt</b> - test cases with the DEV status pending_sme, needs_client_input, requires_review or blocked_verification are validated like every other test case. Stand-in values (card number, track, PIN block, EMV data, terminal ID) are judged on format; where ATL105 lists the allowed codes (for example EMVYES / EMVNOT, Card Label) the list is the format. Runtime-linked values (filled from a response at execution) are judged on format and linkage; a relation between amounts is still reported when they provably cancel out (same declared response value on both sides). A placeholder is reported when ATL105 and the message itself determine the value (for example a length); only a placeholder whose value can come from the client alone is listed under "Not defects".</li><li><b>Deterministic and complete</b> - the same exact condition was evaluated by code on every test case and every test data file.</li><li><b>AI review</b> - every failure pattern was opened and checked against the cited page; patterns judged false were removed and are listed under "Not defects".</li></ol></div>
+<h2>Defect numbers in this sheet</h2>
+<div><table>
+<thead>
+<tr>
+<th align="left" valign="top">#</th>
+<th align="left" valign="top">Defect</th>
+<th align="left" valign="top">Defect type</th>
+<th align="left" valign="top">Severity</th>
+<th align="left" valign="top">Test cases</th>
+<th align="left" valign="top">Test data files</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><code>D-PRG-010</code> Transaction type not supported for PINless POS Debit card processing</td><td>Test design defect</td><td>High</td><td>4</td><td>0</td></tr>
+<tr><td>2</td><td><code>D-VI-034</code> Fraud Enhanced Data (Table 039) is not a valid DDMMCCYY date</td><td>Test data defect</td><td>Medium</td><td>2</td><td>2</td></tr>
+<tr><td>3</td><td><code>D-VI-054</code> Universal Unique Identifier (Table 029) sent on a transaction that never received one</td><td>Test data defect</td><td>Medium</td><td>2</td><td>2</td></tr>
+<tr><td>4</td><td><code>D-LIF-016</code> Time-out reversal does not carry the terminal local date and time</td><td>Test data defect</td><td>Low</td><td>10</td><td>14</td></tr>
+<tr><td>5</td><td><code>D-DSN-002</code> Step message label does not match the transaction actually sent</td><td>Test design defect</td><td>Low</td><td>1</td><td>0</td></tr>
+</tbody>
+</table></div>
+<hr>
+<h2>Defect 1: Transaction type not supported for PINless POS Debit card processing</h2>
+<div><table>
+<thead>
+<tr>
+<th align="left" valign="top">S.No</th>
+<th align="left" valign="top">Test cases / test data included</th>
+<th align="left" valign="top">Defect type</th>
+<th align="left" valign="top">Description</th>
+<th align="left" valign="top">Example test data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top">1</td>
+<td align="left" valign="top"><b>4 test cases · 0 test data files</b> (4 positive / 0 negative)<br><b>DEV status of these test cases:</b> <code>pending_sme</code> 4 · <code>requires_review</code> 4<br><b>Example:</b> <b>TC-052275</b><br><b>Test case IDs:</b> TC-052275..TC-052278<br><details><summary>All 4 test cases (ID - name)</summary>• <b>TC-052275</b> (BR9_TS1_TC23) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Authorization Only (support to confirm) → outcome awaits SME<br>• TC-052276 (BR9_TS1_TC24) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Mail/Phone Authorization Only (support to confirm) → outcome awaits SME<br>• TC-052277 (BR9_TS1_TC25) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Balance Inquiry (support to confirm) → outcome awaits SME<br>• TC-052278 (BR9_TS1_TC26) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Account Verification (support to confirm) → outcome awaits SME</details></td>
+<td align="left" valign="top"><b>Test design defect</b><br>(Card program support)<br><code>D-PRG-010</code> · High</td>
+<td align="left" valign="top"><b>Test cases for PINless POS Debit card processing use only the transaction types 2026-5 lists as supported for it.</b><br><br><b>Why this is a defect:</b> 2026-5 lists the transaction types supported for PINless POS Debit card processing; the declared legs use a type outside that list.<br><br><b>Effect:</b> The test case can never run as designed on the BUYPASS platform; its expected outcome cannot be verified.<br><br><b>Fix:</b> Remove the test case or redesign it with a supported transaction type (or as a negative test that expects the decline).<br><br><b>Review:</b> ❌ confirmed - The declared transaction type is not one that 10.3.2 (p.106) supports for PINless POS Debit card processing: Purchase, Merchandise Return/Refund and Time-out Reversal.<br><br><b>Specification check:</b><br><b>Spec BUYPASS_Platform_ATL105_Message 2026-5, PDF p.106 (10-27)</b>, 10.3.2 Supported Transaction Types: "The following point-of-sale transactions are supported for PINless POS Debit card processing:" ✅ - <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5%201.pdf#page=106">open PDF</a></td>
+<td align="left" valign="top"><b>Worked example - TC-052275</b> (BR9_TS1_TC23) · Positive · happy_path<br><b>Name:</b> <i>BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Authorization Only (support to confirm) → outcome awaits SME</i><br><b>Test case design:</b> PURCHASE / MAGSTRIPE; step 1 auth_only (Transaction Type 3, entry mode 90) → Financial Transaction Request<br><br><b>Test case record (test_cases.jsonl → /tx_legs/0):</b><pre class="json"><span>{</span>
+<span>  &quot;step&quot;: 1,</span>
+<span>  &quot;category&quot;: &quot;AUTH_ONLY&quot;,</span>
+<span>  &quot;category_label&quot;: &quot;Authorization Only&quot;,</span>
+<span>  &quot;role&quot;: &quot;auth_only&quot;,</span>
+<span>  &quot;message&quot;: &quot;Financial Transaction Request&quot;,</span>
+<span class="bad">  &quot;code&quot;: &quot;3&quot;,<span class="cm">  // ❌ ACTUAL &quot;3&quot; → ✅ EXPECTED: a transaction type supported for PINless POS Debit card processing  [D-PRG-010]</span></span>
+<span>  &quot;prompt_code&quot;: null,</span>
+<span>  &quot;entry_code&quot;: &quot;90&quot;,</span>
+<span>  &quot;of&quot;: null,</span>
+<span>  &quot;links&quot;: null,</span>
+<span>  &quot;amount&quot;: null,</span>
+<span>  &quot;follow_on&quot;: false,</span>
+<span>  &quot;independent&quot;: false,</span>
+<span>  &quot;required_segments&quot;: [</span>
+<span>    &quot;100&quot;</span>
+<span>  ],</span>
+<span>  &quot;link_defs&quot;: [],</span>
+<span>  &quot;settings&quot;: {},</span>
+<span>  &quot;execution&quot;: [],</span>
+<span>  &quot;harness&quot;: null,</span>
+<span>  &quot;harness_directive&quot;: null,</span>
+<span>  &quot;generated_tables&quot;: {},</span>
+<span>  &quot;response_tables&quot;: [],</span>
+<span>  &quot;outcome_profile&quot;: null,</span>
+<span>  &quot;unmatched_reference&quot;: null,</span>
+<span>  &quot;requires_prior_outcome&quot;: null,</span>
+<span>  &quot;prior_outcome_basis&quot;: null,</span>
+<span>  &quot;subtype&quot;: null,</span>
+<span>  &quot;context&quot;: null,</span>
+<span>  &quot;element_parts&quot;: null,</span>
+<span>  &quot;expect&quot;: {</span>
+<span>    &quot;tier&quot;: &quot;FLAG&quot;,</span>
+<span>    &quot;page&quot;: 47,</span>
+<span>    &quot;sme_blocked&quot;: true,</span>
+<span>    &quot;note&quot;: &quot;outcome to confirm: the spec&#x27;s support list omits this transaction - SME-blocked, no approval expected&quot;</span>
+<span>  }</span>
+<span>}</span></pre><br><br><b>Step 1 - auth_only - Financial Transaction Request</b> (<a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/17Brs_14_Dec/bank_of_america_direct_pinless_debit/test_data/TD-TC-052275.json">TD-TC-052275.json</a>)<pre class="json"><span>{</span>
+<span>  &quot;Financial Transaction Request&quot;: {</span>
+<span>    &quot;MessageFormatVersionIdentifier&quot;: &quot;ATL105&quot;,</span>
+<span>    &quot;NumberofSegments&quot;: &quot;02&quot;,</span>
+<span>    &quot;Standard Message Data Segment&quot;: {</span>
+<span>      &quot;SegmentType&quot;: &quot;100&quot;,</span>
+<span>      &quot;SegmentLength&quot;: &quot;083&quot;,</span>
+<span>      &quot;InformationByte&quot;: &quot;0&quot;,</span>
+<span>      &quot;TerminalIdentifier&quot;: &quot;JX41894821001&quot;,</span>
+<span>      &quot;PromptCode&quot;: {</span>
+<span>        &quot;TransactionType&quot;: &quot;3&quot;,</span>
+<span>        &quot;CardType&quot;: &quot;011&quot;</span>
+<span>      },</span>
+<span>      &quot;AccountNumber&quot;: &quot;9999991511635207&quot;,</span>
+<span>      &quot;CardDiscretionaryBlockData&quot;: &quot;310510152017814&quot;,</span>
+<span>      &quot;EncryptedPINBlockData&quot;: &quot;&quot;,</span>
+<span>      &quot;PumpLaneNumber&quot;: &quot;&quot;,</span>
+<span>      &quot;FuelPurchaseAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;NonfuelAmount&quot;: &quot;1500&quot;,</span>
+<span>      &quot;TaxAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;CashAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;SequenceNumber&quot;: &quot;522751&quot;,</span>
+<span>      &quot;ApprovalNumber&quot;: &quot;&quot;,</span>
+<span>      &quot;LocalDateandLocalTime&quot;: &quot;&quot;,</span>
+<span>      &quot;PartialApprovalIndicator&quot;: &quot;1&quot;</span>
+<span>    },</span>
+<span>    &quot;Variable Information Data Segment&quot;: {</span>
+<span>      &quot;SegmentType&quot;: &quot;111&quot;,</span>
+<span>      &quot;SegmentLength&quot;: &quot;033&quot;,</span>
+<span>      &quot;VariableInformationSection&quot;: [</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;005&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;003&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;901&quot;</span>
+<span>        },</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;031&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;002&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;12&quot;</span>
+<span>        },</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;021&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;001&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;1&quot;</span>
+<span>        }</span>
+<span>      ]</span>
+<span>    }</span>
+<span>  }</span>
+<span>}</span></pre><br><b>What is wrong:</b> <code>/tx_legs/0/code</code><br>• <b>Actual</b> = <code>3</code> ❌<br>• <b>Expected</b> = a transaction type supported for PINless POS Debit card processing ✅<br>• <b>Note</b>: step 1 (auth_only): POS Authorization Only<br><br><b>Check by hand:</b> <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/17Brs_14_Dec/bank_of_america_direct_pinless_debit/test_cases/test_cases.jsonl">test_cases.jsonl</a> → <code>/tx_legs/0/code</code> → <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5%201.pdf#page=106">PDF p.106</a></td>
+</tr>
+</tbody>
+</table></div>
+<div><details><summary>All 4 occurrences of D-PRG-010 (grouped by field, actual and expected)</summary>
+
+<table><thead><tr><th align="left" valign="top">#</th><th align="left" valign="top">JSON pointer</th><th align="left" valign="top">Actual</th><th align="left" valign="top">Expected</th><th align="left" valign="top">Count</th><th align="left" valign="top">Test cases (step)</th></tr></thead><tbody><tr><td>1</td><td><code>/tx_legs/0/code</code></td><td><code>3</code></td><td>a transaction type supported for PINless POS Debit card processing</td><td>1</td><td>TC-052275</td></tr><tr><td>2</td><td><code>/tx_legs/0/code</code></td><td><code>A</code></td><td>a transaction type supported for PINless POS Debit card processing</td><td>1</td><td>TC-052278</td></tr><tr><td>3</td><td><code>/tx_legs/0/code</code></td><td><code>B</code></td><td>a transaction type supported for PINless POS Debit card processing</td><td>1</td><td>TC-052276</td></tr><tr><td>4</td><td><code>/tx_legs/0/code</code></td><td><code>E</code></td><td>a transaction type supported for PINless POS Debit card processing</td><td>1</td><td>TC-052277</td></tr></tbody></table>
+
+</details></div>
+<hr>
+<h2>Defect 2: Fraud Enhanced Data (Table 039) is not a valid DDMMCCYY date</h2>
+<div><table>
+<thead>
+<tr>
+<th align="left" valign="top">S.No</th>
+<th align="left" valign="top">Test cases / test data included</th>
+<th align="left" valign="top">Defect type</th>
+<th align="left" valign="top">Description</th>
+<th align="left" valign="top">Example test data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top">2</td>
+<td align="left" valign="top"><b>2 test cases · 2 test data files</b> (2 positive / 0 negative)<br><b>DEV status of these test cases:</b> <code>pending_sme</code> 2 · <code>needs_client_input</code> 2 · <code>requires_review</code> 2<br><b>Example:</b> <b>TC-052255</b><br><b>Test case IDs:</b> TC-052255, TC-052285<br><details><summary>All 2 test cases (ID - name)</summary>• <b>TC-052255</b> (BR9_TS1_TC8) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Purchase/Capture with Fraud Enhanced Data → approved<br>• TC-052285 (BR9_TS2_TC6) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture with Fraud Enhanced Data → approved (support to confirm)</details></td>
+<td align="left" valign="top"><b>Test data defect</b><br>(Segment 111 Variable Information)<br><code>D-VI-034</code> · Medium</td>
+<td align="left" valign="top"><b>Table 039 data must be 8 digits forming a real calendar date in DDMMCCYY order.</b><br><br><b>Why this is a defect:</b> Appendix I defines Fraud Enhanced Data as an 8-byte field holding the last registered user profile change date and states that it must be in DDMMCCYY format.<br><br><b>Effect:</b> A value that is not a valid date cannot be used for fraud scoring, so the network may reject the field.<br><br><b>Fix:</b> Send a real date in DDMMCCYY form (for example 15012025) and keep Variable Information Length 008.<br><br><b>Review:</b> ❌ confirmed - Table 039 value is not a valid DDMMCCYY date (p.583).<br><br><b>Specification check:</b><br><b>Spec BUYPASS_Platform_ATL105_Message 2026-5, PDF p.582 (I-33)</b>, Appendix I Variable Information Data Layouts - Fraud Enhanced Data (Table 039): "Fixed length of 8 bytes." ✅ - <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5%201.pdf#page=582">open PDF</a><br><b>Spec BUYPASS_Platform_ATL105_Message 2026-5, PDF p.583 (I-34)</b>, Appendix I Variable Information Data Layouts - Fraud Enhanced Data (Table 039): "Last registered user profile change date. It must be in DDMMCCYY format." ✅ - <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5%201.pdf#page=583">open PDF</a></td>
+<td align="left" valign="top"><b>Worked example - TC-052255</b> (BR9_TS1_TC8) · Positive · happy_path<br><b>Name:</b> <i>BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Purchase/Capture with Fraud Enhanced Data → approved</i><br><b>Test case design:</b> PURCHASE / MAGSTRIPE; step 1 purchase (Transaction Type 0, entry mode 90) → Financial Transaction Request<br><br><b>Step 1 - purchase - Financial Transaction Request</b> (<a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/17Brs_14_Dec/bank_of_america_direct_pinless_debit/test_data/TD-TC-052255.json">TD-TC-052255.json</a>)<pre class="json"><span>{</span>
+<span>  &quot;Financial Transaction Request&quot;: {</span>
+<span>    &quot;MessageFormatVersionIdentifier&quot;: &quot;ATL105&quot;,</span>
+<span>    &quot;NumberofSegments&quot;: &quot;02&quot;,</span>
+<span>    &quot;Standard Message Data Segment&quot;: {</span>
+<span>      &quot;SegmentType&quot;: &quot;100&quot;,</span>
+<span>      &quot;SegmentLength&quot;: &quot;083&quot;,</span>
+<span>      &quot;InformationByte&quot;: &quot;0&quot;,</span>
+<span>      &quot;TerminalIdentifier&quot;: &quot;JX41894821001&quot;,</span>
+<span>      &quot;PromptCode&quot;: {</span>
+<span>        &quot;TransactionType&quot;: &quot;0&quot;,</span>
+<span>        &quot;CardType&quot;: &quot;011&quot;</span>
+<span>      },</span>
+<span>      &quot;AccountNumber&quot;: &quot;9999991242841785&quot;,</span>
+<span>      &quot;CardDiscretionaryBlockData&quot;: &quot;310210122956704&quot;,</span>
+<span>      &quot;EncryptedPINBlockData&quot;: &quot;&quot;,</span>
+<span>      &quot;PumpLaneNumber&quot;: &quot;&quot;,</span>
+<span>      &quot;FuelPurchaseAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;NonfuelAmount&quot;: &quot;1500&quot;,</span>
+<span>      &quot;TaxAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;CashAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;SequenceNumber&quot;: &quot;522551&quot;,</span>
+<span>      &quot;ApprovalNumber&quot;: &quot;&quot;,</span>
+<span>      &quot;LocalDateandLocalTime&quot;: &quot;&quot;,</span>
+<span>      &quot;PartialApprovalIndicator&quot;: &quot;1&quot;</span>
+<span>    },</span>
+<span>    &quot;Variable Information Data Segment&quot;: {</span>
+<span>      &quot;SegmentType&quot;: &quot;111&quot;,</span>
+<span>      &quot;SegmentLength&quot;: &quot;047&quot;,</span>
+<span>      &quot;VariableInformationSection&quot;: [</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;005&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;003&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;901&quot;</span>
+<span>        },</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;031&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;002&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;12&quot;</span>
+<span>        },</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;021&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;001&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;1&quot;</span>
+<span>        },</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;039&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;008&quot;,</span>
+<span class="bad">          &quot;VariableInformation&quot;: &quot;86643280&quot;<span class="cm">  // ❌ ACTUAL &quot;86643280&quot; → ✅ EXPECTED: valid DDMMCCYY date  [D-VI-034]</span></span>
+<span>        }</span>
+<span>      ]</span>
+<span>    }</span>
+<span>  }</span>
+<span>}</span></pre><br><b>What is wrong:</b> Step 1 <b>Variable Information Data Segment → VariableInformation</b><br>• <b>Actual</b> = <code>86643280</code> ❌<br>• <b>Expected</b> = valid DDMMCCYY date ✅<br>• <b>Note</b>: Table 039: '86643280' is not a valid DDMMCCYY date<br><br><b>Check by hand:</b> <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/17Brs_14_Dec/bank_of_america_direct_pinless_debit/test_data/TD-TC-052255.json">TD-TC-052255.json</a> → <code>/Financial Transaction Request/Variable Information Data Segment/VariableInformationSection/3/VariableInformation</code> → <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5%201.pdf#page=582">PDF p.582</a></td>
+</tr>
+</tbody>
+</table></div>
+<div><details><summary>All 2 occurrences of D-VI-034 (grouped by field, actual and expected)</summary>
+
+<table><thead><tr><th align="left" valign="top">#</th><th align="left" valign="top">JSON pointer</th><th align="left" valign="top">Actual</th><th align="left" valign="top">Expected</th><th align="left" valign="top">Count</th><th align="left" valign="top">Test cases (step)</th></tr></thead><tbody><tr><td>1</td><td><code>/Financial Transaction Request/Variable Information Data Segment/VariableInformationSection/3/VariableInformation</code></td><td><code>39356775</code></td><td>valid DDMMCCYY date</td><td>1</td><td>TC-052285</td></tr><tr><td>2</td><td><code>/Financial Transaction Request/Variable Information Data Segment/VariableInformationSection/3/VariableInformation</code></td><td><code>86643280</code></td><td>valid DDMMCCYY date</td><td>1</td><td>TC-052255</td></tr></tbody></table>
+
+</details></div>
+<hr>
+<h2>Defect 3: Universal Unique Identifier (Table 029) sent on a transaction that never received one</h2>
+<div><table>
+<thead>
+<tr>
+<th align="left" valign="top">S.No</th>
+<th align="left" valign="top">Test cases / test data included</th>
+<th align="left" valign="top">Defect type</th>
+<th align="left" valign="top">Description</th>
+<th align="left" valign="top">Example test data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top">3</td>
+<td align="left" valign="top"><b>2 test cases · 2 test data files</b> (2 positive / 0 negative)<br><b>DEV status of these test cases:</b> <code>pending_sme</code> 2 · <code>requires_review</code> 2<br><b>Example:</b> <b>TC-052272</b><br><b>Test case IDs:</b> TC-052272, TC-052299<br><details><summary>All 2 test cases (ID - name)</summary>• <b>TC-052272</b> (BR9_TS1_TC20) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Purchase/Capture with Universal Unique Identifier, response table checked → approved<br>• TC-052299 (BR9_TS2_TC16) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture with Universal Unique Identifier, response table checked → approved (support to confirm)</details></td>
+<td align="left" valign="top"><b>Test data defect</b><br>(Segment 111 Variable Information)<br><code>D-VI-054</code> · Medium</td>
+<td align="left" valign="top"><b>Table 029 carries the UUID the host returned for the original transaction; it is sent only on subsequent transactions of such an original.</b><br><br><b>Why this is a defect:</b> 2026-5 allows Table 029 if, and only if, the original received a UUID, which the host returns only when the merchant sent Table 028 = Y.<br><br><b>Effect:</b> The request quotes a UUID the host never issued (the same value in every BR), so the host cannot match it.<br><br><b>Fix:</b> Remove Table 029 from initial requests; on a follow-up, send it only as a runtime link to the UUID returned for an original that sent Table 028 = Y.<br><br><b>Review:</b> ❌ confirmed - Table 029 carries one constant UUID on initial transactions although p.567 allows it only on subsequent transactions whose original received a UUID (requested with Table 028 = Y).<br><br><b>Specification check:</b><br><b>Spec BUYPASS_Platform_ATL105_Message 2026-5, PDF p.567 (I-18)</b>, Appendix I Universal Unique Identifier (Table 029): "This table must be sent on subsequent transactions if, and only if, the original transaction received a UUID in Segment 112, Table 027." ✅ - <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5%201.pdf#page=567">open PDF</a><br><b>Spec BUYPASS_Platform_ATL105_Message 2026-5, PDF p.567 (I-18)</b>, Appendix I Use Unique ID (Table 028): "The Universal Unique Identifier is returned in the response if a merchant sends the Use Unique Identifier with value ‘Y’." ✅ - <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5%201.pdf#page=567">open PDF</a></td>
+<td align="left" valign="top"><b>Worked example - TC-052272</b> (BR9_TS1_TC20) · Positive · response_check<br><b>Name:</b> <i>BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Purchase/Capture with Universal Unique Identifier, response table checked → approved</i><br><b>Test case design:</b> PURCHASE / MAGSTRIPE; step 1 purchase (Transaction Type 0, entry mode 90) → Financial Transaction Request<br><br><b>Step 1 - purchase - Financial Transaction Request</b> (<a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/17Brs_14_Dec/bank_of_america_direct_pinless_debit/test_data/TD-TC-052272.json">TD-TC-052272.json</a>)<pre class="json"><span>{</span>
+<span>  &quot;Financial Transaction Request&quot;: {</span>
+<span>    &quot;MessageFormatVersionIdentifier&quot;: &quot;ATL105&quot;,</span>
+<span>    &quot;NumberofSegments&quot;: &quot;02&quot;,</span>
+<span>    &quot;Standard Message Data Segment&quot;: {</span>
+<span>      &quot;SegmentType&quot;: &quot;100&quot;,</span>
+<span>      &quot;SegmentLength&quot;: &quot;083&quot;,</span>
+<span>      &quot;InformationByte&quot;: &quot;0&quot;,</span>
+<span>      &quot;TerminalIdentifier&quot;: &quot;JX41894821001&quot;,</span>
+<span>      &quot;PromptCode&quot;: {</span>
+<span>        &quot;TransactionType&quot;: &quot;0&quot;,</span>
+<span>        &quot;CardType&quot;: &quot;011&quot;</span>
+<span>      },</span>
+<span>      &quot;AccountNumber&quot;: &quot;9999991242841785&quot;,</span>
+<span>      &quot;CardDiscretionaryBlockData&quot;: &quot;310210122956704&quot;,</span>
+<span>      &quot;EncryptedPINBlockData&quot;: &quot;&quot;,</span>
+<span>      &quot;PumpLaneNumber&quot;: &quot;&quot;,</span>
+<span>      &quot;FuelPurchaseAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;NonfuelAmount&quot;: &quot;1500&quot;,</span>
+<span>      &quot;TaxAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;CashAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;SequenceNumber&quot;: &quot;522721&quot;,</span>
+<span>      &quot;ApprovalNumber&quot;: &quot;&quot;,</span>
+<span>      &quot;LocalDateandLocalTime&quot;: &quot;&quot;,</span>
+<span>      &quot;PartialApprovalIndicator&quot;: &quot;1&quot;</span>
+<span>    },</span>
+<span>    &quot;Variable Information Data Segment&quot;: {</span>
+<span>      &quot;SegmentType&quot;: &quot;111&quot;,</span>
+<span>      &quot;SegmentLength&quot;: &quot;080&quot;,</span>
+<span>      &quot;VariableInformationSection&quot;: [</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;005&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;003&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;901&quot;</span>
+<span>        },</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;031&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;002&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;12&quot;</span>
+<span>        },</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;021&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;001&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;1&quot;</span>
+<span>        },</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;029&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;041&quot;,</span>
+<span class="bad">          &quot;VariableInformation&quot;: &quot;51TRQLSPF7KFX8TM9RTT5WJ2XSMRIT3ASMKCRB0OG&quot;<span class="cm">  // ❌ ACTUAL &quot;51TRQLSPF7KFX8TM9RTT5WJ2XSMRIT3ASMKCRB0OG&quot; → ✅ EXPECTED: no Table 029 - only on a subsequent transaction whose original received a UUID (requested with Table 028 = Y)  [D-VI-054]</span></span>
+<span>        }</span>
+<span>      ]</span>
+<span>    }</span>
+<span>  }</span>
+<span>}</span></pre><br><b>What is wrong:</b> Step 1 <b>Variable Information Data Segment → VariableInformation</b><br>• <b>Actual</b> = <code>51TRQLSPF7KFX8TM9RTT5WJ2XSMRIT3ASMKCRB0OG</code> ❌<br>• <b>Expected</b> = no Table 029 - only on a subsequent transaction whose original received a UUID (requested with Table 028 = Y) ✅<br>• <b>Note</b>: step 1: no earlier step requested a UUID with Table 028<br><br><b>Check by hand:</b> <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/17Brs_14_Dec/bank_of_america_direct_pinless_debit/test_data/TD-TC-052272.json">TD-TC-052272.json</a> → <code>/Financial Transaction Request/Variable Information Data Segment/VariableInformationSection/3/VariableInformation</code> → <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5%201.pdf#page=567">PDF p.567</a></td>
+</tr>
+</tbody>
+</table></div>
+<div><details><summary>All 2 occurrences of D-VI-054 (grouped by field, actual and expected)</summary>
+
+<table><thead><tr><th align="left" valign="top">#</th><th align="left" valign="top">JSON pointer</th><th align="left" valign="top">Actual</th><th align="left" valign="top">Expected</th><th align="left" valign="top">Count</th><th align="left" valign="top">Test cases (step)</th></tr></thead><tbody><tr><td>1</td><td><code>/Financial Transaction Request/Variable Information Data Segment/VariableInformationSection/3/VariableInformation</code></td><td><code>51TRQLSPF7KFX8TM9RTT5WJ2XSMRIT3ASMKCRB0OG</code></td><td>no Table 029 - only on a subsequent transaction whose original received a UUID (requested with Table 028 = Y)</td><td>2</td><td>TC-052272, TC-052299</td></tr></tbody></table>
+
+</details></div>
+<hr>
+<h2>Defect 4: Time-out reversal does not carry the terminal local date and time</h2>
+<div><table>
+<thead>
+<tr>
+<th align="left" valign="top">S.No</th>
+<th align="left" valign="top">Test cases / test data included</th>
+<th align="left" valign="top">Defect type</th>
+<th align="left" valign="top">Description</th>
+<th align="left" valign="top">Example test data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top">4</td>
+<td align="left" valign="top"><b>10 test cases · 14 test data files</b> (10 positive / 0 negative)<br><b>DEV status of these test cases:</b> <code>pending_sme</code> 10 · <code>needs_client_input</code> 2 · <code>requires_review</code> 10<br><b>Example:</b> <b>TC-052263</b><br><b>Test case IDs:</b> TC-052263..TC-052264, TC-052266..TC-052268, TC-052290..TC-052291, TC-052293..TC-052295<br><details><summary>All 10 test cases (ID - name)</summary>• <b>TC-052263</b> (BR9_TS1_TC13) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Purchase/Capture (no response), then Time-out Reversal → approved [technique Valid flow]<br>• TC-052264 (BR9_TS1_TC14) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Purchase/Capture, then Time-out Reversal (partially approved, then Time-out Reversal for the approved amount) → approved<br>• TC-052266 (BR9_TS1_TC16) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Purchase/Capture (no response), then Time-out Reversal, then Purchase/Capture (authored flow FLOW-TIMEOUT-NEXT-TRANSACTION) → approved<br>• TC-052267 (BR9_TS1_TC17) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Purchase/Capture (no response), then Time-out Reversal → approved [technique Fault / recovery]<br>• TC-052268 (BR9_TS1_TC18) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Purchase/Capture (no response), then Time-out Reversal x3 resent (authored flow FLOW-TOR-RETRY) → issuer_decides<br>• TC-052290 (BR9_TS2_TC8) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture (no response), then Time-out Reversal → approved [technique Valid flow] (support to confirm)<br>• TC-052291 (BR9_TS2_TC9) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture, then Time-out Reversal (partially approved, then Time-out Reversal for the approved amount) → approved (support to confirm)<br>• TC-052293 (BR9_TS2_TC11) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture (no response), then Time-out Reversal, then Purchase/Capture (authored flow FLOW-TIMEOUT-NEXT-TRANSACTION) → approved (support to confirm)<br>• TC-052294 (BR9_TS2_TC12) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture (no response), then Time-out Reversal → approved [technique Fault / recovery] (support to confirm)<br>• TC-052295 (BR9_TS2_TC13) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Contactless Magnetic Stripe Purchase/Capture (no response), then Time-out Reversal x3 resent (authored flow FLOW-TOR-RETRY) → issuer_decides (support to confirm)</details></td>
+<td align="left" valign="top"><b>Test data defect</b><br>(Follow-on / lifecycle step)<br><code>D-LIF-016</code> · Low</td>
+<td align="left" valign="top"><b>A time-out reversal should carry the terminal Local Date and Local Time.</b><br><br><b>Why this is a defect:</b> ATL105 2026-5 Element 49 says merchants should also send terminal local date and time for Time-out Reversal transactions.<br><br><b>Effect:</b> The host cannot pass the reversal's local date and time to the card association.<br><br><b>Fix:</b> Populate Local Date and Local Time (MMDDYYHHMM) on the time-out reversal step.<br><br><b>Review:</b> ❌ confirmed - The PINless time-out reversal leaves Local Date and Local Time empty; Element 49 (p.388) says merchants should also send the terminal local date and time for Time out Reversal transactions, as BUYPASS otherwise cannot send it to the associations, and 10.3.2 (p.106) lists the Time-out Reversal as a supported PINless POS Debit transaction.<br><br><b>Specification check:</b><br><b>Spec BUYPASS_Platform_ATL105_Message 2026-5, PDF p.388 (13-48)</b>, 13.2 Element 49 Local Date and Local Time: "The local date and local time is only sent in a POS and CAT Capture transaction. Merchant should also send terminal local date and time for Debit Cancellation and Time out Reversal transactions." ✅ - <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5%201.pdf#page=388">open PDF</a></td>
+<td align="left" valign="top"><b>Worked example - TC-052263</b> (BR9_TS1_TC13) · Positive · valid_flow<br><b>Name:</b> <i>BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Purchase/Capture (no response), then Time-out Reversal → approved [technique Valid flow]</i><br><b>Test case design:</b> PURCHASE / MAGSTRIPE; step 1 purchase (Transaction Type 0, entry mode 90) → Financial Transaction Request; step 2 timeout_reversal (Transaction Type Z, entry mode 90) → Financial Transaction Request<br><br><b>Step 1 - purchase - Financial Transaction Request</b> (<a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/17Brs_14_Dec/bank_of_america_direct_pinless_debit/test_data/TD-TC-052263.step1.purchase.json">TD-TC-052263.step1.purchase.json</a>)<pre class="json"><span>{</span>
+<span>  &quot;Financial Transaction Request&quot;: {</span>
+<span>    &quot;MessageFormatVersionIdentifier&quot;: &quot;ATL105&quot;,</span>
+<span>    &quot;NumberofSegments&quot;: &quot;02&quot;,</span>
+<span>    &quot;Standard Message Data Segment&quot;: {</span>
+<span>      &quot;SegmentType&quot;: &quot;100&quot;,</span>
+<span>      &quot;SegmentLength&quot;: &quot;083&quot;,</span>
+<span>      &quot;InformationByte&quot;: &quot;0&quot;,</span>
+<span>      &quot;TerminalIdentifier&quot;: &quot;JX41894821001&quot;,</span>
+<span>      &quot;PromptCode&quot;: {</span>
+<span>        &quot;TransactionType&quot;: &quot;0&quot;,</span>
+<span>        &quot;CardType&quot;: &quot;011&quot;</span>
+<span>      },</span>
+<span>      &quot;AccountNumber&quot;: &quot;9999994047822885&quot;,</span>
+<span>      &quot;CardDiscretionaryBlockData&quot;: &quot;280410171639844&quot;,</span>
+<span>      &quot;EncryptedPINBlockData&quot;: &quot;&quot;,</span>
+<span>      &quot;PumpLaneNumber&quot;: &quot;&quot;,</span>
+<span>      &quot;FuelPurchaseAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;NonfuelAmount&quot;: &quot;1500&quot;,</span>
+<span>      &quot;TaxAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;CashAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;SequenceNumber&quot;: &quot;522631&quot;,</span>
+<span>      &quot;ApprovalNumber&quot;: &quot;&quot;,</span>
+<span>      &quot;LocalDateandLocalTime&quot;: &quot;&quot;,</span>
+<span>      &quot;PartialApprovalIndicator&quot;: &quot;1&quot;</span>
+<span>    },</span>
+<span>    &quot;Variable Information Data Segment&quot;: {</span>
+<span>      &quot;SegmentType&quot;: &quot;111&quot;,</span>
+<span>      &quot;SegmentLength&quot;: &quot;033&quot;,</span>
+<span>      &quot;VariableInformationSection&quot;: [</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;005&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;003&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;901&quot;</span>
+<span>        },</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;031&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;002&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;12&quot;</span>
+<span>        },</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;021&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;001&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;1&quot;</span>
+<span>        }</span>
+<span>      ]</span>
+<span>    }</span>
+<span>  }</span>
+<span>}</span></pre><br><br><b>Step 2 - timeout_reversal - Financial Transaction Request</b> (<a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/17Brs_14_Dec/bank_of_america_direct_pinless_debit/test_data/TD-TC-052263.step2.timeout-reversal.json">TD-TC-052263.step2.timeout-reversal.json</a>)<pre class="json"><span>{</span>
+<span>  &quot;Financial Transaction Request&quot;: {</span>
+<span>    &quot;MessageFormatVersionIdentifier&quot;: &quot;ATL105&quot;,</span>
+<span>    &quot;NumberofSegments&quot;: &quot;02&quot;,</span>
+<span>    &quot;Standard Message Data Segment&quot;: {</span>
+<span>      &quot;SegmentType&quot;: &quot;100&quot;,</span>
+<span>      &quot;SegmentLength&quot;: &quot;083&quot;,</span>
+<span>      &quot;InformationByte&quot;: &quot;0&quot;,</span>
+<span>      &quot;TerminalIdentifier&quot;: &quot;JX41894821001&quot;,</span>
+<span>      &quot;PromptCode&quot;: {</span>
+<span>        &quot;TransactionType&quot;: &quot;Z&quot;,</span>
+<span>        &quot;CardType&quot;: &quot;011&quot;</span>
+<span>      },</span>
+<span>      &quot;AccountNumber&quot;: &quot;9999994047822885&quot;,</span>
+<span>      &quot;CardDiscretionaryBlockData&quot;: &quot;280410171639844&quot;,</span>
+<span>      &quot;EncryptedPINBlockData&quot;: &quot;&quot;,</span>
+<span>      &quot;PumpLaneNumber&quot;: &quot;&quot;,</span>
+<span>      &quot;FuelPurchaseAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;NonfuelAmount&quot;: &quot;1500&quot;,</span>
+<span>      &quot;TaxAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;CashAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;SequenceNumber&quot;: &quot;522631&quot;,</span>
+<span>      &quot;ApprovalNumber&quot;: &quot;&quot;,</span>
+<span class="bad">      &quot;LocalDateandLocalTime&quot;: &quot;&quot;,<span class="cm">  // ❌ ACTUAL &quot;&quot; → ✅ EXPECTED: the terminal local date and time (MMDDYYHHMM)  [D-LIF-016]</span></span>
+<span>      &quot;PartialApprovalIndicator&quot;: &quot;1&quot;</span>
+<span>    },</span>
+<span>    &quot;Variable Information Data Segment&quot;: {</span>
+<span>      &quot;SegmentType&quot;: &quot;111&quot;,</span>
+<span>      &quot;SegmentLength&quot;: &quot;026&quot;,</span>
+<span>      &quot;VariableInformationSection&quot;: [</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;005&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;003&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;901&quot;</span>
+<span>        },</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;031&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;002&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;12&quot;</span>
+<span>        }</span>
+<span>      ]</span>
+<span>    }</span>
+<span>  }</span>
+<span>}</span></pre><br><b>What is wrong:</b> Step 2 <b>Standard Message Data Segment → LocalDateandLocalTime</b><br>• <b>Actual</b> = <code>(empty)</code> ❌<br>• <b>Expected</b> = the terminal local date and time (MMDDYYHHMM) ✅<br>• <b>Note</b>: time-out reversal at step 2<br><br><b>Check by hand:</b> <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/17Brs_14_Dec/bank_of_america_direct_pinless_debit/test_data/TD-TC-052263.step2.timeout-reversal.json">TD-TC-052263.step2.timeout-reversal.json</a> → <code>/Financial Transaction Request/Standard Message Data Segment/LocalDateandLocalTime</code> → <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5%201.pdf#page=388">PDF p.388</a></td>
+</tr>
+</tbody>
+</table></div>
+<div><details><summary>All 14 occurrences of D-LIF-016 (grouped by field, actual and expected)</summary>
+
+<table><thead><tr><th align="left" valign="top">#</th><th align="left" valign="top">JSON pointer</th><th align="left" valign="top">Actual</th><th align="left" valign="top">Expected</th><th align="left" valign="top">Count</th><th align="left" valign="top">Test cases (step)</th></tr></thead><tbody><tr><td>1</td><td><code>/Financial Transaction Request/Standard Message Data Segment/LocalDateandLocalTime</code></td><td><code>(empty)</code></td><td>the terminal local date and time (MMDDYYHHMM)</td><td>14</td><td>TC-052263 (step 2), TC-052264 (step 2), TC-052266 (step 2), TC-052267 (step 2), TC-052268 (step 2), TC-052268 (step 3), TC-052268 (step 4), TC-052290 (step 2), TC-052291 (step 2), TC-052293 (step 2), TC-052294 (step 2), TC-052295 (step 2), TC-052295 (step 3), TC-052295 (step 4)</td></tr></tbody></table>
+
+</details></div>
+<hr>
+<h2>Defect 5: Step message label does not match the transaction actually sent</h2>
+<div><table>
+<thead>
+<tr>
+<th align="left" valign="top">S.No</th>
+<th align="left" valign="top">Test cases / test data included</th>
+<th align="left" valign="top">Defect type</th>
+<th align="left" valign="top">Description</th>
+<th align="left" valign="top">Example test data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top">5</td>
+<td align="left" valign="top"><b>1 test cases · 0 test data files</b> (0 positive / 1 negative)<br><b>DEV status of these test cases:</b> <code>pending_sme</code> 1 · <code>requires_review</code> 1<br><b>Example:</b> <b>TC-052304</b><br><b>Test case IDs:</b> TC-052304<br><details><summary>All 1 test cases (ID - name)</summary>• <b>TC-052304</b> (BR9_TS3_TC4) - BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Merchandise Return, then Void of a Merchandise Return (not supported for this card) → declined (to confirm)</details></td>
+<td align="left" valign="top"><b>Test design defect</b><br>(Test case design)<br><code>D-DSN-002</code> · Low</td>
+<td align="left" valign="top"><b>A step's declared message (request name or Appendix G transaction type name) must match the message and Transaction Type code sent for that step.</b><br><br><b>Why this is a defect:</b> 2026-5 Appendix G gives each Transaction Type code one name; a step labelled with another code's name misdescribes the request.<br><br><b>Effect:</b> Readers and reports describe the step as a different transaction from the one sent.<br><br><b>Fix:</b> Rename the step's message to the request name or the Appendix G name of the Transaction Type code actually sent.<br><br><b>Review:</b> ❌ confirmed - The step label names a different transaction than the Transaction Type actually sent (Appendix G, pp.545-546).<br><br><b>Specification check:</b><br><b>Spec BUYPASS_Platform_ATL105_Message 2026-5, PDF p.545 (G-1)</b>, Appendix G Valid Transaction Type Codes: "The Transaction Type code (one character) identifies the type of transaction being processed." ✅ - <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5%201.pdf#page=545">open PDF</a></td>
+<td align="left" valign="top"><b>Worked example - TC-052304</b> (BR9_TS3_TC4) · Negative · single_rule_broken · negative class business_rule<br><b>Name:</b> <i>BUYPASS ATL105 Bank of America Direct PINless POS Debit MERCHANT 01 POS Magnetic Stripe Merchandise Return, then Void of a Merchandise Return (not supported for this card) → declined (to confirm)</i><br><b>Test case design:</b> RETURN / MAGSTRIPE; step 1 return (Transaction Type 7, entry mode 90) → Financial Transaction Request; step 2 void_return (Transaction Type U, entry mode 90) → Financial Transaction Request<br><br><b>Test case record (test_cases.jsonl → /tx_legs/1):</b><pre class="json"><span>{</span>
+<span>  &quot;step&quot;: 2,</span>
+<span>  &quot;category&quot;: &quot;VOID_RETURN&quot;,</span>
+<span>  &quot;category_label&quot;: &quot;Void of a Merchandise Return&quot;,</span>
+<span>  &quot;role&quot;: &quot;void_return&quot;,</span>
+<span class="bad">  &quot;message&quot;: &quot;Purchase Reversal&quot;,<span class="cm">  // ❌ ACTUAL &quot;Purchase Reversal&quot; → ✅ EXPECTED: Void of a Merchandise Return  [D-DSN-002]</span></span>
+<span>  &quot;code&quot;: &quot;U&quot;,</span>
+<span>  &quot;prompt_code&quot;: null,</span>
+<span>  &quot;entry_code&quot;: &quot;90&quot;,</span>
+<span>  &quot;of&quot;: 1,</span>
+<span>  &quot;links&quot;: &quot;gen:RETURN&gt;VOID_RETURN&quot;,</span>
+<span>  &quot;amount&quot;: null,</span>
+<span>  &quot;follow_on&quot;: true,</span>
+<span>  &quot;independent&quot;: false,</span>
+<span>  &quot;required_segments&quot;: [</span>
+<span>    &quot;100&quot;</span>
+<span>  ],</span>
+<span>  &quot;link_defs&quot;: [</span>
+<span>    {</span>
+<span>      &quot;type&quot;: &quot;carry_request_field&quot;,</span>
+<span>      &quot;element_name&quot;: &quot;Sequence Number&quot;,</span>
+<span>      &quot;source_rule_id&quot;: &quot;BR-84-9&quot;,</span>
+<span>      &quot;source_page&quot;: 84,</span>
+<span>      &quot;rule&quot;: &quot;The Sequence Number must be the Sequence Number contained in the original transaction.&quot;,</span>
+<span>      &quot;source_rule_ids&quot;: [</span>
+<span>        &quot;BR-84-9&quot;,</span>
+<span>        &quot;BR-89-8&quot;,</span>
+<span>        &quot;BR-98-4&quot;,</span>
+<span>        &quot;BR-102-13&quot;</span>
+<span>      ],</span>
+<span>      &quot;from_step&quot;: 1</span>
+<span>    },</span>
+<span>    {</span>
+<span>      &quot;type&quot;: &quot;carry_request_field&quot;,</span>
+<span>      &quot;element_name&quot;: &quot;Terminal Identifier&quot;,</span>
+<span>      &quot;source_rule_id&quot;: &quot;BR-40-5&quot;,</span>
+<span>      &quot;source_page&quot;: 40,</span>
+<span>      &quot;rule&quot;: &quot;Plan v7 W2: a follow-on of the same transaction is sent by the same device as its original (stated for TOR p.40 &#x27;A TOR must be sent from the same device as the original financial transaction request&#x27;; applied to every follow-on for matching).&quot;,</span>
+<span>      &quot;source_rule_ids&quot;: [</span>
+<span>        &quot;BR-40-5&quot;,</span>
+<span>        &quot;BR-45-1&quot;</span>
+<span>      ],</span>
+<span>      &quot;from_step&quot;: 1</span>
+<span>    },</span>
+<span>    {</span>
+<span>      &quot;type&quot;: &quot;amount_relation&quot;,</span>
+<span>      &quot;element_name&quot;: &quot;Nonfuel Amount&quot;,</span>
+<span>      &quot;source_rule_id&quot;: &quot;BR-84-6&quot;,</span>
+<span>      &quot;source_page&quot;: 84,</span>
+<span>      &quot;rule&quot;: &quot;Plan v7 W2: p.84 &#x27;The amount in a Reversal (Void) request must be the amount approved in the original transaction response&#x27; (full approval: equal to the original requested amount).&quot;,</span>
+<span>      &quot;relation&quot;: &quot;equal&quot;,</span>
+<span>      &quot;source_rule_ids&quot;: [</span>
+<span>        &quot;BR-84-6&quot;,</span>
+<span>        &quot;BR-89-7&quot;,</span>
+<span>        &quot;BR-98-2&quot;,</span>
+<span>        &quot;BR-102-7&quot;</span>
+<span>      ],</span>
+<span>      &quot;from_step&quot;: 1</span>
+<span>    }</span>
+<span>  ],</span>
+<span>  &quot;settings&quot;: {},</span>
+<span>  &quot;execution&quot;: [],</span>
+<span>  &quot;harness&quot;: null,</span>
+<span>  &quot;harness_directive&quot;: null,</span>
+<span>  &quot;generated_tables&quot;: {},</span>
+<span>  &quot;response_tables&quot;: [],</span>
+<span>  &quot;outcome_profile&quot;: null,</span>
+<span>  &quot;unmatched_reference&quot;: null,</span>
+<span>  &quot;requires_prior_outcome&quot;: &quot;approved&quot;,</span>
+<span>  &quot;prior_outcome_basis&quot;: {</span>
+<span>    &quot;rule_id&quot;: &quot;E5-APPROVAL-NUMBER-ON-REVERSALS&quot;,</span>
+<span>    &quot;page&quot;: 368,</span>
+<span>    &quot;quote&quot;: &quot;Required on reversals for matching information to the original purchase.&quot;,</span>
+<span>    &quot;why&quot;: &quot;needs Approval Number from the earlier response&quot;</span>
+<span>  },</span>
+<span>  &quot;subtype&quot;: null,</span>
+<span>  &quot;context&quot;: null,</span>
+<span>  &quot;element_parts&quot;: null,</span>
+<span>  &quot;expect&quot;: {</span>
+<span>    &quot;tier&quot;: &quot;FLAG&quot;,</span>
+<span>    &quot;page&quot;: 403,</span>
+<span>    &quot;response_code&quot;: &quot;1&quot;,</span>
+<span>    &quot;note&quot;: &quot;Declined-All other transactions&quot;</span>
+<span>  }</span>
+<span>}</span></pre><br><br><b>Step 1 - return - Financial Transaction Request</b> (<a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/17Brs_14_Dec/bank_of_america_direct_pinless_debit/test_data/TD-TC-052304.step1.return.json">TD-TC-052304.step1.return.json</a>)<pre class="json"><span>{</span>
+<span>  &quot;Financial Transaction Request&quot;: {</span>
+<span>    &quot;MessageFormatVersionIdentifier&quot;: &quot;ATL105&quot;,</span>
+<span>    &quot;NumberofSegments&quot;: &quot;02&quot;,</span>
+<span>    &quot;Standard Message Data Segment&quot;: {</span>
+<span>      &quot;SegmentType&quot;: &quot;100&quot;,</span>
+<span>      &quot;SegmentLength&quot;: &quot;083&quot;,</span>
+<span>      &quot;InformationByte&quot;: &quot;0&quot;,</span>
+<span>      &quot;TerminalIdentifier&quot;: &quot;JX41894821001&quot;,</span>
+<span>      &quot;PromptCode&quot;: {</span>
+<span>        &quot;TransactionType&quot;: &quot;7&quot;,</span>
+<span>        &quot;CardType&quot;: &quot;011&quot;</span>
+<span>      },</span>
+<span>      &quot;AccountNumber&quot;: &quot;9999997459244498&quot;,</span>
+<span>      &quot;CardDiscretionaryBlockData&quot;: &quot;281110123695952&quot;,</span>
+<span>      &quot;EncryptedPINBlockData&quot;: &quot;&quot;,</span>
+<span>      &quot;PumpLaneNumber&quot;: &quot;&quot;,</span>
+<span>      &quot;FuelPurchaseAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;NonfuelAmount&quot;: &quot;1500&quot;,</span>
+<span>      &quot;TaxAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;CashAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;SequenceNumber&quot;: &quot;523041&quot;,</span>
+<span>      &quot;ApprovalNumber&quot;: &quot;&quot;,</span>
+<span>      &quot;LocalDateandLocalTime&quot;: &quot;&quot;,</span>
+<span>      &quot;PartialApprovalIndicator&quot;: &quot;1&quot;</span>
+<span>    },</span>
+<span>    &quot;Variable Information Data Segment&quot;: {</span>
+<span>      &quot;SegmentType&quot;: &quot;111&quot;,</span>
+<span>      &quot;SegmentLength&quot;: &quot;033&quot;,</span>
+<span>      &quot;VariableInformationSection&quot;: [</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;005&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;003&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;901&quot;</span>
+<span>        },</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;031&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;002&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;12&quot;</span>
+<span>        },</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;021&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;001&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;1&quot;</span>
+<span>        }</span>
+<span>      ]</span>
+<span>    }</span>
+<span>  }</span>
+<span>}</span></pre><br><br><b>Step 2 - void_return - Financial Transaction Request</b> (<a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/17Brs_14_Dec/bank_of_america_direct_pinless_debit/test_data/TD-TC-052304.step2.void-return.json">TD-TC-052304.step2.void-return.json</a>)<pre class="json"><span>{</span>
+<span>  &quot;Financial Transaction Request&quot;: {</span>
+<span>    &quot;MessageFormatVersionIdentifier&quot;: &quot;ATL105&quot;,</span>
+<span>    &quot;NumberofSegments&quot;: &quot;02&quot;,</span>
+<span>    &quot;Standard Message Data Segment&quot;: {</span>
+<span>      &quot;SegmentType&quot;: &quot;100&quot;,</span>
+<span>      &quot;SegmentLength&quot;: &quot;089&quot;,</span>
+<span>      &quot;InformationByte&quot;: &quot;0&quot;,</span>
+<span>      &quot;TerminalIdentifier&quot;: &quot;JX41894821001&quot;,</span>
+<span>      &quot;PromptCode&quot;: {</span>
+<span>        &quot;TransactionType&quot;: &quot;U&quot;,</span>
+<span>        &quot;CardType&quot;: &quot;011&quot;</span>
+<span>      },</span>
+<span>      &quot;AccountNumber&quot;: &quot;9999997459244498&quot;,</span>
+<span>      &quot;CardDiscretionaryBlockData&quot;: &quot;281110123695952&quot;,</span>
+<span>      &quot;EncryptedPINBlockData&quot;: &quot;&quot;,</span>
+<span>      &quot;PumpLaneNumber&quot;: &quot;&quot;,</span>
+<span>      &quot;FuelPurchaseAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;NonfuelAmount&quot;: &quot;1500&quot;,</span>
+<span>      &quot;TaxAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;CashAmount&quot;: &quot;&quot;,</span>
+<span>      &quot;SequenceNumber&quot;: &quot;523041&quot;,</span>
+<span>      &quot;ApprovalNumber&quot;: &quot;QCZ6IP&quot;,</span>
+<span>      &quot;LocalDateandLocalTime&quot;: &quot;&quot;,</span>
+<span>      &quot;PartialApprovalIndicator&quot;: &quot;1&quot;</span>
+<span>    },</span>
+<span>    &quot;Variable Information Data Segment&quot;: {</span>
+<span>      &quot;SegmentType&quot;: &quot;111&quot;,</span>
+<span>      &quot;SegmentLength&quot;: &quot;026&quot;,</span>
+<span>      &quot;VariableInformationSection&quot;: [</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;005&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;003&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;901&quot;</span>
+<span>        },</span>
+<span>        {</span>
+<span>          &quot;VariableInformationIndicator&quot;: &quot;031&quot;,</span>
+<span>          &quot;VariableInformationLength&quot;: &quot;002&quot;,</span>
+<span>          &quot;VariableInformation&quot;: &quot;12&quot;</span>
+<span>        }</span>
+<span>      ]</span>
+<span>    }</span>
+<span>  }</span>
+<span>}</span></pre><br><b>What is wrong:</b> <code>/tx_legs/1/message</code><br>• <b>Actual</b> = <code>Purchase Reversal</code> ❌<br>• <b>Expected</b> = Void of a Merchandise Return ✅<br>• <b>Corrected value</b> = <code>Void of a Merchandise Return</code><br>• <b>Note</b>: label names Appendix G code(s) 8 but the request sends U<br><br><b>Check by hand:</b> <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/17Brs_14_Dec/bank_of_america_direct_pinless_debit/test_cases/test_cases.jsonl">test_cases.jsonl</a> → <code>/tx_legs/1/message</code> → <a href="file:///C:/Users/FB1W4XP/OneDrive%20-%20Fiserv%20Corp/CoreAuth_Framework/core-auth-ai-validation-framework/regression-artifact-validator/specifications/ATL105/docs/specs/BUYPASS_Platform_ATL105_Message_Format_Specifications_2026-5%201.pdf#page=545">PDF p.545</a></td>
+</tr>
+</tbody>
+</table></div>
+<div><details><summary>All 1 occurrences of D-DSN-002 (grouped by field, actual and expected)</summary>
+
+<table><thead><tr><th align="left" valign="top">#</th><th align="left" valign="top">JSON pointer</th><th align="left" valign="top">Actual</th><th align="left" valign="top">Expected</th><th align="left" valign="top">Count</th><th align="left" valign="top">Test cases (step)</th></tr></thead><tbody><tr><td>1</td><td><code>/tx_legs/1/message</code></td><td><code>Purchase Reversal</code></td><td>Void of a Merchandise Return</td><td>1</td><td>TC-052304 (step 2)</td></tr></tbody></table>
+
+</details></div>
+<hr>
+<h2>Not defects (recorded, not counted)</h2>
+<div>• 1 candidate(s) not reported: intended violation of a negative test class<br>• 1 candidate(s) not reported: declared negative-test target (field)</div>
+<div>Generated by atl105-request-validation 0.1.0 · rule book <code>EE63F5B207B0</code> · run <code>R20261214T144237Z</code> · 2026-12-14 14:51 UTC</div>
+</body></html>
