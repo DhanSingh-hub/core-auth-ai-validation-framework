@@ -190,11 +190,9 @@ regression-artifact-validator\test-output\{{DELIVERY}}_{{YYYY-MM-DD}}\     one d
 │   ├── Defect_Report.html        same content, static offline HTML (highlighted test data)
 │   ├── data\                     findings, suppressed, rejected, clusters, classes, ledger, run record, cross-check
 │   └── runs\{{RUN_ID}}\findings.jsonl   snapshot used for New / Still present / Fixed on the next run
-├── Consolidated_Defect_Report.md / .html   all BRs: each defect once, with its affected BRs and test cases;
+├── total_Consildated_BR_Defect.md / .html  all BRs: each unique defect once, with its affected BRs and test cases;
 │                                          "Defects per BR" shows how the unique defects add up to the per-BR sheets
 ├── complete_Defect_Report.md / .html       every per-BR sheet in one document, BR1 to the last BR (verbatim copies)
-├── total_Consildated_BR_Defect.md / .html  optional (`total` command): an earlier Consolidated_Defect_Report's defects copied
-│                                          verbatim, then the further defects of a re-run with the extended rule book
 ├── RULEBOOK-REVIEW.md / .html             every rule, verified quotes, exact check semantics, open questions
 ├── Pending_Review.md + pending_clusters.json   failure patterns without a review decision (NOT in any sheet)
 ├── Run_Summary.md + run_summary.json      per-BR counts, defect IDs and cross-check status
@@ -219,5 +217,5 @@ programs, CONFIRMED / REJECTED, reason). Only CONFIRMED patterns reach a sheet; 
 
 Run the VS Code prompt **`/atl105-defect-report`** (`.github/prompts/atl105-defect-report.prompt.md`). It runs the deterministic
 pipeline on 100% of the delivery, reviews every pending failure pattern with prompt C2 and records the decisions in
-`review_decisions.json`, re-renders the sheets and the consolidated sheet, and checks them (C5). Because rules, wording and review
+`review_decisions.json`, re-renders the BR sheets, `total_Consildated_BR_Defect` and `complete_Defect_Report`, and checks them (C5). Because rules, wording and review
 decisions are stored in the framework, every run produces the same defects for the same delivery.

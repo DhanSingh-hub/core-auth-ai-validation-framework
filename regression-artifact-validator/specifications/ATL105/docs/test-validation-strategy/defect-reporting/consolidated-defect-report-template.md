@@ -1,5 +1,7 @@
 # Consolidated defect report template (all BRs) - ATL105 2026-5, request level
 
+> **Since 2026-12-14** the framework writes the consolidated sheet as `total_Consildated_BR_Defect.md` / `.html` in the run output folder (no `Consolidated_Defect_Report.*`). Its binding layout is section 5.3 of [ATL105_Full_Run_Validation_Prompt.md](../../../../../ATL105_Full_Run_Validation_Prompt.md); this template is kept for reference.
+
 **Output file:** `consolidated\Consolidated_Defect_Report.md` in the run output folder (see [README.md](README.md), section 9). The HTML version `Consolidated_Defect_Report.html` shows the same content, plus per-BR bars in the dashboard ([html-report-layout.md](html-report-layout.md)).
 
 This is the consolidated variant of [defect-report-template.md](defect-report-template.md). Everything defined there applies unless this file says otherwise. That includes the fragments, the rendering rules and the placeholder dictionary.

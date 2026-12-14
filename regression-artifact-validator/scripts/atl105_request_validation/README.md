@@ -16,14 +16,13 @@ From `regression-artifact-validator`:
 
 ```powershell
 $py = 'C:\Program Files\Python314\python.exe'; $env:PYTHONIOENCODING = 'utf-8'
-& $py scripts\run-atl105-request-validation.py all --all --workers 4          # every BR of Full-run-11_Dec + consolidated sheet
+& $py scripts\run-atl105-request-validation.py all --all --workers 4          # every BR of Full-run-11_Dec + run-level reports
 & $py scripts\run-atl105-request-validation.py all --br mastercard_credit      # one BR
 & $py scripts\run-atl105-request-validation.py refresh --all                   # after review_decisions.json changed (no rule re-run)
 & $py scripts\run-atl105-request-validation.py verify-quotes                   # every rule-book quote on its 2026-5 page
 & $py scripts\run-atl105-request-validation.py selftest                        # unit tests + seeded mutants
 & $py scripts\run-atl105-request-validation.py compile --output-root <folder>   # complete_Defect_Report.md / .html only
-& $py scripts\run-atl105-request-validation.py total --output-root <folder> --ext-root <folder2>
-                                       # total_Consildated_BR_Defect.md / .html: <folder>'s consolidated defects + <folder2>'s further ones
+& $py scripts\run-atl105-request-validation.py total --output-root <folder>     # total_Consildated_BR_Defect.md / .html only
 & $py scripts\run-atl105-request-validation.py seal --output-root <folder>      # mark a finished run as delivered (SEALED.json)
 ```
 
@@ -62,23 +61,24 @@ these statuses in its header and on each defect.
 | File | Content |
 |---|---|
 | `<br>/Defect_Report.md` / `.html` | the BR's defect sheet (Item/Value header, defect numbers, one 5-column table per defect, not-defects) |
-| `Consolidated_Defect_Report.md` / `.html` | all BRs: each defect once with every affected BR and its test cases; "Defects per BR" shows how the unique defects add up to the per-BR sheets |
+| `total_Consildated_BR_Defect.md` / `.html` | all BRs: each unique defect once with every affected BR and its test cases; "Defects per BR" shows how the unique defects add up to the per-BR sheets (written by every run; runs before 2026-12-14 wrote this sheet as `Consolidated_Defect_Report.*`) |
 | `complete_Defect_Report.md` / `.html` | every per-BR sheet in one document, BR1 to the last BR, copied verbatim, with an index linking to each defect |
-| `total_Consildated_BR_Defect.md` / `.html` | `total` command only: the folder's `Consolidated_Defect_Report` defects copied verbatim (Defect 1..N), then the further defects of `--ext-root` (Defect N+1..); written only if `--ext-root` reproduces defects 1..N exactly |
 | `RULEBOOK-REVIEW.md` / `.html` | every rule: verified quotes, exact check semantics (incl. Segment Length formulas), open questions |
 | `Pending_Review.md`, `pending_clusters.json` | failure patterns without a review decision (not in any sheet) |
 | `Run_Summary.md`, `run_summary.json` | per-BR counts, defect IDs and cross-check status; BR-level defect entries vs unique defects |
-| `SEALED.json` | written by `seal`: the run is delivered; SHA-256 of the run-level reports; no command writes into the folder again |
+| `SEALED.json` | written by `seal` (only when every report above exists, nothing is pending and every cross-check is PASS): the run is delivered; SHA-256 of the run-level reports; no command writes into the folder again |
 | `<br>/data/` | findings, suppressed, rejected, clusters, classes (+ proofs), coverage ledger, run record, cross-check |
 | `<br>/runs/<run_id>/findings.jsonl` | snapshot for New / Still present / Fixed on the next run |
 
 Record formats: `schemas/records.schema.json`. Documentation set and prompt pack:
 `specifications/ATL105/docs/test-validation-strategy/defect-reporting/`.
 
-Full-run-11_Dec (2026-12-13): `test-output/Full-run-11_Dec_2026-12-13/` holds the sheets of the rule book before the 30
-extended rules (26 unique defects, `Consolidated_Defect_Report.*` kept unchanged) plus `complete_Defect_Report.*` and
-`total_Consildated_BR_Defect.*` (56 unique defects); `test-output/Full-run-11_Dec_2026-12-13_ext/` holds the same delivery
-validated with all 153 rules (per-BR sheets with all 56 defects). Both folders are sealed. A fresh standard run of the same
-delivery reproduced the `_ext` folder exactly (all 91,389 reported findings, every BR sheet, the consolidated and complete
-reports; only run ID and time differ). The delivery, both output folders and the 2026-5 specification files are versioned
-and kept byte-exact (root `.gitattributes`); the four `test_cases.jsonl` files over 100 MB are stored with Git LFS.
+Full-run-11_Dec (2026-12-13): `test-output/Full-run-11_Dec_2026-12-13/` holds the per-BR sheets of the rule book before the
+30 extended rules plus `complete_Defect_Report.*` and `total_Consildated_BR_Defect.*` (56 unique defects): the reference set
+of files for every run. `test-output/Full-run-11_Dec_2026-12-13_ext/` holds the same delivery validated with all 153 rules
+(per-BR sheets with all 56 defects). Both folders are sealed. A fresh standard run of the same delivery (checked on
+2026-12-14) writes the same set of files in one folder: its 99 BR sheets equal those of `_ext` (only the run time differs),
+and its `total_Consildated_BR_Defect` has the same 56 defects, BR rows and totals (1,288 BR-level entries, 21,757 test
+cases), numbered by severity, then number of BRs. The delivery, both output folders and the
+2026-5 specification files are versioned and kept byte-exact (root `.gitattributes`); the four `test_cases.jsonl` files over
+100 MB are stored with Git LFS.

@@ -1,7 +1,7 @@
 # HTML defect sheet layout (static)
 
 Binding since 2026-12-13 (tester's decision). The HTML sheet is a **static, self-contained, offline** rendering of exactly the same
-content as `Defect_Report.md` / `Consolidated_Defect_Report.md`: no scripts, no buttons, no filters, no Agree / Disagree, no
+content as `Defect_Report.md` / `total_Consildated_BR_Defect.md` / `complete_Defect_Report.md`: no scripts, no buttons, no filters, no Agree / Disagree, no
 verification export, no external requests.
 
 1. **Title** and the **Item / Value** header table (run, test cases / test data, specification, not used, scope, how the defects were

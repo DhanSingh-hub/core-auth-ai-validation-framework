@@ -1,6 +1,6 @@
 ---
 mode: agent
-description: Standard ATL105 2026-5 full-run defect validation of an AI delivery (request level) - per-BR, consolidated and complete defect reports (MD + HTML)
+description: Standard ATL105 2026-5 full-run defect validation of an AI delivery (request level) - per-BR Defect_Report, total_Consildated_BR_Defect and complete_Defect_Report (MD + HTML)
 ---
 
 # ATL105 2026-5 full-run defect validation - standard run

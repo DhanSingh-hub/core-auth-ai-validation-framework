@@ -114,7 +114,7 @@ def write_summary(root: Path, rows: list):
                  f"**{tot['tcs_with_defects']:,}** | **{tot['pending']}** | |")
     if rows and all("defect_ids" in r for r in rows):
         unique = len({i for r in rows for i in r["defect_ids"]})
-        lines += ["", f"**{tot['defects']}** defect entries in the {len(rows)} per-BR sheets = **{unique}** unique defects in the "
-                  "consolidated sheet: a defect that repeats in several BRs is counted once per BR here and once there "
-                  "(see \"Defects per BR\" in Consolidated_Defect_Report.md)."]
+        lines += ["", f"**{tot['defects']}** defect entries in the {len(rows)} per-BR sheets = **{unique}** unique defects in "
+                  "total_Consildated_BR_Defect.md: a defect that repeats in several BRs is counted once per BR here and once "
+                  "there (see \"Defects per BR\" in that sheet)."]
     (root / "Run_Summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
