@@ -1,0 +1,297 @@
+{
+ "K-a9be45cd14": {
+  "cluster_id": "K-a9be45cd14",
+  "br": "star_signature_debit_signature_debit",
+  "rule_id": "REQ-EMV-003",
+  "pattern": "counts-hex-characters",
+  "segment": "EMV Request Data Segment",
+  "element": "EMVChipDataLength",
+  "role_family": "original",
+  "instances": 92,
+  "tcs": 92,
+  "files": 92,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "d09ef967c732d4f5",
+   "546280a9f8e4bd6b",
+   "83cd682a24a472b2"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "EMV Chip Data Length carries the hex character count instead of the byte length of the binary chip data (Elements 189/190, pp.477-478).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-38ca0ce4fc": {
+  "cluster_id": "K-38ca0ce4fc",
+  "br": "star_signature_debit_signature_debit",
+  "rule_id": "REQ-EMV-008",
+  "pattern": "no-aid-tag",
+  "segment": "EMV Request Data Segment",
+  "element": "EMVChipData",
+  "role_family": "original",
+  "instances": 92,
+  "tcs": 92,
+  "files": 92,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "bf159afc1ff8a73e",
+   "12d03cd4fd83a831",
+   "665c1538f27a3a5f"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The Signature Debit EMV request's EMV Chip Data has neither tag 9F06 nor tag 84; Element 190 (p.478) requires one of them for the EMV transaction to be processed properly, and 10.4.1 (p.108) and 10.14.2.3 (p.161) support contact and contactless chip for STAR Signature Debit.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-7878fc8bd2": {
+  "cluster_id": "K-7878fc8bd2",
+  "br": "star_signature_debit_signature_debit",
+  "rule_id": "REQ-VI-034",
+  "pattern": "039:date-format",
+  "segment": "Variable Information Data Segment",
+  "element": "VariableInformation",
+  "role_family": "original",
+  "instances": 7,
+  "tcs": 7,
+  "files": 7,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "941da83db69995d8",
+   "643d2779b324272e"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Table 039 value is not a valid DDMMCCYY date (p.583).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-0640cd8324": {
+  "cluster_id": "K-0640cd8324",
+  "br": "star_signature_debit_signature_debit",
+  "rule_id": "REQ-MSG-007",
+  "pattern": "data-lengths-minus-1-no-separators",
+  "segment": "Standard Message Data Segment",
+  "element": "SegmentLength",
+  "role_family": "original",
+  "instances": 14,
+  "tcs": 14,
+  "files": 14,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "04e96f5aa833771d",
+   "2127e8fdd93f41f4",
+   "83231db27d22460c"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Segment 100 Segment Length excludes the Field Separators that Element 84 (p.406) and the Segment 100 table (p.223) count; same generator pattern in every program.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-b4ce61097d": {
+  "cluster_id": "K-b4ce61097d",
+  "br": "star_signature_debit_signature_debit",
+  "rule_id": "REQ-LIF-016",
+  "pattern": "tor-local-date-time-missing",
+  "segment": "Standard Message Data Segment",
+  "element": "LocalDateandLocalTime",
+  "role_family": "follow-up",
+  "instances": 56,
+  "tcs": 42,
+  "files": 56,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "3f923fc0a5edf8a3",
+   "f9495e07fc0bcd68",
+   "c45cc4840c3f9291"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The Signature Debit time-out reversal leaves Local Date and Local Time empty; Element 49 (p.388) says merchants should also send the terminal local date and time for Time out Reversal transactions, as BUYPASS otherwise cannot send it to the associations, and 10.4.2 (p.108) lists the Time-out Reversal as a supported Signature Debit transaction.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-8150f645ad": {
+  "cluster_id": "K-8150f645ad",
+  "br": "star_signature_debit_signature_debit",
+  "rule_id": "REQ-EMV-003",
+  "pattern": "counts-hex-characters",
+  "segment": "EMV Request Data Segment",
+  "element": "EMVChipDataLength",
+  "role_family": "follow-up",
+  "instances": 4,
+  "tcs": 4,
+  "files": 4,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "22b0c0e0a89b0e40",
+   "57e497f2361904de",
+   "96612c1b7008c7f9"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "EMV Chip Data Length carries the hex character count instead of the byte length of the binary chip data (Elements 189/190, pp.477-478).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-012126504d": {
+  "cluster_id": "K-012126504d",
+  "br": "star_signature_debit_signature_debit",
+  "rule_id": "REQ-EMV-008",
+  "pattern": "no-aid-tag",
+  "segment": "EMV Request Data Segment",
+  "element": "EMVChipData",
+  "role_family": "follow-up",
+  "instances": 4,
+  "tcs": 4,
+  "files": 4,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "382e512b6e807a9d",
+   "4027a8beed79b75b",
+   "39e7af37bd06bb8b"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "The Signature Debit EMV request's EMV Chip Data has neither tag 9F06 nor tag 84; Element 190 (p.478) requires one of them for the EMV transaction to be processed properly, and 10.4.1 (p.108) and 10.14.2.3 (p.161) support contact and contactless chip for STAR Signature Debit.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-e11d7f3cad": {
+  "cluster_id": "K-e11d7f3cad",
+  "br": "star_signature_debit_signature_debit",
+  "rule_id": "REQ-TOT-008",
+  "pattern": "unknown-label",
+  "segment": "Totals Data Segment",
+  "element": "CardLabel",
+  "role_family": "follow-up",
+  "instances": 21,
+  "tcs": 21,
+  "files": 21,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "fcf04f09177e071a",
+   "33fa966f310e2fe4"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Card Label must be one of the Card Labels that identify the total buckets (p.237), four alphanumeric characters left-aligned and space-filled (Element 13, p.372); the DEV put a stand-in such as 5164, 9300 or 4506 (awaiting_client_value, marked CARD_LABEL_MISSING), which is not a listed label.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-c3539edeeb": {
+  "cluster_id": "K-c3539edeeb",
+  "br": "star_signature_debit_signature_debit",
+  "rule_id": "REQ-VI-054",
+  "pattern": "uuid-without-original-uuid",
+  "segment": "Variable Information Data Segment",
+  "element": "VariableInformation",
+  "role_family": "original",
+  "instances": 7,
+  "tcs": 7,
+  "files": 7,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "309ab3c7ec6abcb0",
+   "5db5bf78c4e19587"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Table 029 carries one constant UUID on initial transactions although p.567 allows it only on subsequent transactions whose original received a UUID (requested with Table 028 = Y).",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-719c47d9fa": {
+  "cluster_id": "K-719c47d9fa",
+  "br": "star_signature_debit_signature_debit",
+  "rule_id": "REQ-PRG-012",
+  "pattern": "unsupported-6",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "c0842856fa0da13c"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Signature Debit test cases use Mail/Phone, Merchandise Return, Balance Inquiry and Account Verification, which 10.4.2 and 10.4.3 (p.108) do not support.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-6a4f085762": {
+  "cluster_id": "K-6a4f085762",
+  "br": "star_signature_debit_signature_debit",
+  "rule_id": "REQ-PRG-012",
+  "pattern": "unsupported-B",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "1a2292cd30f79638"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Signature Debit test cases use Mail/Phone, Merchandise Return, Balance Inquiry and Account Verification, which 10.4.2 and 10.4.3 (p.108) do not support.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-528dcb2b38": {
+  "cluster_id": "K-528dcb2b38",
+  "br": "star_signature_debit_signature_debit",
+  "rule_id": "REQ-PRG-012",
+  "pattern": "unsupported-7",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "cf9db0ebf11c272b"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Signature Debit test cases use Mail/Phone, Merchandise Return, Balance Inquiry and Account Verification, which 10.4.2 and 10.4.3 (p.108) do not support.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-38f65e4fb1": {
+  "cluster_id": "K-38f65e4fb1",
+  "br": "star_signature_debit_signature_debit",
+  "rule_id": "REQ-PRG-012",
+  "pattern": "unsupported-E",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "b4b55b8451dc9591"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Signature Debit test cases use Mail/Phone, Merchandise Return, Balance Inquiry and Account Verification, which 10.4.2 and 10.4.3 (p.108) do not support.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ },
+ "K-bcf67b449e": {
+  "cluster_id": "K-bcf67b449e",
+  "br": "star_signature_debit_signature_debit",
+  "rule_id": "REQ-PRG-012",
+  "pattern": "unsupported-A",
+  "segment": "",
+  "element": "",
+  "role_family": "original",
+  "instances": 1,
+  "tcs": 1,
+  "files": 1,
+  "homogeneous": true,
+  "example_instance_ids": [
+   "99bde7ae0fbb91a2"
+  ],
+  "l2_verdict": "CONFIRMED",
+  "l2_reason": "Signature Debit test cases use Mail/Phone, Merchandise Return, Balance Inquiry and Account Verification, which 10.4.2 and 10.4.3 (p.108) do not support.",
+  "l2_reviewer": "assistant:main-session",
+  "l2_file": "review_decisions.json"
+ }
+}

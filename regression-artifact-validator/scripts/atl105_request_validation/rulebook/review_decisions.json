@@ -840,6 +840,30 @@
    "reviewed_by": "assistant:main-session",
    "reviewed_at": "2026-12-14",
    "evidence": "17Brs_14_Dec review 2026-12-14: same verdict as the '*' decision, with a reason that does not depend on the delivery (the '*' reason names transaction types this delivery does not use); 68 test cases with types 3, A, B, E re-read (TC-051937 etc.); declared negative-test targets (e.g. TC-051966, type U) stay exempt; p.106 checked"
+  },
+  {
+   "rule_id": "REQ-EMV-008",
+   "pattern": "no-aid-tag",
+   "programs": [
+    "SIGNATURE_DEBIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The Signature Debit EMV request's EMV Chip Data has neither tag 9F06 nor tag 84; Element 190 (p.478) requires one of them for the EMV transaction to be processed properly, and 10.4.1 (p.108) and 10.14.2.3 (p.161) support contact and contactless chip for STAR Signature Debit.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-15",
+   "evidence": "star_signature_debit_signature_debit review 2026-12-15: all 96 EMV requests with Segment 130 re-parsed by code (table length = bytes, TLV stream complete, no 9F06 or 84 in 96/96); TD-TC-041286, TD-TC-041515.step1.auth-only, TD-TC-041305.step2.split-tender and TD-TC-041306.step3.purchase re-read at the JSON pointer; the test case element is a provisional synthetic sample awaiting a client value; pp.108, 160-161, 478 checked"
+  },
+  {
+   "rule_id": "REQ-LIF-016",
+   "pattern": "tor-local-date-time-missing",
+   "programs": [
+    "SIGNATURE_DEBIT"
+   ],
+   "verdict": "CONFIRMED",
+   "reason": "The Signature Debit time-out reversal leaves Local Date and Local Time empty; Element 49 (p.388) says merchants should also send the terminal local date and time for Time out Reversal transactions, as BUYPASS otherwise cannot send it to the associations, and 10.4.2 (p.108) lists the Time-out Reversal as a supported Signature Debit transaction.",
+   "reviewed_by": "assistant:main-session",
+   "reviewed_at": "2026-12-15",
+   "evidence": "star_signature_debit_signature_debit review 2026-12-15: all 56 Financial Transaction Requests with Transaction Type Z counted by code (LocalDateandLocalTime empty in 56/56); TD-TC-041302.step2.timeout-reversal and TD-TC-041366.step2.timeout-reversal re-read at the JSON pointer; pp.108, 388 checked"
   }
  ]
 }
